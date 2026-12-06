@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GYANSETU - Admin Panel</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1220;color:#fff;font-family:Arial,sans-serif}
+header{background:#14213d;padding:20px;text-align:center;border-bottom:2px solid #d6a84f}
+header h1{margin:0;color:#f2c66d}
+header p{color:#ccd5e5}
+main{max-width:750px;margin:25px auto;padding:15px}
+.card{background:#17243b;padding:22px;border-radius:14px;margin-bottom:18px}
+h2{color:#f2c66d;margin-top:0}
+input,textarea,select{width:100%;padding:13px;margin:9px 0 15px;border:1px solid #46536b;border-radius:8px;background:#0e192c;color:white;font-size:15px}
+button{width:100%;padding:13px;border:0;border-radius:8px;background:#e6b957;color:#17243b;font-size:16px;font-weight:bold;margin-top:8px}
+button:disabled{opacity:.5}
+.hidden{display:none}
+#status{padding:12px;line-height:1.5;overflow-wrap:anywhere}
+small{color:#b9c5d8}
+</style>
+</head>
+<body>
+
+<header>
+<h1>GYANSETU</h1>
+<p>ज्ञान से सफलता तक | Admin Dashboard</p>
+</header>
+
+<main>
+<div class="card" id="loginBox">
+<h2>Admin Login</h2>
+<label>Gmail ID</label>
+<input id="email" type="email" placeholder="अपना Gmail लिखें">
+<label>Password</label>
+<input id="password" type="password" placeholder="Supabase अकाउंट का Password">
+<button id="loginBtn" onclick="login()">Login करें</button>
+<p id="loginMessage"></p>
+<small>केवल अधिकृत Admin ही प्रवेश कर सकता है।</small>
+</div>
+
+<div id="dashboard" class="hidden">
+<div class="card">
+<h2>Admin Dashboard</h2>
+<p>स्वागत है! GYANSETU में आपका स्वागत है।</p>
+<button onclick="logout()">Logout</button>
+</div>
+
+<div class="card">
+<h2>नया Study Material जोड़ें</h2>
+
+<label>Material का नाम</label>
+<input id="title" placeholder="जैसे: भारतीय संविधान के नोट्स">
+
+<label>विवरण</label>
+<textarea id="description" placeholder="नोट्स के बारे में लिखें"></textarea>
+
+<label>Subject चुनें</label>
+<select id="subject">
+<option value="">Subject चुनें</option>
+</select>
+
+<label>Material Type</label>
+<select id="type">
+<option value="pdf">PDF Notes</option>
+<option value="notes">Written Notes</option>
+<option value="ebook">eBook</option>
+<option value="other">Other</option>
+</select>
+
+<label>PDF / File चुनें</label>
+<input id="file" type="file" accept=".pdf,.jpg,.jpeg,.png">
+
+<button id="uploadBtn" onclick="uploadMaterial()">Upload और Publish करें</button>
+<p id="uploadMessage"></p>
+</div>
+</div>
+
+<div id="status"></div>
+</main>
+
+<script>
+const SUPABASE_URL = "https://wxbwqjvhosjjdigyhmxa.supabase.co";
+const SUPABASE_KEY = "sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const $ = id => document.getElementById(id);
+function message(id, text){ $(id).textContent = text; }
+
+async function login(){
+  const email = $("email").value.trim();
+  const password = $("password").value;
+  if(!email || !password){
+    message("loginMessage","Gmail और Password दोनों भरें।");
+    return;
+  }
+
+  $("loginBtn").disabled = true;
+  message("loginMessage","Login हो रहा है...");
+
+  const {error} = await db.auth.signInWithPassword({email,password});
+  $("loginBtn").disabled = false;
+
+  if(error){
+    message("loginMessage","Login Error: " + error.message);
+    return;
+  }
+  await checkAdmin();
+}
+
+async function checkAdmin(){
+  const {data:{user}} = await db.auth.getUser();
+
+  if(!user){
+    $("loginBox").classList.remove("hidden");
+    $("dashboard").classList.add("hidden");
+    return;
+  }
+
+  const {data:profile,error} = await db
+    .from("profiles")
+    .select("role")
+    .eq("id",user.id)
+    .single();
+
+  if(error || profile?.role !== "admin"){
+    message("loginMessage","इस अकाउंट को Admin अनुमति नहीं मिली है।");
+    await db.auth.signOut();
+    return;
+  }
+
+  $("loginBox").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+  await loadSubjects();
+}
+
+async function loadSubjects(){
+  const {data,error} = await db
+    .from("subjects")
+    .select("id,name")
+    .order("name");
+
+  if(error){
+    message("uploadMessage","Subjects लोड नहीं हुए: "+error.message);
+    return;
+  }
+
+  $("subject").innerHTML = '<option value="">Subject चुनें</option>';
+
+  (data || []).forEach(item=>{
+    const option = document.createElement("option");
+    option.value = item.id;
+    option.textContent = item.name;
+    $("subject").appendChild(option);
+  });
+}
+
+async function uploadMaterial(){
+  const title = $("title").value.trim();
+  const description = $("description").value.trim();
+  const subjectId = $("subject").value;
+  const type = $("type").value;
+  const file = $("file").files[0];
+
+  if(!title || !subjectId || !file){
+    message("uploadMessage","नाम, Subject और File चुनना जरूरी है।");
+    return;
+  }
+
+  if(file.size > 50 * 1024 * 1024){
+    message("uploadMessage","फाइल 50 MB से छोटी होनी चाहिए।");
+    return;
+  }
+
+  const allowed = ["application/pdf","image/jpeg","image/png"];
+  if(!allowed.includes(file.type)){
+    message("uploadMessage","केवल PDF, JPG और PNG फाइल चुनें।");
+    return;
+  }
+
+  $("uploadBtn").disabled = true;
+  message("uploadMessage","फाइल Upload हो रही है...");
+
+  try{
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+    const path = Date.now()+"_"+safeName;
+
+    const {error:uploadError} = await db.storage
+      .from("study-materials")
+      .upload(path,file,{upsert:false});
+
+    if(uploadError) throw uploadError;
+
+    const {data:urlData} = db.storage
+      .from("study-materials")
+      .getPublicUrl(path);
+
+    const {error:insertError} = await db
+      .from("study_materials")
+      .insert({
+        title,
+        description,
+        subject_id:subjectId,
+        material_type:type,
+        file_url:urlData.publicUrl,
+        is_published:true
+      });
+
+    if(insertError){
+      throw new Error("फाइल Upload हो गई, लेकिन Database में सेव नहीं हुई: "+insertError.message);
+    }
+
+    message("uploadMessage","सफलता! आपका Study Material प्रकाशित हो गया है।");
+    $("title").value="";
+    $("description").value="";
+    $("subject").value="";
+    $("file").value="";
+  }catch(error){
+    message("uploadMessage","Error: "+error.message);
+  }finally{
+    $("uploadBtn").disabled = false;
+  }
+}
+
+async function logout(){
+  await db.auth.signOut();
+  $("dashboard").classList.add("hidden");
+  $("loginBox").classList.remove("hidden");
+  message("loginMessage","आप Logout हो गए हैं।");
+}
+
+db.auth.onAuthStateChange((event)=>{
+  if(event === "SIGNED_IN"){
+    setTimeout(checkAdmin,0);
+  }
+});
+
+checkAdmin();
+</script>
+</body>
+</html>
