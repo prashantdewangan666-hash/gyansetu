@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GYANSETU Study Material</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f1f5f9;color:#10264b}
+header{background:#10264b;color:white;padding:20px;text-align:center}
+main{max-width:1000px;margin:auto;padding:16px}
+.search{width:100%;padding:14px;border:1px solid #ccc;border-radius:9px;margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.subject,.material{background:white;padding:17px;border-radius:12px;box-shadow:0 2px 9px #0001}
+.subject{cursor:pointer;border:2px solid transparent}
+.subject.active{border-color:#d9a441;background:#fff9e9}
+.material{margin:12px 0}
+button{background:#d9a441;color:#10264b;border:0;padding:10px 15px;border-radius:8px;font-weight:bold;cursor:pointer}
+a{color:#315b9a}
+#status{color:#64748b}
+</style>
+</head>
+<body>
+<header>
+<h2>GYANSETU</h2>
+<p>Study Material Library</p>
+</header>
+<main>
+<h2>अपना विषय चुनें</h2>
+<div class="grid" id="subjects">
+<div class="subject" onclick="choose('General Studies',this)">📚 General Studies</div>
+<div class="subject" onclick="choose('Mathematics',this)">➗ Mathematics</div>
+<div class="subject" onclick="choose('Reasoning',this)">🧠 Reasoning</div>
+<div class="subject" onclick="choose('English',this)">🔤 English</div>
+<div class="subject" onclick="choose('Hindi',this)">📖 Hindi</div>
+<div class="subject" onclick="choose('Chhattisgarh GK',this)">🏛️ Chhattisgarh GK</div>
+</div>
+
+<input class="search" id="search" placeholder="नोट्स खोजें..." oninput="render()">
+
+<h2 id="heading">सभी Study Materials</h2>
+<p id="status">लोड हो रहा है...</p>
+<div id="materials"></div>
+<p><a href="dashboard.html">← Student Dashboard पर वापस जाएँ</a></p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const db=supabase.createClient(
+'https://wxbwqjvhosjjdigyhmxa.supabase.co',
+'sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk'
+);
+let allMaterials=[];
+let selectedSubject='';
+
+async function load(){
+const {data,error}=await db.from('study_materials')
+.select('id,title,description,material_type,file_url,subjects(name)')
+.eq('is_published',true)
+.order('id',{ascending:false});
+if(error){
+document.getElementById('status').textContent='लोड करने में समस्या: '+error.message;
+return;
+}
+allMaterials=data||[];
+document.getElementById('status').textContent='';
+render();
+}
+
+function choose(name,el){
+selectedSubject=selectedSubject===name?'':name;
+document.querySelectorAll('.subject').forEach(x=>x.classList.remove('active'));
+if(selectedSubject)el.classList.add('active');
+document.getElementById('heading').textContent=selectedSubject||'सभी Study Materials';
+render();
+}
+
+function escapeHTML(v){
+return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function render(){
+const term=document.getElementById('search').value.toLowerCase();
+const filtered=allMaterials.filter(m=>{
+const subject=m.subjects?.name||'';
+return (!selectedSubject||subject===selectedSubject)&&
+(m.title+' '+(m.description||'')+' '+subject).toLowerCase().includes(term);
+});
+document.getElementById('materials').innerHTML=filtered.length?
+filtered.map(m=>{
+let url='#';
+try{const u=new URL(m.file_url||'');if(u.protocol==='https:')url=u.href;}catch(e){}
+return `<div class="material">
+<h3>${escapeHTML(m.title)}</h3>
+<p>${escapeHTML(m.description)}</p>
+<p>विषय: ${escapeHTML(m.subjects?.name||'सामान्य')}</p>
+<p>प्रकार: ${escapeHTML(m.material_type||'Study Material')}</p>
+${url!=='#'?`<a href="${url}" target="_blank" rel="noopener">PDF / सामग्री खोलें</a>`:'सामग्री अभी उपलब्ध नहीं है।'}
+</div>`;
+}).join(''):'<div class="material">इस विषय में अभी कोई सामग्री उपलब्ध नहीं है।</div>';
+}
+load();
+</script>
+</body>
+</html>
