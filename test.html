@@ -1,21 +1,17 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GYANSETU - Online Test</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GYANSETU Online Test</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172554}
-header{background:#10264b;color:white;padding:18px;text-align:center}
-header h2{margin:0}
-main{max-width:850px;margin:20px auto;padding:15px}
-.card{background:white;padding:20px;border-radius:14px;box-shadow:0 3px 15px #0001;margin-bottom:18px}
-button{border:0;padding:12px 18px;border-radius:8px;background:#d9a441;color:#10264b;font-weight:bold;cursor:pointer}
-.option{display:block;padding:13px;border:1px solid #ddd;border-radius:9px;margin:10px 0;cursor:pointer}
-.option:has(input:checked){background:#e8f0ff;border-color:#315b9a}
-.option input{margin-right:10px}
-.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+body{font-family:Arial;background:#f1f5f9;margin:0;color:#172554}
+header{background:#10264b;color:white;text-align:center;padding:20px}
+main{max-width:850px;margin:20px auto;padding:12px}
+.card{background:white;padding:18px;border-radius:12px;margin:14px 0;box-shadow:0 2px 10px #0001}
+button{background:#d9a441;color:#10264b;border:0;padding:12px 20px;border-radius:8px;font-weight:bold}
+.option{display:block;padding:12px;border:1px solid #ddd;border-radius:8px;margin:9px 0}
 #quiz,#result{display:none}
 </style>
 </head>
@@ -27,22 +23,20 @@ button{border:0;padding:12px 18px;border-radius:8px;background:#d9a441;color:#10
 <main>
 <div class="card" id="home">
 <h2>Online Practice Test</h2>
-<p>GYANSETU Basic Practice Test</p>
-<p>कुल प्रश्न: 5 | समय: 15 मिनट | कुल अंक: 5</p>
-<button onclick="startTest()">टेस्ट शुरू करें</button>
+<p id="status">Database से टेस्ट लोड हो रहा है...</p>
+<div id="testInfo"></div>
+<button id="start" style="display:none" onclick="startTest()">टेस्ट शुरू करें</button>
 </div>
-
 <div id="quiz">
-<div class="card top">
-<strong>GYANSETU Practice Test</strong>
-<strong id="timer">15:00</strong>
+<div class="card">
+<strong id="testTitle"></strong>
+<p id="timer">15:00</p>
 </div>
 <div id="questions"></div>
 <div class="card">
-<button onclick="submitTest()">टेस्ट Submit करें</button>
+<button onclick="submitTest()">Submit Test</button>
 </div>
 </div>
-
 <div class="card" id="result">
 <h2>आपका परिणाम</h2>
 <h3 id="score"></h3>
@@ -51,47 +45,93 @@ button{border:0;padding:12px 18px;border-radius:8px;background:#d9a441;color:#10
 </div>
 </main>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const questions=[
-{q:"भारतीय संविधान कब लागू हुआ?",o:["15 अगस्त 1947","26 जनवरी 1950","26 नवंबर 1949","2 अक्टूबर 1950"],a:1},
-{q:"200 का 25 प्रतिशत कितना है?",o:["25","40","50","75"],a:2},
-{q:"श्रृंखला पूरी करें: 2, 4, 8, 16, ?",o:["20","24","30","32"],a:3},
-{q:'Choose the synonym of "Abundant".',o:["Scarce","Plentiful","Empty","Weak"],a:1},
-{q:"विद्यालय शब्द में कौन-सी संधि है?",o:["गुण संधि","वृद्धि संधि","दीर्घ संधि","यण संधि"],a:2}
-];
-let seconds=900,interval;
+const db = supabase.createClient(
+'https://wxbwqjvhosjjdigyhmxa.supabase.co',
+'sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk'
+);
+
+let testData, questions=[], seconds=900, timer;
+
+async function loadTest(){
+try{
+const {data:tests,error}=await db.from('tests')
+.select('id,title,description,duration_minutes,total_marks')
+.eq('title','GYANSETU Basic Practice Test')
+.eq('is_published',true)
+.limit(1);
+
+if(error) throw error;
+if(!tests || tests.length===0){
+document.getElementById('status').textContent='अभी कोई प्रकाशित टेस्ट उपलब्ध नहीं है।';
+return;
+}
+testData=tests[0];
+
+const {data:items,error:itemError}=await db.from('test_questions')
+.select('question_order,marks,questions(question_text,option_a,option_b,option_c,option_d,correct_answer,explanation)')
+.eq('test_id',testData.id)
+.order('question_order');
+
+if(itemError) throw itemError;
+
+questions=(items||[]).filter(x=>x.questions).map(x=>({
+...x.questions,marks:x.marks
+}));
+
+if(!questions.length){
+document.getElementById('status').textContent='इस टेस्ट में अभी प्रश्न उपलब्ध नहीं हैं।';
+return;
+}
+
+document.getElementById('status').textContent='टेस्ट उपलब्ध है!';
+document.getElementById('testInfo').textContent=
+testData.title+' | कुल प्रश्न: '+questions.length+
+' | समय: '+testData.duration_minutes+' मिनट';
+document.getElementById('start').style.display='inline-block';
+}catch(e){
+document.getElementById('status').textContent='लोड नहीं हुआ: '+e.message;
+}
+}
+
 function startTest(){
-document.getElementById("home").style.display="none";
-document.getElementById("quiz").style.display="block";
-let html="";
+document.getElementById('home').style.display='none';
+document.getElementById('quiz').style.display='block';
+document.getElementById('testTitle').textContent=testData.title;
+seconds=(testData.duration_minutes||15)*60;
+let html='';
 questions.forEach((q,i)=>{
-html+=`<div class="card"><h3>${i+1}. ${q.q}</h3>`;
-q.o.forEach((op,j)=>{
-html+=`<label class="option"><input type="radio" name="q${i}" value="${j}">${op}</label>`;
+html+='<div class="card"><h3>'+(i+1)+'. '+q.question_text+'</h3>';
+['A','B','C','D'].forEach((letter,j)=>{
+let option=[q.option_a,q.option_b,q.option_c,q.option_d][j];
+html+='<label class="option"><input type="radio" name="q'+i+'" value="'+letter+'"> '+letter+'. '+option+'</label>';
 });
-html+="</div>";
+html+='</div>';
 });
-document.getElementById("questions").innerHTML=html;
-interval=setInterval(()=>{
+document.getElementById('questions').innerHTML=html;
+timer=setInterval(()=>{
 seconds--;
-document.getElementById("timer").textContent=
-Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");
+document.getElementById('timer').textContent=
+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
 if(seconds<=0)submitTest();
 },1000);
 }
+
 function submitTest(){
-clearInterval(interval);
+clearInterval(timer);
 let score=0;
 questions.forEach((q,i)=>{
 let selected=document.querySelector('input[name="q'+i+'"]:checked');
-if(selected && Number(selected.value)===q.a)score++;
+if(selected && selected.value===String(q.correct_answer).trim().toUpperCase()) score++;
 });
-document.getElementById("quiz").style.display="none";
-document.getElementById("result").style.display="block";
-document.getElementById("score").textContent=score+" / 5 अंक";
-document.getElementById("message").textContent=
-score>=4?"बहुत बढ़िया! आपकी तैयारी अच्छी है।":"अभ्यास जारी रखें। आप बेहतर कर सकते हैं!";
+document.getElementById('quiz').style.display='none';
+document.getElementById('result').style.display='block';
+document.getElementById('score').textContent=score+' / '+questions.length+' अंक';
+document.getElementById('message').textContent=
+score>=questions.length*0.8?'बहुत बढ़िया!':'अभ्यास जारी रखें।';
 }
+loadTest();
 </script>
 </body>
 </html>
