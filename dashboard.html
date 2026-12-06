@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GYANSETU Student Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172554}
+header{background:#10264b;color:white;padding:18px}
+header h2{margin:0}
+header p{margin:6px 0 0}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+nav a{color:white;text-decoration:none;background:#ffffff20;padding:9px 12px;border-radius:7px}
+main{max-width:1100px;margin:auto;padding:18px}
+.welcome{background:#10264b;color:white;padding:25px;border-radius:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px;margin:20px 0}
+.card{background:white;padding:18px;border-radius:12px;box-shadow:0 2px 10px #0001}
+.card h3{margin-top:0}
+.number{font-size:28px;font-weight:bold;color:#b78320}
+button{background:#d9a441;color:#10264b;border:0;padding:11px 16px;border-radius:8px;font-weight:bold;cursor:pointer}
+.item{border-bottom:1px solid #eee;padding:13px 0}
+.item:last-child{border:0}
+a.link{color:#315b9a}
+#status{color:#64748b}
+</style>
+</head>
+<body>
+
+<header>
+<h2>GYANSETU</h2>
+<p>ज्ञान से सफलता तक</p>
+<nav>
+<a href="index.html">Home</a>
+<a href="test.html">Online Test</a>
+<a href="student.html">Student Login</a>
+<button onclick="logout()">Logout</button>
+</nav>
+</header>
+
+<main>
+<section class="welcome">
+<h2 id="studentName">नमस्ते विद्यार्थी!</h2>
+<p id="studentEmail">आपके Student Dashboard में स्वागत है।</p>
+</section>
+
+<div class="grid">
+<div class="card">
+<h3>Study Material</h3>
+<div class="number" id="materialCount">-</div>
+</div>
+<div class="card">
+<h3>Available Tests</h3>
+<div class="number" id="testCount">-</div>
+</div>
+<div class="card">
+<h3>My Results</h3>
+<div class="number" id="resultCount">-</div>
+</div>
+<div class="card">
+<h3>My Bookmarks</h3>
+<div class="number" id="bookmarkCount">-</div>
+</div>
+</div>
+
+<div class="card">
+<h3>📚 Study Material</h3>
+<div id="materials">लोड हो रहा है...</div>
+</div>
+
+<div class="card">
+<h3>📝 Online Tests</h3>
+<div id="tests">लोड हो रहा है...</div>
+<p><a class="link" href="test.html">Online Test खोलें</a></p>
+</div>
+
+<div class="card">
+<h3>🏆 My Results</h3>
+<div id="results">आपके टेस्ट परिणाम यहाँ दिखाई देंगे।</div>
+</div>
+
+<p id="status"></p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const db=supabase.createClient(
+'https://wxbwqjvhosjjdigyhmxa.supabase.co',
+'sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk'
+);
+
+async function loadDashboard(){
+try{
+const {data:{session},error:sessionError}=await db.auth.getSession();
+if(sessionError) throw sessionError;
+
+if(!session){
+location.href='student.html';
+return;
+}
+
+const user=session.user;
+document.getElementById('studentEmail').textContent=user.email;
+
+const {data:profile}=await db.from('profiles')
+.select('full_name')
+.eq('id',user.id)
+.maybeSingle();
+
+document.getElementById('studentName').textContent=
+'नमस्ते, '+(profile?.full_name || user.user_metadata?.full_name || 'विद्यार्थी')+'!';
+
+const [materials,tests,results,bookmarks]=await Promise.all([
+db.from('study_materials').select('id,title,description,file_url,material_type')
+.eq('is_published',true).order('id',{ascending:false}).limit(20),
+
+db.from('tests').select('id,title,description,duration_minutes')
+.eq('is_published',true),
+
+db.from('test_attempts').select('id,score,completed_at')
+.eq('user_id',user.id).not('completed_at','is',null),
+
+db.from('bookmarks').select('id').eq('user_id',user.id)
+]);
+
+if(materials.error) throw materials.error;
+if(tests.error) throw tests.error;
+
+document.getElementById('materialCount').textContent=materials.data.length;
+document.getElementById('testCount').textContent=tests.data.length;
+document.getElementById('resultCount').textContent=results.error?'—':results.data.length;
+document.getElementById('bookmarkCount').textContent=bookmarks.error?'—':bookmarks.data.length;
+
+document.getElementById('materials').innerHTML=
+materials.data.length?materials.data.map(m=>`
+<div class="item">
+<strong>${escapeHTML(m.title)}</strong>
+<p>${escapeHTML(m.description||'')}</p>
+${m.file_url?`<a class="link" href="${safeURL(m.file_url)}" target="_blank" rel="noopener">Open Material</a>`:''}
+</div>`).join(''):'अभी कोई Study Material उपलब्ध नहीं है।';
+
+document.getElementById('tests').innerHTML=
+tests.data.length?tests.data.map(t=>`
+<div class="item">
+<strong>${escapeHTML(t.title)}</strong>
+<p>${escapeHTML(t.description||'')} | समय: ${t.duration_minutes} मिनट</p>
+<a class="link" href="test.html">टेस्ट खोलें</a>
+</div>`).join(''):'अभी कोई टेस्ट उपलब्ध नहीं है।';
+
+document.getElementById('results').textContent=
+results.error?'परिणाम लोड नहीं हो सके।':
+results.data.length+' पूरे किए गए टेस्ट।';
+
+}catch(e){
+document.getElementById('status').textContent='त्रुटि: '+e.message;
+}
+}
+
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+}
+function safeURL(value){
+try{
+const u=new URL(value);
+return u.protocol==='https:'?u.href:'#';
+}catch(e){return '#';}
+}
+async function logout(){
+await db.auth.signOut();
+location.href='student.html';
+}
+loadDashboard();
+</script>
+</body>
+</html>
