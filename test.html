@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GYANSETU - Online Test</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172554}
+header{background:#10264b;color:white;padding:18px;text-align:center}
+header h2{margin:0}
+main{max-width:850px;margin:20px auto;padding:15px}
+.card{background:white;padding:20px;border-radius:14px;box-shadow:0 3px 15px #0001;margin-bottom:18px}
+button{border:0;padding:12px 18px;border-radius:8px;background:#d9a441;color:#10264b;font-weight:bold;cursor:pointer}
+.option{display:block;padding:13px;border:1px solid #ddd;border-radius:9px;margin:10px 0;cursor:pointer}
+.option:has(input:checked){background:#e8f0ff;border-color:#315b9a}
+.option input{margin-right:10px}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#quiz,#result{display:none}
+</style>
+</head>
+<body>
+<header>
+<h2>GYANSETU</h2>
+<p>ज्ञान से सफलता तक</p>
+</header>
+<main>
+<div class="card" id="home">
+<h2>Online Practice Test</h2>
+<p>GYANSETU Basic Practice Test</p>
+<p>कुल प्रश्न: 5 | समय: 15 मिनट | कुल अंक: 5</p>
+<button onclick="startTest()">टेस्ट शुरू करें</button>
+</div>
+
+<div id="quiz">
+<div class="card top">
+<strong>GYANSETU Practice Test</strong>
+<strong id="timer">15:00</strong>
+</div>
+<div id="questions"></div>
+<div class="card">
+<button onclick="submitTest()">टेस्ट Submit करें</button>
+</div>
+</div>
+
+<div class="card" id="result">
+<h2>आपका परिणाम</h2>
+<h3 id="score"></h3>
+<p id="message"></p>
+<button onclick="location.reload()">दोबारा टेस्ट दें</button>
+</div>
+</main>
+
+<script>
+const questions=[
+{q:"भारतीय संविधान कब लागू हुआ?",o:["15 अगस्त 1947","26 जनवरी 1950","26 नवंबर 1949","2 अक्टूबर 1950"],a:1},
+{q:"200 का 25 प्रतिशत कितना है?",o:["25","40","50","75"],a:2},
+{q:"श्रृंखला पूरी करें: 2, 4, 8, 16, ?",o:["20","24","30","32"],a:3},
+{q:'Choose the synonym of "Abundant".',o:["Scarce","Plentiful","Empty","Weak"],a:1},
+{q:"विद्यालय शब्द में कौन-सी संधि है?",o:["गुण संधि","वृद्धि संधि","दीर्घ संधि","यण संधि"],a:2}
+];
+let seconds=900,interval;
+function startTest(){
+document.getElementById("home").style.display="none";
+document.getElementById("quiz").style.display="block";
+let html="";
+questions.forEach((q,i)=>{
+html+=`<div class="card"><h3>${i+1}. ${q.q}</h3>`;
+q.o.forEach((op,j)=>{
+html+=`<label class="option"><input type="radio" name="q${i}" value="${j}">${op}</label>`;
+});
+html+="</div>";
+});
+document.getElementById("questions").innerHTML=html;
+interval=setInterval(()=>{
+seconds--;
+document.getElementById("timer").textContent=
+Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");
+if(seconds<=0)submitTest();
+},1000);
+}
+function submitTest(){
+clearInterval(interval);
+let score=0;
+questions.forEach((q,i)=>{
+let selected=document.querySelector('input[name="q'+i+'"]:checked');
+if(selected && Number(selected.value)===q.a)score++;
+});
+document.getElementById("quiz").style.display="none";
+document.getElementById("result").style.display="block";
+document.getElementById("score").textContent=score+" / 5 अंक";
+document.getElementById("message").textContent=
+score>=4?"बहुत बढ़िया! आपकी तैयारी अच्छी है।":"अभ्यास जारी रखें। आप बेहतर कर सकते हैं!";
+}
+</script>
+</body>
+</html>
