@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GYANSETU Student Login</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#eef2f7;color:#10264b}
+header{background:#10264b;color:white;text-align:center;padding:22px}
+main{max-width:430px;margin:35px auto;padding:15px}
+.card{background:white;padding:25px;border-radius:15px;box-shadow:0 4px 18px #0001}
+input{width:100%;padding:13px;margin:9px 0;border:1px solid #ccc;border-radius:8px}
+button{width:100%;padding:13px;margin-top:12px;border:0;border-radius:8px;background:#d9a441;color:#10264b;font-weight:bold}
+.switch{text-align:center;color:#315b9a;cursor:pointer;margin-top:18px}
+#message{margin-top:15px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+<h2>GYANSETU</h2>
+<p>ज्ञान से सफलता तक</p>
+</header>
+<main>
+<div class="card">
+<h2 id="heading">विद्यार्थी लॉगिन</h2>
+
+<div id="registerFields" style="display:none">
+<input id="name" placeholder="पूरा नाम">
+</div>
+
+<input id="email" type="email" placeholder="ईमेल पता">
+<input id="password" type="password" placeholder="पासवर्ड">
+
+<button id="submitBtn" onclick="submitForm()">लॉगिन करें</button>
+<p class="switch" id="switchBtn" onclick="toggleMode()">नया अकाउंट बनाएँ</p>
+<p id="message"></p>
+</div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const db=supabase.createClient(
+'https://wxbwqjvhosjjdigyhmxa.supabase.co',
+'sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk'
+);
+
+let registerMode=false;
+
+function toggleMode(){
+registerMode=!registerMode;
+document.getElementById('heading').textContent=
+registerMode?'नया विद्यार्थी अकाउंट':'विद्यार्थी लॉगिन';
+document.getElementById('registerFields').style.display=
+registerMode?'block':'none';
+document.getElementById('submitBtn').textContent=
+registerMode?'रजिस्टर करें':'लॉगिन करें';
+document.getElementById('switchBtn').textContent=
+registerMode?'पहले से अकाउंट है? लॉगिन करें':'नया अकाउंट बनाएँ';
+document.getElementById('message').textContent='';
+}
+
+async function submitForm(){
+const email=document.getElementById('email').value.trim();
+const password=document.getElementById('password').value;
+const message=document.getElementById('message');
+message.textContent='कृपया प्रतीक्षा करें...';
+
+try{
+let result;
+if(registerMode){
+const name=document.getElementById('name').value.trim();
+if(!name){message.textContent='अपना नाम लिखें।';return;}
+if(password.length<6){message.textContent='पासवर्ड कम से कम 6 अक्षर का रखें।';return;}
+result=await db.auth.signUp({
+email,password,
+options:{data:{full_name:name}}
+});
+}else{
+result=await db.auth.signInWithPassword({email,password});
+}
+if(result.error)throw result.error;
+
+message.textContent=registerMode?
+'रजिस्ट्रेशन सफल! ईमेल सत्यापन आवश्यक हो सकता है।':
+'लॉगिन सफल! आपका स्वागत है।';
+if(!registerMode){
+setTimeout(()=>location.href='test.html',1200);
+}
+}catch(error){
+message.textContent=error.message;
+}
+}
+</script>
+</body>
+</html>
