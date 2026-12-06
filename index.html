@@ -1,61 +1,200 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GYANSETU | ज्ञान से सफलता तक</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;background:#f4f6fb;color:#17243b}
-header{background:#101d38;color:white;padding:20px}.logo{font-size:27px;font-weight:bold;color:#e9bd58}header p{margin-top:5px}
-nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;align-items:center}nav a{color:white;text-decoration:none}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f6fb;color:#17243b}
+header{background:#101d38;color:white;padding:20px}
+.logo{font-size:27px;font-weight:bold;color:#e9bd58}
+header p{margin-top:5px}
+nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;align-items:center}
+nav a{color:white;text-decoration:none}
 .auth-nav{margin-left:auto;background:#e9bd58;color:#101d38;border:0;padding:10px 16px;border-radius:8px;font-weight:bold;cursor:pointer}
-.hero{background:linear-gradient(130deg,#101d38,#244a79);color:white;padding:55px 22px;text-align:center}.hero h1{font-size:32px;margin-bottom:14px}.hero p{line-height:1.7;color:#e6eaf2}
-.search{margin:25px auto 0;max-width:550px}.search input{width:100%;padding:15px;border:0;border-radius:9px;font-size:16px}
-section{padding:30px 18px;max-width:1100px;margin:auto}h2{margin-bottom:20px;color:#142747}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}
-.card{background:white;padding:23px 12px;border-radius:13px;text-align:center;box-shadow:0 3px 14px #17243b12;border:1px solid #e8ebf2}.card h3{font-size:17px;margin-bottom:8px;color:#19375d}.card p{font-size:13px;color:#667085}
-.notice{background:#fff7e5;border-left:4px solid #e9bd58;padding:17px;border-radius:8px}footer{background:#101d38;color:white;text-align:center;padding:25px;line-height:2}
+.hero{background:linear-gradient(130deg,#101d38,#244a79);color:white;padding:55px 22px;text-align:center}
+.hero h1{font-size:32px;margin-bottom:14px}
+.hero p{line-height:1.7;color:#e6eaf2}
+.search{margin:25px auto 0;max-width:550px}
+.search input{width:100%;padding:15px;border:0;border-radius:9px;font-size:16px}
+section{padding:30px 18px;max-width:1100px;margin:auto}
+h2{margin-bottom:20px;color:#142747}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}
+.card{background:white;padding:23px 12px;border-radius:13px;text-align:center;box-shadow:0 3px 14px #17243b12;border:1px solid #e8ebf2}
+.card h3{font-size:17px;margin-bottom:8px;color:#19375d}
+.card p{font-size:13px;color:#667085}
+.card-link{text-decoration:none;color:inherit;display:block}
+.card-link .card{height:100%;transition:.2s}
+.card-link .card:hover{transform:translateY(-4px);border-color:#e9bd58}
+.notice{background:#fff7e5;border-left:4px solid #e9bd58;padding:17px;border-radius:8px}
+footer{background:#101d38;color:white;text-align:center;padding:25px;line-height:2}
 .auth-panel{max-width:520px;margin:28px auto;background:white;border:1px solid #e3e8f0;border-radius:16px;padding:24px;box-shadow:0 8px 30px #17243b12}
-.auth-subtitle{color:#667085;font-size:14px;line-height:1.6;margin-bottom:18px}.auth-tabs{display:flex;gap:8px;margin-bottom:18px}
-.auth-tabs button,.auth-action{border:0;border-radius:9px;padding:12px;cursor:pointer;font-weight:700}.auth-tabs button{flex:1;background:#edf1f7;color:#243b63}
-.auth-tabs button.active,.auth-action{background:#142747;color:white}.auth-form{display:grid;gap:12px}.auth-form label{font-size:13px;font-weight:700;color:#34445e}
+.auth-subtitle{color:#667085;font-size:14px;line-height:1.6;margin-bottom:18px}
+.auth-tabs{display:flex;gap:8px;margin-bottom:18px}
+.auth-tabs button,.auth-action{border:0;border-radius:9px;padding:12px;cursor:pointer;font-weight:700}
+.auth-tabs button{flex:1;background:#edf1f7;color:#243b63}
+.auth-tabs button.active,.auth-action{background:#142747;color:white}
+.auth-form{display:grid;gap:12px}
+.auth-form label{font-size:13px;font-weight:700;color:#34445e}
 .auth-form input{width:100%;padding:13px;border:1px solid #ccd4e0;border-radius:9px;font-size:16px;margin-top:6px}
-.auth-action{width:100%;font-size:15px}.auth-action:disabled{opacity:.6}.auth-secondary{background:transparent;color:#244a79;border:0;padding:8px;cursor:pointer}
+.auth-action{width:100%;font-size:15px}
+.auth-action:disabled{opacity:.6}
+.auth-secondary{background:transparent;color:#244a79;border:0;padding:8px;cursor:pointer}
 .auth-message{font-size:14px;line-height:1.5;padding:10px;border-radius:8px;background:#f1f5fb;color:#243b63;min-height:20px;margin-top:14px}
-.auth-message.error{background:#fff0f0;color:#a12626}.auth-message.success{background:#eaf8ef;color:#17633a}
-.hidden{display:none!important}.user-box{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#eaf8ef;border-radius:10px;padding:14px;margin-top:16px}
+.auth-message.error{background:#fff0f0;color:#a12626}
+.auth-message.success{background:#eaf8ef;color:#17633a}
+.hidden{display:none!important}
+.user-box{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#eaf8ef;border-radius:10px;padding:14px;margin-top:16px}
 .user-box button{border:0;border-radius:8px;background:#142747;color:white;padding:9px 14px;cursor:pointer}
-@media(max-width:600px){.auth-nav{margin-left:0}.hero h1{font-size:26px}.auth-panel{margin:20px 12px;padding:18px}}
+@media(max-width:600px){
+.auth-nav{margin-left:0}
+.hero h1{font-size:26px}
+.auth-panel{margin:20px 12px;padding:18px}
+}
 </style>
 </head>
 <body>
-<header><div class="logo">📚 GYANSETU</div><p>ज्ञान से सफलता तक</p><nav>
-<a href="#home">होम</a><a href="#exams">परीक्षाएँ</a><a href="#subjects">विषय</a><a href="#study">स्टडी मटेरियल</a><a href="#about">हमारे बारे में</a>
-<button class="auth-nav" id="open-auth">Login / Signup</button></nav></header>
-<div class="hero" id="home"><h1>आपकी सफलता की तैयारी, अब एक ही जगह!</h1><p>सभी प्रतियोगी परीक्षाओं की तैयारी के लिए मुफ्त अध्ययन सामग्री।</p><div class="search"><input type="search" placeholder="Search Notes, Books, PYQ..."></div></div>
 
-<section id="auth-section" class="hidden"><div class="auth-panel">
-<div id="auth-forms"><h2>GYANSETU में आपका स्वागत है</h2><p class="auth-subtitle">अपनी पढ़ाई जारी रखने के लिए Login करें या नया विद्यार्थी अकाउंट बनाएँ।</p>
-<div class="auth-tabs"><button type="button" class="active" id="email-tab">Email</button><button type="button" id="phone-tab">Mobile OTP</button></div>
+<header>
+<div class="logo">📚 GYANSETU</div>
+<p>ज्ञान से सफलता तक</p>
+<nav>
+<a href="#home">होम</a>
+<a href="#exams">परीक्षाएँ</a>
+<a href="#subjects">विषय</a>
+<a href="#study">स्टडी मटेरियल</a>
+<a href="pyq.html">PYQ Zone</a>
+<a href="#about">हमारे बारे में</a>
+<button class="auth-nav" id="open-auth">Login / Signup</button>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<h1>आपकी सफलता की तैयारी, अब एक ही जगह!</h1>
+<p>सभी प्रतियोगी परीक्षाओं की तैयारी के लिए मुफ्त अध्ययन सामग्री।</p>
+<div class="search">
+<input type="search" placeholder="Search Notes, Books, PYQ...">
+</div>
+</div>
+
+<section id="auth-section" class="hidden">
+<div class="auth-panel">
+<div id="auth-forms">
+<h2>GYANSETU में आपका स्वागत है</h2>
+<p class="auth-subtitle">अपनी पढ़ाई जारी रखने के लिए Login करें या नया विद्यार्थी अकाउंट बनाएँ।</p>
+<div class="auth-tabs">
+<button type="button" class="active" id="email-tab">Email</button>
+<button type="button" id="phone-tab">Mobile OTP</button>
+</div>
 <form id="email-form" class="auth-form">
-<label>पूरा नाम (केवल Signup के लिए)<input id="display-name" type="text" autocomplete="name" placeholder="अपना नाम"></label>
-<label>Email Address<input id="email" type="email" autocomplete="email" placeholder="name@example.com" required></label>
-<label>Password<input id="password" type="password" autocomplete="current-password" minlength="6" placeholder="कम से कम 6 अक्षर" required></label>
-<button class="auth-action" id="email-submit" type="submit">Login करें</button><button class="auth-secondary" id="toggle-auth-mode" type="button">नया अकाउंट बनाएँ</button></form>
-<form id="phone-form" class="auth-form hidden"><label>मोबाइल नंबर<input id="phone-number" type="tel" inputmode="tel" autocomplete="tel" placeholder="+919876543210" required></label>
-<div id="recaptcha-container"></div><button class="auth-action" id="send-otp" type="submit">OTP भेजें</button>
-<div id="otp-area" class="hidden"><label>OTP दर्ज करें<input id="otp-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 अंकों का OTP"></label><button class="auth-action" id="verify-otp" type="button">OTP Verify करें</button></div></form>
-<div id="auth-message" class="auth-message" role="status" aria-live="polite">Login का तरीका चुनें।</div></div>
-<div id="signed-in-view" class="hidden"><h2>आप सफलतापूर्वक Login हैं! 🎉</h2><p class="auth-subtitle">अब आप GYANSETU की पढ़ाई जारी रख सकते हैं।</p>
-<div class="user-box"><div><strong id="user-name">विद्यार्थी</strong><p id="user-email" class="auth-subtitle"></p></div><button id="logout-button" type="button">Logout</button></div></div>
-</div></section>
+<label>पूरा नाम (केवल Signup के लिए)
+<input id="display-name" type="text" autocomplete="name" placeholder="अपना नाम">
+</label>
+<label>Email Address
+<input id="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+</label>
+<label>Password
+<input id="password" type="password" autocomplete="current-password" minlength="6" placeholder="कम से कम 6 अक्षर" required>
+</label>
+<button class="auth-action" id="email-submit" type="submit">Login करें</button>
+<button class="auth-secondary" id="toggle-auth-mode" type="button">नया अकाउंट बनाएँ</button>
+</form>
 
-<section id="exams"><h2>🎯 प्रतियोगी परीक्षाएँ</h2><div class="grid">
-<div class="card"><h3>SSC</h3><p>CGL, CHSL, MTS, GD</p></div><div class="card"><h3>Railway</h3><p>NTPC, Group D, ALP</p></div><div class="card"><h3>UPSC</h3><p>CSE, NDA, CDS</p></div><div class="card"><h3>State PSC</h3><p>CGPSC, MPPSC</p></div><div class="card"><h3>Banking</h3><p>IBPS, SBI, RBI</p></div><div class="card"><h3>Police & Defence</h3><p>Police, Agniveer</p></div></div></section>
-<section id="subjects"><h2>📖 सभी विषय</h2><div class="grid">
-<div class="card"><h3>🌍 General Studies</h3><p>इतिहास, भूगोल, संविधान, विज्ञान</p></div><div class="card"><h3>➗ Maths Booster</h3><p>Basic से Advanced Maths</p></div><div class="card"><h3>🧠 Reasoning</h3><p>Verbal और Non-Verbal</p></div><div class="card"><h3>🔤 English</h3><p>Grammar और Vocabulary</p></div><div class="card"><h3>📕 हिंदी</h3><p>व्याकरण और साहित्य</p></div><div class="card"><h3>🏛️ छत्तीसगढ़ GK</h3><p>इतिहास, संस्कृति और भूगोल</p></div></div></section>
-<section id="study"><h2>📚 GYANSETU Learning Zone</h2><div class="grid">
-<div class="card"><h3>📄 Notes & PDF</h3><p>अध्यायवार मुफ्त नोट्स</p></div><div class="card"><h3>📘 E-Books</h3><p>मुफ्त अध्ययन पुस्तकालय</p></div><div class="card"><h3>❓ PYQ Zone</h3><p>पिछले वर्षों के प्रश्न</p></div><div class="card"><h3>📝 Mock Test</h3><p>अपनी तैयारी जाँचें</p></div><div class="card"><h3>📰 Current Affairs</h3><p>दैनिक और मासिक घटनाएँ</p></div><div class="card"><h3>👨‍🏫 Video Classes</h3><p>वीडियो से पढ़ाई</p></div><div class="card"><h3>🌟 Biography</h3><p>महान व्यक्तियों की जीवनियाँ</p></div><div class="card"><h3>🤖 GYANSETU AI</h3><p>Digital Teacher</p></div></div></section>
-<section><div class="notice"><strong>📢 GYANSETU की घोषणा</strong><p>यह प्लेटफॉर्म विद्यार्थियों को मुफ्त और गुणवत्तापूर्ण शिक्षा उपलब्ध कराने के उद्देश्य से बनाया जा रहा है।</p></div></section>
-<section id="about"><h2>हमारा उद्देश्य</h2><p>ज्ञान सेतु का उद्देश्य हर विद्यार्थी तक गुणवत्तापूर्ण शिक्षा और प्रतियोगी परीक्षाओं की तैयारी के संसाधन मुफ्त पहुँचाना है।</p></section>
-<footer><strong>GYANSETU – ज्ञान से सफलता तक</strong><p>Free Education for Everyone</p><p>© 2026 GYANSETU</p></footer>
+<form id="phone-form" class="auth-form hidden">
+<label>मोबाइल नंबर
+<input id="phone-number" type="tel" inputmode="tel" autocomplete="tel" placeholder="+919876543210" required>
+</label>
+<div id="recaptcha-container"></div>
+<button class="auth-action" id="send-otp" type="submit">OTP भेजें</button>
+<div id="otp-area" class="hidden">
+<label>OTP दर्ज करें
+<input id="otp-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 अंकों का OTP">
+</label>
+<button class="auth-action" id="verify-otp" type="button">OTP Verify करें</button>
+</div>
+</form>
+<div id="auth-message" class="auth-message" role="status" aria-live="polite">Login का तरीका चुनें।</div>
+</div>
+
+<div id="signed-in-view" class="hidden">
+<h2>आप सफलतापूर्वक Login हैं! 🎉</h2>
+<p class="auth-subtitle">अब आप GYANSETU की पढ़ाई जारी रख सकते हैं।</p>
+<div class="user-box">
+<div>
+<strong id="user-name">विद्यार्थी</strong>
+<p id="user-email" class="auth-subtitle"></p>
+</div>
+<button id="logout-button" type="button">Logout</button>
+</div>
+</div>
+</div>
+</section>
+
+<section id="exams">
+<h2>🎯 प्रतियोगी परीक्षाएँ</h2>
+<div class="grid">
+<div class="card"><h3>SSC</h3><p>CGL, CHSL, MTS, GD</p></div>
+<div class="card"><h3>Railway</h3><p>NTPC, Group D, ALP</p></div>
+<div class="card"><h3>UPSC</h3><p>CSE, NDA, CDS</p></div>
+<div class="card"><h3>State PSC</h3><p>CGPSC, MPPSC</p></div>
+<div class="card"><h3>Banking</h3><p>IBPS, SBI, RBI</p></div>
+<div class="card"><h3>Police & Defence</h3><p>Police, Agniveer</p></div>
+</div>
+</section>
+
+<section id="subjects">
+<h2>📖 सभी विषय</h2>
+<div class="grid">
+<div class="card"><h3>🌍 General Studies</h3><p>इतिहास, भूगोल, संविधान, विज्ञान</p></div>
+<div class="card"><h3>➗ Maths Booster</h3><p>Basic से Advanced Maths</p></div>
+<div class="card"><h3>🧠 Reasoning</h3><p>Verbal और Non-Verbal</p></div>
+<div class="card"><h3>🔤 English</h3><p>Grammar और Vocabulary</p></div>
+<div class="card"><h3>📕 हिंदी</h3><p>व्याकरण और साहित्य</p></div>
+<div class="card"><h3>🏛️ छत्तीसगढ़ GK</h3><p>इतिहास, संस्कृति और भूगोल</p></div>
+</div>
+</section>
+
+<section id="study">
+<h2>📚 GYANSETU Learning Zone</h2>
+<div class="grid">
+<div class="card"><h3>📄 Notes & PDF</h3><p>अध्यायवार मुफ्त नोट्स</p></div>
+<div class="card"><h3>📘 E-Books</h3><p>मुफ्त अध्ययन पुस्तकालय</p></div>
+
+<a class="card-link" href="pyq.html">
+<div class="card">
+<h3>❓ PYQ Zone</h3>
+<p>पिछले वर्षों के प्रश्न</p>
+</div>
+</a>
+
+<div class="card"><h3>📝 Mock Test</h3><p>अपनी तैयारी जाँचें</p></div>
+<div class="card"><h3>📰 Current Affairs</h3><p>दैनिक और मासिक घटनाएँ</p></div>
+<div class="card"><h3>👨‍🏫 Video Classes</h3><p>वीडियो से पढ़ाई</p></div>
+<div class="card"><h3>🌟 Biography</h3><p>महान व्यक्तियों की जीवनियाँ</p></div>
+<div class="card"><h3>🤖 GYANSETU AI</h3><p>Digital Teacher</p></div>
+</div>
+</section>
+
+<section>
+<div class="notice">
+<strong>📢 GYANSETU की घोषणा</strong>
+<p>यह प्लेटफॉर्म विद्यार्थियों को मुफ्त और गुणवत्तापूर्ण शिक्षा उपलब्ध कराने के उद्देश्य से बनाया जा रहा है।</p>
+</div>
+</section>
+
+<section id="about">
+<h2>हमारा उद्देश्य</h2>
+<p>ज्ञान सेतु का उद्देश्य हर विद्यार्थी तक गुणवत्तापूर्ण शिक्षा और प्रतियोगी परीक्षाओं की तैयारी के संसाधन मुफ्त पहुँचाना है।</p>
+</section>
+
+<footer>
+<strong>GYANSETU – ज्ञान से सफलता तक</strong>
+<p>Free Education for Everyone</p>
+<p>© 2026 GYANSETU</p>
+</footer>
+
 <script type="module" src="./auth.js"></script>
-</body></html>
+</body>
+</html>
