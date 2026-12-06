@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GYANSETU - PYQ Zone</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f1f5f9;color:#172554}
+header{background:#10264b;color:white;text-align:center;padding:22px}
+main{max-width:1000px;margin:auto;padding:16px}
+.hero{background:#10264b;color:white;padding:22px;border-radius:14px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}
+select,input{width:100%;padding:13px;border:1px solid #ccc;border-radius:8px;background:white}
+.card{background:white;padding:18px;border-radius:12px;margin:14px 0;box-shadow:0 2px 10px #0001}
+button{background:#d9a441;color:#10264b;border:0;padding:11px 16px;border-radius:8px;font-weight:bold;cursor:pointer}
+.option{display:block;padding:11px;border:1px solid #ddd;border-radius:8px;margin:9px 0}
+.answer{display:none;background:#e8f5e9;padding:12px;border-radius:8px;margin-top:12px}
+#status{color:#64748b}
+a{color:#315b9a}
+</style>
+</head>
+<body>
+<header>
+<h2>GYANSETU</h2>
+<p>ज्ञान से सफलता तक</p>
+</header>
+
+<main>
+<section class="hero">
+<h2>PYQ Zone</h2>
+<p>Previous Year Questions - पुराने प्रश्नों से तैयारी मजबूत करें।</p>
+</section>
+
+<div class="filters">
+<select id="exam">
+<option value="">सभी परीक्षाएँ</option>
+<option>SSC CGL</option>
+<option>SSC CHSL</option>
+<option>SSC MTS</option>
+<option>SSC GD</option>
+<option>Railway NTPC</option>
+<option>Railway Group D</option>
+<option>UPSC CSE</option>
+<option>CGPSC</option>
+<option>IBPS PO</option>
+<option>SBI Clerk</option>
+<option>Police SI</option>
+</select>
+
+<select id="subject">
+<option value="">सभी विषय</option>
+<option>General Studies</option>
+<option>Mathematics</option>
+<option>Reasoning</option>
+<option>English</option>
+<option>Hindi</option>
+<option>Chhattisgarh GK</option>
+</select>
+
+<select id="year">
+<option value="">सभी वर्ष</option>
+<option>2026</option>
+<option>2025</option>
+<option>2024</option>
+<option>2023</option>
+<option>2022</option>
+<option>2021</option>
+<option>2020</option>
+<option>2019</option>
+<option>2018</option>
+</select>
+</div>
+
+<input id="search" placeholder="प्रश्न खोजें..." oninput="render()">
+
+<p id="status">प्रश्न लोड हो रहे हैं...</p>
+<div id="questionList"></div>
+
+<p><a href="index.html">← मुख्य वेबसाइट पर वापस जाएँ</a></p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const db=supabase.createClient(
+'https://wxbwqjvhosjjdigyhmxa.supabase.co',
+'sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk'
+);
+
+let questions=[];
+
+async function loadQuestions(){
+const {data,error}=await db.from('questions')
+.select('question_text,option_a,option_b,option_c,option_d,correct_answer,explanation,exam_year,exams(name),subjects(name)')
+.eq('is_published',true)
+.order('exam_year',{ascending:false});
+
+if(error){
+document.getElementById('status').textContent='समस्या: '+error.message;
+return;
+}
+questions=data||[];
+document.getElementById('status').textContent=
+'कुल उपलब्ध प्रश्न: '+questions.length;
+render();
+}
+
+function safe(v){
+return String(v??'').replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+}
+
+function render(){
+const exam=document.getElementById('exam').value;
+const subject=document.getElementById('subject').value;
+const year=document.getElementById('year').value;
+const term=document.getElementById('search').value.toLowerCase();
+
+const filtered=questions.filter(q=>{
+const examName=q.exams?.name||'';
+const subjectName=q.subjects?.name||'';
+return (!exam||examName===exam)&&
+(!subject||subjectName===subject)&&
+(!year||String(q.exam_year)===year)&&
+(q.question_text||'').toLowerCase().includes(term);
+});
+
+document.getElementById('status').textContent=
+'कुल प्रश्न: '+filtered.length;
+
+document.getElementById('questionList').innerHTML=
+filtered.length?filtered.map((q,i)=>`
+<div class="card">
+<p><b>प्रश्न ${i+1}</b> | ${safe(q.exams?.name||'सामान्य')} | ${safe(q.exam_year||'वर्ष उपलब्ध नहीं')} | ${safe(q.subjects?.name||'')}</p>
+<h3>${safe(q.question_text)}</h3>
+${[q.option_a,q.option_b,q.option_c,q.option_d].map((op,j)=>
+`<label class="option">${'ABCD'[j]}. ${safe(op)}</label>`).join('')}
+<button onclick="showAnswer(${i})">उत्तर और समाधान देखें</button>
+<div class="answer" id="answer${i}">
+<b>सही उत्तर: ${safe(q.correct_answer)}</b>
+<p>${safe(q.explanation||'समाधान उपलब्ध नहीं है।')}</p>
+</div>
+</div>`).join(''):
+'<div class="card">इस फ़िल्टर में अभी कोई प्रश्न उपलब्ध नहीं है।</div>';
+
+window.filteredQuestions=filtered;
+}
+
+function showAnswer(i){
+const el=document.getElementById('answer'+i);
+el.style.display=el.style.display==='block'?'none':'block';
+}
+
+['exam','subject','year'].forEach(id=>{
+document.getElementById(id).addEventListener('change',render);
+});
+
+loadQuestions();
+</script>
+</body>
+</html>
