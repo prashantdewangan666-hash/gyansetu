@@ -7,18 +7,21 @@
 <title>GYANSETU - PYQ Zone</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f1f5f9;color:#172554}
-header{background:#10264b;color:white;text-align:center;padding:22px}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172554}
+header{background:#10264b;color:white;text-align:center;padding:20px}
 main{max-width:1000px;margin:auto;padding:16px}
 .hero{background:#10264b;color:white;padding:22px;border-radius:14px}
-.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:20px 0}
 select,input{width:100%;padding:13px;border:1px solid #ccc;border-radius:8px;background:white}
 .card{background:white;padding:18px;border-radius:12px;margin:14px 0;box-shadow:0 2px 10px #0001}
 button{background:#d9a441;color:#10264b;border:0;padding:11px 16px;border-radius:8px;font-weight:bold;cursor:pointer}
 .option{display:block;padding:11px;border:1px solid #ddd;border-radius:8px;margin:9px 0}
 .answer{display:none;background:#e8f5e9;padding:12px;border-radius:8px;margin-top:12px}
+.type{display:inline-block;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold;background:#e0e7ff;color:#243b72}
+.real{background:#dcfce7;color:#166534}
 #status{color:#64748b}
 a{color:#315b9a}
+.small{font-size:13px;color:#64748b}
 </style>
 </head>
 <body>
@@ -34,6 +37,12 @@ a{color:#315b9a}
 </section>
 
 <div class="filters">
+<select id="type">
+<option value="">सभी प्रकार</option>
+<option value="Practice">Practice Questions</option>
+<option value="Real PYQ">Real PYQ</option>
+</select>
+
 <select id="exam">
 <option value="">सभी परीक्षाएँ</option>
 <option>SSC CGL</option>
@@ -73,7 +82,7 @@ a{color:#315b9a}
 </select>
 </div>
 
-<input id="search" placeholder="प्रश्न खोजें..." oninput="render()">
+<input id="search" placeholder="प्रश्न खोजें...">
 
 <p id="status">प्रश्न लोड हो रहे हैं...</p>
 <div id="questionList"></div>
@@ -92,7 +101,7 @@ let questions=[];
 
 async function loadQuestions(){
 const {data,error}=await db.from('questions')
-.select('question_text,option_a,option_b,option_c,option_d,correct_answer,explanation,exam_year,exams(name),subjects(name)')
+.select('question_text,option_a,option_b,option_c,option_d,correct_answer,explanation,exam_year,exam_date,exam_shift,source_url,question_type,exams(name),subjects(name)')
 .eq('is_published',true)
 .order('exam_year',{ascending:false});
 
@@ -100,9 +109,8 @@ if(error){
 document.getElementById('status').textContent='समस्या: '+error.message;
 return;
 }
+
 questions=data||[];
-document.getElementById('status').textContent=
-'कुल उपलब्ध प्रश्न: '+questions.length;
 render();
 }
 
@@ -113,6 +121,7 @@ return String(v??'').replace(/[&<>"']/g,c=>({
 }
 
 function render(){
+const type=document.getElementById('type').value;
 const exam=document.getElementById('exam').value;
 const subject=document.getElementById('subject').value;
 const year=document.getElementById('year').value;
@@ -121,26 +130,47 @@ const term=document.getElementById('search').value.toLowerCase();
 const filtered=questions.filter(q=>{
 const examName=q.exams?.name||'';
 const subjectName=q.subjects?.name||'';
-return (!exam||examName===exam)&&
+const questionType=q.question_type||'Practice';
+const questionYear=q.exam_date
+?String(q.exam_date).slice(0,4)
+:String(q.exam_year||'');
+
+return (!type||questionType===type)&&
+(!exam||examName===exam)&&
 (!subject||subjectName===subject)&&
-(!year||String(q.exam_year)===year)&&
+(!year||questionYear===year)&&
 (q.question_text||'').toLowerCase().includes(term);
 });
 
 document.getElementById('status').textContent=
-'कुल प्रश्न: '+filtered.length;
+'कुल उपलब्ध प्रश्न: '+filtered.length;
 
 document.getElementById('questionList').innerHTML=
 filtered.length?filtered.map((q,i)=>`
 <div class="card">
-<p><b>प्रश्न ${i+1}</b> | ${safe(q.exams?.name||'सामान्य')} | ${safe(q.exam_year||'वर्ष उपलब्ध नहीं')} | ${safe(q.subjects?.name||'')}</p>
-<h3>${safe(q.question_text)}</h3>
+<span class="type ${q.question_type==='Real PYQ'?'real':''}">
+${q.question_type==='Real PYQ'?'वास्तविक PYQ':'Practice Question'}
+</span>
+
+<p><b>${safe(q.exams?.name||'सामान्य')}</b> |
+${safe(q.subjects?.name||'')}</p>
+
+<p class="small">
+वर्ष: ${safe(q.exam_date?String(q.exam_date).slice(0,4):(q.exam_year||'उपलब्ध नहीं'))}
+${q.exam_shift?' | शिफ्ट: '+safe(q.exam_shift):''}
+</p>
+
+<h3>प्रश्न ${i+1}. ${safe(q.question_text)}</h3>
+
 ${[q.option_a,q.option_b,q.option_c,q.option_d].map((op,j)=>
 `<label class="option">${'ABCD'[j]}. ${safe(op)}</label>`).join('')}
+
 <button onclick="showAnswer(${i})">उत्तर और समाधान देखें</button>
+
 <div class="answer" id="answer${i}">
 <b>सही उत्तर: ${safe(q.correct_answer)}</b>
 <p>${safe(q.explanation||'समाधान उपलब्ध नहीं है।')}</p>
+${q.source_url?`<p><a href="${safe(q.source_url)}" target="_blank" rel="noopener">प्रश्न का स्रोत देखें</a></p>`:''}
 </div>
 </div>`).join(''):
 '<div class="card">इस फ़िल्टर में अभी कोई प्रश्न उपलब्ध नहीं है।</div>';
@@ -153,8 +183,10 @@ const el=document.getElementById('answer'+i);
 el.style.display=el.style.display==='block'?'none':'block';
 }
 
-['exam','subject','year'].forEach(id=>{
-document.getElementById(id).addEventListener('change',render);
+['type','exam','subject','year','search'].forEach(id=>{
+document.getElementById(id).addEventListener(
+id==='search'?'input':'change',render
+);
 });
 
 loadQuestions();
