@@ -16,7 +16,8 @@ const SUPABASE_KEY='sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk';
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const box=document.getElementById('messages'),input=document.getElementById('question'),statusEl=document.getElementById('status'),sendBtn=document.getElementById('sendBtn');
 const history=[];
-const studyTopic=new URLSearchParams(location.search).get('topic');\nif(studyTopic){input.value='मुझे '+studyTopic+' आसान हिंदी में उदाहरण सहित समझाइए और अंत में 5 MCQ दीजिए।';}
+const studyTopic=new URLSearchParams(location.search).get('topic');
+if(studyTopic){input.value='मुझे '+studyTopic+' आसान हिंदी में उदाहरण सहित समझाइए और अंत में 5 MCQ दीजिए।';}
 function add(text,who){const el=document.createElement('div');el.className='msg '+who;el.textContent=text;box.appendChild(el);box.scrollTop=box.scrollHeight;}
 async function send(q){q=q.trim();if(!q||sendBtn.disabled)return;add(q,'user');history.push({role:'user',content:q});input.value='';sendBtn.disabled=true;sendBtn.textContent='...';statusEl.textContent='AI जवाब तैयार कर रहा है…';try{const {data,error}=await supabaseClient.functions.invoke('gyansetu-ai',{body:{messages:history}});if(error)throw error;if(data?.error)throw new Error(data.error);if(!data?.answer)throw new Error('AI से खाली जवाब मिला।');add(data.answer,'bot');history.push({role:'assistant',content:data.answer});if(history.length>16)history.splice(0,2);statusEl.textContent='जवाब तैयार';}catch(e){let msg=e?.message||'अभी जवाब नहीं मिल पाया।';if(msg.includes('Failed to fetch'))msg='नेटवर्क या AI सर्वर उपलब्ध नहीं है। थोड़ी देर बाद फिर कोशिश करें।';add(msg,'bot');statusEl.textContent='जवाब नहीं मिल पाया';}finally{sendBtn.disabled=false;sendBtn.textContent='भेजें';input.focus();}}
 document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();send(input.value);});
