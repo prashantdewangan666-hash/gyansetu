@@ -23,7 +23,7 @@ h2{color:#10264b}
 .content{white-space:pre-wrap;line-height:1.65}
 a.action{display:inline-block;margin-top:8px;color:#1d4ed8;font-weight:bold}
 .thumb{width:100%;max-height:240px;object-fit:cover;border-radius:8px;margin:8px 0}
-#status{color:#b45309;line-height:1.5}
+#status{color:#b45309;line-height:1.5}\n#resourceSearch{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;margin:8px 0 14px}
 </style>
 </head>
 <body>
@@ -59,7 +59,7 @@ a.action{display:inline-block;margin-top:8px;color:#1d4ed8;font-weight:bold}
 <script>
 const db=supabase.createClient("https://wxbwqjvhosjjdigyhmxa.supabase.co","sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk");
 function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function safeURL(value){try{const u=new URL(value);return u.protocol==="https:"?u.href:"#";}catch(e){return "#";}}
+function safeURL(value){try{const u=new URL(value);return u.protocol==="https:"?u.href:"#";}catch(e){return "#";}}\nfunction filterResources(){const term=document.getElementById("resourceSearch").value.trim().toLocaleLowerCase();const items=[...document.querySelectorAll(".item")];let shown=0;items.forEach(item=>{const match=item.textContent.toLocaleLowerCase().includes(term);item.hidden=!match;if(match)shown++;});document.getElementById("resourceSearchCount").textContent=term?shown+" परिणाम मिले।":items.length+" सामग्री उपलब्ध है।";}
 async function loadResources(){
  const status=document.getElementById("status");
  status.textContent="";
@@ -89,7 +89,7 @@ async function loadResources(){
   console.error("GYANSETU resources loading error",e);
  }
 }
-loadResources();
+document.getElementById("resourceSearch").addEventListener("input",filterResources);\nloadResources();
 </script>
 </body>
 </html>
