@@ -122,3 +122,9 @@ The repository contains `.github/workflows/deploy-pages.yml` for GitHub Pages de
 5. Review the remaining Auth Security Advisor warning for leaked-password protection. This Supabase organization is currently on the Free plan; Supabase documents leaked-password protection as Pro plan and above, so it cannot be enabled on the current plan.
 
 The database Security Advisor no longer reports exposed `SECURITY DEFINER` functions in the public API schema. The remaining warning is leaked-password protection being disabled. The current online test is a practice test, not a proctored/high-stakes exam.
+
+### Student progress and saved materials
+
+- Student Dashboard shows the latest completed test attempts, test names, dates, saved published materials, and a performance summary (average and best percentage) when the test's total marks are available.
+- Students can save or remove bookmarks directly from the Study Material Library. Bookmarks are scoped to the signed-in student and protected by the `bookmarks` table RLS policy.
+- These features are frontend-integrated with Supabase. They still require end-to-end verification with a real student account on the deployed website; automated validation checks HTML structure and JavaScript syntax, not live authentication or database behavior.
