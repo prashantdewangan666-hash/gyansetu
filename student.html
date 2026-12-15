@@ -106,7 +106,7 @@ async function verifyEmailOtp(){
  const token=document.getElementById('emailOtp').value.trim();
  const message=document.getElementById('message');
  const button=document.getElementById('verifyEmailOtpBtn');
- if(!/^\\d{6}$/.test(token)){message.textContent='ईमेल में आया 6 अंकों का सही कोड लिखें।';return;}
+ if(!/^\d{6}$/.test(token)){message.textContent='ईमेल में आया 6 अंकों का सही कोड लिखें।';return;}
  button.disabled=true;message.textContent='ईमेल कोड जाँचा जा रहा है...';
  try{
   const {data,error}=await db.auth.verifyOtp({email,token,type:'signup'});
