@@ -81,6 +81,10 @@ a.link{color:#315b9a}
 <h3>🏆 My Results</h3>
 <div id="results">आपके टेस्ट परिणाम यहाँ दिखाई देंगे।</div>
 </div>
+<div class="card">
+<h3>🔖 मेरी सेव की हुई सामग्री</h3>
+<div id="savedMaterials">बुकमार्क लोड हो रहे हैं...</div>
+</div>
 
 <p id="status"></p>
 </main>
@@ -114,45 +118,29 @@ document.getElementById('studentName').textContent=
 'नमस्ते, '+(profile?.full_name || user.user_metadata?.full_name || 'विद्यार्थी')+'!';
 
 const [materials,tests,results,bookmarks]=await Promise.all([
-db.from('study_materials').select('id,title,description,file_url,material_type')
-.eq('is_published',true).order('id',{ascending:false}).limit(20),
-
-db.from('tests').select('id,title,description,duration_minutes')
-.eq('is_published',true),
-
-db.from('test_attempts').select('id,score,completed_at')
-.eq('user_id',user.id).not('completed_at','is',null),
-
-db.from('bookmarks').select('id').eq('user_id',user.id)
+db.from('study_materials').select('id,title,description,file_url,material_type').eq('is_published',true).order('created_at',{ascending:false}).limit(20),
+db.from('tests').select('id,title,description,duration_minutes').eq('is_published',true).order('created_at',{ascending:false}),
+db.from('test_attempts').select('id,test_id,score,completed_at').eq('user_id',user.id).not('completed_at','is',null).order('completed_at',{ascending:false}).limit(10),
+db.from('bookmarks').select('id,material_id,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(50)
 ]);
-
 if(materials.error) throw materials.error;
 if(tests.error) throw tests.error;
-
+if(results.error) throw results.error;
+if(bookmarks.error) throw bookmarks.error;
+const bookmarkedIds=[...new Set((bookmarks.data||[]).map(x=>x.material_id).filter(Boolean))];
+let savedMaterials=[];
+if(bookmarkedIds.length){const saved=await db.from('study_materials').select('id,title,description,file_url,material_type').in('id',bookmarkedIds).eq('is_published',true);if(saved.error)throw saved.error;const byId=new Map((saved.data||[]).map(x=>[x.id,x]));savedMaterials=bookmarkedIds.map(id=>byId.get(id)).filter(Boolean);}
+const testIds=[...new Set((results.data||[]).map(x=>x.test_id).filter(Boolean))];
+let testNames={};
+if(testIds.length){const named=await db.from('tests').select('id,title').in('id',testIds);if(named.error)throw named.error;testNames=Object.fromEntries((named.data||[]).map(x=>[x.id,x.title]));}
 document.getElementById('materialCount').textContent=materials.data.length;
 document.getElementById('testCount').textContent=tests.data.length;
-document.getElementById('resultCount').textContent=results.error?'—':results.data.length;
-document.getElementById('bookmarkCount').textContent=bookmarks.error?'—':bookmarks.data.length;
-
-document.getElementById('materials').innerHTML=
-materials.data.length?materials.data.map(m=>`
-<div class="item">
-<strong>${escapeHTML(m.title)}</strong>
-<p>${escapeHTML(m.description||'')}</p>
-${m.file_url?`<a class="link" href="${safeURL(m.file_url)}" target="_blank" rel="noopener">Open Material</a>`:''}
-</div>`).join(''):'अभी कोई Study Material उपलब्ध नहीं है।';
-
-document.getElementById('tests').innerHTML=
-tests.data.length?tests.data.map(t=>`
-<div class="item">
-<strong>${escapeHTML(t.title)}</strong>
-<p>${escapeHTML(t.description||'')} | समय: ${t.duration_minutes} मिनट</p>
-<a class="link" href="test.html">टेस्ट खोलें</a>
-</div>`).join(''):'अभी कोई टेस्ट उपलब्ध नहीं है।';
-
-document.getElementById('results').innerHTML=
-results.error?'परिणाम लोड नहीं हो सके।':
-(results.data.length?results.data.map(r=>'<div class="item"><strong>टेस्ट #'+escapeHTML(r.id)+'</strong><p>अंक: '+escapeHTML(r.score??'उपलब्ध नहीं')+' | पूरा किया: '+escapeHTML(r.completed_at?new Date(r.completed_at).toLocaleString('hi-IN'):'तिथि उपलब्ध नहीं')+'</p></div>').join(''):'अभी कोई टेस्ट परिणाम उपलब्ध नहीं है।');
+document.getElementById('resultCount').textContent=results.data.length;
+document.getElementById('bookmarkCount').textContent=savedMaterials.length;
+document.getElementById('materials').innerHTML=materials.data.length?materials.data.map(m=>'<div class="item"><strong>'+escapeHTML(m.title)+'</strong><p>'+escapeHTML(m.description||'')+'</p>'+(m.file_url?'<a class="link" href="'+safeURL(m.file_url)+'" target="_blank" rel="noopener noreferrer">Open Material</a>':'')+'</div>').join(''):'अभी कोई Study Material उपलब्ध नहीं है।';
+document.getElementById('tests').innerHTML=tests.data.length?tests.data.map(t=>'<div class="item"><strong>'+escapeHTML(t.title)+'</strong><p>'+escapeHTML(t.description||'')+' | समय: '+t.duration_minutes+' मिनट</p><a class="link" href="test.html">टेस्ट खोलें</a></div>').join(''):'अभी कोई टेस्ट उपलब्ध नहीं है।';
+document.getElementById('results').innerHTML=results.data.length?results.data.map(r=>'<div class="item"><strong>'+escapeHTML(testNames[r.test_id]||'Online Test')+'</strong><p>अंक: '+escapeHTML(r.score??'उपलब्ध नहीं')+' | पूरा किया: '+escapeHTML(r.completed_at?new Date(r.completed_at).toLocaleString('hi-IN'):'तिथि उपलब्ध नहीं')+'</p></div>').join(''):'अभी कोई टेस्ट परिणाम उपलब्ध नहीं है।';
+document.getElementById('savedMaterials').innerHTML=savedMaterials.length?savedMaterials.map(m=>'<div class="item"><strong>'+escapeHTML(m.title)+'</strong><p>'+escapeHTML(m.description||'')+'</p>'+(m.file_url?'<a class="link" href="'+safeURL(m.file_url)+'" target="_blank" rel="noopener noreferrer">सामग्री खोलें</a>':'')+'</div>').join(''):'अभी कोई सेव की हुई सामग्री नहीं है।';
 
 }catch(e){
 document.getElementById('status').textContent='त्रुटि: '+e.message;
