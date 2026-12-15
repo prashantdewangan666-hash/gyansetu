@@ -79,6 +79,7 @@ async function loadSelectedTest(){
 function startTest(){
 $('home').style.display='none';$('quiz').style.display='block';$('testTitle').textContent=testData.title;
 seconds=(testData.duration_minutes||15)*60;
+$('timer').textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
 $('questions').innerHTML=questions.map((q,i)=>'<div class="card"><h3>'+(i+1)+'. '+escapeHTML(q.question_text)+'</h3>'+['A','B','C','D'].map((letter,j)=>'<label class="option"><input type="radio" name="q'+i+'" value="'+letter+'"> '+letter+'. '+escapeHTML([q.option_a,q.option_b,q.option_c,q.option_d][j])+'</label>').join('')+'</div>').join('');
 timer=setInterval(()=>{seconds--;$('timer').textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');if(seconds<=0)submitTest();},1000);
 }
@@ -105,7 +106,7 @@ try{
 }catch(e){
  submitted=false;
  if(button)button.disabled=false;
- $('status').textContent='टेस्ट जमा नहीं हुआ: '+e.message+'। कृपया दोबारा प्रयास करें।';
+ $('quiz').style.display='none';$('home').style.display='block';$('status').textContent='टेस्ट जमा नहीं हुआ: '+e.message+'। कृपया दोबारा प्रयास करें।';
 }
 }
 db.auth.onAuthStateChange((event,session)=>{
