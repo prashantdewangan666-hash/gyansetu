@@ -15,7 +15,7 @@ header p{color:#ccd5e5}
 main{max-width:750px;margin:25px auto;padding:15px}
 .card{background:#17243b;padding:22px;border-radius:14px;margin-bottom:18px}
 h2{color:#f2c66d;margin-top:0}
-input,textarea,select{width:100%;padding:13px;margin:9px 0 15px;border:1px solid #46536b;border-radius:8px;background:#0e192c;color:white;font-size:15px}
+input,textarea,select{width:100%;padding:13px;margin:9px 0 15px;border:1px solid #46536b;border-radius:8px;background:#0e192c;color:white;font-size:16px;min-height:48px}#subject,#videoSubject,#qSubject{display:block;position:relative;z-index:2;pointer-events:auto;touch-action:manipulation;-webkit-appearance:menulist;appearance:auto;cursor:pointer}select option{background:#0e192c;color:#fff}
 button{width:100%;padding:13px;border:0;border-radius:8px;background:#e6b957;color:#17243b;font-size:16px;font-weight:bold;margin-top:8px}
 button:disabled{opacity:.5}
 .hidden{display:none}
@@ -59,7 +59,7 @@ small{color:#b9c5d8}
 <textarea id="description" placeholder="नोट्स के बारे में लिखें"></textarea>
 
 <label>Subject चुनें</label>
-<select id="subject">
+<select id="subject" aria-label="Study Material का Subject चुनें">
 <option value="">Subject चुनें</option>
 </select>
 
@@ -244,6 +244,12 @@ async function loadSubjects(){
 
   $("subject").innerHTML = '<option value="">Subject चुनें</option>';
   $("videoSubject").innerHTML = '<option value="">सामान्य / कोई विषय नहीं</option>';
+  if(!data?.length){
+    $("subject").innerHTML = '<option value="">कोई Subject उपलब्ध नहीं</option>';
+    $("videoSubject").innerHTML = '<option value="">कोई Subject उपलब्ध नहीं</option>';
+    message("uploadMessage","अभी Subject सूची खाली है।");
+    return;
+  }
 
   (data || []).forEach(item=>{
     const option = document.createElement("option");
