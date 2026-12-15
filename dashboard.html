@@ -33,8 +33,9 @@ a.link{color:#315b9a}
 <p>ज्ञान से सफलता तक</p>
 <nav>
 <a href="index.html">Home</a>
+<a href="materials.html">Study Material</a>
+<a href="pyq.html">PYQ Zone</a>
 <a href="test.html">Online Test</a>
-<a href="student.html">Student Login</a>
 <button onclick="logout()">Logout</button>
 </nav>
 </header>
@@ -148,9 +149,9 @@ tests.data.length?tests.data.map(t=>`
 <a class="link" href="test.html">टेस्ट खोलें</a>
 </div>`).join(''):'अभी कोई टेस्ट उपलब्ध नहीं है।';
 
-document.getElementById('results').textContent=
+document.getElementById('results').innerHTML=
 results.error?'परिणाम लोड नहीं हो सके।':
-results.data.length+' पूरे किए गए टेस्ट।';
+(results.data.length?results.data.map(r=>'<div class="item"><strong>टेस्ट #'+escapeHTML(r.id)+'</strong><p>अंक: '+escapeHTML(r.score??'उपलब्ध नहीं')+' | पूरा किया: '+escapeHTML(r.completed_at?new Date(r.completed_at).toLocaleString('hi-IN'):'तिथि उपलब्ध नहीं')+'</p></div>').join(''):'अभी कोई टेस्ट परिणाम उपलब्ध नहीं है।');
 
 }catch(e){
 document.getElementById('status').textContent='त्रुटि: '+e.message;
