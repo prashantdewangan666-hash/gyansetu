@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - "android-app/**"
+      - "**.html"\n      - "**.js"\n      - "**.css"\n      - "android-app/**"
       - ".github/workflows/build-android.yml"
 
 permissions:
