@@ -133,7 +133,7 @@ async function resetPassword(){
  if(!email){message.textContent='पहले अपना ईमेल पता लिखें।';return;}
  message.textContent='पासवर्ड रीसेट ईमेल भेजा जा रहा है...';
  try{
-  const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/student.html'});
+  const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.href.split(/[?#]/)[0]});
   if(error)throw error;
   message.textContent='यदि यह ईमेल अकाउंट से जुड़ा है, तो पासवर्ड रीसेट लिंक भेज दिया गया है। Inbox और Spam फ़ोल्डर देखें।';
  }catch(error){message.textContent=error.message||'रीसेट ईमेल नहीं भेजा जा सका।';}
