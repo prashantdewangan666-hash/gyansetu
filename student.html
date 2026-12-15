@@ -34,7 +34,9 @@ button{width:100%;padding:13px;margin-top:12px;border:0;border-radius:8px;backgr
 <input id="password" type="password" autocomplete="current-password" placeholder="पासवर्ड" required>
 
 <button id="submitBtn" onclick="submitForm()">लॉगिन करें</button>
-<p class="switch" id="switchBtn" onclick="toggleMode()">नया अकाउंट बनाएँ</p>\n<p class="switch" id="resetBtn" onclick="resetPassword()">पासवर्ड भूल गए?</p>
+<p class="switch" id="switchBtn" onclick="toggleMode()">नया अकाउंट बनाएँ</p>
+<p class="switch" id="resetBtn" onclick="resetPassword()">पासवर्ड भूल गए?</p>
+<p class="switch" id="resetBtn" onclick="resetPassword()">पासवर्ड भूल गए?</p>
 <p id="message"></p>
 </div>
 </main>
@@ -45,52 +47,56 @@ const db=supabase.createClient(
 'https://wxbwqjvhosjjdigyhmxa.supabase.co',
 'sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk'
 );
-
 let registerMode=false;
-
 function toggleMode(){
-registerMode=!registerMode;
-document.getElementById('heading').textContent=
-registerMode?'नया विद्यार्थी अकाउंट':'विद्यार्थी लॉगिन';
-document.getElementById('registerFields').style.display=
-registerMode?'block':'none';
-document.getElementById('submitBtn').textContent=
-registerMode?'रजिस्टर करें':'लॉगिन करें';
-document.getElementById('switchBtn').textContent=
-registerMode?'पहले से अकाउंट है? लॉगिन करें':'नया अकाउंट बनाएँ';
-document.getElementById('message').textContent='';
+ registerMode=!registerMode;
+ document.getElementById('heading').textContent=registerMode?'नया विद्यार्थी अकाउंट':'विद्यार्थी लॉगिन';
+ document.getElementById('registerFields').style.display=registerMode?'block':'none';
+ document.getElementById('submitBtn').textContent=registerMode?'रजिस्टर करें':'लॉगिन करें';
+ document.getElementById('switchBtn').textContent=registerMode?'पहले से अकाउंट है? लॉगिन करें':'नया अकाउंट बनाएँ';
+ document.getElementById('resetBtn').style.display=registerMode?'none':'block';
+ document.getElementById('password').autocomplete=registerMode?'new-password':'current-password';
+ document.getElementById('message').textContent='';
 }
-
 async function submitForm(){
-const email=document.getElementById('email').value.trim();
-const password=document.getElementById('password').value;
-const message=document.getElementById('message');
-message.textContent='कृपया प्रतीक्षा करें...';
-
-try{
-let result;
-if(registerMode){
-const name=document.getElementById('name').value.trim();
-if(!name){message.textContent='अपना नाम लिखें।';return;}
-if(password.length<6){message.textContent='पासवर्ड कम से कम 6 अक्षर का रखें।';return;}
-result=await db.auth.signUp({
-email,password,
-options:{data:{full_name:name}}
-});
-}else{
-result=await db.auth.signInWithPassword({email,password});
+ const button=document.getElementById('submitBtn');
+ const email=document.getElementById('email').value.trim();
+ const password=document.getElementById('password').value;
+ const message=document.getElementById('message');
+ if(!email){message.textContent='अपना ईमेल पता लिखें।';return;}
+ if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){message.textContent='सही ईमेल पता लिखें।';return;}
+ if(password.length<6){message.textContent='पासवर्ड कम से कम 6 अक्षर का होना चाहिए।';return;}
+ if(registerMode&&!document.getElementById('name').value.trim()){message.textContent='अपना नाम लिखें।';return;}
+ button.disabled=true;
+ message.textContent='कृपया प्रतीक्षा करें...';
+ try{
+  let result;
+  if(registerMode){
+   result=await db.auth.signUp({email,password,options:{data:{full_name:document.getElementById('name').value.trim()}}});
+  }else{
+   result=await db.auth.signInWithPassword({email,password});
+  }
+  if(result.error)throw result.error;
+  if(registerMode){
+   message.textContent='रजिस्ट्रेशन सफल! ईमेल में आए सत्यापन लिंक को खोलें, फिर लॉगिन करें।';
+  }else{
+   message.textContent='लॉगिन सफल! आपका स्वागत है।';
+   setTimeout(()=>location.href='dashboard.html',900);
+  }
+ }catch(error){
+  message.textContent=error.message||'कुछ समस्या हुई। दोबारा प्रयास करें।';
+ }finally{button.disabled=false;}
 }
-if(result.error)throw result.error;
-
-message.textContent=registerMode?
-'रजिस्ट्रेशन सफल! ईमेल सत्यापन आवश्यक हो सकता है।':
-'लॉगिन सफल! आपका स्वागत है।';
-if(!registerMode){
-setTimeout(()=>location.href='test.html',1200);
-}
-}catch(error){
-message.textContent=error.message;
-}
+async function resetPassword(){
+ const email=document.getElementById('email').value.trim();
+ const message=document.getElementById('message');
+ if(!email){message.textContent='पहले अपना ईमेल पता लिखें।';return;}
+ message.textContent='पासवर्ड रीसेट ईमेल भेजा जा रहा है...';
+ try{
+  const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/student.html'});
+  if(error)throw error;
+  message.textContent='यदि यह ईमेल अकाउंट से जुड़ा है, तो पासवर्ड रीसेट लिंक भेज दिया गया है। Inbox और Spam फ़ोल्डर देखें।';
+ }catch(error){message.textContent=error.message||'रीसेट ईमेल नहीं भेजा जा सका।';}
 }
 </script>
 </body>
