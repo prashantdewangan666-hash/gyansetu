@@ -31,7 +31,7 @@ jobs:
           import tempfile
 
           required = [
-              "index.html", "student.html", "admin.html",
+              "index.html", "student.html", "admin.html", "resources.html",
               "dashboard.html", "materials.html", "pyq.html", "test.html"
           ]
           void_tags = {
