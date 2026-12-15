@@ -1,228 +1,115 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#101d38">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" href="icons/gyansetu.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icons/gyansetu.svg">
-<title>GYANSETU | ज्ञान से सफलता तक</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101d38"><link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/gyansetu.svg" type="image/svg+xml"><title>GYANSETU | ज्ञान से सफलता तक</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f4f6fb;color:#17243b}
-header{background:#101d38;color:white;padding:20px}
-.logo{font-size:27px;font-weight:bold;color:#e9bd58}
-header p{margin-top:5px}
-nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;align-items:center}
-nav a{color:white;text-decoration:none}
-.auth-nav{margin-left:auto;background:#e9bd58;color:#101d38;border:0;padding:10px 16px;border-radius:8px;font-weight:bold;cursor:pointer}
-.hero{background:linear-gradient(130deg,#101d38,#244a79);color:white;padding:55px 22px;text-align:center}
-.hero h1{font-size:32px;margin-bottom:14px}
-.hero p{line-height:1.7;color:#e6eaf2}
-.search{margin:25px auto 0;max-width:550px}
-.search input{width:100%;padding:15px;border:0;border-radius:9px;font-size:16px}
-section{padding:30px 18px;max-width:1100px;margin:auto}
-h2{margin-bottom:20px;color:#142747}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}
-.card{background:white;padding:23px 12px;border-radius:13px;text-align:center;box-shadow:0 3px 14px #17243b12;border:1px solid #e8ebf2}
-.card h3{font-size:17px;margin-bottom:8px;color:#19375d}
-.card p{font-size:13px;color:#667085}
-.card-link{text-decoration:none;color:inherit;display:block}
-.card-link .card{height:100%;transition:.2s}
-.card-link .card:hover{transform:translateY(-4px);border-color:#e9bd58}
-.notice{background:#fff7e5;border-left:4px solid #e9bd58;padding:17px;border-radius:8px}
-footer{background:#101d38;color:white;text-align:center;padding:25px;line-height:2}
-.auth-panel{max-width:520px;margin:28px auto;background:white;border:1px solid #e3e8f0;border-radius:16px;padding:24px;box-shadow:0 8px 30px #17243b12}
-.auth-subtitle{color:#667085;font-size:14px;line-height:1.6;margin-bottom:18px}
-.auth-tabs{display:flex;gap:8px;margin-bottom:18px}
-.auth-tabs button,.auth-action{border:0;border-radius:9px;padding:12px;cursor:pointer;font-weight:700}
-.auth-tabs button{flex:1;background:#edf1f7;color:#243b63}
-.auth-tabs button.active,.auth-action{background:#142747;color:white}
-.auth-form{display:grid;gap:12px}
-.auth-form label{font-size:13px;font-weight:700;color:#34445e}
-.auth-form input{width:100%;padding:13px;border:1px solid #ccd4e0;border-radius:9px;font-size:16px;margin-top:6px}
-.auth-action{width:100%;font-size:15px}
-.auth-action:disabled{opacity:.6}
-.auth-secondary{background:transparent;color:#244a79;border:0;padding:8px;cursor:pointer}
-.auth-message{font-size:14px;line-height:1.5;padding:10px;border-radius:8px;background:#f1f5fb;color:#243b63;min-height:20px;margin-top:14px}
-.auth-message.error{background:#fff0f0;color:#a12626}
-.auth-message.success{background:#eaf8ef;color:#17633a}
-.hidden{display:none!important}
-.user-box{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#eaf8ef;border-radius:10px;padding:14px;margin-top:16px}
-.user-box button{border:0;border-radius:8px;background:#142747;color:white;padding:9px 14px;cursor:pointer}
-@media(max-width:600px){
-.auth-nav{margin-left:0}
-.hero h1{font-size:26px}
-.auth-panel{margin:20px 12px;padding:18px}
-}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Noto Sans Devanagari",Arial,sans-serif;background:#f4f6fb;color:#17243b;line-height:1.6}
+header{background:#101d38;color:#fff;padding:13px max(16px,calc((100% - 1160px)/2));position:sticky;top:0;z-index:50;box-shadow:0 3px 16px #101d3822}
+.brand{display:flex;align-items:center;gap:10px}.logo{font-size:23px;font-weight:800;color:#f2ce75}.tag{font-size:12px;color:#d4deed}
+nav{display:flex;gap:15px;align-items:center;flex-wrap:wrap;margin-top:10px}nav a{color:#f1f5fb;text-decoration:none;font-size:13px;white-space:nowrap}nav a:hover{color:#f2ce75}
+.nav-search{margin-left:auto;display:flex;gap:6px;min-width:190px;flex:1;max-width:340px}.nav-search input{min-width:0;width:100%;padding:9px 12px;border:1px solid #ffffff35;border-radius:9px;background:#fff;color:#17243b;font:inherit;font-size:13px}.nav-search button{border:0;border-radius:9px;padding:8px 12px;background:#f0c866;color:#142747;font-weight:700}
+.auth-nav{background:#f0c866;color:#142747;border:0;border-radius:9px;padding:9px 13px;font-weight:800;cursor:pointer;white-space:nowrap}
+.hero{background:radial-gradient(circle at 85% 20%,#426b9d 0,transparent 35%),linear-gradient(130deg,#101d38,#244a79);color:white;padding:58px 18px;text-align:center}.hero-inner{max-width:850px;margin:auto}.hero h1{font-size:clamp(25px,5vw,42px);line-height:1.3;margin:0 0 13px}.hero p{color:#e6eaf2;margin:0 auto;max-width:680px}.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:25px}.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:0;border-radius:11px;padding:12px 20px;font:700 15px inherit;cursor:pointer}.btn-primary{background:#f0c866;color:#142747}.btn-outline{border:1px solid #ffffff80;color:#fff;background:#ffffff10}
+section{padding:30px 18px;max-width:1160px;margin:auto}h2{font-size:22px;color:#142747;margin:0 0 16px}.section-lead{color:#64748b;margin:-8px 0 18px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}.card{background:white;padding:17px;border-radius:14px;border:1px solid #e6eaf1;box-shadow:0 3px 14px #17243b0c;height:100%}.card h3{font-size:16px;margin:0 0 7px;color:#19375d}.card p{font-size:13px;color:#667085;margin:0 0 10px}.card a,.text-link{color:#28568c;font-weight:700;text-decoration:none;font-size:13px}.sample-list{display:grid;gap:9px}.sample{border-top:1px solid #edf0f5;padding-top:9px;font-size:13px}.sample a{color:#28568c;text-decoration:none;font-weight:600}.tagline{display:inline-block;background:#edf3fc;color:#28568c;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700;margin-bottom:8px}
+.quiz-card{background:linear-gradient(140deg,#fff,#f5f8ff);border:1px solid #dfe7f3}.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}.quiz-option{border:1px solid #d7deea;background:#fff;color:#243b63;padding:11px;border-radius:9px;text-align:left;font:500 14px inherit;cursor:pointer}.quiz-option:disabled{cursor:default;opacity:1}.quiz-option.correct{background:#e8f7ee;border-color:#57a879;color:#17633a}.quiz-option.wrong{background:#fff0f0;border-color:#dc8a8a;color:#9d2828}.quiz-feedback{min-height:25px;font-size:13px;font-weight:700;color:#17633a}.notice-strip{display:flex;align-items:center;gap:12px;background:#fff7e5;border:1px solid #f2dfb5;border-radius:12px;padding:13px 16px;overflow:hidden}.notice-label{font-weight:800;color:#875e13;white-space:nowrap}.notice-links{display:flex;gap:18px;overflow:auto;white-space:nowrap;font-size:13px}.notice-links a{color:#244a79;text-decoration:none;font-weight:600}
+.exam-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}.exam-grid a{background:#fff;border:1px solid #e6eaf1;border-radius:10px;padding:12px;text-decoration:none;color:#28568c;font-size:13px;font-weight:700}
+footer{background:#101d38;color:#dbe4f1;padding:30px 18px 100px}.footer-inner{max-width:1160px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}.footer-title{font-size:20px;color:#f2ce75;font-weight:800}.footer-col h3{font-size:14px;color:white;margin:0 0 10px}.footer-col a{display:block;color:#dbe4f1;text-decoration:none;font-size:13px;margin:6px 0}.socials{display:flex;gap:10px;flex-wrap:wrap}.socials a{display:inline-flex;border:1px solid #ffffff30;border-radius:9px;padding:8px 11px}
+.modal{position:fixed;inset:0;background:#071326b8;z-index:100000;display:none;align-items:center;justify-content:center;padding:16px;overflow:auto}.modal.open{display:flex}.auth-panel{position:relative;width:min(100%,520px);max-height:92vh;overflow:auto;background:#fff;border-radius:17px;padding:24px;box-shadow:0 15px 55px #0005}.modal-close{position:absolute;right:14px;top:12px;border:0;background:#edf1f7;border-radius:50%;width:34px;height:34px;font-size:20px;cursor:pointer}.auth-subtitle{color:#667085;font-size:13px;line-height:1.6;margin:0 0 16px}.auth-tabs{display:flex;gap:8px;margin-bottom:15px}.auth-tabs button,.auth-action{border:0;border-radius:9px;padding:12px;cursor:pointer;font-weight:700}.auth-tabs button{flex:1;background:#edf1f7;color:#243b63}.auth-tabs button.active,.auth-action{background:#142747;color:white}.auth-form{display:grid;gap:11px}.auth-form label{font-size:13px;font-weight:700;color:#34445e}.auth-form input{width:100%;padding:12px;border:1px solid #ccd4e0;border-radius:9px;font:inherit;margin-top:5px}.auth-action{width:100%;font:700 14px inherit}.auth-secondary{background:transparent;color:#244a79;border:0;padding:8px;cursor:pointer}.auth-message{font-size:13px;line-height:1.5;padding:10px;border-radius:8px;background:#f1f5fb;color:#243b63;min-height:20px;margin-top:12px}.auth-message.error{background:#fff0f0;color:#a12626}.auth-message.success{background:#eaf8ef;color:#17633a}.hidden{display:none!important}.user-box{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eaf8ef;border-radius:10px;padding:14px;margin-top:15px}.user-box button,.dashboard-link{border:0;border-radius:8px;background:#142747;color:white;padding:9px 14px;text-decoration:none;font-size:13px}
+@media(max-width:700px){header{padding:11px 13px}nav{gap:10px}nav a{font-size:12px}.nav-search{order:3;max-width:none;flex-basis:100%;margin:0}.auth-nav{margin-left:auto}.hero{padding:44px 16px}.hero h1{font-size:27px}section{padding:25px 14px}.quiz-options{grid-template-columns:1fr}.footer-inner{grid-template-columns:1fr 1fr}.footer-inner>div:first-child{grid-column:1/-1}}
+@media(max-width:390px){.logo{font-size:20px}.hero h1{font-size:24px}.btn{width:100%}.footer-inner{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-
 <header>
-<div class="logo">📚 GYANSETU</div>
-<p>ज्ञान से सफलता तक</p>
-<nav>
-<a href="#home">होम</a>
-<a href="#exams">परीक्षाएँ</a>
-<a href="#subjects">विषय</a>
-<a href="materials.html">स्टडी मटेरियल</a>
-<a href="resources.html">करेंट अफेयर्स / वीडियो</a>
-<a href="pyq.html">PYQ Zone</a>
-<a href="#about">हमारे बारे में</a>
-<button class="auth-nav" id="open-auth">Login / Signup</button>
+<div class="brand"><div class="logo">📚 GYANSETU</div><div class="tag">ज्ञान से सफलता तक</div></div>
+<nav aria-label="मुख्य नेविगेशन">
+<a href="#home">होम</a><a href="#exams">परीक्षाएँ</a><a href="#subjects">विषय</a><a href="materials.html">Notes & PDF</a><a href="pyq.html">PYQ</a>
+<form class="nav-search" id="nav-search"><input id="site-search" type="search" placeholder="विषय, नोट्स या टॉपिक खोजें..." aria-label="वेबसाइट में खोजें"><button type="submit">खोजें</button></form>
+<button class="auth-nav" id="open-auth" type="button">Login / Signup</button>
 </nav>
 </header>
+<main>
+<div class="hero" id="home"><div class="hero-inner">
+<h1>आपकी सफलता की तैयारी, अब एक ही जगह!</h1><p>प्रतियोगी परीक्षाओं के लिए विषयवार सिलेबस, अभ्यास प्रश्न, नोट्स और स्मार्ट तैयारी — सरल भाषा में।</p>
+<div class="hero-actions"><a class="btn btn-primary" href="#subjects">पढ़ाई शुरू करें (Start Learning)</a><button class="btn btn-outline" id="hero-login" type="button">Login / Signup</button></div>
+</div></div>
 
-<div class="hero" id="home">
-<h1>आपकी सफलता की तैयारी, अब एक ही जगह!</h1>
-<p>सभी प्रतियोगी परीक्षाओं की तैयारी के लिए मुफ्त अध्ययन सामग्री।</p>
-<div class="search">
-<input id="site-search" type="search" placeholder="Search Notes, Books, PYQ..." aria-label="स्टडी मटेरियल खोजें">
-</div>
-</div>
+<section id="daily">
+<h2>🧠 आज का प्रश्न (Question of the Day)</h2>
+<div class="card quiz-card"><span class="tagline">Daily Quiz • GK-GS</span><h3>सिंधु घाटी सभ्यता का प्रसिद्ध बंदरगाह कौन-सा था?</h3>
+<div class="quiz-options" id="daily-options">
+<button class="quiz-option" data-answer="0">A. हड़प्पा</button><button class="quiz-option" data-answer="1">B. लोथल</button><button class="quiz-option" data-answer="2">C. कालीबंगा</button><button class="quiz-option" data-answer="3">D. राखीगढ़ी</button>
+</div><p class="quiz-feedback" id="quiz-feedback" aria-live="polite">अपना उत्तर चुनें — सही जवाब तुरंत दिखेगा।</p></div>
+</section>
 
-<section id="auth-section" class="hidden">
-<div class="auth-panel">
-<div id="auth-forms">
-<h2>GYANSETU में आपका स्वागत है</h2>
-<p class="auth-subtitle">अपनी पढ़ाई जारी रखने के लिए Login करें या नया विद्यार्थी अकाउंट बनाएँ।</p>
-<div class="auth-tabs">
-<button type="button" class="active" id="email-tab">Email</button>
-<button type="button" id="phone-tab">Mobile OTP</button>
-</div>
+<section id="latest"><h2>📢 Latest Exam Updates</h2><p class="section-lead">भर्ती, एडमिट कार्ड और रिज़ल्ट की पुष्टि के लिए संबंधित आधिकारिक पोर्टल देखें।</p>
+<div class="notice-strip"><span class="notice-label">Official Links</span><div class="notice-links">
+<a href="https://ssc.gov.in/" target="_blank" rel="noopener">SSC भर्ती / एडमिट कार्ड / रिज़ल्ट ↗</a>
+<a href="https://www.rrbapply.gov.in/" target="_blank" rel="noopener">Railway भर्ती ↗</a>
+<a href="https://upsc.gov.in/whats-new" target="_blank" rel="noopener">UPSC नवीनतम सूचना ↗</a>
+<a href="https://esb.mp.gov.in/" target="_blank" rel="noopener">MPESB ↗</a>
+<a href="https://vyapam.cgstate.gov.in/" target="_blank" rel="noopener">CG Vyapam ↗</a>
+</div></div></section>
+
+<section id="exams"><h2>🎯 प्रतियोगी परीक्षाएँ</h2><div class="exam-grid">
+<a href="subjects.html">SSC — CGL, CHSL, MTS, GD</a><a href="subjects.html">Railway — NTPC, Group D, ALP</a><a href="subjects.html">UPSC — CSE, NDA, CDS</a><a href="subjects.html">State PSC — CGPSC, MPPSC</a><a href="subjects.html">Banking — IBPS, SBI, RBI</a><a href="subjects.html">Police & Defence</a>
+</div></section>
+
+<section id="subjects"><h2>📖 विषय और पूरा सिलेबस</h2><p class="section-lead">Subject → Topic → Sub-topic के अनुसार पढ़ाई शुरू करें। कई नमूना अध्याय बिना Login देखे जा सकते हैं।</p>
+<div class="grid">
+<div class="card"><h3>🌍 GK & GS</h3><p>इतिहास, भूगोल, संविधान, अर्थव्यवस्था और विज्ञान।</p><a href="gk-gs.html">GK-GS खोलें →</a><div class="sample-list"><div class="sample"><a href="curriculum.html?subject=General%20Studies">प्राचीन इतिहास — पूरा सिलेबस</a></div><div class="sample"><a href="curriculum.html?subject=General%20Studies">सिंधु घाटी सभ्यता के टॉपिक्स</a></div></div></div>
+<div class="card"><h3>🧮 Mathematics</h3><p>अंकगणित, बीजगणित और गणना अभ्यास।</p><a href="subjects.html">विषय सूची देखें →</a><div class="sample-list"><div class="sample"><a href="calculation.html">Calculation Speed Booster</a></div><div class="sample"><a href="subjects.html">प्रतिशत और अनुपात</a></div></div></div>
+<div class="card"><h3>🧩 Reasoning</h3><p>Verbal और Non-Verbal Reasoning।</p><a href="subjects.html">Reasoning खोलें →</a><div class="sample-list"><div class="sample"><a href="subjects.html">श्रृंखला और समानता</a></div><div class="sample"><a href="subjects.html">कोडिंग-डिकोडिंग</a></div></div></div>
+<div class="card"><h3>🏛️ छत्तीसगढ़ GK</h3><p>इतिहास, भूगोल, संस्कृति और योजनाएँ।</p><a href="subjects.html">CG GK खोलें →</a><div class="sample-list"><div class="sample"><a href="subjects.html">छत्तीसगढ़ का इतिहास</a></div><div class="sample"><a href="subjects.html">नदियाँ और राष्ट्रीय उद्यान</a></div></div></div>
+</div></section>
+
+<section id="study"><h2>📚 Study Material Preview</h2><p class="section-lead">नीचे दिए गए नमूना सेक्शन सीधे खोलें। सार्वजनिक सामग्री Login के बिना उपलब्ध रहेगी।</p>
+<div class="grid">
+<div class="card"><span class="tagline">Notes & PDF</span><h3>📄 अध्यायवार नोट्स</h3><p>विषयवार अध्ययन सामग्री और PDF लाइब्रेरी।</p><div class="sample-list"><div class="sample"><a href="materials.html">भारतीय इतिहास — नोट्स लाइब्रेरी</a></div><div class="sample"><a href="curriculum.html?subject=General%20Studies">प्राचीन भारत — सिलेबस प्रीव्यू</a></div><div class="sample"><a href="gk-gs.html">GK-GS अध्ययन सामग्री</a></div></div></div>
+<div class="card"><span class="tagline">Mock Test</span><h3>📝 Mock Test</h3><p>टेस्ट का परिचय और उपलब्ध प्रश्नों का अभ्यास। टेस्ट शुरू करने पर Login माँगा जा सकता है।</p><div class="sample-list"><div class="sample"><a href="test.html">ऑनलाइन टेस्ट सेक्शन खोलें</a></div><div class="sample"><a href="pyq.html">पहले PYQ प्रश्नों का अभ्यास करें</a></div></div></div>
+<div class="card"><span class="tagline">PYQ Zone</span><h3>❓ Previous Year Questions</h3><p>पिछले वर्षों के प्रश्न और उत्तर/समाधान।</p><div class="sample-list"><div class="sample"><a href="pyq.html">SSC / Railway प्रश्न देखें</a></div><div class="sample"><a href="pyq.html">GK-GS अभ्यास प्रश्न</a></div><div class="sample"><a href="pyq.html">वर्ष के अनुसार PYQ फ़िल्टर करें</a></div></div></div>
+<div class="card"><span class="tagline">Practice</span><h3>⚡ Calculation Booster</h3><p>समयबद्ध गणना अभ्यास से गति बढ़ाएँ।</p><div class="sample-list"><div class="sample"><a href="calculation.html">60 सेकंड अभ्यास शुरू करें</a></div><div class="sample"><a href="calculation.html">टेबल, वर्ग और घन अभ्यास</a></div></div></div>
+</div></section>
+
+<section id="about"><div class="card"><h2>हमारा उद्देश्य</h2><p>GYANSETU (ज्ञान से सफलता तक) का उद्देश्य विद्यार्थियों तक गुणवत्तापूर्ण अध्ययन सामग्री, अभ्यास और प्रतियोगी परीक्षाओं की तैयारी के संसाधन सरल रूप में पहुँचाना है।</p></div></section>
+</main>
+<footer><div class="footer-inner">
+<div><div class="footer-title">📚 GYANSETU</div><p>ज्ञान से सफलता तक<br>Free Education for Everyone</p><div class="socials"><a href="https://t.me/" target="_blank" rel="noopener">✈ Telegram</a><a href="https://www.whatsapp.com/" target="_blank" rel="noopener">◉ WhatsApp</a></div><p style="font-size:11px;color:#aebbd0">कम्युनिटी चैनल के वास्तविक आमंत्रण लिंक उपलब्ध होने पर यहाँ जोड़े जाएँगे।</p></div>
+<div class="footer-col"><h3>जानकारी</h3><a href="index.html#about">About Us</a><a href="legal.html#contact">Contact Us</a><a href="legal.html#privacy">Privacy Policy</a></div>
+<div class="footer-col"><h3>नीतियाँ</h3><a href="legal.html#terms">Terms & Conditions</a><a href="legal.html#disclaimer">Disclaimer</a><a href="materials.html">Study Material</a></div>
+</div><p style="text-align:center;border-top:1px solid #ffffff20;margin:25px auto 0;padding-top:15px;font-size:12px">© 2026 GYANSETU — ज्ञान से सफलता तक</p></footer>
+
+<div id="auth-section" class="modal" role="dialog" aria-modal="true" aria-label="Login और Signup">
+<div class="auth-panel"><button class="modal-close" id="close-auth" type="button" aria-label="बंद करें">×</button>
+<div id="auth-forms"><h2>GYANSETU में आपका स्वागत है</h2><p class="auth-subtitle">पढ़ाई जारी रखने के लिए Login करें या नया विद्यार्थी अकाउंट बनाएँ।</p>
+<div class="auth-tabs"><button type="button" class="active" id="email-tab">Email</button><button type="button" id="phone-tab">Mobile OTP</button></div>
 <form id="email-form" class="auth-form">
-<label>पूरा नाम (केवल Signup के लिए)
-<input id="display-name" type="text" autocomplete="name" placeholder="अपना नाम">
-</label>
-<label>Email Address
-<input id="email" type="email" autocomplete="email" placeholder="name@example.com" required>
-</label>
-<label>Password
-<input id="password" type="password" autocomplete="current-password" minlength="6" placeholder="कम से कम 6 अक्षर" required>
-</label>
-<button class="auth-action" id="email-submit" type="submit">Login करें</button>
-<button class="auth-secondary" id="toggle-auth-mode" type="button">नया अकाउंट बनाएँ</button>
+<label>पूरा नाम (केवल Signup के लिए)<input id="display-name" type="text" autocomplete="name" placeholder="अपना नाम"></label>
+<label>Email Address<input id="email" type="email" autocomplete="email" placeholder="name@example.com" required></label>
+<label>Password<input id="password" type="password" autocomplete="current-password" minlength="6" placeholder="कम से कम 6 अक्षर" required></label>
+<button class="auth-action" id="email-submit" type="submit">Login करें</button><button class="auth-secondary" id="toggle-auth-mode" type="button">नया अकाउंट बनाएँ</button>
 <a class="auth-secondary" href="student.html" style="display:block;text-align:center;text-decoration:none">पासवर्ड भूल गए? यहाँ रीसेट करें</a>
 </form>
-
-<form id="phone-form" class="auth-form hidden">
-<label>मोबाइल नंबर
-<input id="phone-number" type="tel" inputmode="tel" autocomplete="tel" placeholder="+919876543210" required>
-</label>
-<div id="recaptcha-container"></div>
-<button class="auth-action" id="send-otp" type="submit">OTP भेजें</button>
-<div id="otp-area" class="hidden">
-<label>OTP दर्ज करें
-<input id="otp-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 अंकों का OTP">
-</label>
-<button class="auth-action" id="verify-otp" type="button">OTP Verify करें</button>
-</div>
-</form>
-<div id="auth-message" class="auth-message" role="status" aria-live="polite">Login का तरीका चुनें।</div>
-</div>
-
-<div id="signed-in-view" class="hidden">
-<h2>आप सफलतापूर्वक Login हैं! 🎉</h2>
-<p class="auth-subtitle">अब आप GYANSETU की पढ़ाई जारी रख सकते हैं।</p>
-<div class="user-box">
-<div>
-<strong id="user-name">विद्यार्थी</strong>
-<p id="user-email" class="auth-subtitle"></p>
-</div>
-<a href="dashboard.html" style="display:inline-block;background:#142747;color:white;text-decoration:none;border-radius:8px;padding:9px 14px">Dashboard खोलें</a>
-<button id="logout-button" type="button">Logout</button>
-</div>
-</div>
-</div>
-</section>
-
-<section id="exams">
-<h2>🎯 प्रतियोगी परीक्षाएँ</h2>
-<div class="grid">
-<div class="card"><h3>SSC</h3><p>CGL, CHSL, MTS, GD</p></div>
-<div class="card"><h3>Railway</h3><p>NTPC, Group D, ALP</p></div>
-<div class="card"><h3>UPSC</h3><p>CSE, NDA, CDS</p></div>
-<div class="card"><h3>State PSC</h3><p>CGPSC, MPPSC</p></div>
-<div class="card"><h3>Banking</h3><p>IBPS, SBI, RBI</p></div>
-<div class="card"><h3>Police & Defence</h3><p>Police, Agniveer</p></div>
-</div>
-</section>
-
-<section id="subjects">
-<h2>📖 सभी विषय — पूरा सिलेबस</h2>
-<p style="color:#667085;line-height:1.7;margin:-8px 0 18px">Maths, Reasoning, Hindi, English, GK-GS, छत्तीसगढ़ GK, Computer और Current Affairs सहित सभी विषयों के Topic और Sub-topic एक ही जगह।</p>
-<div class="grid">
-<a class="card-link" href="subjects.html"><div class="card"><h3>📚 सभी विषय खोलें</h3><p>Subject → Topic → Sub-topic के अनुसार पूरी सूची देखें</p></div></a>
-<a class="card-link" href="gk-gs.html"><div class="card"><h3>🌍 GK & GS</h3><p>इतिहास, भूगोल, संविधान, अर्थव्यवस्था और विज्ञान</p></div></a>
-<a class="card-link" href="calculation.html"><div class="card"><h3>⚡ Calculation Booster</h3><p>गणना की गति और अभ्यास</p></div></a>
-</div>
-</section>
-
-<section id="study">
-<h2>📚 GYANSETU Learning Zone</h2>
-<div class="grid">
-<a class="card-link" href="materials.html"><div class="card"><h3>📄 Notes & PDF</h3><p>अध्यायवार मुफ्त नोट्स</p></div></a>
-<a class="card-link" href="materials.html"><div class="card"><h3>📘 E-Books</h3><p>मुफ्त अध्ययन पुस्तकालय</p></div></a>
-
-<a class="card-link" href="pyq.html">
-<div class="card">
-<h3>❓ PYQ Zone</h3>
-<p>पिछले वर्षों के प्रश्न</p>
-</div>
-</a>
-
-<a class="card-link" href="test.html"><div class="card"><h3>📝 Mock Test</h3><p>अपनी तैयारी जाँचें</p></div></a>
-<a class="card-link" href="resources.html"><div class="card"><h3>📰 Current Affairs</h3><p>दैनिक और मासिक घटनाएँ</p></div></a>
-<a class="card-link" href="resources.html"><div class="card"><h3>👨‍🏫 Video Classes</h3><p>वीडियो से पढ़ाई</p></div></a>
-<a class="card-link" href="resources.html"><div class="card"><h3>🌟 Biography</h3><p>महान व्यक्तियों की जीवनियाँ</p></div></a>
-<a class="card-link" href="ai-assistant.html"><div class="card"><h3>🤖 GYANSETU AI</h3><p>Digital Teacher — सवाल पूछें और जवाब पाएँ</p></div></a>
-</div>
-</section>
-
-<section>
-<div class="notice">
-<strong>📢 GYANSETU की घोषणा</strong>
-<p>यह प्लेटफॉर्म विद्यार्थियों को मुफ्त और गुणवत्तापूर्ण शिक्षा उपलब्ध कराने के उद्देश्य से बनाया जा रहा है।</p>
-</div>
-</section>
-
-<section id="about">
-<h2>हमारा उद्देश्य</h2>
-<p>ज्ञान सेतु का उद्देश्य हर विद्यार्थी तक गुणवत्तापूर्ण शिक्षा और प्रतियोगी परीक्षाओं की तैयारी के संसाधन मुफ्त पहुँचाना है।</p>
-</section>
-
-<footer>
-<strong>GYANSETU – ज्ञान से सफलता तक</strong>
-<p>Free Education for Everyone</p>
-<p>© 2026 GYANSETU</p>
-</footer>
+<form id="phone-form" class="auth-form hidden"><label>मोबाइल नंबर<input id="phone-number" type="tel" inputmode="tel" autocomplete="tel" placeholder="+919876543210" required></label><div id="recaptcha-container"></div><button class="auth-action" id="send-otp" type="submit">OTP भेजें</button><div id="otp-area" class="hidden"><label>OTP दर्ज करें<input id="otp-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 अंकों का OTP"></label><button class="auth-action" id="verify-otp" type="button">OTP Verify करें</button></div></form>
+<div id="auth-message" class="auth-message" role="status" aria-live="polite">Login का तरीका चुनें।</div></div>
+<div id="signed-in-view" class="hidden"><h2>आप सफलतापूर्वक Login हैं! 🎉</h2><p class="auth-subtitle">अब आप GYANSETU की पढ़ाई जारी रख सकते हैं।</p><div class="user-box"><div><strong id="user-name">विद्यार्थी</strong><p id="user-email" class="auth-subtitle"></p></div><a class="dashboard-link" href="dashboard.html">Dashboard खोलें</a><button id="logout-button" type="button">Logout</button></div></div>
+</div></div>
 
 <script>
-document.getElementById("site-search").addEventListener("keydown",function(event){
- if(event.key==="Enter"){
-  const term=this.value.trim();
-  if(!term)return;
-  const isQuestion=/(\\?|क्या|कौन|कब|कहाँ|कहां|क्यों|कैसे|समझाओ|बताओ|explain|what|why|how|who|when)/i.test(term);
-  location.href=(isQuestion?"ai-assistant.html?topic=":"materials.html?q=")+encodeURIComponent(term);
- }
-});
+document.getElementById('nav-search').addEventListener('submit',e=>{e.preventDefault();const term=document.getElementById('site-search').value.trim();if(!term)return;const question=/(\?|क्या|कौन|कब|कहाँ|कहां|क्यों|कैसे|समझाओ|बताओ|explain|what|why|how|who|when)/i.test(term);location.href=(question?'ai-assistant.html?topic=':'materials.html?q=')+encodeURIComponent(term)});
+document.querySelectorAll('#daily-options .quiz-option').forEach(b=>b.addEventListener('click',()=>{const correct=b.dataset.answer==='1';document.querySelectorAll('#daily-options .quiz-option').forEach(x=>{x.disabled=true;if(x.dataset.answer==='1')x.classList.add('correct')});if(!correct)b.classList.add('wrong');document.getElementById('quiz-feedback').textContent=correct?'🎉 बिल्कुल सही! लोथल गुजरात में स्थित एक प्रमुख हड़प्पाई बंदरगाह था।':'सही उत्तर: B. लोथल — यह हड़प्पा सभ्यता का प्रसिद्ध बंदरगाह था।'}));
+document.getElementById('open-auth').addEventListener('click',()=>window.openGyansetuAuth?.());
+document.getElementById('hero-login').addEventListener('click',()=>window.openGyansetuAuth?.());
+document.getElementById('close-auth').addEventListener('click',()=>document.getElementById('auth-section').classList.remove('open'));
+document.getElementById('auth-section').addEventListener('click',e=>{if(e.target.id==='auth-section')e.currentTarget.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('auth-section').classList.remove('open')});
 </script>
 <script type="module" src="./auth.js"></script>
-
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./service-worker.js', { scope: './' })
-      .catch(error => console.warn('GYANSETU offline support unavailable:', error));
-  });
-}
-</script>
+<script>if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js',{scope:'./'}).catch(e=>console.warn(e)));</script>
 <script src="app-shell.js"></script>
-</body>
-</html>
+</body></html>
