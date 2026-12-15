@@ -69,10 +69,12 @@ jobs:
               if parser.stack:
                   raise SystemExit(f"Unclosed HTML tags in {name}: {parser.stack[-10:]}")
               scripts = re.findall(
-                  r"<script\\b(?![^>]*\\bsrc=)[^>]*>([\\s\\S]*?)</script>",
+                  r"<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)</script>",
                   html,
                   flags=re.IGNORECASE
               )
+              if not scripts:
+                  raise SystemExit(f"No inline JavaScript found in {name}; refusing to skip JS validation")
               for script in scripts:
                   with tempfile.NamedTemporaryFile(
                       mode="w", suffix=".js", encoding="utf-8", delete=False
