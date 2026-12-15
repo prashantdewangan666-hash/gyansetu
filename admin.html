@@ -103,6 +103,28 @@ small{color:#b9c5d8}
 <p id="draftMessage">Draft प्रश्न लोड हो रहे हैं...</p>
 <div id="draftList"></div>
 <button type="button" id="refreshDraftsBtn" onclick="loadDrafts()">Draft सूची Refresh करें</button>
+
+<div class="card" id="testBuilderCard">
+<h2>Online Test बनाएँ और Manage करें</h2>
+<label>टेस्ट का नाम</label>
+<input id="testTitleInput" maxlength="160" placeholder="जैसे: CGPSC सामान्य अध्ययन टेस्ट 1">
+<label>विवरण (वैकल्पिक)</label>
+<textarea id="testDescriptionInput" placeholder="टेस्ट के बारे में लिखें"></textarea>
+<label>समय (मिनट)</label>
+<input id="testDurationInput" type="number" min="1" max="300" value="15">
+<label>हर गलत उत्तर पर Negative Marks</label>
+<input id="testNegativeInput" type="number" min="0" max="100" step="0.01" value="0.25">
+<label style="display:flex;align-items:center;gap:10px"><input id="publishTestNow" type="checkbox" style="width:auto;margin:0"> बनते ही विद्यार्थियों के लिए Publish करें</label>
+<p><b>प्रश्न चुनें और हर प्रश्न के अंक तय करें:</b></p>
+<p id="testQuestionMessage">प्रश्न लोड हो रहे हैं...</p>
+<div id="testQuestionPicker"></div>
+<button type="button" id="createTestBtn" onclick="createOnlineTest()">Online Test बनाएँ</button>
+<p id="testBuilderMessage"></p>
+<hr style="border-color:#46536b;margin:20px 0">
+<h3>पहले से बने Tests</h3>
+<p id="existingTestsMessage">Tests लोड हो रहे हैं...</p>
+<div id="existingTestsList"></div>
+<button type="button" onclick="loadExistingTests()">Tests Refresh करें</button>
 </div>
 
 </div>
@@ -163,7 +185,7 @@ async function checkAdmin(){
 
   $("loginBox").classList.add("hidden");
   $("dashboard").classList.remove("hidden");
-  await Promise.all([loadSubjects(),loadPYQOptions(),loadDrafts()]);
+  await Promise.all([loadSubjects(),loadPYQOptions(),loadDrafts(),loadTestBuilderQuestions(),loadExistingTests()]);
 }
 
 async function loadSubjects(){
@@ -273,6 +295,91 @@ async function savePYQ(){
   }catch(e){message("pyqMessage","सेव नहीं हुआ: "+e.message);}
   finally{$("savePyqBtn").disabled=false;}
 }
+
+async function loadTestBuilderQuestions(){
+  message("testQuestionMessage","प्रश्न लोड हो रहे हैं...");
+  const {data,error}=await db.from("questions")
+    .select("id,question_text,exams(name),subjects(name)")
+    .eq("is_published",true).order("id",{ascending:false}).limit(100);
+  if(error){message("testQuestionMessage","प्रश्न लोड नहीं हुए: "+error.message);return;}
+  const rows=data||[];
+  message("testQuestionMessage",rows.length+" प्रकाशित प्रश्न उपलब्ध हैं।");
+  $("testQuestionPicker").innerHTML=rows.length?rows.map(q=>`
+    <div data-test-row style="border:1px solid #46536b;border-radius:8px;padding:10px;margin:8px 0">
+      <label style="display:flex;align-items:flex-start;gap:8px">
+        <input type="checkbox" data-test-question value="${safeHTML(q.id)}" style="width:auto;margin:3px 0 0">
+        <span>${safeHTML(q.question_text)}<br><small>${safeHTML(q.exams?.name||"सामान्य")} | ${safeHTML(q.subjects?.name||"विषय नहीं")}</small></span>
+      </label>
+      <label>इस प्रश्न के अंक</label>
+      <input type="number" data-test-marks min="0.25" max="100" step="0.25" value="1" style="margin:4px 0 0">
+    </div>`).join(""):'<p>अभी कोई प्रकाशित प्रश्न उपलब्ध नहीं है।</p>';
+}
+async function loadExistingTests(){
+  message("existingTestsMessage","Tests लोड हो रहे हैं...");
+  const {data,error}=await db.from("tests")
+    .select("id,title,is_published,duration_minutes,total_marks,test_questions(question_id)")
+    .order("created_at",{ascending:false}).limit(50);
+  if(error){message("existingTestsMessage","Tests लोड नहीं हुए: "+error.message);return;}
+  const rows=data||[];
+  message("existingTestsMessage",rows.length+" Tests मिले।");
+  $("existingTestsList").innerHTML=rows.length?rows.map(t=>`
+    <div style="border:1px solid #46536b;border-radius:8px;padding:12px;margin:10px 0">
+      <b>${safeHTML(t.title)}</b>
+      <p><small>${t.is_published?"Published":"Draft"} | ${(t.test_questions||[]).length} प्रश्न | ${safeHTML(t.duration_minutes||0)} मिनट | ${safeHTML(t.total_marks||0)} अंक</small></p>
+      <button type="button" data-toggle-test="${safeHTML(t.id)}" data-current="${t.is_published?"true":"false"}">${t.is_published?"Unpublish करें":"Publish करें"}</button>
+    </div>`).join(""):'<p>अभी कोई Test नहीं है।</p>';
+  $("existingTestsList").querySelectorAll("[data-toggle-test]").forEach(btn=>{
+    btn.addEventListener("click",()=>toggleTestPublish(btn.getAttribute("data-toggle-test"),btn.getAttribute("data-current")==="true",btn));
+  });
+}
+async function toggleTestPublish(id,isPublished,button){
+  button.disabled=true;
+  try{
+    await verifyAdminAction();
+    const {data,error}=await db.from("tests").update({is_published:!isPublished})
+      .eq("id",id).select("id").single();
+    if(error)throw error;
+    if(!data)throw new Error("Test अपडेट नहीं हुआ।");
+    message("testBuilderMessage",!isPublished?"Test विद्यार्थियों के लिए Publish हो गया।":"Test Unpublish हो गया।");
+    await loadExistingTests();
+  }catch(e){message("testBuilderMessage","Test अपडेट नहीं हुआ: "+e.message);button.disabled=false;}
+}
+async function createOnlineTest(){
+  const title=$("testTitleInput").value.trim();
+  const description=$("testDescriptionInput").value.trim();
+  const duration=Number($("testDurationInput").value);
+  const negative=Number($("testNegativeInput").value);
+  const selected=[...$("testQuestionPicker").querySelectorAll("[data-test-question]:checked")];
+  if(title.length<3){message("testBuilderMessage","टेस्ट का नाम कम से कम 3 अक्षर का होना चाहिए।");return;}
+  if(!Number.isInteger(duration)||duration<1||duration>300){message("testBuilderMessage","समय 1 से 300 मिनट के बीच रखें।");return;}
+  if(!Number.isFinite(negative)||negative<0||negative>100){message("testBuilderMessage","Negative Marks सही भरें।");return;}
+  if(!selected.length){message("testBuilderMessage","कम से कम एक प्रश्न चुनें।");return;}
+  if(selected.length>100){message("testBuilderMessage","एक टेस्ट में अधिकतम 100 प्रश्न चुन सकते हैं।");return;}
+  const ids=[],marks=[];
+  for(const checkbox of selected){
+    const row=checkbox.closest("[data-test-row]");
+    const mark=Number(row.querySelector("[data-test-marks]").value);
+    if(!Number.isFinite(mark)||mark<=0||mark>100){message("testBuilderMessage","हर चुने हुए प्रश्न के अंक 0 से अधिक और 100 तक रखें।");return;}
+    ids.push(checkbox.value);marks.push(mark);
+  }
+  $("createTestBtn").disabled=true;
+  message("testBuilderMessage","Test सुरक्षित रूप से बनाया जा रहा है...");
+  try{
+    await verifyAdminAction();
+    const {data,error}=await db.rpc("create_test_with_questions",{
+      p_title:title,p_description:description,p_duration_minutes:duration,
+      p_negative_marks:negative,p_question_ids:ids,p_marks:marks,
+      p_publish:$("publishTestNow").checked
+    });
+    if(error)throw error;
+    message("testBuilderMessage","Test सफलतापूर्वक बन गया। ID: "+data);
+    $("testTitleInput").value="";$("testDescriptionInput").value="";
+    $("testQuestionPicker").querySelectorAll("[data-test-question]").forEach(x=>x.checked=false);
+    await loadExistingTests();
+  }catch(e){message("testBuilderMessage","Test नहीं बना: "+e.message);}
+  finally{$("createTestBtn").disabled=false;}
+}
+
 async function uploadMaterial(){
   const title = $("title").value.trim();
   const description = $("description").value.trim();
