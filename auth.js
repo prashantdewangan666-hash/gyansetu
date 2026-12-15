@@ -13,7 +13,7 @@ function friendlyError(e){
  const t=e?.message||"कुछ गड़बड़ हुई। कृपया फिर कोशिश करें।";
  if(/invalid login credentials/i.test(t))return "ईमेल या पासवर्ड सही नहीं है।";
  if(/user already registered/i.test(t))return "इस ईमेल से अकाउंट पहले से बना है। Login करें।";
- if(/password should be at least/i.test(t))return "पासवर्ड कम से कम 6 अक्षरों का रखें।";
+ if(/password should be at least/i.test(t))return "पासवर्ड कम से कम 8 अक्षरों का रखें।";
  if(/phone provider|sms provider|phone.*disabled|unsupported phone/i.test(t))return "मोबाइल OTP अभी Supabase में चालू नहीं है। Admin को Phone Auth और SMS Provider सेट करना होगा।";
  return t;
 }
@@ -27,8 +27,8 @@ function showPanel(){authSection.classList.remove("hidden");authSection.scrollIn
 function setEmailMode(next){
  mode=next;$("email-submit").textContent=mode==="signup"?"अकाउंट बनाएँ":"Login करें";
  $("toggle-auth-mode").textContent=mode==="signup"?"पहले से अकाउंट है? Login करें":"नया अकाउंट बनाएँ";
- $("display-name").required=mode==="signup";$("password").autocomplete=mode==="signup"?"new-password":"current-password";
- message(mode==="signup"?"नाम, ईमेल और कम से कम 6 अक्षरों का पासवर्ड भरें।":"अपने ईमेल और पासवर्ड से Login करें।");
+ $("display-name").required=mode==="signup";$("password").autocomplete=mode==="signup"?"new-password":"current-password";$("password").minLength=mode==="signup"?8:6;$("password").placeholder=mode==="signup"?"कम से कम 8 अक्षर":"अपना पासवर्ड लिखें";
+ message(mode==="signup"?"नाम, ईमेल और कम से कम 8 अक्षरों का पासवर्ड भरें।":"अपने ईमेल और पासवर्ड से Login करें।");
 }
 function switchMethod(method){
  const isEmail=method==="email";emailForm.classList.toggle("hidden",!isEmail);phoneForm.classList.toggle("hidden",isEmail);
@@ -44,7 +44,7 @@ emailForm.addEventListener("submit",async e=>{
  try{
   if(mode==="signup"){
    if(!name)throw new Error("कृपया अपना पूरा नाम लिखें।");
-   if(password.length<6)throw new Error("पासवर्ड कम से कम 6 अक्षरों का रखें।");
+   if(password.length<8)throw new Error("पासवर्ड कम से कम 8 अक्षरों का रखें।");
    const {error}=await db.auth.signUp({email,password,options:{data:{full_name:name}}});if(error)throw error;
    message("अकाउंट बनाने का अनुरोध सफल रहा। यदि ईमेल सत्यापन चालू है, तो Inbox में लिंक खोलें।","success");
   }else{const {error}=await db.auth.signInWithPassword({email,password});if(error)throw error;message("Login सफल रहा।","success");}
