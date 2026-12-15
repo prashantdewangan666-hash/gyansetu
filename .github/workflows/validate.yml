@@ -69,7 +69,7 @@ jobs:
               if parser.stack:
                   raise SystemExit(f"Unclosed HTML tags in {name}: {parser.stack[-10:]}")
               local_refs = re.findall(
-                  r"""\\b(?:href|src)=["']([^"']+)["']""",
+                  r"""\b(?:href|src)=["']([^"']+)["']""",
                   html,
                   flags=re.IGNORECASE
               )
