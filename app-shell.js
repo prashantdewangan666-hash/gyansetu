@@ -1,7 +1,7 @@
 (()=>{if(window.__gyansetuShell)return;window.__gyansetuShell=true;const css=`
 :root{--gs-navy:#101d38;--gs-gold:#e9bd58;--gs-muted:#8190a8}
 body{padding-bottom:86px!important;-webkit-tap-highlight-color:transparent}
-.gs-bottom{position:fixed;z-index:99999;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));height:66px;background:rgba(16,29,56,.97);border:1px solid #ffffff20;border-radius:20px;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:5px;box-shadow:0 10px 35px #101d3850;backdrop-filter:blur(16px)}
+.gs-bottom{position:fixed;z-index:99999;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));height:66px;background:rgba(16,29,56,.97);border:1px solid #ffffff20;border-radius:20px;display:grid;grid-template-columns:repeat(6,1fr);align-items:center;padding:5px;box-shadow:0 10px 35px #101d3850;backdrop-filter:blur(16px)}
 .gs-bottom a{height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#b9c4d5;text-decoration:none;font:600 10px Arial,sans-serif;border-radius:14px}
 .gs-bottom a span:first-child{font-size:20px;line-height:22px}
 .gs-bottom a.gs-active{color:var(--gs-gold);background:#ffffff12}
@@ -15,6 +15,6 @@ a,button{touch-action:manipulation}
 @media(min-width:700px){.gs-bottom{max-width:520px;left:50%;right:auto;width:calc(100% - 30px);transform:translateX(-50%)}}
 `;const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 const splash=document.createElement('div');splash.className='gs-splash';splash.innerHTML='<div class="gs-mark">📚</div><strong>GYANSETU</strong><small>ज्ञान से सफलता तक</small>';document.body.appendChild(splash);setTimeout(()=>splash.classList.add('gs-hide'),950);setTimeout(()=>splash.remove(),1450);
-const bar=document.createElement('nav');bar.className='gs-bottom';const items=[['⌂','होम','index.html'],['▤','नोट्स','materials.html'],['❖','PYQ','pyq.html'],['✎','टेस्ट','test.html'],['♙','प्रोफाइल','student.html']];const current=location.pathname.split('/').pop()||'index.html';for(const [icon,label,url] of items){const a=document.createElement('a');a.href=url;a.innerHTML='<span>'+icon+'</span><span>'+label+'</span>';if(current===url||(current==='dashboard.html'&&url==='student.html'))a.classList.add('gs-active');bar.appendChild(a)}document.body.appendChild(bar);
+const bar=document.createElement('nav');bar.className='gs-bottom';const items=[['⌂','होम','index.html'],['▤','GK-GS','gk-gs.html'],['✦','AI','ai-assistant.html'],['❖','PYQ','pyq.html'],['✎','टेस्ट','test.html'],['♙','प्रोफाइल','student.html']];const current=location.pathname.split('/').pop()||'index.html';for(const [icon,label,url] of items){const a=document.createElement('a');a.href=url;a.innerHTML='<span>'+icon+'</span><span>'+label+'</span>';if(current===url||(current==='dashboard.html'&&url==='student.html'))a.classList.add('gs-active');bar.appendChild(a)}document.body.appendChild(bar);
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(a&&a.origin===location.origin){const top=document.querySelector('.gs-topline')||document.body.appendChild(Object.assign(document.createElement('div'),{className:'gs-topline'}));top.style.transform='scaleX(.72)'}});
 })();
