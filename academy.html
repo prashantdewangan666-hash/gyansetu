@@ -24,6 +24,9 @@
 </main>
 <script>
 const $=id=>document.getElementById(id);const views=[...document.querySelectorAll('.view')];document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));views.forEach(v=>v.classList.toggle('hidden',v.id!==b.dataset.tab));});
+function openAcademyTab(id){const target=document.getElementById(id);if(!target||!target.classList.contains('view'))return;document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));views.forEach(v=>v.classList.toggle('hidden',v.id!==id));}
+function syncAcademyHash(){const id=location.hash.slice(1);if(id)openAcademyTab(id);}
+window.addEventListener('hashchange',syncAcademyHash);syncAcademyHash();
 $('lang').onclick=()=>{$('app').classList.toggle('en');$('lang').textContent=$('app').classList.contains('en')?'🌐 हिन्दी / EN':'🌐 हिन्दी / EN';};
 const dailyKey=new Date().toISOString().slice(0,10);function getXP(){return +(localStorage.getItem('gs-xp')||0)}function addXP(n){localStorage.setItem('gs-xp',getXP()+n);renderLevels()}
 const levelData=[['Level 1','मूल अवधारणाएँ',0],['Level 2','अभ्यास मिशन',30],['Level 3','स्पीड चैलेंज',80],['Mega Boss Quiz','अंतिम चुनौती',150]];function renderLevels(){let xp=getXP();$('xp').textContent=xp;$('xpLevel').textContent=xp>=150?'Mega Boss':xp>=80?'Level 3':xp>=30?'Level 2':'Level 1';$('levels').innerHTML=levelData.map((x,i)=>'<article class="pathnode '+(xp<x[2]?'locked':'')+'"><h3>'+x[0]+'</h3><p>'+x[1]+'</p><p>आवश्यक XP: '+x[2]+'</p><button class="btn '+(xp>=x[2]?'blue':'')+'" '+(xp<x[2]?'disabled':'')+' data-level="'+i+'">'+(xp>=x[2]?'मिशन पूरा करें':'🔒 लॉक')+'</button></article>').join('');$('levels').querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{addXP([10,20,30,50][+b.dataset.level]);b.textContent='✓ XP प्राप्त';b.disabled=true})}renderLevels();
