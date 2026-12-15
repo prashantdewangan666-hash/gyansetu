@@ -73,3 +73,24 @@ order by policyname;
 ```
 
 **Important:** This audit is intentionally read-only. Do not enable broad `anon` or `authenticated` write access to make errors disappear. Admin-only inserts/updates and private student records must be enforced by RLS policies, not just by JavaScript checks. The online test page currently fetches `correct_answer` in the browser; do not use real/high-stakes exams until answer delivery and scoring are moved behind a trusted server-side function and the schema/policies are verified.
+
+## Recent implementation pass
+
+The current frontend includes:
+- Supabase email/password signup and login, plus a phone OTP flow on the homepage (SMS provider setup is still required).
+- Student dashboard links for Study Material, PYQ, and Online Tests, with available test-result summaries.
+- PYQ exam, subject, and year filters populated from published database records instead of a fixed list.
+- Admin identity re-checks before uploading Study Material, saving PYQ drafts, and publishing drafts.
+- Online Test questions are fetched without `correct_answer` or `explanation`; the browser no longer calculates or displays a score.
+- Mobile-friendly layouts and safer handling of external material/source links.
+
+## Items that still require Supabase project-owner access
+
+These cannot be completed or honestly verified from the public GitHub repository alone:
+1. Run the read-only SQL audit above and review RLS policies for every listed table and the Storage bucket.
+2. Confirm the actual table columns and relationships match the frontend queries.
+3. Configure Email confirmation, password-reset redirect URLs, and the SMS provider for India.
+4. Create a trusted server-side scoring function (for example, a Supabase Postgres RPC) that accepts a test ID and submitted choices, reads answer keys privately, calculates marks, and writes the authenticated student's attempt. Do not grant browser clients access to answer keys.
+5. Test signup, login, OTP, admin upload, PYQ publish, and student test flows on the deployed HTTPS site.
+
+Until the server-side scoring function and RLS policies are in place, Online Tests are practice-only: the page counts selected answers locally and explicitly does not claim a verified score or save an attempt.
