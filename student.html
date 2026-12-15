@@ -33,6 +33,10 @@ button{width:100%;padding:13px;margin-top:12px;border:0;border-radius:8px;backgr
 <input id="email" type="email" autocomplete="email" placeholder="ईमेल पता" required>
 <input id="password" type="password" autocomplete="current-password" placeholder="पासवर्ड" required>
 <input id="confirmPassword" type="password" autocomplete="new-password" placeholder="नया पासवर्ड दोबारा लिखें" style="display:none">
+<div id="emailOtpFields" style="display:none">
+<input id="emailOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="ईमेल पर आया 6 अंकों का कोड">
+<button type="button" id="verifyEmailOtpBtn" onclick="verifyEmailOtp()">ईमेल कोड Verify करें</button>
+</div>
 
 <button id="submitBtn" onclick="submitForm()">लॉगिन करें</button>
 <p class="switch" id="switchBtn" onclick="toggleMode()">नया अकाउंट बनाएँ</p>
@@ -97,6 +101,28 @@ async function saveNewPassword(){
  }catch(error){message.textContent=error.message||'पासवर्ड सेव नहीं हो सका। रीसेट लिंक फिर से खोलें।';}
  finally{button.disabled=false;}
 }
+async function verifyEmailOtp(){
+ const email=document.getElementById('email').value.trim();
+ const token=document.getElementById('emailOtp').value.trim();
+ const message=document.getElementById('message');
+ const button=document.getElementById('verifyEmailOtpBtn');
+ if(!/^\\d{6}$/.test(token)){message.textContent='ईमेल में आया 6 अंकों का सही कोड लिखें।';return;}
+ button.disabled=true;message.textContent='ईमेल कोड जाँचा जा रहा है...';
+ try{
+  const {data,error}=await db.auth.verifyOtp({email,token,type:'signup'});
+  if(error)throw error;
+  document.getElementById('emailOtpFields').style.display='none';
+  document.getElementById('emailOtp').value='';
+  message.textContent='ईमेल सत्यापित हो गया! अब अपने ईमेल और पासवर्ड से Login करें।';
+  registerMode=false;
+  document.getElementById('heading').textContent='विद्यार्थी लॉगिन';
+  document.getElementById('registerFields').style.display='none';
+  document.getElementById('submitBtn').textContent='लॉगिन करें';
+  document.getElementById('switchBtn').textContent='नया अकाउंट बनाएँ';
+  document.getElementById('resetBtn').style.display='block';
+ }catch(error){message.textContent=error.message||'कोड सही नहीं है या उसकी समय-सीमा समाप्त हो गई है।';}
+ finally{button.disabled=false;}
+}
 async function submitForm(){
  if(recoveryMode){await saveNewPassword();return;}
  const button=document.getElementById('submitBtn');
@@ -119,7 +145,12 @@ async function submitForm(){
   }
   if(result.error)throw result.error;
   if(registerMode){
-   message.textContent='रजिस्ट्रेशन सफल! ईमेल में आए सत्यापन लिंक को खोलें, फिर लॉगिन करें।';
+   if(!result.data.session && result.data.user){
+    document.getElementById('emailOtpFields').style.display='block';
+    message.textContent='आपके ईमेल पर 6 अंकों का सत्यापन कोड भेजा गया है। उसे नीचे लिखकर Verify करें।';
+   }else{
+    message.textContent='रजिस्ट्रेशन सफल! अब Login करें।';
+   }
   }else{
    message.textContent='लॉगिन सफल! आपका स्वागत है।';
    setTimeout(()=>location.href='dashboard.html',900);
