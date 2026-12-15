@@ -45,14 +45,15 @@ emailForm.addEventListener("submit",async e=>{
   if(mode==="signup"){
    if(!name)throw new Error("कृपया अपना पूरा नाम लिखें।");
    if(password.length<8)throw new Error("पासवर्ड कम से कम 8 अक्षरों का रखें।");
-   const {error}=await db.auth.signUp({email,password,options:{data:{full_name:name}}});if(error)throw error;
-   message("अकाउंट बनाने का अनुरोध सफल रहा। यदि ईमेल सत्यापन चालू है, तो Inbox में लिंक खोलें।","success");
+   const {error}=await db.auth.signUp({email,password,options:{data:{full_name:name},emailRedirectTo:"https://prashantdewangan666-hash.github.io/gyansetu/"}});
+   if(error)throw error;
+   message("अकाउंट बनाने का अनुरोध सफल रहा। Inbox में आया पुष्टि लिंक खोलें; वह GYANSETU पर वापस लाएगा।","success");
   }else{const {error}=await db.auth.signInWithPassword({email,password});if(error)throw error;message("Login सफल रहा।","success");}
  }catch(err){message(friendlyError(err),"error");}finally{$("email-submit").disabled=false;}
 });
 $("send-otp").addEventListener("click",async e=>{
  e.preventDefault();const phone=$("phone-number").value.trim();
- if(!/^\+[1-9]\d{7,14}$/.test(phone)){message("मोबाइल नंबर country code के साथ लिखें, जैसे +919876543210।","error");return;}
+ if(!/^\\+[1-9]\\d{7,14}$/.test(phone)){message("मोबाइल नंबर country code के साथ लिखें, जैसे +919876543210।","error");return;}
  $("send-otp").disabled=true;
  try{
   const {error}=await db.auth.signInWithOtp({phone,options:{shouldCreateUser:true}});if(error)throw error;
@@ -60,7 +61,7 @@ $("send-otp").addEventListener("click",async e=>{
  }catch(err){message(friendlyError(err),"error");}finally{$("send-otp").disabled=false;}
 });
 $("verify-otp").addEventListener("click",async()=>{
- const token=$("otp-code").value.trim();if(!pendingPhone||!/^\d{6}$/.test(token)){message("पहले OTP मँगाएँ और 6 अंकों का OTP दर्ज करें।","error");return;}
+ const token=$("otp-code").value.trim();if(!pendingPhone||!/^\\d{6}$/.test(token)){message("पहले OTP मँगाएँ और 6 अंकों का OTP दर्ज करें।","error");return;}
  $("verify-otp").disabled=true;
  try{const {error}=await db.auth.verifyOtp({phone:pendingPhone,token,type:"sms"});if(error)throw error;message("मोबाइल नंबर verify हो गया। Login सफल!","success");}
  catch(err){message(friendlyError(err),"error");}finally{$("verify-otp").disabled=false;}
