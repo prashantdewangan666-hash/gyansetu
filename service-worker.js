@@ -1,9 +1,11 @@
-const CACHE_NAME = 'gyansetu-shell-v1';
+const CACHE_NAME = 'gyansetu-shell-v2';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
   './icons/gyansetu.svg',
+  './icons/gyansetu-192.png',
+  './icons/gyansetu-512.png',
   './offline.html'
 ];
 
