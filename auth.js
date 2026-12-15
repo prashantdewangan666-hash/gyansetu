@@ -23,7 +23,8 @@ function showSignedIn(user){
  $("user-email").textContent=user.email||user.phone||"आपका अकाउंट सक्रिय है";$("open-auth").textContent="My Account";
 }
 function showAuthForms(){signedInView.classList.add("hidden");authForms.classList.remove("hidden");$("open-auth").textContent="Login / Signup";}
-function showPanel(){authSection.classList.add("open");}\nwindow.openGyansetuAuth=showPanel; // Open only when the student requests Login / Signup.
+function showPanel(){authSection.classList.add("open");}
+window.openGyansetuAuth=showPanel; // Open only when the student requests Login / Signup.
 function setEmailMode(next){
  mode=next;$("email-submit").textContent=mode==="signup"?"अकाउंट बनाएँ":"Login करें";
  $("toggle-auth-mode").textContent=mode==="signup"?"पहले से अकाउंट है? Login करें":"नया अकाउंट बनाएँ";
