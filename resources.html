@@ -49,6 +49,11 @@ a.action{display:inline-block;margin-top:8px;color:#1d4ed8;font-weight:bold}
 <p>विषयवार पढ़ाई के लिए चुने हुए वीडियो।</p>
 <div id="videos">लोड हो रहा है...</div>
 </section>
+<section class="section">
+<h2>🌟 महान व्यक्तित्व</h2>
+<p>इतिहास, विज्ञान और समाज के निर्माण में योगदान देने वाले व्यक्तित्व।</p>
+<div id="biographies">लोड हो रहा है...</div>
+</section>
 <p id="status"></p>
 </main>
 <script>
@@ -57,12 +62,14 @@ function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":
 function safeURL(value){try{const u=new URL(value);return u.protocol==="https:"?u.href:"#";}catch(e){return "#";}}
 async function loadResources(){
 try{
-const [affairs,videos]=await Promise.all([
+const [affairs,videos,biographies]=await Promise.all([
 db.from("current_affairs").select("id,title,content,category,article_date,image_url").eq("is_published",true).order("article_date",{ascending:false}).limit(30),
-db.from("videos").select("id,title,description,video_url,thumbnail_url,subjects(name)").eq("is_published",true).order("created_at",{ascending:false}).limit(30)
+db.from("videos").select("id,title,description,video_url,thumbnail_url,subjects(name)").eq("is_published",true).order("created_at",{ascending:false}).limit(30),
+db.from("biographies").select("id,name,category,biography,birth_date,contribution,image_url").eq("is_published",true).order("created_at",{ascending:false}).limit(30)
 ]);
 if(affairs.error)throw affairs.error;
 if(videos.error)throw videos.error;
+if(biographies.error)throw biographies.error;
 document.getElementById("affairs").innerHTML=(affairs.data||[]).length?(affairs.data||[]).map(x=>{
 const image=x.image_url&&safeURL(x.image_url)!=="#"?'<img class="thumb" loading="lazy" src="'+safeURL(x.image_url)+'" alt="'+escapeHTML(x.title)+'">':"";
 return '<article class="item">'+image+'<h3>'+escapeHTML(x.title)+'</h3><p class="meta">'+escapeHTML(x.category||"सामान्य")+' · '+escapeHTML(x.article_date||"")+'</p><div class="content">'+escapeHTML(x.content)+'</div></article>';
@@ -73,6 +80,10 @@ return '<article class="item">'+image+'<h3>'+escapeHTML(x.title)+'</h3><p class=
 }).join(""):"अभी कोई शैक्षणिक वीडियो प्रकाशित नहीं हुआ है।";
 }catch(e){document.getElementById("status").textContent="कंटेंट लोड नहीं हो पाया: "+e.message;}
 }
+document.getElementById("biographies").innerHTML=(biographies.data||[]).length?(biographies.data||[]).map(x=>{
+const image=x.image_url&&safeURL(x.image_url)!=="#"?'<img class="thumb" loading="lazy" src="'+safeURL(x.image_url)+'" alt="'+escapeHTML(x.name)+'">':"";
+return '<article class="item">'+image+'<h3>'+escapeHTML(x.name)+'</h3><p class="meta">'+escapeHTML(x.category||"सामान्य")+(x.birth_date?" · "+escapeHTML(x.birth_date):"")+'</p><div class="content">'+escapeHTML(x.biography)+'</div>'+(x.contribution?'<p><b>योगदान:</b> '+escapeHTML(x.contribution)+'</p>':"")+'</article>';
+}).join(""):"अभी कोई जीवन परिचय प्रकाशित नहीं हुआ है。";
 loadResources();
 </script>
 </body>
