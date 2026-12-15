@@ -12,6 +12,15 @@ The homepage, student login, dashboard, and admin panel use the same Supabase Au
 4. Set **Site URL** to `https://prashantdewangan666-hash.github.io/gyansetu/`.
 5. Add this exact **Redirect URL**: `https://prashantdewangan666-hash.github.io/gyansetu/student.html` (used by password reset).
 
+### Email delivery and OTP
+
+- Student signup uses Supabase email confirmation with a 6-digit OTP; password reset uses the same email delivery service.
+- Supabase's built-in email sender is for testing only: it sends only to authorized team addresses and is limited to 2 emails per hour for the whole project. Repeated testing can trigger `Email rate exceeded`.
+- Before public signup, configure a custom SMTP provider in Supabase Authentication > SMTP Settings. Custom SMTP is supported on the Free plan, but the email provider may have its own verification, sender, and sending limits.
+- Do not disable email confirmation as a workaround; that would allow accounts to be created without proving ownership of the email address.
+- A personal Gmail SMTP setup is only an experimental fallback, not a guaranteed production mail service. It requires Google 2-Step Verification and an App Password, and the sender must be an address Gmail permits. Never put SMTP passwords, App Passwords, service-role keys, or provider API keys in this repository or in chat.
+
+
 ### Phone OTP
 The homepage includes a Supabase phone OTP flow. To make SMS work:
 1. Enable Phone authentication in Supabase Authentication settings.
