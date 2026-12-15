@@ -300,6 +300,7 @@ async function uploadMaterial(){
   message("uploadMessage","फाइल Upload हो रही है...");
 
   try{
+    await verifyAdminAction();
     const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
     const path = Date.now()+"_"+safeName;
 
