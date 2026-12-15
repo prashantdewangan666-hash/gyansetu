@@ -75,7 +75,7 @@ footer{background:#101d38;color:white;text-align:center;padding:25px;line-height
 <h1>आपकी सफलता की तैयारी, अब एक ही जगह!</h1>
 <p>सभी प्रतियोगी परीक्षाओं की तैयारी के लिए मुफ्त अध्ययन सामग्री।</p>
 <div class="search">
-<input type="search" placeholder="Search Notes, Books, PYQ...">
+<input id="site-search" type="search" placeholder="Search Notes, Books, PYQ..." aria-label="स्टडी मटेरियल खोजें">
 </div>
 </div>
 
@@ -196,6 +196,6 @@ footer{background:#101d38;color:white;text-align:center;padding:25px;line-height
 <p>© 2026 GYANSETU</p>
 </footer>
 
-<script type="module" src="./auth.js"></script>
+<script>\ndocument.getElementById("site-search").addEventListener("keydown",function(event){\n if(event.key==="Enter"){\n  const term=this.value.trim();\n  if(term)location.href="materials.html?q="+encodeURIComponent(term);\n }\n});\n</script>\n<script type="module" src="./auth.js"></script>
 </body>
 </html>
