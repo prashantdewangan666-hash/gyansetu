@@ -98,9 +98,9 @@ return `<div class="material">
 <p>${escapeHTML(m.description)}</p>
 <p>विषय: ${escapeHTML(m.subjects?.name||'सामान्य')}</p>
 <p>प्रकार: ${escapeHTML(m.material_type||'Study Material')}</p>
-${url!=='#'?`<a href="${url}" target="_blank" rel="noopener">PDF / सामग्री खोलें</a>`:'सामग्री अभी उपलब्ध नहीं है।'}
+${url!=='#'?`<a href="${url}" target="_blank" rel="noopener noreferrer">PDF / सामग्री खोलें</a>`:'सामग्री अभी उपलब्ध नहीं है।'}
 </div>`;
-}).join(''):'<div class="material">इस विषय में अभी कोई सामग्री उपलब्ध नहीं है।</div>';
+}).join(''):'<div class="material">'+(allMaterials.length?'आपकी खोज से मेल खाती कोई सामग्री नहीं मिली।':'इस विषय में अभी कोई सामग्री उपलब्ध नहीं है।')+'</div>';
 }
 load();
 </script>
