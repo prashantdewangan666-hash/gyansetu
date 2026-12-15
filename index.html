@@ -207,7 +207,9 @@ footer{background:#101d38;color:white;text-align:center;padding:25px;line-height
 document.getElementById("site-search").addEventListener("keydown",function(event){
  if(event.key==="Enter"){
   const term=this.value.trim();
-  if(term)location.href="materials.html?q="+encodeURIComponent(term);
+  if(!term)return;
+  const isQuestion=/(\\?|क्या|कौन|कब|कहाँ|कहां|क्यों|कैसे|समझाओ|बताओ|explain|what|why|how|who|when)/i.test(term);
+  location.href=(isQuestion?"ai-assistant.html?topic=":"materials.html?q=")+encodeURIComponent(term);
  }
 });
 </script>
