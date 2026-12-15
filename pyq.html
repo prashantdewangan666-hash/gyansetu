@@ -139,7 +139,7 @@ return (!type||questionType===type)&&
 (!exam||examName===exam)&&
 (!subject||subjectName===subject)&&
 (!year||questionYear===year)&&
-(q.question_text||'').toLowerCase().includes(term);
+(q.question_text+' '+(q.explanation||'')+' '+examName+' '+subjectName+' '+questionYear).toLocaleLowerCase().includes(term);
 });
 
 document.getElementById('status').textContent=
