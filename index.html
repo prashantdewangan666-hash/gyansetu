@@ -196,6 +196,13 @@ footer{background:#101d38;color:white;text-align:center;padding:25px;line-height
 <p>© 2026 GYANSETU</p>
 </footer>
 
-<script>\ndocument.getElementById("site-search").addEventListener("keydown",function(event){\n if(event.key==="Enter"){\n  const term=this.value.trim();\n  if(term)location.href="materials.html?q="+encodeURIComponent(term);\n }\n});\n</script>\n<script type="module" src="./auth.js"></script>
+<script>
+document.getElementById("site-search").addEventListener("keydown",function(event){
+ if(event.key==="Enter"){
+  const term=this.value.trim();
+  if(term)location.href="materials.html?q="+encodeURIComponent(term);
+ }
+});
+</script>\n<script type="module" src="./auth.js"></script>
 </body>
 </html>
