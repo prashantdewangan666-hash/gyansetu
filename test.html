@@ -28,7 +28,7 @@ a{color:#315b9a}
 <p><a href="dashboard.html">Dashboard पर वापस जाएँ</a></p>
 </div>
 <div id="quiz">
-<div class="card"><strong id="testTitle"></strong><p id="timer">15:00</p></div>
+<div class="card"><strong id="testTitle"></strong><p id="timer">15:00</p><p id="progress" aria-live="polite">उत्तर दिए: 0 / 0</p><div style="height:9px;background:#e2e8f0;border-radius:99px;overflow:hidden"><div id="progressBar" style="height:100%;width:0%;background:#1d4ed8;transition:width .2s"></div></div></div>
 <div id="questions"></div>
 <div class="card"><button onclick="submitTest()">Submit Test</button></div>
 </div>
@@ -81,10 +81,20 @@ $('home').style.display='none';$('quiz').style.display='block';$('testTitle').te
 seconds=(testData.duration_minutes||15)*60;
 $('timer').textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
 $('questions').innerHTML=questions.map((q,i)=>'<div class="card"><h3>'+(i+1)+'. '+escapeHTML(q.question_text)+'</h3>'+['A','B','C','D'].map((letter,j)=>'<label class="option"><input type="radio" name="q'+i+'" value="'+letter+'"> '+letter+'. '+escapeHTML([q.option_a,q.option_b,q.option_c,q.option_d][j])+'</label>').join('')+'</div>').join('');
-timer=setInterval(()=>{seconds--;$('timer').textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');if(seconds<=0)submitTest();},1000);
+document.querySelectorAll('#questions input[type=radio]').forEach(input=>input.addEventListener('change',updateProgress));
+updateProgress();
+timer=setInterval(()=>{seconds--;$('timer').textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');if(seconds<=0)submitTest(true);},1000);
 }
-async function submitTest(){
+function updateProgress(){
+ const answered=questions.filter((q,i)=>document.querySelector('input[name="q'+i+'"]:checked')).length;
+ const total=questions.length;
+ $('progress').textContent='उत्तर दिए: '+answered+' / '+total+' | बाकी: '+(total-answered);
+ $('progressBar').style.width=(total?answered/total*100:0)+'%';
+}
+async function submitTest(autoSubmit=false){
 if(submitted)return;
+const answered=questions.filter((q,i)=>document.querySelector('input[name="q'+i+'"]:checked')).length;
+if(!autoSubmit&&answered<questions.length&&!confirm('आपने '+answered+' में से '+questions.length+' प्रश्नों के उत्तर दिए हैं। '+(questions.length-answered)+' प्रश्न बाकी हैं। क्या फिर भी टेस्ट जमा करना चाहते हैं?'))return;
 submitted=true;clearInterval(timer);
 const button=document.querySelector('#quiz button');
 if(button)button.disabled=true;
