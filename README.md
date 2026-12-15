@@ -84,6 +84,18 @@ The current frontend includes:
 - Online Test questions are fetched without `correct_answer` or `explanation`; the browser no longer calculates or displays a score.
 - Mobile-friendly layouts and safer handling of external material/source links.
 
+## Recent Supabase backend hardening
+
+A database migration named `secure_gyansetu_backend_and_test_scoring` was applied to the connected GYANSETU Supabase project. It:
+- Restricts legacy notification, mock-test, PDF, and contact-message management to Admins.
+- Restricts `study-pdfs` Storage uploads/deletes to Admins.
+- Removes direct student writes to online-test attempts, submitted answers, and legacy quiz results.
+- Restricts ordinary question SELECT grants so answer keys are not delivered by normal client queries.
+- Adds `get_pyq_answer` for published PYQ answer reveal and `submit_test_attempt` for trusted server-side scoring and result persistence.
+- Revokes direct RPC execution on privileged signup-trigger and RLS event-trigger functions.
+
+The GitHub online test now calls `submit_test_attempt`; PYQ answer reveal calls `get_pyq_answer`. Database migration application was confirmed, but end-to-end browser testing with a real student account and populated tests has not yet been performed.
+
 ## Items that still require Supabase project-owner access
 
 These cannot be completed or honestly verified from the public GitHub repository alone:
