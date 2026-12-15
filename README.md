@@ -72,7 +72,7 @@ where schemaname = 'storage' and tablename = 'objects'
 order by policyname;
 ```
 
-**Important:** This audit is intentionally read-only. Do not enable broad `anon` or `authenticated` write access to make errors disappear. Admin-only inserts/updates and private student records must be enforced by RLS policies, not just by JavaScript checks. The online test page currently fetches `correct_answer` in the browser; do not use real/high-stakes exams until answer delivery and scoring are moved behind a trusted server-side function and the schema/policies are verified.
+**Important:** This audit is intentionally read-only. Do not enable broad `anon` or `authenticated` write access to make errors disappear. Admin-only inserts/updates and private student records must be enforced by RLS policies, not just by JavaScript checks. Online test answer keys are not selected by browser queries. The test page submits answers to a database RPC; trusted implementation functions live in the non-exposed `private` schema. Keep these tests for practice until end-to-end testing is completed.
 
 ## Recent implementation pass
 
@@ -88,21 +88,24 @@ The current frontend includes:
 
 A database migration named `secure_gyansetu_backend_and_test_scoring` was applied to the connected GYANSETU Supabase project. It:
 - Restricts legacy notification, mock-test, PDF, and contact-message management to Admins.
-- Restricts `study-pdfs` Storage uploads/deletes to Admins.
+- Keeps the active `study-materials` bucket upload, update, delete, and public-read policies Admin-controlled for writes; a separate `study-pdfs` bucket also has Admin-only upload/delete policies.
 - Removes direct student writes to online-test attempts, submitted answers, and legacy quiz results.
 - Restricts ordinary question SELECT grants so answer keys are not delivered by normal client queries.
-- Adds `get_pyq_answer` for published PYQ answer reveal and `submit_test_attempt` for trusted server-side scoring and result persistence.
+- Adds public `SECURITY INVOKER` RPC wrappers for PYQ answer reveal and test submission; their `SECURITY DEFINER` implementations are kept in the non-exposed `private` schema.
+- Moves the Admin-check helper into the non-exposed `private` schema and updates RLS policies to use it.
+- Allows students to read question text/options for a published test without granting SELECT access to the answer-key columns.
 - Revokes direct RPC execution on privileged signup-trigger and RLS event-trigger functions.
 
-The GitHub online test now calls `submit_test_attempt`; PYQ answer reveal calls `get_pyq_answer`. Database migration application was confirmed, but end-to-end browser testing with a real student account and populated tests has not yet been performed.
+The GitHub online test now calls `submit_test_attempt`; PYQ answer reveal calls `get_pyq_answer`. Current database inventory: 2 profiles (1 Admin), 33 exams, 6 subjects, 67 published questions, and 1 published 5-question practice test. Database changes and RPC permissions were verified. End-to-end browser testing with a real student account has not yet been performed.
 
-## Items that still require Supabase project-owner access
+The repository now contains `.github/workflows/deploy-pages.yml` to deploy the static site to GitHub Pages. Deployment is not yet confirmed; check the Actions run and the Pages site URL before sharing the website publicly.
 
-These cannot be completed or honestly verified from the public GitHub repository alone:
-1. Run the read-only SQL audit above and review RLS policies for every listed table and the Storage bucket.
-2. Confirm the actual table columns and relationships match the frontend queries.
-3. Configure Email confirmation, password-reset redirect URLs, and the SMS provider for India.
-4. Create a trusted server-side scoring function (for example, a Supabase Postgres RPC) that accepts a test ID and submitted choices, reads answer keys privately, calculates marks, and writes the authenticated student's attempt. Do not grant browser clients access to answer keys.
-5. Test signup, login, OTP, admin upload, PYQ publish, and student test flows on the deployed HTTPS site.
+## Remaining release checks
 
-Until the server-side scoring function and RLS policies are in place, Online Tests are practice-only: the page counts selected answers locally and explicitly does not claim a verified score or save an attempt.
+1. Configure Email confirmation and password-reset redirect URLs for the final HTTPS website.
+2. Configure a supported SMS provider and allow India if phone OTP is required. Supabase cannot send phone OTP until the project owner supplies the provider credentials in the dashboard.
+3. Test signup, login, password reset, OTP, Admin upload, PYQ answer reveal, and test scoring using real accounts on the deployed HTTPS website.
+4. Check the GitHub Actions Pages deployment run and confirm the final Pages URL.
+5. Review the remaining Auth Security Advisor warning for leaked-password protection. Supabase documents this feature as available on Pro and above; availability depends on the project's plan.
+
+The database Security Advisor no longer reports exposed `SECURITY DEFINER` functions in the public API schema. The remaining warning is leaked-password protection being disabled. The current online test is a practice test, not a proctored/high-stakes exam.
