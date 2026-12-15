@@ -80,7 +80,8 @@ The current frontend includes:
 - Supabase email/password signup and login, plus a phone OTP flow on the homepage (SMS provider setup is still required).
 - Student dashboard links for Study Material, PYQ, and Online Tests, with available test-result summaries.
 - PYQ exam, subject, and year filters populated from published database records instead of a fixed list.
-- Admin identity re-checks before uploading Study Material, saving PYQ drafts, and publishing drafts.
+- Admin identity re-checks before uploading Study Material, saving PYQ drafts, publishing drafts, and managing Online Tests.
+- Admin Test Builder creates tests atomically with selected published questions, per-question marks, duration, negative marking, and optional immediate publishing.
 - Online Test questions are fetched without `correct_answer` or `explanation`; the browser no longer calculates or displays a score.
 - Mobile-friendly layouts and safer handling of external material/source links.
 
@@ -98,7 +99,7 @@ A database migration named `secure_gyansetu_backend_and_test_scoring` was applie
 
 The GitHub online test now calls `submit_test_attempt`; PYQ answer reveal calls `get_pyq_answer`. Current database inventory: 2 profiles (1 Admin), 33 exams, 6 subjects, 67 published questions, and 1 published 5-question practice test. Database changes and RPC permissions were verified. End-to-end browser testing with a real student account has not yet been performed.
 
-The repository now contains `.github/workflows/deploy-pages.yml` to deploy the static site to GitHub Pages. Deployment is not yet confirmed; check the Actions run and the Pages site URL before sharing the website publicly.
+The repository now contains `.github/workflows/deploy-pages.yml` to deploy the static site to GitHub Pages and `.github/workflows/validate.yml` to check required pages and inline JavaScript syntax. GitHub Pages setup is blocked because the connected GitHub integration cannot enable Pages for the repository; the repository owner must enable Pages once in Settings > Pages and select GitHub Actions. Deployment is not yet confirmed; check the Actions run and the Pages site URL before sharing the website publicly.
 
 ## Remaining release checks
 
