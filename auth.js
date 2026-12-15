@@ -53,7 +53,7 @@ emailForm.addEventListener("submit",async e=>{
 });
 $("send-otp").addEventListener("click",async e=>{
  e.preventDefault();const phone=$("phone-number").value.trim();
- if(!/^\\+[1-9]\\d{7,14}$/.test(phone)){message("मोबाइल नंबर country code के साथ लिखें, जैसे +919876543210।","error");return;}
+ if(!/^\+[1-9]\d{7,14}$/.test(phone)){message("मोबाइल नंबर country code के साथ लिखें, जैसे +919876543210।","error");return;}
  $("send-otp").disabled=true;
  try{
   const {error}=await db.auth.signInWithOtp({phone,options:{shouldCreateUser:true}});if(error)throw error;
@@ -61,7 +61,7 @@ $("send-otp").addEventListener("click",async e=>{
  }catch(err){message(friendlyError(err),"error");}finally{$("send-otp").disabled=false;}
 });
 $("verify-otp").addEventListener("click",async()=>{
- const token=$("otp-code").value.trim();if(!pendingPhone||!/^\\d{6}$/.test(token)){message("पहले OTP मँगाएँ और 6 अंकों का OTP दर्ज करें।","error");return;}
+ const token=$("otp-code").value.trim();if(!pendingPhone||!/^\d{6}$/.test(token)){message("पहले OTP मँगाएँ और 6 अंकों का OTP दर्ज करें।","error");return;}
  $("verify-otp").disabled=true;
  try{const {error}=await db.auth.verifyOtp({phone:pendingPhone,token,type:"sms"});if(error)throw error;message("मोबाइल नंबर verify हो गया। Login सफल!","success");}
  catch(err){message(friendlyError(err),"error");}finally{$("verify-otp").disabled=false;}
