@@ -27,14 +27,14 @@ button{width:100%;padding:13px;margin-top:12px;border:0;border-radius:8px;backgr
 <h2 id="heading">विद्यार्थी लॉगिन</h2>
 
 <div id="registerFields" style="display:none">
-<input id="name" placeholder="पूरा नाम">
+<input id="name" autocomplete="name" placeholder="पूरा नाम">
 </div>
 
-<input id="email" type="email" placeholder="ईमेल पता">
-<input id="password" type="password" placeholder="पासवर्ड">
+<input id="email" type="email" autocomplete="email" placeholder="ईमेल पता" required>
+<input id="password" type="password" autocomplete="current-password" placeholder="पासवर्ड" required>
 
 <button id="submitBtn" onclick="submitForm()">लॉगिन करें</button>
-<p class="switch" id="switchBtn" onclick="toggleMode()">नया अकाउंट बनाएँ</p>
+<p class="switch" id="switchBtn" onclick="toggleMode()">नया अकाउंट बनाएँ</p>\n<p class="switch" id="resetBtn" onclick="resetPassword()">पासवर्ड भूल गए?</p>
 <p id="message"></p>
 </div>
 </main>
