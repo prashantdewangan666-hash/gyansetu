@@ -35,3 +35,41 @@ Then open http://localhost:8000.
 
 ## Project status
 Homepage authentication has been switched from Firebase to Supabase. Email/password and phone OTP calls are wired to the same Supabase project used by the other pages. Phone OTP still needs SMS provider setup and live testing in Supabase.
+
+## Read-only database security audit
+
+Before enabling public use, open Supabase Dashboard > SQL Editor and run the following read-only checks. They inspect RLS status and existing policies; they do not change data or permissions.
+
+```sql
+-- 1) Check whether the project's application tables have RLS enabled.
+select n.nspname as schema_name, c.relname as table_name,
+       c.relrowsecurity as rls_enabled, c.relforcerowsecurity as rls_forced
+from pg_class c
+join pg_namespace n on n.oid = c.relnamespace
+where n.nspname = 'public'
+  and c.relkind = 'r'
+  and c.relname in (
+    'profiles', 'subjects', 'exams', 'study_materials', 'tests',
+    'test_questions', 'questions', 'test_attempts', 'bookmarks'
+  )
+order by c.relname;
+
+-- 2) List policies currently attached to those tables.
+select schemaname, tablename, policyname, permissive, roles,
+       cmd, qual, with_check
+from pg_policies
+where schemaname = 'public'
+  and tablename in (
+    'profiles', 'subjects', 'exams', 'study_materials', 'tests',
+    'test_questions', 'questions', 'test_attempts', 'bookmarks'
+  )
+order by tablename, policyname;
+
+-- 3) Check Storage policies (material uploads use the study-materials bucket).
+select schemaname, tablename, policyname, roles, cmd, qual, with_check
+from pg_policies
+where schemaname = 'storage' and tablename = 'objects'
+order by policyname;
+```
+
+**Important:** This audit is intentionally read-only. Do not enable broad `anon` or `authenticated` write access to make errors disappear. Admin-only inserts/updates and private student records must be enforced by RLS policies, not just by JavaScript checks. The online test page currently fetches `correct_answer` in the browser; do not use real/high-stakes exams until answer delivery and scoring are moved behind a trusted server-side function and the schema/policies are verified.
