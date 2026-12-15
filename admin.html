@@ -228,6 +228,7 @@ async function loadSubjects(){
   }
 
   $("subject").innerHTML = '<option value="">Subject चुनें</option>';
+  $("videoSubject").innerHTML = '<option value="">सामान्य / कोई विषय नहीं</option>';
 
   (data || []).forEach(item=>{
     const option = document.createElement("option");
