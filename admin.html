@@ -133,6 +133,21 @@ small{color:#b9c5d8}
 <button type="button" onclick="loadVideos()">वीडियो सूची Refresh करें</button>
 </div>
 
+<div class="card" id="biographiesCard">
+<h2>महान व्यक्तित्व जोड़ें</h2>
+<label>नाम</label><input id="bioName" maxlength="160" placeholder="जैसे: डॉ. भीमराव आंबेडकर">
+<label>श्रेणी</label><input id="bioCategory" maxlength="80" placeholder="समाज सुधारक, वैज्ञानिक आदि">
+<label>जन्म तिथि (वैकल्पिक)</label><input id="bioBirth" maxlength="80" placeholder="जैसे: 14 अप्रैल 1891">
+<label>जीवन परिचय</label><textarea id="bioText" rows="5" placeholder="संक्षिप्त जीवन परिचय"></textarea>
+<label>योगदान</label><textarea id="bioContribution" rows="4" placeholder="मुख्य योगदान"></textarea>
+<label>चित्र का HTTPS लिंक (वैकल्पिक)</label><input id="bioImage" type="url" placeholder="https://...">
+<button type="button" id="saveBioBtn" onclick="saveBiography()">जीवन परिचय Draft सेव करें</button>
+<p id="bioMessage"></p>
+<hr style="border-color:#46536b;margin:20px 0">
+<h3>व्यक्तित्व सूची</h3><p id="bioListMessage">लोड हो रहा है...</p><div id="bioList"></div>
+<button type="button" onclick="loadBiographies()">सूची Refresh करें</button>
+</div>
+
 <div class="card" id="testBuilderCard">
 <h2>Online Test बनाएँ और Manage करें</h2>
 <label>टेस्ट का नाम</label>
@@ -213,7 +228,7 @@ async function checkAdmin(){
 
   $("loginBox").classList.add("hidden");
   $("dashboard").classList.remove("hidden");
-  await Promise.all([loadSubjects(),loadPYQOptions(),loadDrafts(),loadTestBuilderQuestions(),loadExistingTests(),loadCurrentAffairs(),loadVideos()]);
+  await Promise.all([loadSubjects(),loadPYQOptions(),loadDrafts(),loadTestBuilderQuestions(),loadExistingTests(),loadCurrentAffairs(),loadVideos(),loadBiographies()]);
 }
 
 async function loadSubjects(){
@@ -479,6 +494,37 @@ async function toggleVideo(id,published,button){
   button.disabled=true;
   try{await verifyAdminAction();const {data,error}=await db.from("videos").update({is_published:!published}).eq("id",id).select("id").single();if(error)throw error;if(!data)throw new Error("वीडियो अपडेट नहीं हुआ।");message("videoMessage",!published?"वीडियो प्रकाशित हो गया।":"वीडियो Unpublish हो गया।");await loadVideos();}
   catch(e){message("videoMessage","अपडेट नहीं हुआ: "+e.message);button.disabled=false;}
+}
+
+async function saveBiography(){
+  const name=$("bioName").value.trim(),category=$("bioCategory").value.trim(),birth=$("bioBirth").value.trim();
+  const biography=$("bioText").value.trim(),contribution=$("bioContribution").value.trim(),imageInput=$("bioImage").value.trim();
+  const imageUrl=imageInput?validHttpsURL(imageInput):"";
+  if(name.length<3||biography.length<30){message("bioMessage","नाम कम से कम 3 और जीवन परिचय कम से कम 30 अक्षरों का होना चाहिए।");return;}
+  if(imageInput&&!imageUrl){message("bioMessage","चित्र लिंक HTTPS होना चाहिए।");return;}
+  $("saveBioBtn").disabled=true;message("bioMessage","Draft सेव हो रहा है...");
+  try{
+    await verifyAdminAction();
+    const {error}=await db.from("biographies").insert({name,category:category||"सामान्य",birth_date:birth||null,biography,contribution:contribution||null,image_url:imageUrl||null,is_published:false});
+    if(error)throw error;
+    message("bioMessage","जीवन परिचय Draft सेव हो गया। सूची से Publish करें।");
+    ["bioName","bioCategory","bioBirth","bioText","bioContribution","bioImage"].forEach(id=>$(id).value="");
+    await loadBiographies();
+  }catch(e){message("bioMessage","सेव नहीं हुआ: "+e.message);}
+  finally{$("saveBioBtn").disabled=false;}
+}
+async function loadBiographies(){
+  message("bioListMessage","सूची लोड हो रही है...");
+  const {data,error}=await db.from("biographies").select("id,name,category,is_published").order("created_at",{ascending:false}).limit(100);
+  if(error){message("bioListMessage","सूची लोड नहीं हुई: "+error.message);return;}
+  const rows=data||[];message("bioListMessage",rows.length+" परिचय मिले।");
+  $("bioList").innerHTML=rows.length?rows.map(x=>"<div style='border:1px solid #46536b;border-radius:8px;padding:12px;margin:10px 0'><b>"+safeHTML(x.name)+"</b><p><small>"+safeHTML(x.category||"सामान्य")+" | "+(x.is_published?"Published":"Draft")+"</small></p><button type='button' data-bio-toggle='"+safeHTML(x.id)+"' data-current='"+(x.is_published?"true":"false")+"'>"+(x.is_published?"Unpublish करें":"Publish करें")+"</button></div>").join(""):"<p>अभी कोई जीवन परिचय नहीं है।</p>";
+  $("bioList").querySelectorAll("[data-bio-toggle]").forEach(btn=>btn.addEventListener("click",()=>toggleBiography(btn.dataset.bioToggle,btn.dataset.current==="true",btn)));
+}
+async function toggleBiography(id,published,button){
+  button.disabled=true;
+  try{await verifyAdminAction();const {data,error}=await db.from("biographies").update({is_published:!published}).eq("id",id).select("id").single();if(error)throw error;if(!data)throw new Error("जीवन परिचय अपडेट नहीं हुआ।");message("bioMessage",!published?"जीवन परिचय प्रकाशित हो गया।":"जीवन परिचय Unpublish हो गया।");await loadBiographies();}
+  catch(e){message("bioMessage","अपडेट नहीं हुआ: "+e.message);button.disabled=false;}
 }
 
 async function uploadMaterial(){
