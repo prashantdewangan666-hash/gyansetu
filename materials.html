@@ -53,10 +53,16 @@ const db=supabase.createClient(
 );
 let allMaterials=[];
 let selectedSubject='';
+let savedMaterialIds=new Set();
+let currentUser=null;
 const initialSearch=new URLSearchParams(location.search).get('q')||'';
 document.getElementById('search').value=initialSearch;
 
 async function load(){
+const {data:{session},error:sessionError}=await db.auth.getSession();
+if(sessionError){document.getElementById('status').textContent='Login जाँचने में समस्या: '+sessionError.message;return;}
+currentUser=session?.user||null;
+if(currentUser){const saved=await db.from('bookmarks').select('material_id').eq('user_id',currentUser.id);if(saved.error){document.getElementById('status').textContent='बुकमार्क लोड नहीं हुए: '+saved.error.message;return;}savedMaterialIds=new Set((saved.data||[]).map(x=>x.material_id));}
 const {data,error}=await db.from('study_materials')
 .select('id,title,description,material_type,file_url,subjects(name)')
 .eq('is_published',true)
@@ -99,9 +105,29 @@ return `<div class="material">
 <p>विषय: ${escapeHTML(m.subjects?.name||'सामान्य')}</p>
 <p>प्रकार: ${escapeHTML(m.material_type||'Study Material')}</p>
 ${url!=='#'?`<a href="${url}" target="_blank" rel="noopener noreferrer">PDF / सामग्री खोलें</a>`:'सामग्री अभी उपलब्ध नहीं है।'}
+<button type="button" onclick="toggleBookmark('${m.id}')">${savedMaterialIds.has(m.id)?'★ सेव हटाएँ':'☆ सेव करें'}</button>
 </div>`;
 }).join(''):'<div class="material">'+(allMaterials.length?'आपकी खोज से मेल खाती कोई सामग्री नहीं मिली।':'इस विषय में अभी कोई सामग्री उपलब्ध नहीं है।')+'</div>';
 }
+
+async function toggleBookmark(materialId){
+ if(!currentUser){location.href='student.html';return;}
+ const buttons=[...document.querySelectorAll('button[onclick]')];
+ buttons.forEach(b=>{if(b.getAttribute('onclick')===("toggleBookmark('"+materialId+"')"))b.disabled=true;});
+ try{
+  if(savedMaterialIds.has(materialId)){
+   const {error}=await db.from('bookmarks').delete().eq('user_id',currentUser.id).eq('material_id',materialId);
+   if(error)throw error;
+   savedMaterialIds.delete(materialId);
+  }else{
+   const {error}=await db.from('bookmarks').insert({user_id:currentUser.id,material_id:materialId});
+   if(error)throw error;
+   savedMaterialIds.add(materialId);
+  }
+  render();
+ }catch(e){document.getElementById('status').textContent='बुकमार्क सेव नहीं हुआ: '+e.message;}
+}
+
 load();
 </script>
 </body>
