@@ -231,6 +231,7 @@ async function publishPYQ(id,button){
   if(!id||!confirm("क्या आपने इस प्रश्न और सही उत्तर की जाँच कर ली है? इसे सार्वजनिक किया जाएगा।"))return;
   button.disabled=true;
   try{
+    await verifyAdminAction();
     const {data,error}=await db.from("questions").update({is_published:true})
       .eq("id",id).eq("is_published",false).select("id").single();
     if(error)throw error;
@@ -238,6 +239,13 @@ async function publishPYQ(id,button){
     message("draftMessage","प्रश्न प्रकाशित हो गया है।");
     await loadDrafts();
   }catch(e){message("draftMessage","Publish नहीं हुआ: "+e.message);button.disabled=false;}
+}
+async function verifyAdminAction(){
+  const {data:{user},error:userError}=await db.auth.getUser();
+  if(userError||!user)throw new Error("पहले Admin Login करें।");
+  const {data:profile,error}=await db.from("profiles").select("role").eq("id",user.id).single();
+  if(error||profile?.role!=="admin")throw new Error("इस अकाउंट को Admin अनुमति नहीं है।");
+  return user;
 }
 async function savePYQ(){
   const question=$("qText").value.trim(), a=$("qA").value.trim(), b=$("qB").value.trim(), c1=$("qC").value.trim(), d=$("qD").value.trim();
@@ -250,6 +258,7 @@ async function savePYQ(){
   if(year && (!Number.isInteger(Number(year))||Number(year)<1950||Number(year)>2100)){message("pyqMessage","कृपया सही वर्ष भरें।");return;}
   $("savePyqBtn").disabled=true;message("pyqMessage","प्रश्न सेव हो रहा है...");
   try{
+    await verifyAdminAction();
     const payload={question_text:question,option_a:a,option_b:b,option_c:c1,option_d:d,correct_answer:answer,explanation:$("qExplanation").value.trim(),exam_id:examId,subject_id:subjectId,question_type:$("qType").value,is_published:false};
     if(year)payload.exam_year=Number(year);
     if(date)payload.exam_date=date;
