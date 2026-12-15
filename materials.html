@@ -42,7 +42,7 @@ a{color:#315b9a}
 <h2 id="heading">सभी Study Materials</h2>
 <p id="status">लोड हो रहा है...</p>
 <div id="materials"></div>
-<p><a href="dashboard.html">← Student Dashboard पर वापस जाएँ</a></p>
+<p><a href="index.html">← मुख्य पेज</a> | <a href="pyq.html">PYQ Zone</a> | <a href="dashboard.html">Student Dashboard</a></p>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -52,7 +52,7 @@ const db=supabase.createClient(
 'sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk'
 );
 let allMaterials=[];
-let selectedSubject='';
+let selectedSubject='';\nconst initialSearch=new URLSearchParams(location.search).get('q')||'';\ndocument.getElementById('search').value=initialSearch;
 
 async function load(){
 const {data,error}=await db.from('study_materials')
@@ -80,7 +80,7 @@ function escapeHTML(v){
 return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 function render(){
-const term=document.getElementById('search').value.toLowerCase();
+const term=document.getElementById('search').value.trim().toLocaleLowerCase();
 const filtered=allMaterials.filter(m=>{
 const subject=m.subjects?.name||'';
 return (!selectedSubject||subject===selectedSubject)&&
