@@ -199,12 +199,12 @@
  move('#advanced-practice',ts);
  // Tools: one ordered grid; each tool links to its working module.
  tools.innerHTML='<div class="section-head"><div><h2>🧰 आपके सभी स्टडी टूल्स</h2><p class="section-sub">ज़रूरत का टूल चुनें और अभ्यास शुरू करें।</p></div></div><div class="app-tool-grid">'+
- '<a class="app-tool" href="academy.html"><i>📝</i><strong>1. Digital OMR Sheet Simulator</strong><small>100 प्रश्नों की OMR प्रैक्टिस और टाइमर</small></a>'+
- '<a class="app-tool" href="academy.html"><i>⌨️</i><strong>2. Hindi & English Typing Test</strong><small>समय, WPM और Accuracy</small></a>'+
- '<a class="app-tool" href="academy.html"><i>🎂</i><strong>3. Exam Age & Eligibility Calculator</strong><small>आयु और परीक्षा पात्रता संकेत</small></a>'+
- '<a class="app-tool" href="academy.html"><i>🗓️</i><strong>4. Smart Study Time-Table Planner</strong><small>लक्ष्य के अनुसार दैनिक योजना</small></a>'+
- '<a class="app-tool" href="academy.html"><i>🏅</i><strong>5. Achievement Certificate & Student ID</strong><small>उपलब्धि कार्ड और प्रमाणपत्र</small></a>'+
- '<a class="app-tool" href="academy.html"><i>🎯</i><strong>6. Mission Path (XP) & Match Game</strong><small>मिशन, XP और 30 सेकंड गेम</small></a></div><p class="muted">इन टूल्स का विस्तृत अनुभव All-in-One Academy में खुलेगा।</p>';
+ '<a class="app-tool" href="academy.html#omr"><i>📝</i><strong>1. Digital OMR Sheet Simulator</strong><small>100 प्रश्नों की OMR प्रैक्टिस और टाइमर</small></a>'+
+ '<a class="app-tool" href="academy.html#typing"><i>⌨️</i><strong>2. Hindi & English Typing Test</strong><small>समय, WPM और Accuracy</small></a>'+
+ '<a class="app-tool" href="academy.html#eligibility"><i>🎂</i><strong>3. Exam Age & Eligibility Calculator</strong><small>आयु और परीक्षा पात्रता संकेत</small></a>'+
+ '<a class="app-tool" href="academy.html#planner"><i>🗓️</i><strong>4. Smart Study Time-Table Planner</strong><small>लक्ष्य के अनुसार दैनिक योजना</small></a>'+
+ '<a class="app-tool" href="academy.html#certificate"><i>🏅</i><strong>5. Achievement Certificate & Student ID</strong><small>उपलब्धि कार्ड और प्रमाणपत्र</small></a>'+
+ '<a class="app-tool" href="academy.html#path"><i>🎯</i><strong>6. Mission Path (XP) & Match Game</strong><small>मिशन, XP और 30 सेकंड गेम</small></a></div><p class="muted">इन टूल्स का विस्तृत अनुभव All-in-One Academy में खुलेगा।</p>';
  // Account and admin access.
  account.innerHTML='<section class="panel"><h2>👤 स्टूडेंट अकाउंट</h2><p class="section-sub">लॉगिन करें और अपना विद्यार्थी डैशबोर्ड खोलें।</p><div class="account-shortcuts"><button type="button" id="accountLogin">🔐 Student Login / Signup</button><a href="dashboard.html">📊 मेरा डैशबोर्ड</a><a href="student.html">🎓 Student Account</a><a href="dashboard.html">⭐ ज्ञान कॉइन्स, रैंक और बुकमार्क</a></div></section><section class="panel"><h2>⚙️ Admin Panel</h2><p class="section-sub">प्रशासक लॉगिन के बाद सामग्री प्रबंधन खोलें।</p><div class="account-shortcuts"><a href="admin.html">📚 PDF / E-Books प्रबंधन</a><a href="admin.html">🧠 क्विज़ और प्रश्न जोड़ें</a><a href="admin.html">📢 परीक्षा नोटिस प्रबंधन</a></div><p class="muted">Admin सुविधाएँ आपके मौजूदा सुरक्षित admin access के अनुसार उपलब्ध होंगी।</p></section>';
  const login=document.getElementById('accountLogin');if(login)login.onclick=()=>document.getElementById('open-auth')?.click();
