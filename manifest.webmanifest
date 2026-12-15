@@ -1,0 +1,21 @@
+{
+  "id": "/gyansetu/",
+  "name": "GYANSETU",
+  "short_name": "GYANSETU",
+  "description": "ज्ञान से सफलता तक — प्रतियोगी परीक्षाओं की तैयारी",
+  "lang": "hi",
+  "start_url": "/gyansetu/index.html",
+  "scope": "/gyansetu/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f6fb",
+  "theme_color": "#101d38",
+  "icons": [
+    {
+      "src": "icons/gyansetu.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
