@@ -11,7 +11,7 @@ main{max-width:850px;margin:20px auto;padding:12px}
 .card{background:white;padding:18px;border-radius:12px;margin:14px 0;box-shadow:0 2px 10px #0001}
 button{background:#d9a441;color:#10264b;border:0;padding:12px 20px;border-radius:8px;font-weight:bold;cursor:pointer}
 .option{display:block;padding:12px;border:1px solid #ddd;border-radius:8px;margin:9px 0}
-#quiz,#result{display:none}
+#quiz,#result{display:none}.analysis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:15px 0}.analysis-stat{background:#eff6ff;border-radius:10px;padding:12px;text-align:center}.analysis-stat b{display:block;font-size:21px;color:#1d4ed8}.solution{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:13px;margin:10px 0}.solution.correct{border-left:4px solid #10b981}.solution.wrong{border-left:4px solid #ef4444}.solution small{color:#64748b}
 a{color:#315b9a}
 </style>
 </head>
@@ -34,7 +34,7 @@ a{color:#315b9a}
 </div>
 <div class="card" id="result">
 <h2>टेस्ट जमा हुआ</h2><h3 id="score"></h3><p id="message"></p>
-<button onclick="location.reload()">दोबारा टेस्ट दें</button>
+<div id="resultAnalysis"></div><button onclick="location.reload()">दोबारा टेस्ट दें</button><p><a href="practice-hub.html">मेरी गलतियाँ और Custom Test खोलें →</a></p>
 </div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -111,8 +111,11 @@ try{
  const {data,error}=await db.rpc('submit_test_attempt',{p_test_id:testData.id,p_answers:answers});
  if(error)throw error;
  $('quiz').style.display='none';$('result').style.display='block';
+ const accuracy=data.answered_count?data.correct_count/data.answered_count*100:0;
  $('score').textContent='आपके अंक: '+data.score+' / '+data.total_marks;
  $('message').textContent='सही उत्तर: '+data.correct_count+' | गलत उत्तर: '+data.wrong_count+' | उत्तर दिए: '+data.answered_count+'/'+data.question_count+'। आपका परिणाम सुरक्षित रूप से सेव हो गया है।';
+ $('resultAnalysis').innerHTML='<div class="analysis-grid"><div class="analysis-stat"><b>'+Number(data.score).toFixed(2)+'</b><small>प्राप्त अंक</small></div><div class="analysis-stat"><b>'+data.correct_count+'</b><small>सही</small></div><div class="analysis-stat"><b>'+data.wrong_count+'</b><small>गलत</small></div><div class="analysis-stat"><b>'+accuracy.toFixed(1)+'%</b><small>Accuracy</small></div><div class="analysis-stat"><b>—</b><small>All-India Rank</small></div></div><p><small>रैंक अभी उपलब्ध नहीं है: वास्तविक All-India Rank के लिए सभी प्रतिभागियों का साझा स्कोर डेटा आवश्यक है।</small></p><h3>हर प्रश्न का समाधान</h3><div id="solutionList">विस्तृत समाधान लोड हो रहे हैं...</div>';
+ try{const {data:detailRows,error:detailError}=await db.from('questions').select('id,question_text,option_a,option_b,option_c,option_d,correct_answer,explanation').in('id',questions.map(q=>q.question_id));if(detailError)throw detailError;const detailMap=new Map((detailRows||[]).map(q=>[q.id,q]));$('solutionList').innerHTML=questions.map((q,i)=>{const d=detailMap.get(q.question_id),picked=document.querySelector('input[name="q'+i+'"]:checked')?.value||'उत्तर नहीं दिया';if(!d)return '';return '<div class="solution '+(picked===d.correct_answer?'correct':'wrong')+'"><b>'+(i+1)+'. '+escapeHTML(d.question_text)+'</b><p>आपका उत्तर: '+escapeHTML(picked)+' | सही उत्तर: '+escapeHTML(d.correct_answer)+'</p><p>A. '+escapeHTML(d.option_a)+'<br>B. '+escapeHTML(d.option_b)+'<br>C. '+escapeHTML(d.option_c)+'<br>D. '+escapeHTML(d.option_d)+'</p><p><b>समाधान:</b> '+escapeHTML(d.explanation||'इस प्रश्न का विस्तृत समाधान अभी उपलब्ध नहीं है।')+'</p></div>';}).join('');}catch(detailErr){$('solutionList').textContent='समाधान लोड नहीं हुए: '+detailErr.message;}
 }catch(e){
  submitted=false;
  if(button)button.disabled=false;
