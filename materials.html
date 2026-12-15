@@ -125,7 +125,7 @@ async function toggleBookmark(materialId){
    savedMaterialIds.add(materialId);
   }
   render();
- }catch(e){document.getElementById('status').textContent='बुकमार्क सेव नहीं हुआ: '+e.message;}
+ }catch(e){document.getElementById('status').textContent='बुकमार्क सेव नहीं हुआ: '+e.message;render();}
 }
 
 load();
