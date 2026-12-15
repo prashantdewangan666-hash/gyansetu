@@ -99,14 +99,14 @@ A database migration named `secure_gyansetu_backend_and_test_scoring` was applie
 
 The GitHub online test now calls `submit_test_attempt`; PYQ answer reveal calls `get_pyq_answer`. Current database inventory: 2 profiles (1 Admin), 33 exams, 6 subjects, 67 published questions, and 1 published 5-question practice test. Database changes and RPC permissions were verified. End-to-end browser testing with a real student account has not yet been performed.
 
-The repository now contains `.github/workflows/deploy-pages.yml` to deploy the static site to GitHub Pages and `.github/workflows/validate.yml` to check required pages and inline JavaScript syntax. GitHub Pages setup is blocked because the connected GitHub integration cannot enable Pages for the repository; the repository owner must enable Pages once in Settings > Pages and select GitHub Actions. Deployment is not yet confirmed; check the Actions run and the Pages site URL before sharing the website publicly.
+The repository contains `.github/workflows/deploy-pages.yml` for GitHub Pages deployment and `.github/workflows/validate.yml` for required-page and inline-JavaScript checks. The repository owner selected GitHub Actions as the Pages source, and the latest recorded Pages deployment completed successfully. Website URL: https://prashantdewangan666-hash.github.io/gyansetu/.
 
 ## Remaining release checks
 
 1. Configure Email confirmation and password-reset redirect URLs for the final HTTPS website.
 2. Configure a supported SMS provider and allow India if phone OTP is required. Supabase cannot send phone OTP until the project owner supplies the provider credentials in the dashboard.
 3. Test signup, login, password reset, OTP, Admin upload, PYQ answer reveal, and test scoring using real accounts on the deployed HTTPS website.
-4. Check the GitHub Actions Pages deployment run and confirm the final Pages URL.
+4. Recheck the deployed Pages website after each release; the current deployment workflow has completed successfully.
 5. Review the remaining Auth Security Advisor warning for leaked-password protection. Supabase documents this feature as available on Pro and above; availability depends on the project's plan.
 
 The database Security Advisor no longer reports exposed `SECURITY DEFINER` functions in the public API schema. The remaining warning is leaked-password protection being disabled. The current online test is a practice test, not a proctored/high-stakes exam.
