@@ -39,6 +39,8 @@ small{color:#b9c5d8}
 <input id="password" type="password" placeholder="Supabase अकाउंट का Password">
 <button id="loginBtn" onclick="login()">Login करें</button>
 <p id="loginMessage"></p>
+<button type="button" id="forgotPasswordBtn" onclick="forgotAdminPassword()">Admin पासवर्ड भूल गए?</button>
+<div id="recoveryBox" class="hidden"><label>नया पासवर्ड</label><input id="newAdminPassword" type="password" minlength="8" autocomplete="new-password" placeholder="कम से कम 8 अक्षर"><label>नया पासवर्ड दोबारा लिखें</label><input id="confirmAdminPassword" type="password" minlength="8" autocomplete="new-password" placeholder="पासवर्ड दोबारा लिखें"><button type="button" onclick="saveAdminPassword()">नया पासवर्ड सेव करें</button></div>
 <small>केवल अधिकृत Admin ही प्रवेश कर सकता है।</small>
 </div>
 
@@ -184,6 +186,39 @@ const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
 function message(id, text){ $(id).textContent = text; }
 
+async function forgotAdminPassword(){
+  const email=$("email").value.trim();
+  if(!email){message("loginMessage","पहले Admin वाला Gmail लिखें।");return;}
+  $("forgotPasswordBtn").disabled=true;
+  message("loginMessage","पासवर्ड रीसेट लिंक भेजा जा रहा है...");
+  try{
+    const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.href.split(/[?#]/)[0]});
+    if(error)throw error;
+    message("loginMessage","यदि यह Gmail अकाउंट से जुड़ा है, तो रीसेट लिंक भेज दिया गया है। Gmail के Inbox और Spam फ़ोल्डर देखें।");
+  }catch(e){message("loginMessage","रीसेट लिंक नहीं भेजा जा सका: "+e.message);}
+  finally{$("forgotPasswordBtn").disabled=false;}
+}
+function showAdminRecovery(){
+  $("loginBox").classList.remove("hidden");
+  $("dashboard").classList.add("hidden");
+  $("forgotPasswordBtn").classList.add("hidden");
+  $("recoveryBox").classList.remove("hidden");
+  message("loginMessage","नया Admin पासवर्ड बनाएँ।");
+}
+async function saveAdminPassword(){
+  const password=$("newAdminPassword").value,confirmPassword=$("confirmAdminPassword").value;
+  if(password.length<8){message("loginMessage","पासवर्ड कम से कम 8 अक्षरों का रखें।");return;}
+  if(password!==confirmPassword){message("loginMessage","दोनों पासवर्ड एक जैसे नहीं हैं।");return;}
+  try{
+    const {error}=await db.auth.updateUser({password});
+    if(error)throw error;
+    $("recoveryBox").classList.add("hidden");
+    $("forgotPasswordBtn").classList.remove("hidden");
+    $("newAdminPassword").value="";$("confirmAdminPassword").value="";
+    message("loginMessage","पासवर्ड बदल गया। अब नए पासवर्ड से Admin Login करें।");
+    await db.auth.signOut();
+  }catch(e){message("loginMessage","पासवर्ड नहीं बदला: "+e.message);}
+}
 async function login(){
   const email = $("email").value.trim();
   const password = $("password").value;
@@ -611,7 +646,9 @@ async function logout(){
 }
 
 db.auth.onAuthStateChange((event)=>{
-  if(event === "SIGNED_IN"){
+  if(event === "PASSWORD_RECOVERY"){
+    setTimeout(showAdminRecovery,0);
+  } else if(event === "SIGNED_IN"){
     setTimeout(checkAdmin,0);
   }
 });
