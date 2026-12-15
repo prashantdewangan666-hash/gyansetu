@@ -23,7 +23,8 @@ h2{color:#10264b}
 .content{white-space:pre-wrap;line-height:1.65}
 a.action{display:inline-block;margin-top:8px;color:#1d4ed8;font-weight:bold}
 .thumb{width:100%;max-height:240px;object-fit:cover;border-radius:8px;margin:8px 0}
-#status{color:#b45309;line-height:1.5}\n#resourceSearch{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;margin:8px 0 14px}
+#status{color:#b45309;line-height:1.5}
+#resourceSearch{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;margin:8px 0 14px}
 </style>
 </head>
 <body>
@@ -39,6 +40,11 @@ a.action{display:inline-block;margin-top:8px;color:#1d4ed8;font-weight:bold}
 </nav>
 </header>
 <main>
+<section class="section">
+<h2>सामग्री खोजें</h2>
+<input id="resourceSearch" type="search" placeholder="करेंट अफेयर्स, वीडियो या व्यक्तित्व खोजें..." aria-label="सभी संसाधन खोजें">
+<p class="meta" id="resourceSearchCount">सभी उपलब्ध सामग्री</p>
+</section>
 <section class="section">
 <h2>📰 करेंट अफेयर्स</h2>
 <p>परीक्षा की तैयारी के लिए महत्वपूर्ण घटनाएँ और उनके तथ्य।</p>
@@ -59,7 +65,8 @@ a.action{display:inline-block;margin-top:8px;color:#1d4ed8;font-weight:bold}
 <script>
 const db=supabase.createClient("https://wxbwqjvhosjjdigyhmxa.supabase.co","sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk");
 function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function safeURL(value){try{const u=new URL(value);return u.protocol==="https:"?u.href:"#";}catch(e){return "#";}}\nfunction filterResources(){const term=document.getElementById("resourceSearch").value.trim().toLocaleLowerCase();const items=[...document.querySelectorAll(".item")];let shown=0;items.forEach(item=>{const match=item.textContent.toLocaleLowerCase().includes(term);item.hidden=!match;if(match)shown++;});document.getElementById("resourceSearchCount").textContent=term?shown+" परिणाम मिले।":items.length+" सामग्री उपलब्ध है।";}
+function safeURL(value){try{const u=new URL(value);return u.protocol==="https:"?u.href:"#";}catch(e){return "#";}}
+function filterResources(){const term=document.getElementById("resourceSearch").value.trim().toLocaleLowerCase();const items=[...document.querySelectorAll(".item")];let shown=0;items.forEach(item=>{const match=item.textContent.toLocaleLowerCase().includes(term);item.hidden=!match;if(match)shown++;});document.getElementById("resourceSearchCount").textContent=term?shown+" परिणाम मिले।":items.length+" सामग्री उपलब्ध है।";}
 async function loadResources(){
  const status=document.getElementById("status");
  status.textContent="";
@@ -84,12 +91,15 @@ async function loadResources(){
    const image=x.image_url&&safeURL(x.image_url)!=="#"?'<img class="thumb" loading="lazy" src="'+safeURL(x.image_url)+'" alt="'+escapeHTML(x.name)+'">':"";
    return '<article class="item">'+image+'<h3>'+escapeHTML(x.name)+'</h3><p class="meta">'+escapeHTML(x.category||"सामान्य")+(x.birth_date?" · "+escapeHTML(x.birth_date):"")+'</p><div class="content">'+escapeHTML(x.biography)+'</div>'+(x.contribution?'<p><b>योगदान:</b> '+escapeHTML(x.contribution)+'</p>':"")+'</article>';
   }).join(""):"अभी कोई जीवन परिचय प्रकाशित नहीं हुआ है।";
+  filterResources();
  }catch(e){
   status.textContent="कंटेंट लोड नहीं हो पाया: "+(e?.message||"कृपया बाद में कोशिश करें।");
   console.error("GYANSETU resources loading error",e);
  }
 }
-document.getElementById("resourceSearch").addEventListener("input",filterResources);\nloadResources();
+document.getElementById("resourceSearch").addEventListener("input",filterResources);
+document.getElementById("resourceSearch").addEventListener("input",filterResources);
+loadResources();
 </script>
 </body>
 </html>
