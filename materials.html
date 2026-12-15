@@ -52,7 +52,9 @@ const db=supabase.createClient(
 'sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk'
 );
 let allMaterials=[];
-let selectedSubject='';\nconst initialSearch=new URLSearchParams(location.search).get('q')||'';\ndocument.getElementById('search').value=initialSearch;
+let selectedSubject='';
+const initialSearch=new URLSearchParams(location.search).get('q')||'';
+document.getElementById('search').value=initialSearch;
 
 async function load(){
 const {data,error}=await db.from('study_materials')
@@ -64,7 +66,7 @@ document.getElementById('status').textContent='लोड करने में 
 return;
 }
 allMaterials=data||[];
-document.getElementById('status').textContent='';
+document.getElementById('status').textContent=allMaterials.length?'कुल उपलब्ध सामग्री: '+allMaterials.length:'अभी कोई प्रकाशित सामग्री उपलब्ध नहीं है।';
 render();
 }
 
@@ -86,6 +88,7 @@ const subject=m.subjects?.name||'';
 return (!selectedSubject||subject===selectedSubject)&&
 (m.title+' '+(m.description||'')+' '+subject).toLowerCase().includes(term);
 });
+document.getElementById('status').textContent=allMaterials.length?'कुल उपलब्ध सामग्री: '+filtered.length:'';
 document.getElementById('materials').innerHTML=filtered.length?
 filtered.map(m=>{
 let url='#';
