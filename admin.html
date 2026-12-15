@@ -77,9 +77,6 @@ small{color:#b9c5d8}
 <button id="uploadBtn" onclick="uploadMaterial()">Upload और Publish करें</button>
 <p id="uploadMessage"></p>
 </div>
-</div>
-
-
 <div class="card" id="pyqCard">
 <h2>नया PYQ / Practice प्रश्न जोड़ें</h2>
 <label>प्रश्न</label><textarea id="qText" placeholder="पूरा प्रश्न लिखें"></textarea>
@@ -99,6 +96,15 @@ small{color:#b9c5d8}
 <button id="savePyqBtn" onclick="savePYQ()">PYQ सेव करें</button>
 <p id="pyqMessage"></p>
 <small>प्रश्न पहले Draft के रूप में सेव होगा। जाँच के बाद ही प्रकाशित करें।</small>
+</div>
+
+<div class="card" id="pyqDraftCard">
+<h2>PYQ Draft जाँचें और प्रकाशित करें</h2>
+<p id="draftMessage">Draft प्रश्न लोड हो रहे हैं...</p>
+<div id="draftList"></div>
+<button type="button" id="refreshDraftsBtn" onclick="loadDrafts()">Draft सूची Refresh करें</button>
+</div>
+
 </div>
 
 <div id="status"></div>
@@ -157,7 +163,7 @@ async function checkAdmin(){
 
   $("loginBox").classList.add("hidden");
   $("dashboard").classList.remove("hidden");
-  await Promise.all([loadSubjects(),loadPYQOptions()]);
+  await Promise.all([loadSubjects(),loadPYQOptions(),loadDrafts()]);
 }
 
 async function loadSubjects(){
@@ -196,6 +202,43 @@ async function loadPYQOptions(){
   (exams.data||[]).forEach(x=>{const o=document.createElement("option");o.value=x.id;o.textContent=x.name;$("qExam").appendChild(o);});
   (subjects.data||[]).forEach(x=>{const o=document.createElement("option");o.value=x.id;o.textContent=x.name;$("qSubject").appendChild(o);});
 }
+
+function safeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+async function loadDrafts(){
+  message("draftMessage","Draft प्रश्न लोड हो रहे हैं...");
+  const {data,error}=await db.from("questions")
+    .select("id,question_text,exam_year,question_type,exams(name),subjects(name)")
+    .eq("is_published",false).order("id",{ascending:false}).limit(100);
+  if(error){message("draftMessage","Draft लोड नहीं हुए: "+error.message);$("draftList").innerHTML="";return;}
+  const drafts=data||[];
+  message("draftMessage",drafts.length+" Draft प्रश्न मिले।");
+  $("draftList").innerHTML=drafts.length?drafts.map(item=>`
+    <div style="border:1px solid #46536b;border-radius:8px;padding:12px;margin:10px 0">
+      <b>${safeHTML(item.exams?.name||"परीक्षा नहीं")}</b> |
+      ${safeHTML(item.subjects?.name||"विषय नहीं")} |
+      ${safeHTML(item.exam_year||"वर्ष नहीं")}
+      <p>${safeHTML(item.question_text)}</p>
+      <small>${safeHTML(item.question_type||"Practice")}</small>
+      <button type="button" data-publish-id="${safeHTML(item.id)}">जाँचकर Publish करें</button>
+    </div>`).join(""):'<p>अभी कोई Draft नहीं है।</p>';
+  $("draftList").querySelectorAll("[data-publish-id]").forEach(btn=>{
+    btn.addEventListener("click",()=>publishPYQ(btn.getAttribute("data-publish-id"),btn));
+  });
+}
+async function publishPYQ(id,button){
+  if(!id||!confirm("क्या आपने इस प्रश्न और सही उत्तर की जाँच कर ली है? इसे सार्वजनिक किया जाएगा।"))return;
+  button.disabled=true;
+  try{
+    const {data,error}=await db.from("questions").update({is_published:true})
+      .eq("id",id).eq("is_published",false).select("id").single();
+    if(error)throw error;
+    if(!data)throw new Error("प्रश्न अपडेट नहीं हुआ।");
+    message("draftMessage","प्रश्न प्रकाशित हो गया है।");
+    await loadDrafts();
+  }catch(e){message("draftMessage","Publish नहीं हुआ: "+e.message);button.disabled=false;}
+}
 async function savePYQ(){
   const question=$("qText").value.trim(), a=$("qA").value.trim(), b=$("qB").value.trim(), c1=$("qC").value.trim(), d=$("qD").value.trim();
   const answer=$("qAnswer").value, examId=$("qExam").value, subjectId=$("qSubject").value;
@@ -214,7 +257,8 @@ async function savePYQ(){
     if(source)payload.source_url=source;
     const {error}=await db.from("questions").insert(payload);
     if(error)throw error;
-    message("pyqMessage","PYQ Draft सफलतापूर्वक सेव हो गया। इसे Database में जाँचकर प्रकाशित करें।");
+    message("pyqMessage","PYQ Draft सफलतापूर्वक सेव हो गया। नीचे Draft सूची में इसकी जाँच करें।");
+    await loadDrafts();
     ["qText","qA","qB","qC","qD","qExplanation","qYear","qDate","qShift","qSource"].forEach(id=>$(id).value="");
     $("qAnswer").value="";$("qExam").value="";$("qSubject").value="";
   }catch(e){message("pyqMessage","सेव नहीं हुआ: "+e.message);}
