@@ -43,30 +43,9 @@ a{color:#315b9a}
 <option value="Real PYQ">Real PYQ</option>
 </select>
 
-<select id="exam">
-<option value="">सभी परीक्षाएँ</option>
-<option>SSC CGL</option>
-<option>SSC CHSL</option>
-<option>SSC MTS</option>
-<option>SSC GD</option>
-<option>Railway NTPC</option>
-<option>Railway Group D</option>
-<option>UPSC CSE</option>
-<option>CGPSC</option>
-<option>IBPS PO</option>
-<option>SBI Clerk</option>
-<option>Police SI</option>
-</select>
+<select id="exam"><option value="">सभी परीक्षाएँ</option></select>
 
-<select id="subject">
-<option value="">सभी विषय</option>
-<option>General Studies</option>
-<option>Mathematics</option>
-<option>Reasoning</option>
-<option>English</option>
-<option>Hindi</option>
-<option>Chhattisgarh GK</option>
-</select>
+<select id="subject"><option value="">सभी विषय</option></select>
 
 <select id="year">
 <option value="">सभी वर्ष</option>
@@ -111,6 +90,12 @@ return;
 }
 
 questions=data||[];
+const examNames=[...new Set(questions.map(q=>q.exams?.name).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'hi'));
+const subjectNames=[...new Set(questions.map(q=>q.subjects?.name).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'hi'));
+const years=[...new Set(questions.map(q=>q.exam_date?String(q.exam_date).slice(0,4):String(q.exam_year||'')).filter(Boolean))].sort((a,b)=>Number(b)-Number(a));
+document.getElementById('exam').innerHTML='<option value="">सभी परीक्षाएँ</option>'+examNames.map(x=>'<option value="'+safe(x)+'">'+safe(x)+'</option>').join('');
+document.getElementById('subject').innerHTML='<option value="">सभी विषय</option>'+subjectNames.map(x=>'<option value="'+safe(x)+'">'+safe(x)+'</option>').join('');
+document.getElementById('year').innerHTML='<option value="">सभी वर्ष</option>'+years.map(x=>'<option value="'+safe(x)+'">'+safe(x)+'</option>').join('');
 render();
 }
 
