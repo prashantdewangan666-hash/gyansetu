@@ -26,6 +26,46 @@
 @media(max-width:700px){.app-carousel{padding:0 12px;margin-top:12px}.promo-slide{min-height:175px;padding:20px}.promo-art{font-size:55px;padding:5px}.promo-slide h2{font-size:19px}.promo-slide p{font-size:11px;max-width:260px}.quick-section{padding:0 12px}.quick-grid-wrap{padding:14px 10px}.quick-grid{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:16px}.quick-card{font-size:9px}.qicon{width:48px;height:48px;border-radius:15px;font-size:22px}.premium-section{padding:25px 14px}.test-card{flex-basis:78%;min-width:245px}.book-card{flex-basis:43%;min-width:165px}.bottom-tabs{position:fixed;display:grid;grid-template-columns:repeat(5,1fr);bottom:0;left:0;right:0;z-index:900;background:#ffffffed;backdrop-filter:blur(16px);border-top:1px solid #e2e8f0;padding:7px 4px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -5px 20px #0f172a12}.bottom-tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:#64748b;font-size:9px;font-weight:700}.bottom-tabs a span{font-size:19px}.bottom-tabs a.active{color:#1d4ed8}.footer{padding-bottom:95px}.header-tools{gap:5px}.icon-btn{width:34px;height:34px}.target-pill{font-size:9px;padding:7px 8px;max-width:130px}.target-pill select{max-width:70px!important}}
 @media(max-width:380px){.brand-tag{display:none}.brand-name{font-size:16px}.promo-art{font-size:42px}.promo-slide{padding:15px}.promo-slide h2{font-size:17px}.test-card{flex-basis:88%}.book-card{flex-basis:48%}}
 
+
+/* GYANSETU strict five-screen app shell */
+.site-header .nav-links,.site-header .search{display:none!important}
+.site-header{position:sticky}.nav-wrap{max-width:1180px}.app-carousel,.quick-section{display:none}
+.app-screen{display:none!important;max-width:1180px;margin:0 auto;padding:14px 14px 100px;min-height:65vh}
+.app-screen.active{display:block!important}
+.app-screen>.section,.app-screen>.premium-section{max-width:none;padding:14px 0}
+.app-screen .hero{border-radius:16px;margin:8px 0 14px}
+.app-screen .hero-inner{padding:20px;grid-template-columns:1fr;min-height:0}
+.app-screen .hero-art,.app-screen .stats{display:none!important}
+.app-screen .hero h1{font-size:clamp(21px,4vw,30px);margin:5px 0}
+.app-screen .hero-copy{font-size:12px}
+.app-screen .hero-actions{margin-top:12px}
+.app-screen .hero-actions .btn-outline{display:none}
+.app-screen .section-head{margin-bottom:12px}
+.app-screen .section h2{font-size:18px}
+.app-screen .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.app-screen .exam-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.app-screen .two-col{grid-template-columns:1fr}
+.app-screen .footer{margin:15px -14px -100px;padding-bottom:100px}
+.app-screen .ai-banner{display:none!important}
+.app-screen .section#about{display:none!important}
+.app-subtabs{display:flex;gap:7px;overflow:auto;padding:5px 0 13px;position:sticky;top:76px;background:var(--bg);z-index:20}
+.app-subtabs button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 12px;font-size:11px;font-weight:800;white-space:nowrap}
+.app-subtabs button.active{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+.app-subpanel{display:none}.app-subpanel.active{display:block}
+.app-bottom-nav{position:fixed;display:grid;grid-template-columns:repeat(5,1fr);bottom:0;left:0;right:0;z-index:3000;background:#ffffffed;backdrop-filter:blur(16px);border-top:1px solid #e2e8f0;padding:7px 4px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -5px 20px #0f172a12}
+.app-bottom-nav button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;color:#64748b;font-size:10px;font-weight:800;padding:2px}
+.app-bottom-nav button span{font-size:20px}.app-bottom-nav button.active{color:#1d4ed8}
+.app-ai-btn{border:0;border-radius:10px;background:#f97316;color:#172554;padding:8px 10px;font-size:11px;font-weight:900;white-space:nowrap}
+.app-tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.app-tool{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:16px;text-decoration:none;box-shadow:var(--shadow);display:block}
+.app-tool strong{display:block;color:var(--ink);font-size:13px;margin:7px 0 3px}.app-tool small{color:var(--muted);font-size:11px}
+.app-tool i{font-style:normal;font-size:25px}
+.account-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.account-shortcuts a,.account-shortcuts button{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:14px;text-decoration:none;color:var(--ink);font-weight:800;text-align:left}
+.app-screen .quick-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(min-width:701px){.app-screen{padding-left:22px;padding-right:22px}.app-bottom-nav{max-width:620px;left:50%;right:auto;transform:translateX(-50%);border:1px solid #e2e8f0;border-bottom:0;border-radius:16px 16px 0 0}}
+@media(max-width:700px){.nav-wrap{gap:8px;padding:8px 12px}.brand-mark{width:34px;height:34px}.brand-name{font-size:16px}.brand-tag{font-size:9px}.header-tools{margin-left:auto}.header-tools #notification-btn{display:none}.header-tools #open-auth{font-size:10px;padding:8px}.target-pill{margin-left:auto}.app-screen{padding:10px 12px 95px}.app-screen .card-grid,.app-screen .exam-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.app-screen .feature-card{padding:13px}.app-screen .section{padding:12px 0}.app-screen .footer{margin-left:-12px;margin-right:-12px}.app-subtabs{top:58px}.app-tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:380px){.app-screen .card-grid,.app-screen .exam-grid,.app-tool-grid{grid-template-columns:1fr}.app-screen .quick-grid{grid-template-columns:repeat(4,1fr)}}
 </style></head><body>
 <header class="site-header"><div class="nav-wrap">
 <a class="brand" href="index.html"><span class="brand-mark">📚</span><span><span class="brand-name">GYANSETU</span><span class="brand-tag">ज्ञान से सफलता तक</span></span></a>
@@ -123,6 +163,59 @@
 <div id="signed-in-view" class="hidden"><h2 style="color:#1e3a8a">आप सफलतापूर्वक Login हैं! 🎉</h2><p class="auth-subtitle">अब आप GYANSETU की पढ़ाई जारी रख सकते हैं।</p><div class="user-box"><div><strong id="user-name">विद्यार्थी</strong><p id="user-email" class="auth-subtitle"></p></div><a class="dashboard-link" href="dashboard.html">Dashboard खोलें</a><button id="logout-button" type="button">Logout</button></div></div>
 </div></div>
 <script>
+
+
+/* Build five isolated app screens; existing page modules keep their original IDs and handlers. */
+(function(){
+ const main=document.querySelector('main'); if(!main)return;
+ const header=document.querySelector('.site-header');
+ const ai=document.createElement('button');ai.className='app-ai-btn';ai.type='button';ai.textContent='🤖 AI गुरु';ai.onclick=()=>location.href='ai-assistant.html';header.querySelector('.nav-wrap').appendChild(ai);
+ const oldNav=document.querySelector('.bottom-tabs');if(oldNav)oldNav.remove();
+ const make=(id,title)=>{const s=document.createElement('div');s.className='app-screen';s.id='screen-'+id;s.setAttribute('aria-label',title);main.appendChild(s);return s};
+ const home=make('home','होम'),study=make('study','पढ़ाई'),tests=make('tests','टेस्ट'),tools=make('tools','टूल्स'),account=make('account','प्रोफ़ाइल');
+ const move=(sel,to)=>{const n=document.querySelector(sel);if(n)to.appendChild(n);return n};
+ // Home: welcome, shortcuts, daily quiz, notifications and concise footer.
+ const hero=move('.hero',home); if(hero){hero.querySelector('.hero-copy').textContent='आज का लक्ष्य तय करें, पढ़ें, अभ्यास करें और अपनी सफलता की ओर बढ़ें।';hero.querySelector('h1').innerHTML='ज्ञान से सफलता तक';}
+ const quick=move('.quick-section',home); if(quick){quick.style.display='block';quick.querySelectorAll('a.quick-card').forEach((a,i)=>{const map=['study','study','tests','tests','study','study','tools','tools'];a.href='#'+map[i];a.addEventListener('click',e=>{e.preventDefault();show(map[i]);});});}
+ const update=move('#updates',home); if(update){const h=update.querySelector('h2');if(h)h.textContent='आज का प्रश्न और नवीनतम परीक्षा सूचनाएँ';}
+ const footer=move('.footer',home);
+ // Study screens: exactly three internal steps.
+ const studyTabs=document.createElement('div');studyTabs.className='app-subtabs';studyTabs.innerHTML='<button class="active" data-sub="notes">1. विषयवार नोट्स</button><button data-sub="syllabus">2. परीक्षा सिलेबस</button><button data-sub="library">3. फ्री PDF व E-Books</button>';study.appendChild(studyTabs);
+ const sn=document.createElement('div');sn.className='app-subpanel active';sn.dataset.panel='notes';study.appendChild(sn);
+ const ss=document.createElement('div');ss.className='app-subpanel';ss.dataset.panel='syllabus';study.appendChild(ss);
+ const sl=document.createElement('div');sl.className='app-subpanel';sl.dataset.panel='library';study.appendChild(sl);
+ move('#subjects',sn);move('#exams',ss);move('#free-books',sl);
+ // Add Computer as the seventh subject without duplicating existing cards.
+ const subjectGrid=sn.querySelector('.card-grid');if(subjectGrid&&!subjectGrid.querySelector('[data-computer-card]')){const x=document.createElement('article');x.className='feature-card';x.dataset.computerCard='1';x.innerHTML='<div class="round-icon">💻</div><h3>Computer</h3><p>कंप्यूटर मूलभूत ज्ञान, हार्डवेयर, सॉफ्टवेयर, इंटरनेट और ऑफिस।</p><a class="main-link" href="subjects.html">Computer विषय खोलें →</a>';subjectGrid.appendChild(x);}
+ // Tests: mock tests, PYQ, smart practice.
+ const testTabs=document.createElement('div');testTabs.className='app-subtabs';testTabs.innerHTML='<button class="active" data-sub="mocks">1. फ्री मॉक टेस्ट</button><button data-sub="pyq">2. PYQ बैंक</button><button data-sub="smart">3. स्मार्ट प्रैक्टिस</button>';tests.appendChild(testTabs);
+ const tm=document.createElement('div');tm.className='app-subpanel active';tm.dataset.panel='mocks';tests.appendChild(tm);
+ const tp=document.createElement('div');tp.className='app-subpanel';tp.dataset.panel='pyq';tests.appendChild(tp);
+ const ts=document.createElement('div');ts.className='app-subpanel';ts.dataset.panel='smart';tests.appendChild(ts);
+ move('#free-tests',tm);
+ const pyq=document.createElement('section');pyq.className='panel';pyq.innerHTML='<h2>📑 पिछले वर्षों के प्रश्न (PYQ)</h2><p class="section-sub">परीक्षा और विषय के अनुसार उपलब्ध प्रश्न-पत्रों का अभ्यास करें।</p><a class="btn btn-primary" href="pyq.html">PYQ बैंक खोलें →</a>';tp.appendChild(pyq);
+ move('#advanced-practice',ts);
+ // Tools: one ordered grid; each tool links to its working module.
+ tools.innerHTML='<div class="section-head"><div><h2>🧰 आपके सभी स्टडी टूल्स</h2><p class="section-sub">ज़रूरत का टूल चुनें और अभ्यास शुरू करें।</p></div></div><div class="app-tool-grid">'+
+ '<a class="app-tool" href="academy.html"><i>📝</i><strong>1. Digital OMR Sheet Simulator</strong><small>100 प्रश्नों की OMR प्रैक्टिस और टाइमर</small></a>'+
+ '<a class="app-tool" href="academy.html"><i>⌨️</i><strong>2. Hindi & English Typing Test</strong><small>समय, WPM और Accuracy</small></a>'+
+ '<a class="app-tool" href="academy.html"><i>🎂</i><strong>3. Exam Age & Eligibility Calculator</strong><small>आयु और परीक्षा पात्रता संकेत</small></a>'+
+ '<a class="app-tool" href="academy.html"><i>🗓️</i><strong>4. Smart Study Time-Table Planner</strong><small>लक्ष्य के अनुसार दैनिक योजना</small></a>'+
+ '<a class="app-tool" href="academy.html"><i>🏅</i><strong>5. Achievement Certificate & Student ID</strong><small>उपलब्धि कार्ड और प्रमाणपत्र</small></a>'+
+ '<a class="app-tool" href="academy.html"><i>🎯</i><strong>6. Mission Path (XP) & Match Game</strong><small>मिशन, XP और 30 सेकंड गेम</small></a></div><p class="muted">इन टूल्स का विस्तृत अनुभव All-in-One Academy में खुलेगा।</p>';
+ // Account and admin access.
+ account.innerHTML='<section class="panel"><h2>👤 स्टूडेंट अकाउंट</h2><p class="section-sub">लॉगिन करें और अपना विद्यार्थी डैशबोर्ड खोलें।</p><div class="account-shortcuts"><button type="button" id="accountLogin">🔐 Student Login / Signup</button><a href="dashboard.html">📊 मेरा डैशबोर्ड</a><a href="student.html">🎓 Student Account</a><a href="dashboard.html">⭐ ज्ञान कॉइन्स, रैंक और बुकमार्क</a></div></section><section class="panel"><h2>⚙️ Admin Panel</h2><p class="section-sub">प्रशासक लॉगिन के बाद सामग्री प्रबंधन खोलें।</p><div class="account-shortcuts"><a href="admin.html">📚 PDF / E-Books प्रबंधन</a><a href="admin.html">🧠 क्विज़ और प्रश्न जोड़ें</a><a href="admin.html">📢 परीक्षा नोटिस प्रबंधन</a></div><p class="muted">Admin सुविधाएँ आपके मौजूदा सुरक्षित admin access के अनुसार उपलब्ध होंगी।</p></section>';
+ const login=document.getElementById('accountLogin');if(login)login.onclick=()=>document.getElementById('open-auth')?.click();
+ // Move all original content out of the document flow; only selected screen is visible.
+ function show(id){document.querySelectorAll('.app-screen').forEach(s=>s.classList.toggle('active',s.id==='screen-'+id));nav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.screen===id));try{history.replaceState(null,'','#'+id)}catch(_){}window.scrollTo({top:0,behavior:'instant'});}
+ const nav=document.createElement('nav');nav.className='app-bottom-nav';nav.setAttribute('aria-label','मुख्य ऐप टैब');nav.innerHTML='<button class="active" data-screen="home"><span>🏠</span>होम</button><button data-screen="study"><span>📚</span>पढ़ाई</button><button data-screen="tests"><span>📝</span>टेस्ट</button><button data-screen="tools"><span>🧰</span>टूल्स</button><button data-screen="account"><span>👤</span>प्रोफ़ाइल</button>';document.body.appendChild(nav);
+ nav.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.screen)));
+ document.querySelectorAll('.app-subtabs').forEach(bar=>{bar.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{bar.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));const root=bar.parentElement;root.querySelectorAll(':scope > .app-subpanel').forEach(p=>p.classList.toggle('active',p.dataset.panel===b.dataset.sub));}));});
+ document.querySelectorAll('a[href="#study"],a[href="#tests"],a[href="#tools"],a[href="#account"],a[href="#home"]').forEach(a=>{a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1);if(['study','tests','tools','account','home'].includes(id)){e.preventDefault();show(id);}})});
+ // Hide obsolete duplicate sections that were not assigned to one of the five tabs.
+ ['.stats','#learning','#all-in-one-academy','#about','.ai-banner'].forEach(sel=>{const n=document.querySelector(sel);if(n)n.remove();});
+ const initial=['home','study','tests','tools','account'].includes(location.hash.slice(1))?location.hash.slice(1):'home';show(initial);
+})();
 
 // Premium app interactions
 const promoTrack=document.getElementById('promo-track'), promoDots=[...document.querySelectorAll('#promo-dots button')];let promoIndex=0;
