@@ -105,7 +105,8 @@ async function submitForm(){
  const message=document.getElementById('message');
  if(!email){message.textContent='अपना ईमेल पता लिखें।';return;}
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){message.textContent='सही ईमेल पता लिखें।';return;}
- if(registerMode&&password.length<8){message.textContent='नया पासवर्ड कम से कम 8 अक्षरों का रखें।';return;}\n  if(!registerMode&&password.length<6){message.textContent='पासवर्ड कम से कम 6 अक्षर का होना चाहिए।';return;}
+ if(registerMode&&password.length<8){message.textContent='नया पासवर्ड कम से कम 8 अक्षरों का रखें।';return;}
+  if(!registerMode&&password.length<6){message.textContent='पासवर्ड कम से कम 6 अक्षर का होना चाहिए।';return;}
  if(registerMode&&!document.getElementById('name').value.trim()){message.textContent='अपना नाम लिखें।';return;}
  button.disabled=true;
  message.textContent='कृपया प्रतीक्षा करें...';
