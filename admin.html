@@ -105,6 +105,34 @@ small{color:#b9c5d8}
 <button type="button" id="refreshDraftsBtn" onclick="loadDrafts()">Draft सूची Refresh करें</button>
 </div>
 
+<div class="card" id="currentAffairsCard">
+<h2>करेंट अफेयर्स जोड़ें</h2>
+<label>शीर्षक</label><input id="caTitle" maxlength="200" placeholder="समाचार / महत्वपूर्ण घटना का शीर्षक">
+<label>श्रेणी</label><input id="caCategory" maxlength="80" placeholder="राष्ट्रीय, अंतरराष्ट्रीय, छत्तीसगढ़ आदि">
+<label>तारीख</label><input id="caDate" type="date">
+<label>विवरण</label><textarea id="caContent" rows="6" placeholder="समाचार का सार और परीक्षा उपयोगी तथ्य लिखें"></textarea>
+<label>चित्र का HTTPS लिंक (वैकल्पिक)</label><input id="caImage" type="url" placeholder="https://...">
+<button type="button" id="saveCaBtn" onclick="saveCurrentAffair()">करेंट अफेयर्स Draft सेव करें</button>
+<p id="caMessage"></p>
+<hr style="border-color:#46536b;margin:20px 0">
+<h3>करेंट अफेयर्स सूची</h3><p id="caListMessage">लोड हो रहा है...</p><div id="caList"></div>
+<button type="button" onclick="loadCurrentAffairs()">सूची Refresh करें</button>
+</div>
+
+<div class="card" id="videosCard">
+<h2>शैक्षणिक वीडियो जोड़ें</h2>
+<label>वीडियो का नाम</label><input id="videoTitle" maxlength="200" placeholder="वीडियो का शीर्षक">
+<label>विवरण (वैकल्पिक)</label><textarea id="videoDescription" rows="3" placeholder="वीडियो में क्या पढ़ाया गया है"></textarea>
+<label>विषय (वैकल्पिक)</label><select id="videoSubject"><option value="">सामान्य / कोई विषय नहीं</option></select>
+<label>वीडियो का HTTPS लिंक</label><input id="videoUrl" type="url" placeholder="https://www.youtube.com/watch?v=...">
+<label>Thumbnail का HTTPS लिंक (वैकल्पिक)</label><input id="videoThumbnail" type="url" placeholder="https://...">
+<button type="button" id="saveVideoBtn" onclick="saveVideo()">वीडियो Draft सेव करें</button>
+<p id="videoMessage"></p>
+<hr style="border-color:#46536b;margin:20px 0">
+<h3>वीडियो सूची</h3><p id="videoListMessage">लोड हो रहा है...</p><div id="videoList"></div>
+<button type="button" onclick="loadVideos()">वीडियो सूची Refresh करें</button>
+</div>
+
 <div class="card" id="testBuilderCard">
 <h2>Online Test बनाएँ और Manage करें</h2>
 <label>टेस्ट का नाम</label>
@@ -185,7 +213,7 @@ async function checkAdmin(){
 
   $("loginBox").classList.add("hidden");
   $("dashboard").classList.remove("hidden");
-  await Promise.all([loadSubjects(),loadPYQOptions(),loadDrafts(),loadTestBuilderQuestions(),loadExistingTests()]);
+  await Promise.all([loadSubjects(),loadPYQOptions(),loadDrafts(),loadTestBuilderQuestions(),loadExistingTests(),loadCurrentAffairs(),loadVideos()]);
 }
 
 async function loadSubjects(){
@@ -206,6 +234,10 @@ async function loadSubjects(){
     option.value = item.id;
     option.textContent = item.name;
     $("subject").appendChild(option);
+    const videoOption=document.createElement("option");
+    videoOption.value=item.id;
+    videoOption.textContent=item.name;
+    $("videoSubject").appendChild(videoOption);
   });
 }
 
@@ -378,6 +410,74 @@ async function createOnlineTest(){
     await loadExistingTests();
   }catch(e){message("testBuilderMessage","Test नहीं बना: "+e.message);}
   finally{$("createTestBtn").disabled=false;}
+}
+
+function validHttpsURL(value){
+  if(!value)return "";
+  try{const u=new URL(value);return u.protocol==="https:"?u.href:"";}catch(e){return "";}
+}
+async function saveCurrentAffair(){
+  const title=$("caTitle").value.trim(),content=$("caContent").value.trim();
+  const category=$("caCategory").value.trim(),date=$("caDate").value;
+  const imageInput=$("caImage").value.trim();
+  const imageUrl=imageInput?validHttpsURL(imageInput):"";
+  if(title.length<5||content.length<20){message("caMessage","शीर्षक कम से कम 5 और विवरण कम से कम 20 अक्षरों का होना चाहिए।");return;}
+  if(imageInput&&!imageUrl){message("caMessage","चित्र लिंक HTTPS होना चाहिए।");return;}
+  $("saveCaBtn").disabled=true;message("caMessage","Draft सेव हो रहा है...");
+  try{
+    await verifyAdminAction();
+    const payload={title,content,category:category||"सामान्य",article_date:date||new Date().toISOString().slice(0,10),image_url:imageUrl||null,is_published:false};
+    const {error}=await db.from("current_affairs").insert(payload);
+    if(error)throw error;
+    message("caMessage","करेंट अफेयर्स Draft सेव हो गया। जाँचकर सूची से Publish करें।");
+    ["caTitle","caContent","caCategory","caDate","caImage"].forEach(id=>$(id).value="");
+    await loadCurrentAffairs();
+  }catch(e){message("caMessage","सेव नहीं हुआ: "+e.message);}
+  finally{$("saveCaBtn").disabled=false;}
+}
+async function loadCurrentAffairs(){
+  message("caListMessage","सूची लोड हो रही है...");
+  const {data,error}=await db.from("current_affairs").select("id,title,category,article_date,is_published").order("article_date",{ascending:false}).limit(100);
+  if(error){message("caListMessage","सूची लोड नहीं हुई: "+error.message);return;}
+  const rows=data||[];message("caListMessage",rows.length+" लेख मिले।");
+  $("caList").innerHTML=rows.length?rows.map(x=>`<div style="border:1px solid #46536b;border-radius:8px;padding:12px;margin:10px 0"><b>${safeHTML(x.title)}</b><p><small>${safeHTML(x.category||"सामान्य")} | ${safeHTML(x.article_date||"")} | ${x.is_published?"Published":"Draft"}</small></p><button type="button" data-ca-toggle="${safeHTML(x.id)}" data-current="${x.is_published?"true":"false"}">${x.is_published?"Unpublish करें":"Publish करें"}</button></div>`).join(""):'<p>अभी कोई लेख नहीं है।</p>';
+  $("caList").querySelectorAll("[data-ca-toggle]").forEach(btn=>btn.addEventListener("click",()=>toggleCurrentAffair(btn.dataset.caToggle,btn.dataset.current==="true",btn)));
+}
+async function toggleCurrentAffair(id,published,button){
+  button.disabled=true;
+  try{await verifyAdminAction();const {data,error}=await db.from("current_affairs").update({is_published:!published}).eq("id",id).select("id").single();if(error)throw error;if(!data)throw new Error("लेख अपडेट नहीं हुआ।");message("caMessage",!published?"लेख प्रकाशित हो गया।":"लेख Unpublish हो गया।");await loadCurrentAffairs();}
+  catch(e){message("caMessage","अपडेट नहीं हुआ: "+e.message);button.disabled=false;}
+}
+async function saveVideo(){
+  const title=$("videoTitle").value.trim(),description=$("videoDescription").value.trim();
+  const subjectId=$("videoSubject").value,videoInput=$("videoUrl").value.trim(),thumbInput=$("videoThumbnail").value.trim();
+  const videoUrl=validHttpsURL(videoInput),thumbnailUrl=thumbInput?validHttpsURL(thumbInput):"";
+  if(title.length<3){message("videoMessage","वीडियो का नाम कम से कम 3 अक्षर का होना चाहिए।");return;}
+  if(!videoUrl){message("videoMessage","वीडियो का वैध HTTPS लिंक भरें।");return;}
+  if(thumbInput&&!thumbnailUrl){message("videoMessage","Thumbnail लिंक HTTPS होना चाहिए।");return;}
+  $("saveVideoBtn").disabled=true;message("videoMessage","वीडियो Draft सेव हो रहा है...");
+  try{
+    await verifyAdminAction();
+    const {error}=await db.from("videos").insert({title,description,subject_id:subjectId||null,video_url:videoUrl,thumbnail_url:thumbnailUrl||null,is_published:false});
+    if(error)throw error;
+    message("videoMessage","वीडियो Draft सेव हो गया। जाँचकर सूची से Publish करें।");
+    ["videoTitle","videoDescription","videoUrl","videoThumbnail"].forEach(id=>$(id).value="");$("videoSubject").value="";
+    await loadVideos();
+  }catch(e){message("videoMessage","सेव नहीं हुआ: "+e.message);}
+  finally{$("saveVideoBtn").disabled=false;}
+}
+async function loadVideos(){
+  message("videoListMessage","वीडियो सूची लोड हो रही है...");
+  const {data,error}=await db.from("videos").select("id,title,video_url,is_published,subjects(name)").order("created_at",{ascending:false}).limit(100);
+  if(error){message("videoListMessage","सूची लोड नहीं हुई: "+error.message);return;}
+  const rows=data||[];message("videoListMessage",rows.length+" वीडियो मिले।");
+  $("videoList").innerHTML=rows.length?rows.map(x=>`<div style="border:1px solid #46536b;border-radius:8px;padding:12px;margin:10px 0"><b>${safeHTML(x.title)}</b><p><small>${safeHTML(x.subjects?.name||"सामान्य")} | ${x.is_published?"Published":"Draft"}</small></p><button type="button" data-video-toggle="${safeHTML(x.id)}" data-current="${x.is_published?"true":"false"}">${x.is_published?"Unpublish करें":"Publish करें"}</button></div>`).join(""):'<p>अभी कोई वीडियो नहीं है।</p>';
+  $("videoList").querySelectorAll("[data-video-toggle]").forEach(btn=>btn.addEventListener("click",()=>toggleVideo(btn.dataset.videoToggle,btn.dataset.current==="true",btn)));
+}
+async function toggleVideo(id,published,button){
+  button.disabled=true;
+  try{await verifyAdminAction();const {data,error}=await db.from("videos").update({is_published:!published}).eq("id",id).select("id").single();if(error)throw error;if(!data)throw new Error("वीडियो अपडेट नहीं हुआ।");message("videoMessage",!published?"वीडियो प्रकाशित हो गया।":"वीडियो Unpublish हो गया।");await loadVideos();}
+  catch(e){message("videoMessage","अपडेट नहीं हुआ: "+e.message);button.disabled=false;}
 }
 
 async function uploadMaterial(){
