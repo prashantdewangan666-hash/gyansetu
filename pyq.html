@@ -80,7 +80,7 @@ let questions=[];
 
 async function loadQuestions(){
 const {data,error}=await db.from('questions')
-.select('question_text,option_a,option_b,option_c,option_d,correct_answer,explanation,exam_year,exam_date,exam_shift,source_url,question_type,exams(name),subjects(name)')
+.select('id,question_text,option_a,option_b,option_c,option_d,exam_year,exam_date,exam_shift,source_url,question_type,exams(name),subjects(name)')
 .eq('is_published',true)
 .order('exam_year',{ascending:false});
 
@@ -170,9 +170,23 @@ ${safeSourceURL(q.source_url)?`<p><a href="${safeSourceURL(q.source_url)}" targe
 window.filteredQuestions=filtered;
 }
 
-function showAnswer(i){
+async function showAnswer(i){
 const el=document.getElementById('answer'+i);
-el.style.display=el.style.display==='block'?'none':'block';
+if(el.style.display==='block'){el.style.display='none';return;}
+el.style.display='block';
+if(el.dataset.loaded==='true')return;
+el.textContent='उत्तर और समाधान लोड हो रहे हैं...';
+try{
+ const q=window.filteredQuestions?.[i];
+ if(!q?.id)throw new Error('प्रश्न नहीं मिला।');
+ const {data,error}=await db.rpc('get_pyq_answer',{p_question_id:q.id});
+ if(error)throw error;
+ const result=Array.isArray(data)?data[0]:data;
+ if(!result)throw new Error('उत्तर उपलब्ध नहीं है।');
+ el.innerHTML='<b>सही उत्तर: '+safe(result.correct_answer||'उपलब्ध नहीं')+'</b><p>'+safe(result.explanation||'समाधान उपलब्ध नहीं है।')+'</p>'+
+ (safeSourceURL(q.source_url)?'<p><a href="'+safe(safeSourceURL(q.source_url))+'" target="_blank" rel="noopener noreferrer">प्रश्न का स्रोत देखें</a></p>':'');
+ el.dataset.loaded='true';
+}catch(e){el.textContent='उत्तर लोड नहीं हुआ: '+e.message;}
 }
 
 ['type','exam','subject','year','search'].forEach(id=>{
