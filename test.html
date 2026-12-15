@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -10,127 +9,71 @@ body{font-family:Arial;background:#f1f5f9;margin:0;color:#172554}
 header{background:#10264b;color:white;text-align:center;padding:20px}
 main{max-width:850px;margin:20px auto;padding:12px}
 .card{background:white;padding:18px;border-radius:12px;margin:14px 0;box-shadow:0 2px 10px #0001}
-button{background:#d9a441;color:#10264b;border:0;padding:12px 20px;border-radius:8px;font-weight:bold}
+button{background:#d9a441;color:#10264b;border:0;padding:12px 20px;border-radius:8px;font-weight:bold;cursor:pointer}
 .option{display:block;padding:12px;border:1px solid #ddd;border-radius:8px;margin:9px 0}
 #quiz,#result{display:none}
+a{color:#315b9a}
 </style>
 </head>
 <body>
-<header>
-<h2>GYANSETU</h2>
-<p>ज्ञान से सफलता तक</p>
-</header>
+<header><h2>GYANSETU</h2><p>ज्ञान से सफलता तक</p></header>
 <main>
 <div class="card" id="home">
 <h2>Online Practice Test</h2>
-<p id="status">Database से टेस्ट लोड हो रहा है...</p>
+<p id="status">Login जाँचा जा रहा है...</p>
 <div id="testInfo"></div>
 <button id="start" style="display:none" onclick="startTest()">टेस्ट शुरू करें</button>
+<p><a href="dashboard.html">Dashboard पर वापस जाएँ</a></p>
 </div>
 <div id="quiz">
-<div class="card">
-<strong id="testTitle"></strong>
-<p id="timer">15:00</p>
-</div>
+<div class="card"><strong id="testTitle"></strong><p id="timer">15:00</p></div>
 <div id="questions"></div>
-<div class="card">
-<button onclick="submitTest()">Submit Test</button>
-</div>
+<div class="card"><button onclick="submitTest()">Submit Test</button></div>
 </div>
 <div class="card" id="result">
-<h2>आपका परिणाम</h2>
-<h3 id="score"></h3>
-<p id="message"></p>
+<h2>आपका परिणाम</h2><h3 id="score"></h3><p id="message"></p>
 <button onclick="location.reload()">दोबारा टेस्ट दें</button>
 </div>
 </main>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const db = supabase.createClient(
-'https://wxbwqjvhosjjdigyhmxa.supabase.co',
-'sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk'
-);
-
-let testData, questions=[], seconds=900, timer;
-
+const db=supabase.createClient('https://wxbwqjvhosjjdigyhmxa.supabase.co','sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk');
+let testData,questions=[],seconds=900,timer,submitted=false;
+const $=id=>document.getElementById(id);
+function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 async function loadTest(){
 try{
-const {data:tests,error}=await db.from('tests')
-.select('id,title,description,duration_minutes,total_marks')
-.eq('title','GYANSETU Basic Practice Test')
-.eq('is_published',true)
-.limit(1);
-
-if(error) throw error;
-if(!tests || tests.length===0){
-document.getElementById('status').textContent='अभी कोई प्रकाशित टेस्ट उपलब्ध नहीं है।';
-return;
-}
+const {data:{session},error:sessionError}=await db.auth.getSession();
+if(sessionError)throw sessionError;
+if(!session){$('status').textContent='टेस्ट देने के लिए पहले Login करें।';$('start').style.display='none';return;}
+$('status').textContent='Database से टेस्ट लोड हो रहा है...';
+const {data:tests,error}=await db.from('tests').select('id,title,description,duration_minutes,total_marks').eq('title','GYANSETU Basic Practice Test').eq('is_published',true).limit(1);
+if(error)throw error;
+if(!tests?.length){$('status').textContent='अभी कोई प्रकाशित टेस्ट उपलब्ध नहीं है।';return;}
 testData=tests[0];
-
-const {data:items,error:itemError}=await db.from('test_questions')
-.select('question_order,marks,questions(question_text,option_a,option_b,option_c,option_d,correct_answer,explanation)')
-.eq('test_id',testData.id)
-.order('question_order');
-
-if(itemError) throw itemError;
-
-questions=(items||[]).filter(x=>x.questions).map(x=>({
-...x.questions,marks:x.marks
-}));
-
-if(!questions.length){
-document.getElementById('status').textContent='इस टेस्ट में अभी प्रश्न उपलब्ध नहीं हैं।';
-return;
+const {data:items,error:itemError}=await db.from('test_questions').select('question_order,marks,questions(question_text,option_a,option_b,option_c,option_d,correct_answer,explanation)').eq('test_id',testData.id).order('question_order');
+if(itemError)throw itemError;
+questions=(items||[]).filter(x=>x.questions).map(x=>({...x.questions,marks:x.marks}));
+if(!questions.length){$('status').textContent='इस टेस्ट में अभी प्रश्न उपलब्ध नहीं हैं।';return;}
+$('status').textContent='टेस्ट उपलब्ध है!';
+$('testInfo').textContent=testData.title+' | कुल प्रश्न: '+questions.length+' | समय: '+(testData.duration_minutes||15)+' मिनट';
+$('start').style.display='inline-block';
+}catch(e){$('status').textContent='लोड नहीं हुआ: '+e.message;}
 }
-
-document.getElementById('status').textContent='टेस्ट उपलब्ध है!';
-document.getElementById('testInfo').textContent=
-testData.title+' | कुल प्रश्न: '+questions.length+
-' | समय: '+testData.duration_minutes+' मिनट';
-document.getElementById('start').style.display='inline-block';
-}catch(e){
-document.getElementById('status').textContent='लोड नहीं हुआ: '+e.message;
-}
-}
-
 function startTest(){
-document.getElementById('home').style.display='none';
-document.getElementById('quiz').style.display='block';
-document.getElementById('testTitle').textContent=testData.title;
+$('home').style.display='none';$('quiz').style.display='block';$('testTitle').textContent=testData.title;
 seconds=(testData.duration_minutes||15)*60;
-let html='';
-questions.forEach((q,i)=>{
-html+='<div class="card"><h3>'+(i+1)+'. '+q.question_text+'</h3>';
-['A','B','C','D'].forEach((letter,j)=>{
-let option=[q.option_a,q.option_b,q.option_c,q.option_d][j];
-html+='<label class="option"><input type="radio" name="q'+i+'" value="'+letter+'"> '+letter+'. '+option+'</label>';
-});
-html+='</div>';
-});
-document.getElementById('questions').innerHTML=html;
-timer=setInterval(()=>{
-seconds--;
-document.getElementById('timer').textContent=
-Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
-if(seconds<=0)submitTest();
-},1000);
+$('questions').innerHTML=questions.map((q,i)=>'<div class="card"><h3>'+(i+1)+'. '+escapeHTML(q.question_text)+'</h3>'+['A','B','C','D'].map((letter,j)=>'<label class="option"><input type="radio" name="q'+i+'" value="'+letter+'"> '+letter+'. '+escapeHTML([q.option_a,q.option_b,q.option_c,q.option_d][j])+'</label>').join('')+'</div>').join('');
+timer=setInterval(()=>{seconds--;$('timer').textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');if(seconds<=0)submitTest();},1000);
 }
-
 function submitTest(){
-clearInterval(timer);
+if(submitted)return;submitted=true;clearInterval(timer);
 let score=0;
-questions.forEach((q,i)=>{
-let selected=document.querySelector('input[name="q'+i+'"]:checked');
-if(selected && selected.value===String(q.correct_answer).trim().toUpperCase()) score++;
-});
-document.getElementById('quiz').style.display='none';
-document.getElementById('result').style.display='block';
-document.getElementById('score').textContent=score+' / '+questions.length+' अंक';
-document.getElementById('message').textContent=
-score>=questions.length*0.8?'बहुत बढ़िया!':'अभ्यास जारी रखें।';
+questions.forEach((q,i)=>{const selected=document.querySelector('input[name="q'+i+'"]:checked');if(selected&&selected.value===String(q.correct_answer).trim().toUpperCase())score++;});
+$('quiz').style.display='none';$('result').style.display='block';$('score').textContent=score+' / '+questions.length+' अंक';
+$('message').textContent=score>=questions.length*.8?'बहुत बढ़िया!':'अभ्यास जारी रखें।';
 }
+db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'&&!submitted){$('status').textContent='आप Logout हो गए हैं। टेस्ट देने के लिए फिर Login करें।';$('start').style.display='none';}});
 loadTest();
 </script>
 </body>
