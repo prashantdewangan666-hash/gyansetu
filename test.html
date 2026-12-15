@@ -90,7 +90,15 @@ $('quiz').style.display='none';$('result').style.display='block';
 $('score').textContent=answered+' / '+questions.length+' प्रश्नों के उत्तर चुने गए';
 $('message').textContent='आपके उत्तर इस ब्राउज़र सत्र में गिने गए हैं, लेकिन अभी सर्वर पर सेव या जाँचे नहीं गए हैं। सुरक्षित सर्वर-साइड स्कोरिंग तैयार होने तक अंक उपलब्ध नहीं होंगे।';
 }
-db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'&&!submitted){$('status').textContent='आप Logout हो गए हैं। टेस्ट देने के लिए फिर Login करें।';$('start').style.display='none';}});
+db.auth.onAuthStateChange((event,session)=>{
+ if(event==='SIGNED_OUT'&&!submitted){
+  clearInterval(timer);
+  $('quiz').style.display='none';
+  $('home').style.display='block';
+  $('status').textContent='आप Logout हो गए हैं। टेस्ट देने के लिए फिर Login करें।';
+  $('start').style.display='none';
+ }
+});
 loadTest();
 </script>
 </body>
