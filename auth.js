@@ -43,6 +43,8 @@ emailForm.addEventListener("submit",async e=>{
  $("email-submit").disabled=true;message("कृपया प्रतीक्षा करें...");
  try{
   if(mode==="signup"){
+   if(!name)throw new Error("कृपया अपना पूरा नाम लिखें।");
+   if(password.length<6)throw new Error("पासवर्ड कम से कम 6 अक्षरों का रखें।");
    const {error}=await db.auth.signUp({email,password,options:{data:{full_name:name}}});if(error)throw error;
    message("अकाउंट बनाने का अनुरोध सफल रहा। यदि ईमेल सत्यापन चालू है, तो Inbox में लिंक खोलें।","success");
   }else{const {error}=await db.auth.signInWithPassword({email,password});if(error)throw error;message("Login सफल रहा।","success");}
