@@ -39,7 +39,7 @@ const groups=[
 {id:'agniveer',name:'Agniveer – Army / Airforce / Navy',pattern:[['परीक्षा','सेवा/ट्रेड अनुसार'],['प्रश्न / अंक','अलग-अलग'],['समय','अलग-अलग'],['Negative','प्रवेश अधिसूचना अनुसार']],stages:[['Army Agniveer',['General Knowledge','General Science','Mathematics','General Reasoning','Trade-specific topics — पद अनुसार']],['Airforce Agniveer',['Science: Physics, Mathematics, English','Other than Science: English, Reasoning & General Awareness','Phase-II physical / adaptability tests']],['Navy Agniveer',['Mathematics','Science','English','General Awareness','Physical Fitness Test एवं Medical']]]}
 ]}
 ];
-let groupIndex=0,examIndex=0;
+let groupIndex=location.search.includes('group=cg')?1:0,examIndex=0;
 const $=id=>document.getElementById(id);
 function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function render(){const g=groups[groupIndex];examIndex=Math.min(examIndex,g.exams.length-1);$('mainTabs').innerHTML=groups.map((x,i)=>'<button class="'+(i===groupIndex?'active':'')+'" data-group="'+i+'">'+x.name+'</button>').join('');$('mainTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{groupIndex=Number(b.dataset.group);examIndex=0;render();});$('examTabs').innerHTML=g.exams.map((x,i)=>'<button class="'+(i===examIndex?'active':'')+'" data-exam="'+i+'">'+x.name+'</button>').join('');$('examTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{examIndex=Number(b.dataset.exam);renderExam();$('examTabs').querySelectorAll('button').forEach((x,i)=>x.classList.toggle('active',i===examIndex));});renderExam();}
