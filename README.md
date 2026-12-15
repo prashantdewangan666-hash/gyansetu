@@ -8,7 +8,9 @@ The homepage, student login, dashboard, and admin panel use the same Supabase Au
 ### Email and password
 1. In Supabase Dashboard, open Authentication > Sign-in / Providers and enable Email.
 2. Choose whether email confirmation is required.
-3. Configure the website URL and allowed redirect URLs under Authentication > URL Configuration.
+3. Open [Authentication > URL Configuration](https://supabase.com/dashboard/project/wxbwqjvhosjjdigyhmxa/auth/url-configuration).
+4. Set **Site URL** to `https://prashantdewangan666-hash.github.io/gyansetu/`.
+5. Add this exact **Redirect URL**: `https://prashantdewangan666-hash.github.io/gyansetu/student.html` (used by password reset).
 
 ### Phone OTP
 The homepage includes a Supabase phone OTP flow. To make SMS work:
@@ -107,6 +109,6 @@ The repository contains `.github/workflows/deploy-pages.yml` for GitHub Pages de
 2. Configure a supported SMS provider and allow India if phone OTP is required. Supabase cannot send phone OTP until the project owner supplies the provider credentials in the dashboard.
 3. Test signup, login, password reset, OTP, Admin upload, PYQ answer reveal, and test scoring using real accounts on the deployed HTTPS website.
 4. Recheck the deployed Pages website after each release; the current deployment workflow has completed successfully.
-5. Review the remaining Auth Security Advisor warning for leaked-password protection. Supabase documents this feature as available on Pro and above; availability depends on the project's plan.
+5. Review the remaining Auth Security Advisor warning for leaked-password protection. This Supabase organization is currently on the Free plan; Supabase documents leaked-password protection as Pro plan and above, so it cannot be enabled on the current plan.
 
 The database Security Advisor no longer reports exposed `SECURITY DEFINER` functions in the public API schema. The remaining warning is leaked-password protection being disabled. The current online test is a practice test, not a proctored/high-stakes exam.
