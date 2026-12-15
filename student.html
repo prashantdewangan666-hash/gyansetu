@@ -32,6 +32,7 @@ button{width:100%;padding:13px;margin-top:12px;border:0;border-radius:8px;backgr
 
 <input id="email" type="email" autocomplete="email" placeholder="ईमेल पता" required>
 <input id="password" type="password" autocomplete="current-password" placeholder="पासवर्ड" required>
+<input id="confirmPassword" type="password" autocomplete="new-password" placeholder="नया पासवर्ड दोबारा लिखें" style="display:none">
 
 <button id="submitBtn" onclick="submitForm()">लॉगिन करें</button>
 <p class="switch" id="switchBtn" onclick="toggleMode()">नया अकाउंट बनाएँ</p>
@@ -47,7 +48,7 @@ const db=supabase.createClient(
 'https://wxbwqjvhosjjdigyhmxa.supabase.co',
 'sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk'
 );
-let registerMode=false;
+let registerMode=false, recoveryMode=false;
 function toggleMode(){
  registerMode=!registerMode;
  document.getElementById('heading').textContent=registerMode?'नया विद्यार्थी अकाउंट':'विद्यार्थी लॉगिन';
@@ -58,7 +59,46 @@ function toggleMode(){
  document.getElementById('password').autocomplete=registerMode?'new-password':'current-password';
  document.getElementById('message').textContent='';
 }
+function showRecoveryMode(){
+ recoveryMode=true;
+ document.getElementById('heading').textContent='नया पासवर्ड बनाएँ';
+ document.getElementById('registerFields').style.display='none';
+ document.getElementById('switchBtn').style.display='none';
+ document.getElementById('resetBtn').style.display='none';
+ document.getElementById('password').value='';
+ document.getElementById('password').autocomplete='new-password';
+ document.getElementById('password').placeholder='नया पासवर्ड (कम से कम 8 अक्षर)';
+ document.getElementById('confirmPassword').style.display='block';
+ document.getElementById('submitBtn').textContent='नया पासवर्ड सेव करें';
+ document.getElementById('message').textContent='अपना नया पासवर्ड दो बार लिखें।';
+}
+async function saveNewPassword(){
+ const password=document.getElementById('password').value;
+ const confirm=document.getElementById('confirmPassword').value;
+ const message=document.getElementById('message');
+ const button=document.getElementById('submitBtn');
+ if(password.length<8){message.textContent='नया पासवर्ड कम से कम 8 अक्षरों का रखें।';return;}
+ if(password!==confirm){message.textContent='दोनों पासवर्ड एक जैसे नहीं हैं।';return;}
+ button.disabled=true;message.textContent='नया पासवर्ड सेव हो रहा है...';
+ try{
+  const {error}=await db.auth.updateUser({password});
+  if(error)throw error;
+  recoveryMode=false;
+  message.textContent='पासवर्ड सफलतापूर्वक बदल गया। अब नए पासवर्ड से Login करें।';
+  document.getElementById('confirmPassword').style.display='none';
+  document.getElementById('confirmPassword').value='';
+  document.getElementById('password').value='';
+  document.getElementById('password').placeholder='पासवर्ड';
+  document.getElementById('heading').textContent='विद्यार्थी लॉगिन';
+  document.getElementById('submitBtn').textContent='लॉगिन करें';
+  document.getElementById('switchBtn').style.display='block';
+  document.getElementById('resetBtn').style.display='block';
+  await db.auth.signOut();
+ }catch(error){message.textContent=error.message||'पासवर्ड सेव नहीं हो सका। रीसेट लिंक फिर से खोलें।';}
+ finally{button.disabled=false;}
+}
 async function submitForm(){
+ if(recoveryMode){await saveNewPassword();return;}
  const button=document.getElementById('submitBtn');
  const email=document.getElementById('email').value.trim();
  const password=document.getElementById('password').value;
@@ -98,6 +138,9 @@ async function resetPassword(){
   message.textContent='यदि यह ईमेल अकाउंट से जुड़ा है, तो पासवर्ड रीसेट लिंक भेज दिया गया है। Inbox और Spam फ़ोल्डर देखें।';
  }catch(error){message.textContent=error.message||'रीसेट ईमेल नहीं भेजा जा सका।';}
 }
+db.auth.onAuthStateChange((event,session)=>{
+ if(event==='PASSWORD_RECOVERY')showRecoveryMode();
+});
 </script>
 </body>
 </html>
