@@ -88,6 +88,7 @@ order by policyname;
 ## Recent implementation pass
 
 The current frontend includes:
+- A public Current Affairs and Learning Videos page (`resources.html`), linked from the homepage and student dashboard. Admins can save these entries as drafts and publish or unpublish them from the Admin panel.
 - Supabase email/password signup and login, plus a phone OTP flow on the homepage (SMS provider setup is still required).
 - Student dashboard links for Study Material, PYQ, and Online Tests, with available test-result summaries.
 - PYQ exam, subject, and year filters populated from published database records instead of a fixed list.
@@ -108,7 +109,7 @@ A database migration named `secure_gyansetu_backend_and_test_scoring` was applie
 - Allows students to read question text/options for a published test without granting SELECT access to the answer-key columns.
 - Revokes direct RPC execution on privileged signup-trigger and RLS event-trigger functions.
 
-The GitHub online test now calls `submit_test_attempt`; PYQ answer reveal calls `get_pyq_answer`. Current database inventory: 2 profiles (1 Admin), 33 exams, 6 subjects, 67 published questions, and 1 published 5-question practice test. Database changes and RPC permissions were verified. End-to-end browser testing with a real student account has not yet been performed.
+The GitHub online test now calls `submit_test_attempt`; PYQ answer reveal calls `get_pyq_answer`. Current database inventory (verified by a live count query): 3 profiles, 33 exams, 6 subjects, 88 chapters, 1 study material, 67 questions, and 1 test containing 5 questions. Current Affairs and Videos tables are ready but currently have no entries. Database changes and RPC permissions were verified. End-to-end browser testing with a real student account has not yet been performed.
 
 The repository contains `.github/workflows/deploy-pages.yml` for GitHub Pages deployment and `.github/workflows/validate.yml` for required-page and inline-JavaScript checks. The repository owner selected GitHub Actions as the Pages source, and the latest recorded Pages deployment completed successfully. Website URL: https://prashantdewangan666-hash.github.io/gyansetu/.
 
