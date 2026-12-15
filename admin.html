@@ -580,7 +580,9 @@ async function uploadMaterial(){
       });
 
     if(insertError){
-      throw new Error("फाइल Upload हो गई, लेकिन Database में सेव नहीं हुई: "+insertError.message);
+      const {error:cleanupError}=await db.storage.from("study-materials").remove([path]);
+      const cleanupNote=cleanupError?" फाइल Storage में रह गई; Admin को इसे हटाना पड़ सकता है।":" अधूरी Upload फाइल हटा दी गई।";
+      throw new Error("Database में सामग्री सेव नहीं हुई: "+insertError.message+"."+cleanupNote);
     }
 
     message("uploadMessage","सफलता! आपका Study Material प्रकाशित हो गया है।");
