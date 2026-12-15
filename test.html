@@ -66,10 +66,10 @@ async function loadSelectedTest(){
   $('start').style.display='none';
   $('status').textContent='चुने गए टेस्ट के प्रश्न लोड हो रहे हैं...';
   const {data:items,error}=await db.from('test_questions')
-   .select('question_order,marks,questions(question_text,option_a,option_b,option_c,option_d)')
+   .select('question_id,question_order,marks,questions(question_text,option_a,option_b,option_c,option_d)')
    .eq('test_id',testData.id).order('question_order');
   if(error)throw error;
-  questions=(items||[]).filter(x=>x.questions).map(x=>({...x.questions,marks:x.marks}));
+  questions=(items||[]).filter(x=>x.questions).map(x=>({...x.questions,question_id:x.question_id,marks:x.marks}));
   if(!questions.length){$('status').textContent='इस टेस्ट में अभी प्रश्न उपलब्ध नहीं हैं।';$('testInfo').textContent='';return;}
   $('status').textContent='टेस्ट उपलब्ध है!';
   $('testInfo').textContent=testData.title+' | कुल प्रश्न: '+questions.length+' | समय: '+(testData.duration_minutes||15)+' मिनट';
@@ -82,13 +82,31 @@ seconds=(testData.duration_minutes||15)*60;
 $('questions').innerHTML=questions.map((q,i)=>'<div class="card"><h3>'+(i+1)+'. '+escapeHTML(q.question_text)+'</h3>'+['A','B','C','D'].map((letter,j)=>'<label class="option"><input type="radio" name="q'+i+'" value="'+letter+'"> '+letter+'. '+escapeHTML([q.option_a,q.option_b,q.option_c,q.option_d][j])+'</label>').join('')+'</div>').join('');
 timer=setInterval(()=>{seconds--;$('timer').textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');if(seconds<=0)submitTest();},1000);
 }
-function submitTest(){
-if(submitted)return;submitted=true;clearInterval(timer);
-let answered=0;
-questions.forEach((q,i)=>{if(document.querySelector('input[name="q'+i+'"]:checked'))answered++;});
-$('quiz').style.display='none';$('result').style.display='block';
-$('score').textContent=answered+' / '+questions.length+' प्रश्नों के उत्तर चुने गए';
-$('message').textContent='आपके उत्तर इस ब्राउज़र सत्र में गिने गए हैं, लेकिन अभी सर्वर पर सेव या जाँचे नहीं गए हैं। सुरक्षित सर्वर-साइड स्कोरिंग तैयार होने तक अंक उपलब्ध नहीं होंगे।';
+async function submitTest(){
+if(submitted)return;
+submitted=true;clearInterval(timer);
+const button=document.querySelector('#quiz button');
+if(button)button.disabled=true;
+const answers=[];
+questions.forEach((q,i)=>{
+ const selected=document.querySelector('input[name="q'+i+'"]:checked');
+ if(selected)answers.push({question_id:q.question_id,selected_answer:selected.value});
+});
+$('status').textContent='उत्तर सुरक्षित रूप से जमा और जाँचे जा रहे हैं...';
+try{
+ const {data:{session},error:sessionError}=await db.auth.getSession();
+ if(sessionError)throw sessionError;
+ if(!session)throw new Error('आपका Login समाप्त हो गया है। फिर Login करें।');
+ const {data,error}=await db.rpc('submit_test_attempt',{p_test_id:testData.id,p_answers:answers});
+ if(error)throw error;
+ $('quiz').style.display='none';$('result').style.display='block';
+ $('score').textContent='आपके अंक: '+data.score+' / '+data.total_marks;
+ $('message').textContent='सही उत्तर: '+data.correct_count+' | गलत उत्तर: '+data.wrong_count+' | उत्तर दिए: '+data.answered_count+'/'+data.question_count+'। आपका परिणाम सुरक्षित रूप से सेव हो गया है।';
+}catch(e){
+ submitted=false;
+ if(button)button.disabled=false;
+ $('status').textContent='टेस्ट जमा नहीं हुआ: '+e.message+'। कृपया दोबारा प्रयास करें।';
+}
 }
 db.auth.onAuthStateChange((event,session)=>{
  if(event==='SIGNED_OUT'&&!submitted){
