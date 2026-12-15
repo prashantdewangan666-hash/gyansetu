@@ -22,6 +22,8 @@ a{color:#315b9a}
 <h2>Online Practice Test</h2>
 <p id="status">Login जाँचा जा रहा है...</p>
 <div id="testInfo"></div>
+<label for="testSelect">टेस्ट चुनें:</label>
+<select id="testSelect" style="display:none;width:100%;padding:12px;margin:12px 0;border:1px solid #ccd4e0;border-radius:8px"></select>
 <button id="start" style="display:none" onclick="startTest()">टेस्ट शुरू करें</button>
 <p><a href="dashboard.html">Dashboard पर वापस जाएँ</a></p>
 </div>
@@ -38,7 +40,7 @@ a{color:#315b9a}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const db=supabase.createClient('https://wxbwqjvhosjjdigyhmxa.supabase.co','sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk');
-let testData,questions=[],seconds=900,timer,submitted=false;
+let testData,availableTests=[],questions=[],seconds=900,timer,submitted=false;
 const $=id=>document.getElementById(id);
 function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 async function loadTest(){
@@ -47,18 +49,32 @@ const {data:{session},error:sessionError}=await db.auth.getSession();
 if(sessionError)throw sessionError;
 if(!session){$('status').textContent='टेस्ट देने के लिए पहले Login करें।';$('start').style.display='none';return;}
 $('status').textContent='Database से टेस्ट लोड हो रहा है...';
-const {data:tests,error}=await db.from('tests').select('id,title,description,duration_minutes,total_marks').eq('title','GYANSETU Basic Practice Test').eq('is_published',true).limit(1);
+const {data:tests,error}=await db.from('tests').select('id,title,description,duration_minutes,total_marks').eq('is_published',true).order('id',{ascending:false});
 if(error)throw error;
 if(!tests?.length){$('status').textContent='अभी कोई प्रकाशित टेस्ट उपलब्ध नहीं है।';return;}
-testData=tests[0];
-const {data:items,error:itemError}=await db.from('test_questions').select('question_order,marks,questions(question_text,option_a,option_b,option_c,option_d,correct_answer,explanation)').eq('test_id',testData.id).order('question_order');
-if(itemError)throw itemError;
-questions=(items||[]).filter(x=>x.questions).map(x=>({...x.questions,marks:x.marks}));
-if(!questions.length){$('status').textContent='इस टेस्ट में अभी प्रश्न उपलब्ध नहीं हैं।';return;}
-$('status').textContent='टेस्ट उपलब्ध है!';
-$('testInfo').textContent=testData.title+' | कुल प्रश्न: '+questions.length+' | समय: '+(testData.duration_minutes||15)+' मिनट';
-$('start').style.display='inline-block';
+availableTests=tests;
+$('testSelect').innerHTML=availableTests.map((t,i)=>'<option value="'+i+'">'+escapeHTML(t.title)+'</option>').join('');
+$('testSelect').style.display='block';
+$('testSelect').addEventListener('change',loadSelectedTest);
+await loadSelectedTest();
 }catch(e){$('status').textContent='लोड नहीं हुआ: '+e.message;}
+}
+async function loadSelectedTest(){
+ try{
+  const index=Number($('testSelect').value||0);
+  testData=availableTests[index];
+  $('start').style.display='none';
+  $('status').textContent='चुने गए टेस्ट के प्रश्न लोड हो रहे हैं...';
+  const {data:items,error}=await db.from('test_questions')
+   .select('question_order,marks,questions(question_text,option_a,option_b,option_c,option_d,correct_answer,explanation)')
+   .eq('test_id',testData.id).order('question_order');
+  if(error)throw error;
+  questions=(items||[]).filter(x=>x.questions).map(x=>({...x.questions,marks:x.marks}));
+  if(!questions.length){$('status').textContent='इस टेस्ट में अभी प्रश्न उपलब्ध नहीं हैं।';$('testInfo').textContent='';return;}
+  $('status').textContent='टेस्ट उपलब्ध है!';
+  $('testInfo').textContent=testData.title+' | कुल प्रश्न: '+questions.length+' | समय: '+(testData.duration_minutes||15)+' मिनट';
+  $('start').style.display='inline-block';
+ }catch(e){$('status').textContent='प्रश्न लोड नहीं हुए: '+e.message;}
 }
 function startTest(){
 $('home').style.display='none';$('quiz').style.display='block';$('testTitle').textContent=testData.title;
