@@ -477,7 +477,7 @@ async function finishPortalTest() {
   });
 }
 
-if (isAdminRoute) verifyAdminSession();
+if (isAdminRoute) { document.body.classList.add("admin-route"); verifyAdminSession(); }
 loadPortalContent();
 
 const gyansetuLiveChannel = sb.channel("gyansetu-live-content")
