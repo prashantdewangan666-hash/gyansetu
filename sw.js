@@ -1,6 +1,12 @@
 /* GYANSETU offline app shell. Dynamic/API responses are never cached. */
-const CACHE_NAME = "gyansetu-shell-v1";
-const APP_SHELL = ["./","./index.html","./subjects.html","./gk-gs.html","./curriculum.html","./topic.html","./practice-hub.html","./portal.js","./app-shell.js","./data/syllabus.js","./data/gkgsData.js"];
+const CACHE_NAME = "gyansetu-shell-v2";
+const APP_SHELL = [
+ "./","./index.html","./student.html","./admin/","./admin/index.html",
+ "./dashboard.html","./subjects.html","./gk-gs.html","./curriculum.html",
+ "./topic.html","./practice-hub.html","./materials.html","./pyq.html",
+ "./test.html","./resources.html","./portal.js","./app-shell.js",
+ "./data/syllabus.js","./data/gkgsData.js"
+];
 self.addEventListener("install", event => event.waitUntil((async () => {
  const cache=await caches.open(CACHE_NAME);
  await Promise.allSettled(APP_SHELL.map(path=>cache.add(path)));
