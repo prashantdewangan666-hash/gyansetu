@@ -459,7 +459,7 @@ function activate(tab){if(!panels[tab])tab="home";Object.entries(panels).forEach
 document.addEventListener("click",e=>{const item=e.target.closest("[data-app-tab]");if(!item)return;e.preventDefault();e.stopImmediatePropagation();const tab=item.dataset.appTab;activate(tab);if(tab==="ai"){const b=$("#gsAiChatBtn");if(b){b.removeAttribute("data-app-tab");b.click();b.dataset.appTab="ai"}}if(tab==="profile"&&item.id==="loginBtn"){$("#loginModal")?.classList.add("show");document.body.style.overflow="hidden"}},true);
 $("#appOpenAi")?.addEventListener("click",()=>{const b=$("#gsAiChatBtn");if(b){b.removeAttribute("data-app-tab");b.click();b.dataset.appTab="ai"}});
 $("#appAiSettings")?.addEventListener("click",()=>{const b=$("#gsAiChatBtn");if(b){b.removeAttribute("data-app-tab");b.click();b.dataset.appTab="ai"}setTimeout(()=>$("#gsAiSettings")?.click(),180)});
-["appEditProfile","appProfileLogin"].forEach(id=>$("#"+id)?.addEventListener("click",()=>{$("#loginModal")?.classList.add("show");document.body.style.overflow="hidden"}));
+$("#appEditProfile")?.addEventListener("click",()=>{$("#loginModal")?.classList.add("show");document.body.style.overflow="hidden"});$("#appProfileLogin")?.addEventListener("click",()=>{if(window.openGyansetuAuth)window.openGyansetuAuth();});
 $("#appShowBookmarks")?.addEventListener("click",()=>{activate("subjects");setTimeout(()=>{const b=$("#savedNotesFilter");if(b&&!b.classList.contains("active"))b.click();$("#notes")?.scrollIntoView({behavior:"smooth",block:"start"})},80)});
 $("#goalSelect")?.addEventListener("change",refreshProfile);
 function saveStudentProfile(){
@@ -558,5 +558,23 @@ finally{busy=false;$("gsAiSend").disabled=false;messages.scrollTop=messages.scro
 });
 })();
 </script>
-\n</body>
+\n<section id="auth-section" aria-hidden="true" style="position:fixed;inset:0;z-index:100500;background:#071329cc;display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(5px)">
+<style>
+#auth-section.open{display:flex!important}#auth-section .auth-card{width:min(100%,440px);max-height:90vh;overflow:auto;background:var(--surface,#fff);color:var(--text,#17233b);border-radius:20px;padding:22px;box-shadow:0 24px 80px #0007}
+#auth-section .auth-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}#auth-section .auth-head h2{margin:0;font-size:20px}#auth-section .auth-close{border:0;border-radius:10px;width:36px;height:36px;background:var(--soft,#edf3ff);color:inherit;font-size:22px}
+#auth-section .auth-tabs{display:flex;gap:8px;margin:12px 0}#auth-section .auth-tabs button{flex:1;padding:10px;border:1px solid var(--line,#e2e8f0);border-radius:10px;background:var(--bg,#f3f6fc);color:inherit;font-weight:700}#auth-section .auth-tabs button.active{background:#2457c5;color:white;border-color:#2457c5}
+#auth-section .auth-field{display:grid;gap:6px;margin:12px 0}#auth-section .auth-field label{font-size:12px;font-weight:700}#auth-section .auth-field input{width:100%;padding:12px;border:1px solid var(--line,#e2e8f0);border-radius:10px;background:var(--bg,#f3f6fc);color:inherit}
+#auth-section .auth-message{font-size:12px;padding:10px;border-radius:9px;background:var(--soft,#edf3ff);margin:10px 0}#auth-section .auth-message.error{background:#fee2e2;color:#991b1b}#auth-section .auth-message.success{background:#dcfce7;color:#166534}#auth-section .hidden{display:none!important}#auth-section .auth-main{width:100%;padding:12px;border:0;border-radius:11px;background:#2457c5;color:white;font-weight:800}#auth-section .auth-link{border:0;background:none;color:#2457c5;font-weight:700;padding:10px 0}
+</style>
+<div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+<div class="auth-head"><div><div style="font-size:11px;color:#2457c5;font-weight:800">GYANSETU STUDENT ACCOUNT</div><h2 id="auth-title">Login / Signup</h2></div><button type="button" class="auth-close" id="auth-close" aria-label="बंद करें">×</button></div>
+<button type="button" id="open-auth" class="auth-link">Login / Signup</button>
+<div id="auth-forms"><div class="auth-tabs"><button type="button" id="email-tab" class="active">ईमेल</button><button type="button" id="phone-tab">मोबाइल OTP</button></div>
+<form id="email-form"><div class="auth-field"><label for="display-name">पूरा नाम (Signup के लिए)</label><input id="display-name" maxlength="60" placeholder="अपना नाम लिखें"></div><div class="auth-field"><label for="email">ईमेल</label><input id="email" type="email" required autocomplete="email" placeholder="name@example.com"></div><div class="auth-field"><label for="password">पासवर्ड</label><input id="password" type="password" required minlength="6" autocomplete="current-password" placeholder="अपना पासवर्ड लिखें"></div><button class="auth-main" id="email-submit" type="submit">Login करें</button></form>
+<form id="phone-form" class="hidden"><div class="auth-field"><label for="phone-number">मोबाइल नंबर (देश कोड सहित)</label><input id="phone-number" type="tel" placeholder="+91XXXXXXXXXX"></div><button class="auth-main" id="send-otp" type="button">OTP भेजें</button><div id="otp-area" class="hidden"><div class="auth-field"><label for="otp-code">6 अंकों का OTP</label><input id="otp-code" inputmode="numeric" maxlength="6"></div><button class="auth-main" id="verify-otp" type="button">OTP Verify करें</button></div></form>
+<div id="auth-message" class="auth-message" role="status" aria-live="polite">अपने ईमेल और पासवर्ड से Login करें।</div><button type="button" class="auth-link" id="toggle-auth-mode">नया अकाउंट बनाएँ</button></div>
+<div id="signed-in-view" class="hidden"><h3 id="user-name" style="margin:8px 0">विद्यार्थी</h3><p id="user-email" style="font-size:13px;color:var(--muted)">आपका अकाउंट सक्रिय है</p><p style="font-size:12px">आप GYANSETU में Login हैं।</p><button type="button" class="auth-main" id="logout-button">Logout करें</button></div>
+</div></section>
+<script type="module" src="./auth.js"></script>
+</body>
 </html>
