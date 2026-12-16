@@ -189,11 +189,54 @@ body{background:#f8fafc;color:#0f172a}
 @media(prefers-reduced-motion:reduce){.gs-promo-slide,.gs-promo-dot,.gs-transition-progress{transition:none!important}.gs-transition-icon{animation:none!important}}
 </style>
 <style id="gyansetu-tab-app-style">#appTabPanels{min-height:55vh;padding-bottom:92px}.app-tab-panel{display:none!important}.app-tab-panel.is-active{display:block!important}.app-tab-panel>.section:first-child{padding-top:28px}#appProfilePanel .profile-stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}#appProfilePanel .profile-stat{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:15px;text-align:center}#appProfilePanel .profile-stat b{display:block;font:800 23px Inter,sans-serif;color:var(--blue2)}#appProfilePanel .profile-stat small{font-size:11px;color:var(--muted)}.app-tab-nav .active{color:var(--blue)!important;font-weight:900!important}@media(min-width:761px){#appTabPanels{padding-bottom:30px}.mobile-bottom-nav{display:grid!important;position:sticky!important;bottom:0!important;max-width:720px;margin:18px auto 0;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 28px #0f172a18}.app-tab-panel>.section{padding-top:38px;padding-bottom:38px}}@media(max-width:760px){#appTabPanels{padding-bottom:96px}.mobile-bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}.mobile-bottom-nav small{font-size:10px}}@media(max-width:420px){#appProfilePanel .profile-stat-grid{gap:6px}#appProfilePanel .profile-stat{padding:11px 5px}}</style><style id="gs-tabbar-hide-legacy">.gs-tabbar{top:0}.goal-select{max-width:165px;border-radius:10px;padding:8px 10px;border:1px solid #dbe3ef;background:#fff;color:#172554;font-weight:700;font-size:12px}</style>
+<style id="gs-home-ui-polish">
+/* Clean, balanced home header */
+.header .nav{display:flex!important;align-items:center!important;gap:10px!important;min-height:64px!important;flex-wrap:nowrap!important}
+.header .brand{flex:0 0 auto!important;display:flex!important;align-items:center!important;gap:8px!important;min-width:0!important}
+.header .brand-icon{width:38px!important;height:38px!important;display:grid!important;place-items:center!important;border-radius:12px!important;background:#eff6ff!important}
+.header .ai-badge{display:none!important}
+.header .goal-select{display:none!important}
+.header .menu-btn{display:none!important}
+.header .navlinks{display:none!important}
+.header .navtools{display:flex!important;align-items:center!important;gap:7px!important;margin-left:auto!important;flex:0 0 auto!important}
+.header .navtools .lang-btn,.header .navtools #themeBtn{display:none!important}
+.header .navtools .login-btn{white-space:nowrap!important;border-radius:11px!important;padding:10px 14px!important;font-weight:800!important}
+.header .gs-menu-wrap{margin-left:0!important;flex:0 0 auto!important}
+.header .gs-menu-toggle{width:38px!important;height:38px!important;border-radius:11px!important;background:#f8fafc!important;border:1px solid #dbe3ef!important;font-size:24px!important}
+.gs-quick-access{padding:20px 0 28px;background:#f1f5f9}
+.gs-quick-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:0 0 13px}
+.gs-quick-head span{font-size:11px;color:#64748b;font-weight:800;letter-spacing:.3px}
+.gs-quick-head h2{font-size:21px;line-height:1.3;margin:3px 0 0;color:#0f172a}
+.gs-quick-head>small{font-size:10px;color:#64748b}
+.gs-quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.gs-quick-grid a{min-width:0;min-height:104px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding:12px;background:#fff;border:1px solid #e2e8f0;border-radius:15px;text-decoration:none;color:#0f172a;box-shadow:0 3px 12px #0f172a08}
+.gs-quick-grid a:active{transform:scale(.98)}
+.gs-quick-grid i{font-style:normal;font-size:23px;line-height:1.2}
+.gs-quick-grid b{font-size:12px;font-weight:800}
+.gs-quick-grid small{font-size:10px;color:#64748b;line-height:1.35}
+@media(max-width:520px){.header .nav{gap:7px!important;padding:8px 10px!important;min-height:58px!important}.header .brand{gap:6px!important}.header .brand-icon{width:34px!important;height:34px!important}.header .brand>span:last-child{font-size:14px!important}.header .brand small{font-size:9px!important}.header .navtools .login-btn{padding:8px 10px!important;font-size:11px!important}.header .gs-menu-wrap{gap:0!important}.header .gs-menu-toggle{width:34px!important;height:36px!important;flex-basis:34px!important}.gs-quick-access{padding:17px 0 22px}.gs-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gs-quick-grid a{min-height:92px;padding:11px;border-radius:13px}.gs-quick-head h2{font-size:19px}}
+body.dark .gs-quick-access{background:#0b1424}body.dark .gs-quick-head h2{color:#e2e8f0}body.dark .gs-quick-grid a{background:#111c2e;border-color:#263449;color:#e2e8f0}body.dark .gs-quick-grid small,body.dark .gs-quick-head>small{color:#9aabc2}
+</style>
 </head>
 <body>
 <header class="header"><div class="container nav"><a class="brand" href="#home"><span class="brand-icon">📘</span><span>GYANSETU<small>ज्ञान से सफलता तक</small></span></a><span class="ai-badge">✦ AI गुरु</span><select id="goalSelect" class="goal-select"><option>लक्ष्य: SSC</option><option>लक्ष्य: Railway</option><option>लक्ष्य: Banking</option><option>लक्ष्य: UPSC</option><option>लक्ष्य: Agniveer</option></select><button class="iconbtn menu-btn" id="menuBtn">☰</button><nav class="navlinks" id="navLinks"><a href="#home">होम</a><a href="#subjects">विषय</a><a href="#mock">मॉक टेस्ट</a><a href="#notes">नोट्स</a><a href="#alerts">सूचनाएँ</a></nav><div class="navtools"><input id="siteSearch" class="search" type="search" placeholder="टॉपिक खोजें" aria-label="टॉपिक खोजें" style="display:none"><button class="lang-btn" id="langToggle">हिंदी / Eng</button><button class="iconbtn" id="themeBtn">🌙</button><button class="btn primary login-btn" id="loginBtn">Login / Signup</button></div></div></header>
 <main>
 <section class="hero" id="home"><div class="container hero-inner"><div><span class="pill">✦ सभी विद्यार्थियों के लिए मुफ्त शिक्षा</span><h1>आपकी सफलता की तैयारी,<br><span>अब एक ही जगह!</span></h1><p>प्रतियोगी परीक्षाओं के लिए विषयवार सिलेबस, अध्यायवार नोट्स, पिछले वर्षों के प्रश्न और लाइव अभ्यास — सरल हिंदी में, आपकी तैयारी के हर कदम पर।</p><div class="hero-actions"><a class="btn gold" href="#subjects">मुफ़्त पढ़ाई शुरू करें →</a></div></div><div class="hero-art"><div class="study-orbit"><span class="study-book">📚</span></div></div></div></section>
+<section class="gs-quick-access" aria-label="क्विक एक्सेस">
+ <div class="container">
+  <div class="gs-quick-head"><div><span>एक ही जगह सब कुछ</span><h2>क्विक एक्सेस</h2></div><small>अपनी पढ़ाई जल्दी शुरू करें</small></div>
+  <div class="gs-quick-grid">
+   <a href="#subjects"><i>📚</i><b>विषयवार पढ़ाई</b><small>सभी विषय और अध्याय</small></a>
+   <a href="#mock"><i>📝</i><b>मॉक टेस्ट</b><small>अपनी तैयारी जाँचें</small></a>
+   <a href="pyq.html"><i>📋</i><b>पिछले साल के प्रश्न</b><small>PYQ अभ्यास</small></a>
+   <a href="#notes"><i>📖</i><b>स्टडी नोट्स</b><small>अध्यायवार नोट्स</small></a>
+   <a href="gk-gs.html"><i>🌏</i><b>GK / GS</b><small>सामान्य अध्ययन</small></a>
+   <a href="exam-hub.html"><i>🎯</i><b>परीक्षा हब</b><small>परीक्षा की जानकारी</small></a>
+   <a href="resources.html"><i>📂</i><b>PDF लाइब्रेरी</b><small>अध्ययन सामग्री</small></a>
+   <a href="ai-assistant.html"><i>🤖</i><b>AI गुरु</b><small>सवाल पूछें</small></a>
+  </div>
+ </div>
+</section>
 <section class="gs-promo-section" aria-label="GYANSETU खास सुविधाएँ"><div class="container"><div class="gs-promo-viewport" id="gsPromoSlider">
 <article class="gs-promo-slide gs-promo-blue" data-promo-slide="0"><div class="gs-promo-copy"><small>YOUR DIGITAL TEACHER</small><h2>🤖 GYANSETU AI शिक्षक</h2><p>किसी भी सवाल की फोटो या टेक्स्ट डालें और तुरंत हल पाएँ</p><button type="button" class="gs-promo-btn" data-promo-action="ai">AI से पूछें →</button></div><div class="gs-promo-art" aria-hidden="true">🤖✨</div></article>
 <article class="gs-promo-slide gs-promo-orange" data-promo-slide="1"><div class="gs-promo-copy"><small>SPEED UP YOUR PREP</small><h2>⚡ Calculation Booster &amp; Maths Formula Book</h2><p>तेज़ गणना, स्मार्ट शॉर्ट ट्रिक्स और रोज़ाना अभ्यास।</p><a class="gs-promo-btn" href="#speedBooster">अभ्यास शुरू करें →</a></div><div class="gs-promo-art" aria-hidden="true">🧮⚡</div></article>
