@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gyansetu-shell-v37';
+const CACHE_NAME = 'gyansetu-shell-v38';
 const APP_SHELL = [
   './',
   './index.html',
@@ -7,7 +7,7 @@ const APP_SHELL = [
   './icons/gyansetu-192.png',
   './icons/gyansetu-512.png',
   './offline.html',
-  './app-shell.js?v=header-menu-emergency-visible-5',
+  './app-shell.js?v=header-menu-20261216',
   './subjects.html',
   './gk-gs.html',
   './data/gkgsData.js?v=20261216-1',
