@@ -126,11 +126,11 @@ function renderPortalTests() {
   const el = $("#dynamicTests");
   if (!el) return;
   el.innerHTML = portalTests.map(t =>
-    '<article class="dynamic-test-card searchable-item" data-global-search="'+escPortal([t.title,t.subject,t.exam_type].join(" "))+'">'+
-    '<span class="pill">'+escPortal(t.exam_type || "SSC")+' · '+escPortal(t.subject || "Full Mock")+'</span>'+
-    '<h3>'+escPortal(t.title)+'</h3><p>'+(Array.isArray(t.questions) ? t.questions.length : 0)+' प्रश्न · '+Number(t.duration_minutes || 10)+' मिनट · सही +2 / गलत −0.5</p>'+
-    '<button class="btn primary" data-run-dynamic="'+escPortal(t.id)+'">टेस्ट शुरू करें →</button></article>'
-  ).join("") || '<div class="live-empty">अभी नए विषयवार CBT टेस्ट प्रकाशित नहीं हैं। पुराने 4 practice sets उपलब्ध हैं।</div>';
+    '<article class="dynamic-test-card searchable-item" data-global-search="'+escPortal(t.title)+'">'+
+    '<span class="pill">SSC / RAILWAY · SECURE CBT</span>'+
+    '<h3>'+escPortal(t.title)+'</h3><p>'+Number(t.total_marks || 0)+' अंक · '+Number(t.duration_minutes || 15)+' मिनट · उत्तर जमा होने पर सर्वर पर जाँच</p>'+
+    '<a class="btn primary" href="test.html?id='+encodeURIComponent(t.id)+'">टेस्ट शुरू करें →</a></article>'
+  ).join("") || '<div class="live-empty">अभी कोई नया सुरक्षित CBT टेस्ट प्रकाशित नहीं है। नीचे दिए गए अभ्यास सेट से तैयारी जारी रखें।</div>';
 }
 
 async function loadPortalContent() {
@@ -139,7 +139,7 @@ async function loadPortalContent() {
       sb.from("exam_notifications").select("*").order("created_at",{ascending:false}).limit(80),
       sb.from("current_affairs").select("*").eq("is_published",true).order("article_date",{ascending:false}).limit(60),
       sb.from("study_pdfs").select("*").order("created_at",{ascending:false}).limit(60),
-      sb.from("mock_tests").select("*").eq("is_published",true).order("created_at",{ascending:false}).limit(60)
+      sb.from("tests").select("id,title,description,duration_minutes,total_marks").eq("is_published",true).order("created_at",{ascending:false}).limit(60)
     ]);
     for (const result of [alerts,affairs,pdfs,tests]) if (result.error) throw result.error;
     portalAlerts = alerts.data || [];
