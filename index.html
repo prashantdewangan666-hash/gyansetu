@@ -465,5 +465,83 @@ const countEl=$("#megaCountdown");if(countEl){const tick=()=>{const now=new Date
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute("href");const map={"#home":"home","#subjects":"subjects","#notes":"subjects","#mock":"mock","#speedBooster":"mock","#alerts":"mock"};if(map[h]&&map[h]!==document.body.dataset.activeTab){e.preventDefault();e.stopImmediatePropagation();activate(map[h]);}},true);
 activate(location.hash==="#subjects"||location.hash==="#notes"?"subjects":location.hash==="#mock"?"mock":"home");
 })();
-</script></body>
+</script>
+<style id="gyansetu-gemini-ai-style">
+#gsAiChatModal{position:fixed;inset:0;z-index:100020;background:#07152acc;display:none;align-items:flex-end;justify-content:center;padding:12px}
+#gsAiChatModal.open{display:flex}
+#gsAiChatModal .gs-ai-panel{width:min(680px,100%);max-height:min(88vh,820px);background:var(--surface,#fff);color:var(--text,#17233b);border-radius:20px;overflow:hidden;box-shadow:0 22px 70px #0006;display:flex;flex-direction:column}
+#gsAiChatModal .gs-ai-head{padding:13px 15px;background:linear-gradient(120deg,#0f172a,#2563eb);color:white;display:flex;align-items:center;justify-content:space-between;gap:10px}
+#gsAiChatModal .gs-ai-head h3{margin:0;font-size:16px}#gsAiChatModal .gs-ai-head small{display:block;font-size:10px;color:#dbeafe}
+#gsAiChatModal .gs-ai-actions{display:flex;gap:7px;align-items:center}
+#gsAiChatModal .gs-ai-actions button{border:1px solid #ffffff55;border-radius:9px;background:#ffffff18;color:#fff;padding:8px 10px;font-size:11px;font-weight:700}
+#gsAiChatModal .gs-ai-messages{padding:14px;overflow:auto;min-height:190px;max-height:48vh;display:flex;flex-direction:column;gap:10px}
+#gsAiChatModal .gs-ai-msg{max-width:94%;padding:11px 13px;border-radius:14px;font-size:13px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+#gsAiChatModal .gs-ai-msg.bot{align-self:flex-start;background:#eff6ff;color:#172554}
+#gsAiChatModal .gs-ai-msg.user{align-self:flex-end;background:#1d4ed8;color:white}
+#gsAiChatModal .gs-ai-prompts{display:flex;gap:7px;overflow:auto;padding:0 13px 10px}
+#gsAiChatModal .gs-ai-prompts button{flex:0 0 auto;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;border-radius:20px;padding:7px 10px;font-size:10px;font-weight:700}
+#gsAiChatModal .gs-ai-form{display:flex;gap:8px;padding:11px;border-top:1px solid #e2e8f0;align-items:center;flex-wrap:wrap}
+#gsAiChatModal .gs-ai-form input[type=text]{flex:1;min-width:120px;border:1px solid #cbd5e1;border-radius:11px;padding:12px;font:13px inherit;background:var(--bg,#f8fafc);color:var(--text,#17233b)}
+#gsAiChatModal .gs-ai-form button{border:0;border-radius:11px;padding:11px 14px;background:#2563eb;color:white;font-weight:800}
+#gsAiChatModal .gs-ai-form .gs-photo-btn{background:#eef2ff;color:#1d4ed8;border:1px solid #c7d2fe}
+#gsAiChatModal .gs-ai-status{padding:0 13px 10px;color:#64748b;font-size:10px;min-height:20px}
+#gsAiChatModal .gs-ai-preview{display:none;padding:0 13px 8px;font-size:11px;color:#475569}
+#gsAiChatModal .gs-ai-preview.show{display:block}
+@media(min-width:761px){#gsAiChatModal{align-items:center}#gsAiChatModal .gs-ai-panel{max-height:82vh}}
+</style>
+<div id="gsAiChatModal" role="dialog" aria-modal="true" aria-label="GYANSETU AI गुरु चैट">
+ <div class="gs-ai-panel">
+  <div class="gs-ai-head"><div><h3>🤖 GYANSETU AI गुरु</h3><small>Maths • Reasoning • GK • English | सरल हिंदी में</small></div><div class="gs-ai-actions"><button type="button" id="gsAiSettings">⚙️ API सेटिंग</button><button type="button" class="gs-ai-close" id="gsAiClose" aria-label="बंद करें">×</button></div></div>
+  <div class="gs-ai-messages" id="gsAiMessages" aria-live="polite"><div class="gs-ai-msg bot">नमस्ते विद्यार्थी! 🙏 अपना सवाल लिखें या उसकी फोटो भेजें। मैं आसान हिंदी, चरण-दर-चरण हल और परीक्षा उपयोगी शॉर्ट ट्रिक के साथ समझाऊँगा।</div></div>
+  <div class="gs-ai-prompts"><button type="button" data-prompt="प्रतिशत के सवाल शॉर्ट ट्रिक से समझाइए।">➗ Maths Trick</button><button type="button" data-prompt="श्रृंखला (Number Series) हल करने की विधि उदाहरण सहित बताइए।">🧩 Reasoning</button><button type="button" data-prompt="भारतीय संविधान के महत्वपूर्ण अनुच्छेद समझाइए।">🇮🇳 GK</button><button type="button" data-prompt="इस वाक्य का English grammar सहित विश्लेषण कीजिए।">🔤 English</button></div>
+  <div class="gs-ai-preview" id="gsAiImagePreview"></div>
+  <form class="gs-ai-form" id="gsAiForm">
+   <input type="file" id="gsAiImage" accept="image/*" capture="environment" hidden>
+   <button type="button" class="gs-photo-btn" id="gsAiPhoto">📷 फोटो अपलोड करें</button>
+   <input type="text" id="gsAiInput" placeholder="अपना सवाल यहाँ लिखें..." autocomplete="off" aria-label="अपना सवाल लिखें">
+   <button type="submit" id="gsAiSend">भेजें ➤</button>
+  </form>
+  <div class="gs-ai-status" id="gsAiStatus">Smart Fallback सक्रिय · API Key जोड़ने पर Gemini AI चलेगा।</div>
+ </div>
+</div>
+<script id="gyansetu-gemini-ai">
+(()=>{"use strict";
+const $=id=>document.getElementById(id),modal=$("gsAiChatModal"),messages=$("gsAiMessages"),input=$("gsAiInput"),status=$("gsAiStatus"),fileInput=$("gsAiImage"),preview=$("gsAiImagePreview");
+if(!modal||modal.dataset.ready==="1")return;modal.dataset.ready="1";
+const KEY="gyansetu_gemini_api_key_v1",MODEL="gemini-2.5-flash";
+const SYSTEM="आप GYANSETU के अनुभवी भारतीय प्रतियोगी परीक्षा शिक्षक हैं। SSC और Railway सहित भारतीय प्रतियोगी परीक्षाओं के लिए Maths, Reasoning, GK/GS, English और सामान्य विषय पढ़ाते हैं। हमेशा सरल, स्वाभाविक हिंदी में उत्तर दें; आवश्यक अंग्रेज़ी शब्द का हिंदी अर्थ भी दें। सवाल को ध्यान से समझें और तथ्य/गणना जाँचें। गणित में दिए गए मान, सूत्र, चरण-दर-चरण हल, अंतिम उत्तर और समय बचाने वाली शॉर्ट ट्रिक दें। रीजनिंग में पैटर्न और तर्क स्पष्ट करें। GK में तथ्य, संदर्भ और परीक्षा उपयोगी बिंदु दें। English में सही वाक्य, grammar rule और उदाहरण दें। फोटो में प्रश्न हो तो उसे पढ़कर हल करें; अस्पष्ट होने पर अनुमान लगाने के बजाय साफ फोटो/टेक्स्ट माँगें। उत्तर संरचित, सटीक और विद्यार्थी के स्तर के अनुकूल रखें। मनगढ़ंत तथ्य या गलत शॉर्टकट न दें।";
+let selectedImage=null,history=[];
+function addMessage(text,who){const el=document.createElement("div");el.className="gs-ai-msg "+who;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;return el}
+function open(){modal.classList.add("open");document.body.style.overflow="hidden";setTimeout(()=>input.focus(),80)}
+function close(){modal.classList.remove("open");document.body.style.overflow=""}
+function getKey(){try{return localStorage.getItem(KEY)||""}catch(e){return""}}
+function setKey(k){try{if(k)localStorage.setItem(KEY,k);else localStorage.removeItem(KEY);return true}catch(e){return false}}
+$("gsAiChatBtn")?.addEventListener("click",open);
+$("gsAiClose").addEventListener("click",close);
+modal.addEventListener("click",e=>{if(e.target===modal)close()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("open"))close()});
+$("gsAiSettings").addEventListener("click",()=>{const current=getKey();const value=window.prompt("Google AI Studio से Gemini API Key पेस्ट करें। खाली छोड़कर OK दबाने पर सेव की हुई Key हट जाएगी।\n\nसुरक्षा: यह Key इसी ब्राउज़र के localStorage में रहेगी और वेबसाइट के JavaScript से पढ़ी जा सकती है।",current);if(value===null)return;const k=value.trim();if(!setKey(k)){alert("इस ब्राउज़र में API Key सेव नहीं हो सकी।");return}status.textContent=k?"Gemini "+MODEL+" सक्रिय · API Key इस डिवाइस में सेव है।":"Smart Fallback सक्रिय · API Key हटा दी गई।";});
+$("gsAiPhoto").addEventListener("click",()=>fileInput.click());
+fileInput.addEventListener("change",()=>{const f=fileInput.files&&fileInput.files[0];if(!f){selectedImage=null;preview.classList.remove("show");return}if(!f.type.startsWith("image/")){alert("कृपया JPG, PNG या WEBP फोटो चुनें।");fileInput.value="";return}if(f.size>8*1024*1024){alert("फोटो 8 MB से छोटी रखें।");fileInput.value="";return}const reader=new FileReader();reader.onload=()=>{const data=String(reader.result||"");selectedImage={mimeType:f.type,data:data.split(",")[1]||"",name:f.name};preview.textContent="📎 चुनी गई फोटो: "+f.name;preview.classList.add("show")};reader.readAsDataURL(f)});
+document.querySelectorAll("#gsAiChatModal [data-prompt]").forEach(b=>b.addEventListener("click",()=>{input.value=b.dataset.prompt;input.focus()}));
+function fallback(question,hasImage){const q=question.toLowerCase();let subject="सामान्य अध्ययन",answer="";
+if(/प्रतिशत|percent|percentage|%/.test(q)){subject="गणित — प्रतिशत";answer="**मुख्य सूत्र**\nप्रतिशत = (भाग ÷ कुल) × 100\nकिसी संख्या का x% = संख्या × x/100\n\n**शॉर्ट ट्रिक**\n10% = 10 से भाग, 5% = 10% का आधा, 25% = चौथाई, 50% = आधा, 75% = तीन-चौथाई।\nउदाहरण: 360 का 25% = 360 ÷ 4 = 90।"}
+else if(/लाभ|हानि|profit|loss/.test(q)){subject="गणित — लाभ और हानि";answer="लाभ = विक्रय मूल्य − क्रय मूल्य। हानि = क्रय मूल्य − विक्रय मूल्य।\nलाभ% = (लाभ ÷ क्रय मूल्य) × 100।\nहानि% = (हानि ÷ क्रय मूल्य) × 100।\nशॉर्ट ट्रिक: लाभ/हानि प्रतिशत हमेशा क्रय मूल्य पर निकालें, जब तक प्रश्न में अलग आधार न दिया हो।"}
+else if(/समय और कार्य|time.?work|कार्य/.test(q)){subject="गणित — समय और कार्य";answer="यदि A कोई काम x दिन में करता है, तो 1 दिन का काम = 1/x।\nA और B की संयुक्त 1 दिन की क्षमता = 1/x + 1/y।\nदोनों का कुल समय = xy/(x+y)।\nट्रिक: कुल काम को दिनों के LCM के बराबर मानकर क्षमता निकालें।"}
+else if(/श्रृंखला|series|अगली संख्या|number series/.test(q)){subject="रीज़निंग — संख्या श्रृंखला";answer="श्रृंखला हल करने का क्रम:\n1. लगातार पदों का अंतर निकालें।\n2. अंतर में भी पैटर्न देखें।\n3. गुणा/भाग, वर्ग/घन और वैकल्पिक पद जाँचें।\n4. यदि दो अलग पैटर्न हों तो 1st, 3rd, 5th और 2nd, 4th, 6th पद अलग देखें।\nकृपया पूरी संख्या श्रृंखला भेजें, मैं अगला पद चरणों में निकाल दूँगा।"}
+else if(/संविधान|अनुच्छेद|article|fundamental right/.test(q)){subject="GK — भारतीय संविधान";answer="भारतीय संविधान के परीक्षा उपयोगी अनुच्छेद:\n• अनुच्छेद 14 — कानून के समक्ष समानता।\n• अनुच्छेद 19 — छह स्वतंत्रताएँ।\n• अनुच्छेद 21 — जीवन और व्यक्तिगत स्वतंत्रता का संरक्षण।\n• अनुच्छेद 32 — संवैधानिक उपचारों का अधिकार।\n• अनुच्छेद 51A — मौलिक कर्तव्य।\nट्रिक: 14 समानता, 19 स्वतंत्रता, 21 जीवन, 32 उपचार।"}
+else if(/english|grammar|tense|noun|verb|article|preposition/.test(q)){subject="English Grammar";answer="English Grammar हल करने की रणनीति:\n1. पहले Subject और Verb पहचानें।\n2. समय बताने वाले शब्दों से Tense पहचानें।\n3. Subject-Verb Agreement जाँचें।\n4. Article (a/an/the) में ध्वनि और निश्चितता का नियम देखें।\nकृपया पूरा वाक्य/प्रश्न भेजें ताकि सही विकल्प और नियम बता सकूँ।"}
+else if(/अनुपात|ratio|औसत|average/.test(q)){subject="गणित — अनुपात/औसत";answer="औसत = सभी मानों का योग ÷ मानों की संख्या।\nअनुपात a:b को भिन्न a/b की तरह समझें। अनुपात के दोनों पदों को एक ही संख्या से गुणा/भाग करने पर अनुपात नहीं बदलता।\nपूरा प्रश्न भेजें, मैं संख्याओं के साथ हल करूँगा।"}
+else{subject="GYANSETU अध्ययन सहायता";answer="मैं अभी Smart Offline Fallback पर हूँ, इसलिए हर नए या कठिन प्रश्न का सटीक हल देने के लिए Gemini API Key जोड़ें: ⚙️ API सेटिंग।\n\nआपका प्रश्न: "+(question||"फोटो में दिया गया प्रश्न")+(hasImage?"\n\nफोटो प्राप्त हुई है, लेकिन Offline मोड में मैं तस्वीर का OCR/विश्लेषण नहीं कर सकता। प्रश्न का टेक्स्ट भी लिख दें या Gemini API Key जोड़ें।":"") +"\n\nमैं Maths, Reasoning, GK/GS और English में सूत्र, नियम, उदाहरण और शॉर्ट ट्रिक्स समझा सकता हूँ।"}
+return "📘 "+subject+"\n\n"+answer+"\n\n— GYANSETU Smart Fallback\nनोट: यह ऑफलाइन सहायता है; नए तथ्य/प्रश्न के लिए Gemini AI सक्षम करें।"}
+async function askGemini(question,img){const key=getKey();const parts=[];if(question)parts.push({text:question});if(img)parts.push({inline_data:{mime_type:img.mimeType,data:img.data}});const body={system_instruction:{parts:[{text:SYSTEM}]},contents:[...history,{role:"user",parts}],generationConfig:{temperature:0.25,maxOutputTokens:1800,topP:0.9}};const res=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+MODEL+":generateContent?key="+encodeURIComponent(key),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error?.message||"Gemini API अनुरोध असफल ("+res.status+")");const text=(data.candidates||[])[0]?.content?.parts?.map(p=>p.text||"").join("\n").trim();if(!text)throw new Error("AI से पढ़ने योग्य उत्तर नहीं मिला। कृपया फिर कोशिश करें।");history.push({role:"user",parts}, {role:"model",parts:[{text}]});if(history.length>12)history=history.slice(-12);return text}
+let busy=false;
+$("gsAiForm").addEventListener("submit",async e=>{e.preventDefault();if(busy)return;const question=input.value.trim(),img=selectedImage;if(!question&&!img){input.focus();return}busy=true;$("gsAiSend").disabled=true;addMessage((question||"इस फोटो में दिए गए प्रश्न को हल करें।")+(img?"\n📷 "+img.name:""),"user");input.value="";selectedImage=null;fileInput.value="";preview.textContent="";preview.classList.remove("show");const waiting=addMessage("समाधान तैयार कर रहा हूँ…","bot");status.textContent=getKey()?"Gemini "+MODEL+" से उत्तर तैयार हो रहा है…":"API Key नहीं मिली · Smart Fallback से उत्तर दे रहा हूँ…";
+try{let answer;if(getKey()){try{answer=await askGemini(question,img)}catch(err){answer=fallback(question,!!img)+"\n\n⚠️ Gemini API त्रुटि: "+err.message+"\nAPI Key/बिलिंग/मॉडल उपलब्धता जाँचें।"}}else answer=fallback(question,!!img);waiting.textContent=answer;status.textContent=getKey()?"Gemini "+MODEL+" · उत्तर तैयार":"Smart Fallback · Gemini जोड़ने के लिए ⚙️ API सेटिंग खोलें"}
+catch(err){waiting.textContent="माफ़ कीजिए, उत्तर तैयार नहीं हो सका। "+err.message;status.textContent="कृपया फिर प्रयास करें।"}
+finally{busy=false;$("gsAiSend").disabled=false;messages.scrollTop=messages.scrollHeight;input.focus()}
+});
+})();
+</script>
+\n</body>
 </html>
