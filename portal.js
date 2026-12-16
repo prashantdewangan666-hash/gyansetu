@@ -110,7 +110,7 @@ function renderPortalAffairs() {
     '<a class="pdf-item searchable-item" data-global-search="'+escPortal(a.title)+'" href="'+escPortal(a.monthly_pdf_url)+'" target="_blank" rel="noopener" style="text-decoration:none;color:var(--text)">'+
     '<b>📄 '+escPortal(String(a.article_date || "").slice(0,7))+' Current Affairs PDF</b><small>'+escPortal(a.title)+'</small><span class="live-link">PDF डाउनलोड ↗</span></a>'
   ).join("");
-  dailyQuizQuestions = (latest.quiz || []).slice(0,5);
+  dailyQuizQuestions = (latest.quiz && latest.quiz.length ? latest.quiz : demoPortalData.affairs[0].quiz).slice(0,5);
   renderDailyQuiz();
 }
 
@@ -150,12 +150,13 @@ function useDemoPortalData(){
 }
 async function loadPortalContent() {
  try {
-  const [alerts,affairs,pdfs,tests]=await Promise.all([
+  const queryBatch=Promise.all([
    sb.from("exam_notifications").select("*").order("created_at",{ascending:false}).limit(80),
    sb.from("current_affairs").select("*").eq("is_published",true).order("article_date",{ascending:false}).limit(60),
    sb.from("study_pdfs").select("*").order("created_at",{ascending:false}).limit(60),
    sb.from("tests").select("id,title,description,duration_minutes,total_marks").eq("is_published",true).order("created_at",{ascending:false}).limit(60)
   ]);
+  const [alerts,affairs,pdfs,tests]=await Promise.race([queryBatch,new Promise((_,reject)=>setTimeout(()=>reject(new Error("Content request timed out")),9000))]);
   const failed=[alerts,affairs,pdfs,tests].some(x=>x.error);
   if(failed){console.warn("GYANSETU sample fallback used because a content query failed");useDemoPortalData();return;}
   portalAlerts=alerts.data?.length?alerts.data:demoPortalData.alerts;
