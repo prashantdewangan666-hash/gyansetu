@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0F172A"><title>अध्याय अध्ययन | GYANSETU</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#17243b;font-family:"Noto Sans Devanagari","Poppins",sans-serif;padding-bottom:80px}header{background:linear-gradient(135deg,#0F172A,#1D4ED8);color:#fff;padding:20px max(16px,calc((100% - 900px)/2))}header a{color:#fed7aa;text-decoration:none;font-size:13px;font-weight:700}header h1{font-size:clamp(22px,4vw,30px);margin:15px 0 5px;line-height:1.4}header p{color:#dbeafe;font-size:13px;margin:0}main{max-width:900px;margin:auto;padding:18px}.panel{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 6px 20px #0f172a0d}.panel h2{font-size:17px;color:#173675;margin:0 0 12px}.material{border:1px solid #e2e8f0;border-radius:13px;padding:14px;margin:10px 0}.material h3{font-size:15px;margin:0 0 7px}.material p,.muted{color:#64748b;font-size:13px;line-height:1.6}.btn{display:inline-block;background:#1d4ed8;color:white;text-decoration:none;padding:10px 14px;border-radius:10px;font-size:13px;font-weight:700;margin:5px 5px 0 0}.btn.secondary{background:#fff;color:#1d4ed8;border:1px solid #bfdbfe}.empty{background:#eff6ff;border:1px dashed #93c5fd;border-radius:12px;padding:15px;color:#1e40af;font-size:13px;line-height:1.7}.status{color:#64748b;font-size:13px}
+</style></head><body>
+<header><a href="gk-gs.html">← GK और GS सिलेबस</a><h1 id="chapterTitle">अध्याय लोड हो रहा है...</h1><p id="subjectName">GYANSETU अध्ययन कक्ष</p></header>
+<main><section class="panel"><h2>अध्याय सामग्री</h2><p id="status" class="status">अध्याय और प्रकाशित नोट्स लोड हो रहे हैं...</p><div id="materials"></div></section><section class="panel"><h2>आगे पढ़ें</h2><a id="aiLink" class="btn secondary" href="ai-assistant.html">🤖 AI शिक्षक से समझें</a><a class="btn secondary" href="gk-gs.html">सभी GK/GS अध्याय</a></section></main>
+<script>
+const SUPABASE_URL="https://wxbwqjvhosjjdigyhmxa.supabase.co";
+const SUPABASE_KEY="sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const id=new URLSearchParams(location.search).get('chapter');
+async function load(){
+ if(!id){document.getElementById('status').textContent='अध्याय का लिंक सही नहीं है। GK/GS सूची से अध्याय चुनें।';return;}
+ try{
+  const {data:chapter,error}=await db.from('chapters').select('id,title,subjects(name)').eq('id',id).eq('is_published',true).single();
+  if(error)throw error;
+  document.title=chapter.title+' | GYANSETU';
+  document.getElementById('chapterTitle').textContent=chapter.title;
+  document.getElementById('subjectName').textContent=(chapter.subjects?.name||'GK और GS')+' • अध्ययन कक्ष';
+  document.getElementById('aiLink').href='ai-assistant.html?topic='+encodeURIComponent((chapter.subjects?.name||'')+' — '+chapter.title);
+  const {data:items,error:materialError}=await db.from('study_materials').select('id,title,description,material_type,file_url,created_at').eq('chapter_id',id).eq('is_published',true).order('created_at',{ascending:false});
+  if(materialError)throw materialError;
+  const list=items||[];
+  document.getElementById('status').textContent=list.length+' प्रकाशित सामग्री उपलब्ध';
+  document.getElementById('materials').innerHTML=list.length?list.map(m=>'<article class="material"><h3>📄 '+esc(m.title)+'</h3><p>'+esc(m.description||'इस अध्याय की अध्ययन सामग्री')+'</p>'+(m.file_url?'<a class="btn" href="'+esc(m.file_url)+'" target="_blank" rel="noopener">PDF / फाइल खोलें</a><a class="btn secondary" href="'+esc(m.file_url)+'" download>डाउनलोड करें</a>':'<span class="muted">फाइल लिंक उपलब्ध नहीं है।</span>')+'</article>').join(''):'<div class="empty">इस अध्याय का पेज तैयार है, लेकिन Admin ने अभी PDF/नोट्स प्रकाशित नहीं किए हैं। सामग्री जुड़ते ही यहाँ अपने-आप दिखाई देगी।</div>';
+ }catch(e){document.getElementById('status').textContent='अध्याय लोड नहीं हुआ: '+e.message;}
+}
+load();
+</script><script src="app-shell.js?v=darkfix1"></script></body></html>
