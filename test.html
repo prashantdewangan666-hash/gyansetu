@@ -40,7 +40,7 @@ a{color:#315b9a}
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const db=supabase.createClient('https://wxbwqjvhosjjdigyhmxa.supabase.co','sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk');
+const db=supabase.createClient('https://wxbwqjvhosjjdigyhmxa.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind4YndxanZob3NqamRpZ3lobXhhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1MzAzNjksImV4cCI6MjExMjEwNjM2OX0.tJVJEukyqS44jPU5x-MiHVDQFPhPvXNEGCKYsyj5Dtw');
 let testData,availableTests=[],questions=[],seconds=900,timer,submitted=false,currentQuestion=0,answers=[],visited=[],marked=[];
 const $=id=>document.getElementById(id);
 function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
