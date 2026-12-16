@@ -1,5 +1,22 @@
-<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0F172A"><title>विषयवार पढ़ाई | GYANSETU</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#17243b;font-family:Arial,sans-serif;padding-bottom:100px}header{background:linear-gradient(135deg,#0F172A,#1E3A8A);color:white;padding:20px}header a{color:#FDE68A;text-decoration:none;font-weight:700}main{max-width:1100px;margin:auto;padding:16px}.search{width:100%;padding:14px;border:1px solid #cbd5e1;border-radius:13px;font-size:16px;margin:12px 0 16px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:#fff;border:1px solid #e2e8f0;border-radius:17px;padding:15px;box-shadow:0 5px 18px #0f172a0b;min-width:0;text-decoration:none;color:inherit;display:block}.ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:var(--tint)}.card b{display:block;margin:10px 0 4px}.card small{color:#64748b}.meta{font-size:11px;color:#64748b;margin-top:9px}.bar{height:7px;background:#e2e8f0;border-radius:9px;margin-top:12px}@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-</style></head><body><header><a href="index.html">← होम</a><h1>📚 विषयवार पढ़ाई</h1><p>अपना विषय चुनें और पूरा अध्यायवार सिलेबस पढ़ें।</p></header><main><input id="search" class="search" placeholder="विषय या टॉपिक खोजें..."><div id="grid" class="grid"></div></main><script src="data/syllabus.js?v=20261216-2"></script><script>
-const all=window.GYANSETU_SYLLABUS||[],grid=document.getElementById('grid');function chapterOnly(s){return s.id==='maths'||s.id==='reasoning'}function render(q=''){grid.innerHTML=all.filter(s=>(s.name+' '+s.en+' '+s.chapters.flat().join(' ')).toLowerCase().includes(q.toLowerCase())).map(s=>'<a class="card" style="--tint:'+s.color+'18" href="curriculum.html?subject='+encodeURIComponent(s.name)+'"><span class="ico">'+s.icon+'</span><b>'+s.name+'</b><small>'+s.en+'</small><div class="meta">'+s.chapters.length+' अध्याय'+(chapterOnly(s)?'':' · '+s.chapters.flatMap(c=>c.slice(1)).length+' सब-टॉपिक')+'</div><div class="bar"></div></a>').join('')||'<p>कोई विषय नहीं मिला।</p>'}document.getElementById('search').addEventListener('input',e=>render(e.target.value));render();
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0F172A"><title>विषयवार पढ़ाई | GYANSETU</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#17243b;font-family:"Noto Sans Devanagari",Arial,sans-serif;padding-bottom:100px}
+header{background:linear-gradient(135deg,#0F172A,#1E3A8A);color:white;padding:20px}header a{color:#FDE68A;text-decoration:none;font-weight:700}
+main{max-width:1100px;margin:auto;padding:16px}.search{width:100%;padding:14px;border:1px solid #cbd5e1;border-radius:13px;font-size:16px;margin:12px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:17px;padding:15px;box-shadow:0 5px 18px #0f172a0b;min-width:0;text-decoration:none;color:inherit;display:block}
+.ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:var(--tint)}
+.card b{display:block;margin:10px 0 4px}.card small{color:#64748b}.meta{font-size:11px;color:#64748b;margin-top:9px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head><body><header><a href="index.html">← होम</a><h1>📚 विषयवार पढ़ाई</h1><p>अपना विषय चुनें और अध्यायवार पढ़ाई शुरू करें।</p></header>
+<main><input id="search" class="search" placeholder="विषय या टॉपिक खोजें..."><div id="grid" class="grid"></div></main>
+<script src="data/syllabus.js?v=20261216-2"></script><script>
+const all=window.GYANSETU_SYLLABUS||[],grid=document.getElementById('grid');
+const legacyGKGS=new Set(['history','geography','polity','economy','physics','chemistry','biology','science-tech','environment','static-gk','cg-gk','art-culture']);
+const visible=[{id:'gkgs',name:'सामान्य ज्ञान एवं सामान्य अध्ययन',en:'GK & GS · 14 विषय',icon:'🌍',color:'#1d4ed8',href:'gk-gs.html'},...all.filter(s=>!legacyGKGS.has(s.id)).map(s=>({...s,href:'curriculum.html?subject='+encodeURIComponent(s.name)}))];
+function render(q=''){grid.innerHTML=visible.filter(s=>(s.name+' '+s.en).toLowerCase().includes(q.toLowerCase())).map(s=>'<a class="card" style="--tint:'+s.color+'18" href="'+s.href+'"><span class="ico">'+s.icon+'</span><b>'+s.name+'</b><small>'+s.en+'</small><div class="meta">'+(s.id==='gkgs'?'14 विषय · नया सिलेबस':s.chapters.length+' अध्याय')+'</div></a>').join('')||'<p>कोई विषय नहीं मिला।</p>'}
+document.getElementById('search').addEventListener('input',e=>render(e.target.value));render();
 </script><script src="app-shell.js?v=darkfix1"></script></body></html>
