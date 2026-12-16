@@ -104,9 +104,32 @@ def generate_study_pack(news):
         + json.dumps(news, ensure_ascii=False)
     )
     payload = {"contents": [{"role": "user", "parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json", "responseSchema": schema}}
-    response = requests.post(endpoint, headers={"x-goog-api-key": api_key}, json=payload, timeout=120)
-    if not response.ok:
-        raise RuntimeError(f"Gemini API error {response.status_code}: {response.text[:1200]}")
+    # Gemini can return temporary 429/5xx responses during demand spikes.
+    # Retry transient failures with exponential backoff before failing the workflow.
+    response = None
+    for attempt in range(4):
+        try:
+            response = requests.post(endpoint, headers={"x-goog-api-key": api_key}, json=payload, timeout=120)
+        except requests.RequestException as exc:
+            if attempt == 3:
+                raise RuntimeError(f"Gemini network error after 4 attempts: {exc}") from exc
+            wait_seconds = 15 * (2 ** attempt)
+            print(f"Gemini network issue; retrying in {wait_seconds}s (attempt {attempt + 2}/4)...", file=sys.stderr)
+            import time
+            time.sleep(wait_seconds)
+            continue
+        if response.ok:
+            break
+        if response.status_code not in (429, 500, 502, 503, 504) or attempt == 3:
+            raise RuntimeError(f"Gemini API error {response.status_code}: {response.text[:1200]}")
+        retry_after = response.headers.get("Retry-After")
+        try:
+            wait_seconds = max(5, min(90, int(retry_after))) if retry_after else 15 * (2 ** attempt)
+        except ValueError:
+            wait_seconds = 15 * (2 ** attempt)
+        print(f"Gemini temporarily unavailable (HTTP {response.status_code}); retrying in {wait_seconds}s (attempt {attempt + 2}/4)...", file=sys.stderr)
+        import time
+        time.sleep(wait_seconds)
     body = response.json()
     try:
         result = json.loads(body["candidates"][0]["content"]["parts"][0]["text"])
