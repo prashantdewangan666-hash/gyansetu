@@ -36,7 +36,7 @@ if(!(/(^|\/)index\.html$/.test(location.pathname)||location.pathname.endsWith('/
 const bar=document.createElement('nav');bar.className='gs-bottom';const items=[['🏠','होम','index.html'],['📝','टेस्ट','test.html'],['👤','प्रोफाइल','student.html'],['📚🌍','GK & GS','gk-gs.html'],['🤖✨','AI गुरु','ai-assistant.html']];const current=location.pathname.split('/').pop()||'index.html';for(const [icon,label,url] of items){const a=document.createElement('a');a.href=url;a.innerHTML='<span>'+icon+'</span><span>'+label+'</span>';if(label==='प्रोफाइल')a.classList.add('gs-profile');if(current===url||(current==='dashboard.html'&&url==='student.html'))a.classList.add('gs-active');bar.appendChild(a)}if(current!=='index.html'&&current!==''&&!location.pathname.endsWith('/')&&!document.querySelector('.app-bottom-nav'))document.body.appendChild(bar);
 const wallet=document.createElement('div');wallet.className='gs-wallet';wallet.innerHTML='🪙 <span id="gs-coins">0</span> Coins <small id="gs-level">🥉 Beginner</small>';
 const header=document.querySelector('.site-header .nav-wrap');
-if(header&&header.querySelector('.target-pill')){
+if(header){
  const target=header.querySelector('.target-pill'),tools=header.querySelector('.header-tools');
  const menu=document.createElement('div');menu.className='gs-menu-wrap';
  const toggle=document.createElement('button');toggle.type='button';toggle.className='gs-menu-toggle';toggle.setAttribute('aria-label','मेन्यू खोलें');toggle.setAttribute('aria-expanded','false');toggle.innerHTML='⋮';
