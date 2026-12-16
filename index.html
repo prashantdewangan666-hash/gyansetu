@@ -137,6 +137,17 @@ body.dark .shortcut-grid a:hover{border-color:#3b82f6}
 body.dark .gs-static-menu>summary{background:#172338!important;color:#dbeafe!important;border-color:#93c5fd!important}
 body.dark .gs-static-menu-panel{background:#111c2e!important;border-color:#334155!important}
 body.dark .gs-static-menu-panel a,body.dark .gs-static-menu-panel button{color:#dbeafe!important}
+
+/* Native header menu visibility guard */
+.site-header,.site-header .nav-wrap{overflow:visible!important}
+.site-header .gs-menu-wrap{display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;flex:0 0 auto!important;margin-left:auto!important;z-index:9999!important}
+.site-header .gs-menu-toggle{display:inline-flex!important;visibility:visible!important;opacity:1!important;align-items:center!important;justify-content:center!important;position:relative!important;z-index:10000!important;width:40px!important;height:40px!important;min-width:40px!important;flex:0 0 40px!important;border:2px solid #1e3a8a!important;border-radius:11px!important;background:#fff!important;color:#1e3a8a!important;font-size:28px!important;font-weight:900!important;line-height:1!important;padding:0!important;cursor:pointer!important}
+.site-header .gs-menu-panel{right:0!important;top:calc(100% + 8px)!important;z-index:10001!important;max-height:78vh!important;overflow-y:auto!important}
+.gs-menu-panel .gs-menu-section-title{padding:9px 8px 5px!important;font-weight:800!important;color:#64748b!important}
+.gs-menu-panel .gs-menu-action[hidden]{display:none!important}
+.gs-menu-panel .gs-menu-exam select{width:100%!important}
+@media(max-width:768px){.site-header .nav-wrap{overflow:visible!important}.site-header .gs-menu-wrap{margin-left:auto!important}.site-header .gs-menu-toggle{width:38px!important;height:38px!important;min-width:38px!important;flex-basis:38px!important}}
+body.dark .site-header .gs-menu-toggle{background:#172338!important;color:#dbeafe!important;border-color:#93c5fd!important}
 </style><style id="gs-compact-footer-css">.gs-compact-footer .footer-inner{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:22px;max-width:1160px;margin:auto;padding:22px 20px 14px}.gs-compact-footer .footer-inner>div{min-width:0}.gs-compact-footer .footer-inner p{max-width:620px;margin:8px 0;color:inherit;opacity:.82;font-size:13px}.gs-compact-footer .footer-inner h3{margin:0 0 8px;font-size:14px}.gs-compact-footer .copyright{padding:12px 16px;text-align:center;font-size:12px;border-top:1px solid #ffffff20}@media(max-width:600px){.gs-compact-footer .footer-inner{grid-template-columns:1fr;gap:12px;padding:18px 16px 12px}}</style><style id="gyansetu-compact-home-v2">
 /* Compact, one-screen mobile home */
 @media(max-width:768px){
@@ -187,18 +198,7 @@ body.dark .gs-static-menu-panel a,body.dark .gs-static-menu-panel button{color:#
 <form class="search" id="nav-search"><input id="site-search" type="search" placeholder="विषय, नोट्स या टॉपिक खोजें..." aria-label="खोजें"><button type="submit">खोजें</button></form>
 <div class="header-tools"><a href="academy.html" aria-label="सभी स्टडी टूल्स खोलें" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid #f59e0b;background:#fff7ed;color:#9a3412;border-radius:10px;padding:8px 10px;font-size:11px;font-weight:900;white-space:nowrap"><svg class="gyan-tool-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3.5" y="4" width="15" height="23" rx="3" stroke="currentColor" stroke-width="2"/><rect x="7" y="8" width="8" height="4" rx="1" fill="currentColor" opacity=".22" stroke="currentColor" stroke-width="1.4"/><path d="M7 17h2m4 0h2M7 21h2m4 0h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M20 10.5 25.5 7l3 2v15.5L23 28l-3-3V10.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M20 11l5.5 3.5L28.5 9" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> टूल्स</a><button class="icon-btn" id="theme-toggle" type="button" aria-label="डार्क मोड">🌙</button><button class="icon-btn" id="notification-btn" type="button" aria-label="सूचनाएँ">🔔<i class="notify-dot"></i></button><button class="login-btn" id="open-auth" type="button">Login / Signup</button></div>
 </div>
-<details class="gs-static-menu" id="gs-static-menu">
- <summary aria-label="मेन्यू खोलें" title="मेन्यू">⋮</summary>
- <div class="gs-static-menu-panel">
-  <a href="login.html" onclick="if(document.getElementById('open-auth')){event.preventDefault();document.getElementById('open-auth').click()}">🔐 Login / Signup</a>
-  <button type="button" onclick="document.getElementById('theme-toggle')?.click()">🌙 Dark / Light Mode</button>
-  <a href="ai-assistant.html">🤖 AI गुरु</a>
-  <a href="academy.html">🧰 सभी टूल्स</a>
-  <a href="student.html">👤 मेरा अकाउंट</a>
-  <a href="admin.html">🛡️ एडमिन लॉगिन</a>
-  <a href="legal.html">ℹ️ About / Contact / Policies</a>
- </div>
-</details>
+
 </div></header>
 <section class="app-carousel" aria-label="GYANSETU खास ऑफर"><div class="carousel-track" id="promo-track">
 <article class="promo-slide slide-three"><div><span class="promo-kicker">YOUR DIGITAL TEACHER</span><h2>GYANSETU AI शिक्षक</h2><p>किसी भी सवाल की फोटो या टेक्स्ट डालें और तुरंत हल पाएँ</p><a href="ai-assistant.html">AI से पूछें →</a></div><span class="promo-art" aria-hidden="true">✨ ✦</span></article>
@@ -378,7 +378,7 @@ document.getElementById('auth-section').addEventListener('click',e=>{if(e.target
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('auth-section').classList.remove('open')});
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js',{scope:'./'}).catch(()=>{}));
 </script>
-<script type="module" src="./auth.js"></script><script src="app-shell.js?v=header-menu-emergency-visible-5"></script>
+<script type="module" src="./auth.js"></script><script src="app-shell.js?v=header-menu-20261216"></script>
 <div id="gs-splash" class="gs-splash" aria-label="GYANSETU स्वागत स्क्रीन"><img src="icons/gyansetu.svg" alt="GYANSETU लोगो"><div class="gs-splash-name">GYANSETU</div><div class="gs-splash-tag">ज्ञान से सफलता तक</div><div class="gs-splash-track"><span></span></div></div><style>
 .brand-mark{object-fit:cover;border:1px solid #F59E0B;background:#0F172A}.gs-splash{position:fixed;inset:0;z-index:1000000;background:linear-gradient(145deg,#0F172A,#1E3A8A);display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;transition:opacity .45s ease,visibility .45s ease}.gs-splash img{width:148px;height:148px;filter:drop-shadow(0 14px 28px #0007)}.gs-splash-name{font:900 32px Poppins,sans-serif;letter-spacing:3px;margin-top:18px}.gs-splash-tag{font-size:16px;color:#FDE68A;margin-top:5px}.gs-splash-track{width:190px;height:5px;border-radius:9px;background:#ffffff30;margin-top:28px;overflow:hidden}.gs-splash-track span{display:block;height:100%;width:0;background:#F59E0B;animation:gsload 1.5s ease forwards}@keyframes gsload{to{width:100%}}.gs-splash.hide{opacity:0;visibility:hidden;pointer-events:none}
 </style><script>(function(){const s=document.getElementById('gs-splash');if(!s)return;document.documentElement.style.overflow='hidden';setTimeout(()=>{s.classList.add('hide');document.documentElement.style.overflow='';setTimeout(()=>s.remove(),500)},1500)})();</script>
