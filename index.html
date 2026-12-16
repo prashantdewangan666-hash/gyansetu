@@ -96,13 +96,14 @@ html,body{width:100%;max-width:100%;overflow-x:hidden;margin:0;padding:0;box-siz
 body{background:#F4F7FB;color:#1E293B}
 @media(max-width:768px){.site-header,.site-header .nav-wrap{width:100%;max-width:100vw;margin:0}.section{width:100%;max-width:100%;padding-left:12px;padding-right:12px}#subjects .card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#subjects .feature-card{min-width:0;padding:12px}}
 
-/* Mobile full-width + permanently light presentation */
+/* Responsive layout; preserve the selected light/dark theme. */
 html,body{width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding-left:0!important;padding-right:0!important;overflow-x:hidden!important;box-sizing:border-box!important}
 *,*::before,*::after{box-sizing:border-box}
-body,body.dark{background:#F4F7FB!important;color:#1E293B!important;--ink:#1E293B;--muted:#64748b;--bg:#F4F7FB;--surface:#fff;--line:#e2e8f0}
-body.dark .site-header,body.dark .panel,body.dark .feature-card,body.dark .exam-card,body.dark .stat,body.dark .quick-card,body.dark .test-card,body.dark .book-card{background:#fff!important;color:#1E293B!important;border-color:#e2e8f0!important}
-body.dark .nav-links a,body.dark .feature-card h3,body.dark .exam-card b,body.dark .section h2,body.dark .panel-title{color:#1E293B!important}
-body.dark .hero{background:linear-gradient(120deg,#eff6ff,#fff 65%)!important}body.dark .hero h1{color:#102b68!important}body.dark .hero-copy,body.dark .section-sub{color:#52627b!important}
+body{background:#F4F7FB;color:#1E293B;--ink:#1E293B;--muted:#64748b;--bg:#F4F7FB;--surface:#fff;--line:#e2e8f0}
+body.dark{background:#0b1220!important;color:#e2e8f0!important;--ink:#e2e8f0;--muted:#94a3b8;--bg:#0b1220;--surface:#111c2e;--line:#263449;color-scheme:dark}
+body.dark .site-header,body.dark .panel,body.dark .feature-card,body.dark .exam-card,body.dark .stat,body.dark .quick-card,body.dark .test-card,body.dark .book-card,body.dark .quick-grid-wrap{background:#111c2e!important;color:#e2e8f0!important;border-color:#263449!important}
+body.dark .nav-links a,body.dark .feature-card h3,body.dark .exam-card b,body.dark .section h2,body.dark .panel-title,body.dark .quick-heading{color:#dbeafe!important}
+body.dark .hero{background:linear-gradient(120deg,#101d35,#0b1220)!important}body.dark .hero h1{color:#dbeafe!important}body.dark .hero-copy,body.dark .section-sub{color:#94a3b8!important}
 .site-header,.site-header .nav-wrap{width:100%!important;max-width:100vw!important;box-sizing:border-box!important}
 @media(max-width:768px){.site-header{margin:0!important}.site-header .nav-wrap{width:100%!important;max-width:100vw!important;padding:8px 12px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:6px!important}.section{width:100%!important;max-width:100%!important;padding-left:12px!important;padding-right:12px!important}#subjects .card-grid{display:grid!important;grid-template-columns:repeat(2,1fr)!important;gap:10px!important}#subjects .feature-card{min-width:0!important;padding:12px!important}}
 </style></head><body>
@@ -287,7 +288,7 @@ document.getElementById('auth-section').addEventListener('click',e=>{if(e.target
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('auth-section').classList.remove('open')});
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js',{scope:'./'}).catch(()=>{}));
 </script>
-<script type="module" src="./auth.js"></script><script src="app-shell.js?v=navmenu1"></script>
+<script type="module" src="./auth.js"></script><script src="app-shell.js?v=homepagefix2"></script>
 <div id="gs-splash" class="gs-splash" aria-label="GYANSETU स्वागत स्क्रीन"><img src="icons/gyansetu.svg" alt="GYANSETU लोगो"><div class="gs-splash-name">GYANSETU</div><div class="gs-splash-tag">ज्ञान से सफलता तक</div><div class="gs-splash-track"><span></span></div></div><style>
 .brand-mark{object-fit:cover;border:1px solid #F59E0B;background:#0F172A}.gs-splash{position:fixed;inset:0;z-index:1000000;background:linear-gradient(145deg,#0F172A,#1E3A8A);display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;transition:opacity .45s ease,visibility .45s ease}.gs-splash img{width:148px;height:148px;filter:drop-shadow(0 14px 28px #0007)}.gs-splash-name{font:900 32px Poppins,sans-serif;letter-spacing:3px;margin-top:18px}.gs-splash-tag{font-size:16px;color:#FDE68A;margin-top:5px}.gs-splash-track{width:190px;height:5px;border-radius:9px;background:#ffffff30;margin-top:28px;overflow:hidden}.gs-splash-track span{display:block;height:100%;width:0;background:#F59E0B;animation:gsload 1.5s ease forwards}@keyframes gsload{to{width:100%}}.gs-splash.hide{opacity:0;visibility:hidden;pointer-events:none}
 </style><script>(function(){const s=document.getElementById('gs-splash');if(!s)return;document.documentElement.style.overflow='hidden';setTimeout(()=>{s.classList.add('hide');document.documentElement.style.overflow='';setTimeout(()=>s.remove(),500)},1500)})();</script></body></html>
