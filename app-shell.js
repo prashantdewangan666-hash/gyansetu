@@ -58,20 +58,18 @@ if(header){
  addButton('💬  Feedback / समस्या भेजें',()=>openInfo('contact'));
  const syncAuthMenu=()=>{const signed=document.getElementById('signed-in-view');const active=!!(signed&&!signed.classList.contains('hidden'));loginMenuButton.textContent=active?'👤  Student Dashboard':'👤  Login / Signup';logoutMenuButton.hidden=!active;};
  const authView=document.getElementById('signed-in-view');if(authView)new MutationObserver(syncAuthMenu).observe(authView,{attributes:true,attributeFilter:['class']});setTimeout(syncAuthMenu,700);
- const examTitle=document.createElement('div');examTitle.className='gs-menu-section-title';examTitle.textContent='🎯  अपनी परीक्षा चुनें';panel.appendChild(examTitle);
- const examWrap=document.createElement('label');examWrap.className='gs-menu-exam';examWrap.style.cssText='display:flex!important;padding:4px 6px 9px!important;';
- const examSelect=document.createElement('select');examSelect.setAttribute('aria-label','अपनी परीक्षा चुनें');examSelect.style.cssText='width:100%!important;min-height:40px!important;border:1px solid #cbd5e1!important;border-radius:10px!important;padding:7px 10px!important;background:#f8fafc!important;color:#172554!important;font:700 13px sans-serif!important;';
- examSelect.innerHTML='<option value="">परीक्षा चुनें</option><option>SSC</option><option>CGPSC</option><option>CG Vyapam</option><option>Railway</option><option>Banking</option><option>UPSC</option><option>CG Police</option><option>Agniveer</option>';
- try{examSelect.value=localStorage.getItem('gyansetu-selected-exam')||'';}catch(_){}
- examSelect.addEventListener('change',()=>{try{localStorage.setItem('gyansetu-selected-exam',examSelect.value);}catch(_){}});
- examWrap.appendChild(examSelect);panel.appendChild(examWrap);
- const quizLink=document.createElement('a');quizLink.href='index.html#updates';addItem(quizLink,'🧠  आज का प्रश्न (Daily Quiz)');
- const aiLink=document.createElement('a');aiLink.href='ai-assistant.html';addItem(aiLink,'🤖  AI गुरु');
- const toolsLink=document.createElement('a');toolsLink.href='academy.html';addItem(toolsLink,'🧰  टूल्स');
- const accountLink=document.createElement('a');accountLink.href='dashboard.html';addItem(accountLink,'👤  My Account');
+ addDivider('📚 पढ़ाई और अभ्यास');
+  const subjectsLink=document.createElement('a');subjectsLink.href='subjects.html';addItem(subjectsLink,'📘  विषयवार पढ़ाई');
+  const examHubLink=document.createElement('a');examHubLink.href='exam-hub.html';addItem(examHubLink,'🎯  परीक्षा तैयारी');
+  const practiceLink=document.createElement('a');practiceLink.href='practice-hub.html';addItem(practiceLink,'✍️  अभ्यास और क्विज़');
+  const mockLink=document.createElement('a');mockLink.href='test.html';addItem(mockLink,'⏱️  मॉक टेस्ट');
+  const pyqLink=document.createElement('a');pyqLink.href='pyq.html';addItem(pyqLink,'📄  पिछले वर्षों के प्रश्न (PYQ)');
+  const materialsLink=document.createElement('a');materialsLink.href='materials.html';addItem(materialsLink,'📚  नोट्स और PDF');
+  const currentAffairsLink=document.createElement('a');currentAffairsLink.href='resources.html#affairs';addItem(currentAffairsLink,'📰  डेली करंट अफेयर्स');
+  const aiLink=document.createElement('a');aiLink.href='ai-assistant.html';addItem(aiLink,'🤖  AI गुरु');
+  const accountLink=document.createElement('a');accountLink.href='dashboard.html';addItem(accountLink,'👤  स्टूडेंट डैशबोर्ड');
 
-
- addDivider('जानकारी और नीतियाँ (Info & Policies)');
+  addDivider('जानकारी और नीतियाँ (Info & Policies)');
  const infoModal=document.createElement('div');infoModal.className='gs-info-modal';infoModal.hidden=true;infoModal.setAttribute('role','dialog');infoModal.setAttribute('aria-modal','true');infoModal.setAttribute('aria-labelledby','gs-info-title');
  infoModal.innerHTML='<section class="gs-info-card"><header class="gs-info-head"><h2 id="gs-info-title">GYANSETU</h2><button type="button" class="gs-info-close" aria-label="बंद करें">×</button></header><div class="gs-info-body" id="gs-info-body"></div><footer class="gs-info-foot">GYANSETU • ज्ञान से सफलता तक</footer></section>';document.body.appendChild(infoModal);
  const infoContent={
@@ -108,9 +106,8 @@ if(header){
  // Keep Login/Signup and Dark/Light controls visible in the navbar.
  // The three-dot menu is reserved for secondary navigation and secure Admin entry.
  // Admin access is intentionally kept in the page footer only; do not add it to the navbar menu.
- const telegram=document.createElement('a');telegram.href='https://t.me/';telegram.target='_blank';telegram.rel='noopener';addItem(telegram,'✈️  Telegram चैनल');
- const whatsapp=document.createElement('a');whatsapp.href='https://www.whatsapp.com/';whatsapp.target='_blank';whatsapp.rel='noopener';addItem(whatsapp,'💬  WhatsApp चैनल');
-menu.append(toggle,panel);menu.style.setProperty('display','flex','important');menu.style.setProperty('visibility','visible','important');menu.style.setProperty('opacity','1','important');menu.style.setProperty('position','relative','important');menu.style.setProperty('z-index','9999','important');toggle.style.setProperty('display','flex','important');toggle.style.setProperty('visibility','visible','important');toggle.style.setProperty('opacity','1','important');toggle.style.setProperty('color','#1e3a8a','important');header.appendChild(menu);if(target)target.remove();
+ const legalLink=document.createElement('a');legalLink.href='legal.html';addItem(legalLink,'📜  सभी नीतियाँ और सहायता');
+ menu.append(toggle,panel);menu.style.setProperty('display','flex','important');menu.style.setProperty('visibility','visible','important');menu.style.setProperty('opacity','1','important');menu.style.setProperty('position','relative','important');menu.style.setProperty('z-index','9999','important');toggle.style.setProperty('display','flex','important');toggle.style.setProperty('visibility','visible','important');toggle.style.setProperty('opacity','1','important');toggle.style.setProperty('color','#1e3a8a','important');header.appendChild(menu);if(target)target.remove();
 
  toggle.addEventListener('click',e=>{e.stopPropagation();panel.hidden=!panel.hidden;toggle.setAttribute('aria-expanded',String(!panel.hidden));});
  const closeMenu=()=>{panel.hidden=true;toggle.setAttribute('aria-expanded','false');};
