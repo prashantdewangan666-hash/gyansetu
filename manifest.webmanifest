@@ -8,8 +8,8 @@
   "scope": "/gyansetu/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#f4f6fb",
-  "theme_color": "#101d38",
+  "background_color": "#F8FAFC",
+  "theme_color": "#0F172A",
   "icons": [
     {
       "src": "icons/gyansetu-192.png",
