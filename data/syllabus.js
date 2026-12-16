@@ -717,67 +717,143 @@ window.GYANSETU_SYLLABUS = [
     ]
   },
   {
-      "id": "maths",
-      "name": "गणित",
-      "en": "Mathematics",
-      "icon": "➗",
-      "color": "#2563eb",
-      "chapters": [
-        [
-          "गणित के पूर्ण अध्याय",
-          "संख्या पद्धति (Number System)",
-          "लघुत्तम समापवर्त्य और महत्तम समापवर्तक (LCM and HCF)",
-          "सरलीकरण, घातांक और करणी (Simplification, Surds and Indices)",
-          "प्रतिशत (Percentage)",
-          "अनुपात और समानुपात (Ratio and Proportion)",
-          "औसत (Average)",
-          "आयु संबंधी प्रश्न (Problems on Ages)",
-          "साझेदारी (Partnership)",
-          "मिश्रण (Mixture and Alligation)",
-          "लाभ और हानि (Profit and Loss)",
-          "साधारण और चक्रवृद्धि ब्याज (Simple and Compound Interest)",
-          "समय और कार्य (Time and Work)",
-          "पाइप और टंकी (Pipes and Cisterns)",
-          "समय, चाल और दूरी (Time, Speed and Distance)",
-          "नाव और धारा (Boats and Streams)",
-          "क्षेत्रमिति (Mensuration 2D & 3D)",
-          "ज्यामिति (Geometry)",
-          "त्रिकोणमिति (Trigonometry)",
-          "बीजगणित (Algebra)",
-          "आंकड़ों की व्याख्या (Data Interpretation - DI)"
-        ]
+    "id": "maths",
+    "name": "गणित",
+    "en": "Mathematics",
+    "icon": "➗",
+    "color": "#2563eb",
+    "chapters": [
+      [
+        "संख्या पद्धति (Number System)"
+      ],
+      [
+        "लघुत्तम समापवर्त्य और महत्तम समापवर्तक (LCM and HCF)"
+      ],
+      [
+        "सरलीकरण, घातांक और करणी (Simplification, Surds and Indices)"
+      ],
+      [
+        "प्रतिशत (Percentage)"
+      ],
+      [
+        "अनुपात और समानुपात (Ratio and Proportion)"
+      ],
+      [
+        "औसत (Average)"
+      ],
+      [
+        "आयु संबंधी प्रश्न (Problems on Ages)"
+      ],
+      [
+        "साझेदारी (Partnership)"
+      ],
+      [
+        "मिश्रण और पृथ्थीकरण (Mixture and Alligation)"
+      ],
+      [
+        "लाभ, हानि और बट्टा (Profit, Loss and Discount)"
+      ],
+      [
+        "साधारण और चक्रवृद्धि ब्याज (Simple and Compound Interest)"
+      ],
+      [
+        "समय और कार्य (Time and Work)"
+      ],
+      [
+        "पाइप और टंकी (Pipes and Cisterns)"
+      ],
+      [
+        "समय, चाल और दूरी (Time, Speed and Distance)"
+      ],
+      [
+        "नाव और धारा (Boats and Streams)"
+      ],
+      [
+        "क्षेत्रमिति (Mensuration 2D & 3D)"
+      ],
+      [
+        "ज्यामिति (Geometry)"
+      ],
+      [
+        "त्रिकोणमिति (Trigonometry)"
+      ],
+      [
+        "बीजगणित (Algebra)"
+      ],
+      [
+        "आंकड़ों की व्याख्या (Data Interpretation - DI)"
       ]
-    },
+    ]
+  },
   {
-      "id": "reasoning",
-      "name": "रीजनिंग",
-      "en": "Reasoning",
-      "icon": "🧩",
-      "color": "#9333ea",
-      "chapters": [
-        [
-          "रीजनिंग के पूर्ण अध्याय",
-          "सादृश्यता (Analogy)",
-          "वर्गीकरण (Classification)",
-          "श्रृंखला परीक्षण (Series)",
-          "कूटलेखन-कूटवाचन (Coding-Decoding)",
-          "रक्त संबंध (Blood Relations)",
-          "दिशा परीक्षण (Direction Sense Test)",
-          "क्रम व्यवस्था (Order and Ranking)",
-          "बैठक व्यवस्था (Seating Arrangement)",
-          "पहेली (Puzzle)",
-          "न्याय निगमन (Syllogism)",
-          "वेन आरेख (Venn Diagram)",
-          "असमानता (Inequality)",
-          "घड़ी और कैलेंडर (Clock and Calendar)",
-          "पासा और घन (Dice and Cube)",
-          "आकृतियों की गणना (Counting Figures)",
-          "दर्पण और जल प्रतिबिंब (Mirror and Water Image)",
-          "कागज मोड़ना और काटना (Paper Cutting and Folding)",
-          "कथन और पूर्वधारणा / निष्कर्ष (Statement and Assumption/Conclusion)"
-        ]
+    "id": "reasoning",
+    "name": "रीजनिंग",
+    "en": "Reasoning",
+    "icon": "🧩",
+    "color": "#9333ea",
+    "chapters": [
+      [
+        "सादृश्यता (Analogy)"
+      ],
+      [
+        "वर्गीकरण / विषम चुनना (Classification / Odd One Out)"
+      ],
+      [
+        "श्रृंखला परीक्षण (Number & Alphabet Series)"
+      ],
+      [
+        "कूटलेखन और कूटवाचन (Coding-Decoding)"
+      ],
+      [
+        "रक्त संबंध (Blood Relations)"
+      ],
+      [
+        "दिशा और दूरी परीक्षण (Direction and Distance)"
+      ],
+      [
+        "क्रम और रैंकिंग व्यवस्था (Order and Ranking)"
+      ],
+      [
+        "बैठक व्यवस्था (Seating Arrangement)"
+      ],
+      [
+        "पहेली परीक्षण (Puzzle)"
+      ],
+      [
+        "न्याय निगमन (Syllogism)"
+      ],
+      [
+        "वेन आरेख (Venn Diagram)"
+      ],
+      [
+        "गणितीय संक्रियाएं (Mathematical Operations)"
+      ],
+      [
+        "असमानता (Inequality)"
+      ],
+      [
+        "घड़ी और कैलेंडर (Clock and Calendar)"
+      ],
+      [
+        "कथन और निष्कर्ष / पूर्वधारणा (Statement & Conclusion / Assumption)"
+      ],
+      [
+        "पासा, घन और घनाभ (Dice, Cube and Cuboid)"
+      ],
+      [
+        "आकृतियों की गणना (Counting of Figures)"
+      ],
+      [
+        "दर्पण और जल प्रतिबिंब (Mirror and Water Image)"
+      ],
+      [
+        "कागज मोड़ना और काटना (Paper Folding and Cutting)"
+      ],
+      [
+        "सन्निहित आकृतियाँ और आकृति पूर्ति (Embedded & Completion of Figures)"
       ]
-    },
+    ]
+  },
   {
     "id": "english",
     "name": "English",
