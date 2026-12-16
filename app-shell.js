@@ -64,7 +64,7 @@ if(header){
  try{examSelect.value=localStorage.getItem('gyansetu-selected-exam')||'';}catch(_){}
  examSelect.addEventListener('change',()=>{try{localStorage.setItem('gyansetu-selected-exam',examSelect.value);}catch(_){}});
  examWrap.appendChild(examSelect);panel.appendChild(examWrap);
- const quizLink=document.createElement('a');quizLink.href='test.html?mode=daily';addItem(quizLink,'🧠  आज का प्रश्न (Daily Quiz)');
+ const quizLink=document.createElement('a');quizLink.href='index.html#updates';addItem(quizLink,'🧠  आज का प्रश्न (Daily Quiz)');
  const aiLink=document.createElement('a');aiLink.href='ai-assistant.html';addItem(aiLink,'🤖  AI गुरु');
  const toolsLink=document.createElement('a');toolsLink.href='academy.html';addItem(toolsLink,'🧰  टूल्स');
  const accountLink=document.createElement('a');accountLink.href='dashboard.html';addItem(accountLink,'👤  My Account');
