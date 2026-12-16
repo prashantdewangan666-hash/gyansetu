@@ -598,4 +598,99 @@ body.dark #exams .exam-card b{color:#dbeafe!important}
 })();
 </script>
 
+<style id="gyansetu-admin-ui">
+.gs-admin-modal{position:fixed;inset:0;z-index:2147483600;background:#071329d9;display:none;align-items:center;justify-content:center;padding:12px;backdrop-filter:blur(5px)}
+.gs-admin-modal.open{display:flex}.gs-admin-card{width:min(100%,920px);max-height:94vh;overflow:auto;background:#f8fafc;color:#172554;border-radius:18px;box-shadow:0 24px 80px #0008}
+.gs-admin-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;background:linear-gradient(120deg,#101d38,#1d4ed8);color:white}
+.gs-admin-head h2{margin:0;color:white;font-size:18px}.gs-admin-close{width:36px;height:36px;border:0;border-radius:10px;background:#ffffff25;color:white;font-size:25px;cursor:pointer}
+.gs-admin-body{padding:16px;display:grid;gap:14px}.gs-admin-login{max-width:430px;margin:24px auto;padding:20px;background:white;border:1px solid #e2e8f0;border-radius:15px}
+.gs-admin-panel{background:white;border:1px solid #e2e8f0;border-radius:14px;padding:15px}.gs-admin-panel h3{margin:0 0 12px;color:#1e3a8a;font-size:16px}
+.gs-admin-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gs-admin-form label{display:grid;gap:5px;font-size:12px;font-weight:800;color:#334155}.gs-admin-form input,.gs-admin-form textarea,.gs-admin-form select{width:100%;min-width:0;border:1px solid #cbd5e1;border-radius:9px;padding:10px;background:white;color:#172554;font:inherit;font-size:13px}.gs-admin-form textarea{min-height:75px;resize:vertical}.gs-admin-wide{grid-column:1/-1}
+.gs-admin-btn{border:0;border-radius:9px;background:#1d4ed8;color:white;padding:10px 14px;font-weight:800;cursor:pointer}.gs-admin-btn.secondary{background:#e2e8f0;color:#172554}.gs-admin-btn.danger{background:#fee2e2;color:#991b1b}
+.gs-admin-actions{display:flex;gap:8px;flex-wrap:wrap}.gs-admin-list{display:grid;gap:8px;margin-top:12px}.gs-admin-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;font-size:12px}.gs-admin-row strong{display:block}.gs-admin-row small{color:#64748b}
+.gs-admin-note{font-size:11px;line-height:1.6;color:#64748b}.gs-admin-status{min-height:20px;font-size:12px;color:#047857}
+@media(max-width:620px){.gs-admin-form{grid-template-columns:1fr}.gs-admin-wide{grid-column:auto}.gs-admin-body{padding:10px}.gs-admin-panel{padding:12px}.gs-admin-row{align-items:flex-start;flex-direction:column}}
+body.dark .gs-admin-card{background:#0b1220;color:#e2e8f0}body.dark .gs-admin-panel,body.dark .gs-admin-login{background:#111c2e;border-color:#263449}body.dark .gs-admin-panel h3{color:#dbeafe}body.dark .gs-admin-form label{color:#cbd5e1}body.dark .gs-admin-form input,body.dark .gs-admin-form textarea,body.dark .gs-admin-form select{background:#172338;color:#e2e8f0;border-color:#334155}body.dark .gs-admin-row{background:#172338;border-color:#334155}
+</style>
+<div class="gs-admin-modal" id="gs-admin-modal" aria-hidden="true">
+ <section class="gs-admin-card" role="dialog" aria-modal="true" aria-labelledby="gs-admin-title">
+  <header class="gs-admin-head"><h2 id="gs-admin-title">GYANSETU — एडमिन पैनल</h2><button class="gs-admin-close" type="button" id="gs-admin-close" aria-label="बंद करें">×</button></header>
+  <div class="gs-admin-body">
+   <section class="gs-admin-login" id="gs-admin-login">
+    <h3>एडमिन प्रवेश</h3><p class="gs-admin-note">केवल वेबसाइट संचालक के लिए। प्रारंभिक पासवर्ड: <b>admin123</b></p>
+    <label>पासवर्ड<input id="gs-admin-password" type="password" autocomplete="current-password" placeholder="एडमिन पासवर्ड"></label>
+    <button class="gs-admin-btn" id="gs-admin-signin" type="button" style="width:100%;margin-top:10px">प्रवेश करें</button><p class="gs-admin-status" id="gs-admin-login-status" aria-live="polite"></p>
+   </section>
+   <div id="gs-admin-dashboard" hidden>
+    <div class="gs-admin-actions"><button class="gs-admin-btn secondary" id="gs-admin-export" type="button">JSON निर्यात करें</button><label class="gs-admin-btn secondary" for="gs-admin-import-file">JSON आयात करें</label><input id="gs-admin-import-file" type="file" accept="application/json,.json" hidden><button class="gs-admin-btn secondary" id="gs-admin-logout" type="button">लॉगआउट</button></div>
+    <p class="gs-admin-note">यहाँ जोड़ी गई सूचनाएँ, PDF लिंक और प्रश्न इसी ब्राउज़र के LocalStorage में सुरक्षित होंगे। इसी वेबसाइट को इसी ब्राउज़र में खोलने पर दिखाई देंगे।</p>
+    <section class="gs-admin-panel"><h3>नई परीक्षा सूचना जोड़ें</h3>
+     <form class="gs-admin-form" id="gs-admin-exam-form">
+      <label>सूचना का शीर्षक<input name="title" required placeholder="जैसे: CG Vyapam भर्ती सूचना"></label>
+      <label>परीक्षा / विभाग<input name="exam" placeholder="जैसे: CG Vyapam"></label>
+      <label>अंतिम तिथि<input name="date" type="date"></label>
+      <label>आधिकारिक सूचना लिंक<input name="url" type="url" placeholder="https://..."></label>
+      <label class="gs-admin-wide">संक्षिप्त विवरण<textarea name="description" placeholder="सूचना का संक्षिप्त विवरण"></textarea></label>
+      <button class="gs-admin-btn gs-admin-wide" type="submit">सूचना प्रकाशित करें</button>
+     </form><div class="gs-admin-list" id="gs-admin-exam-list"></div>
+    </section>
+    <section class="gs-admin-panel"><h3>PDF नोट्स और ई-पुस्तक जोड़ें</h3>
+     <form class="gs-admin-form" id="gs-admin-book-form">
+      <label>नोट्स / पुस्तक का नाम<input name="title" required placeholder="भारतीय संविधान के नोट्स"></label>
+      <label>विषय<input name="subject" placeholder="GK/GS"></label>
+      <label class="gs-admin-wide">PDF या पुस्तक का लिंक<input name="url" type="url" required placeholder="https://..."></label>
+      <label class="gs-admin-wide">विवरण<textarea name="description" placeholder="इस सामग्री में क्या पढ़ेंगे?"></textarea></label>
+      <button class="gs-admin-btn gs-admin-wide" type="submit">अध्ययन सामग्री जोड़ें</button>
+     </form><div class="gs-admin-list" id="gs-admin-book-list"></div>
+    </section>
+    <section class="gs-admin-panel"><h3>अभ्यास प्रश्न / बहुविकल्पीय प्रश्न जोड़ें</h3>
+     <form class="gs-admin-form" id="gs-admin-quiz-form">
+      <label class="gs-admin-wide">प्रश्न<textarea name="question" required placeholder="प्रश्न लिखें"></textarea></label>
+      <label>विकल्प A<input name="a" required></label><label>विकल्प B<input name="b" required></label>
+      <label>विकल्प C<input name="c" required></label><label>विकल्प D<input name="d" required></label>
+      <label>सही उत्तर<select name="answer" required><option value="">चुनें</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select></label>
+      <label>विषय<input name="subject" placeholder="जैसे: इतिहास"></label>
+      <label class="gs-admin-wide">समाधान<textarea name="explanation" placeholder="उत्तर का कारण समझाएँ"></textarea></label>
+      <button class="gs-admin-btn gs-admin-wide" type="submit">प्रश्न जोड़ें</button>
+     </form><div class="gs-admin-list" id="gs-admin-quiz-list"></div>
+    </section>
+   </div>
+  </div>
+ </section>
+</div>
+<script id="gyansetu-local-admin-v1">
+(()=> {
+ const KEY='gyansetu-admin-content-v1',DEFAULT_PASSWORD='admin123';
+ const $=id=>document.getElementById(id),modal=$('gs-admin-modal');
+ if(!modal||modal.dataset.ready)return;modal.dataset.ready='1';
+ let data={exams:[],books:[],quizzes:[]},authenticated=false;
+ const read=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'{}');data={exams:Array.isArray(v.exams)?v.exams:[],books:Array.isArray(v.books)?v.books:[],quizzes:Array.isArray(v.quizzes)?v.quizzes:[]};}catch(_){data={exams:[],books:[],quizzes:[]};}};
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data));render();return true;}catch(e){alert('ब्राउज़र में जगह उपलब्ध नहीं है।');return false;}};
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const open=()=>{modal.classList.add('open');modal.setAttribute('aria-hidden','false');$('gs-admin-dashboard').hidden= !authenticated;$('gs-admin-login').hidden=authenticated;if(!authenticated){$('gs-admin-password').value='';$('gs-admin-login-status').textContent='';setTimeout(()=>$('gs-admin-password').focus(),60);}else render();};
+ const close=()=>{modal.classList.remove('open');modal.setAttribute('aria-hidden','true');};
+ window.addEventListener('gyansetu:open-admin',open);$('gs-admin-close').addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close();});
+ $('gs-admin-signin').addEventListener('click',()=>{if($('gs-admin-password').value===DEFAULT_PASSWORD){authenticated=true;$('gs-admin-login').hidden=true;$('gs-admin-dashboard').hidden=false;render();}else $('gs-admin-login-status').textContent='पासवर्ड सही नहीं है। फिर प्रयास करें।';});
+ $('gs-admin-password').addEventListener('keydown',e=>{if(e.key==='Enter')$('gs-admin-signin').click();});
+ $('gs-admin-logout').addEventListener('click',()=>{authenticated=false;open();});
+ const formData=f=>Object.fromEntries(new FormData(f).entries());
+ $('gs-admin-exam-form').addEventListener('submit',e=>{e.preventDefault();data.exams.unshift({...formData(e.currentTarget),id:Date.now()});e.currentTarget.reset();save();});
+ $('gs-admin-book-form').addEventListener('submit',e=>{e.preventDefault();data.books.unshift({...formData(e.currentTarget),id:Date.now()});e.currentTarget.reset();save();});
+ $('gs-admin-quiz-form').addEventListener('submit',e=>{e.preventDefault();data.quizzes.unshift({...formData(e.currentTarget),id:Date.now()});e.currentTarget.reset();save();});
+ function list(id,items,type){const box=$(id);box.replaceChildren();if(!items.length){box.innerHTML='<p class="gs-admin-note">अभी कोई सामग्री नहीं जोड़ी गई है।</p>';return;}items.forEach(item=>{const row=document.createElement('div');row.className='gs-admin-row';const title=type==='quiz'?item.question:item.title;const info=type==='exam'?[item.exam,item.date].filter(Boolean).join(' • '):type==='book'?[item.subject,item.url].filter(Boolean).join(' • '):'विषय: '+(item.subject||'सामान्य');const copy=document.createElement('div');copy.innerHTML='<strong>'+esc(title)+'</strong><small>'+esc(info)+'</small>';const del=document.createElement('button');del.type='button';del.className='gs-admin-btn danger';del.textContent='हटाएँ';del.addEventListener('click',()=>{data[type==='exam'?'exams':type==='book'?'books':'quizzes']=data[type==='exam'?'exams':type==='book'?'books':'quizzes'].filter(x=>x.id!==item.id);save();});row.append(copy,del);box.appendChild(row);});}
+ function render(){
+  list('gs-admin-exam-list',data.exams,'exam');list('gs-admin-book-list',data.books,'book');list('gs-admin-quiz-list',data.quizzes,'quiz');
+  const notices=document.querySelector('#updates .notice-list');
+  if(notices){notices.querySelectorAll('[data-admin-item]').forEach(n=>n.remove());data.exams.forEach(x=>{const a=document.createElement('a');a.className='notice';a.dataset.adminItem='1';a.href=x.url||'#updates';if(x.url)a.target='_blank';a.rel='noopener';a.innerHTML='<span class="notice-dot"></span><span><b>'+esc(x.title)+'</b><small>'+esc([x.exam,x.date?'अंतिम तिथि: '+x.date:'',x.description].filter(Boolean).join(' • '))+'</small></span>';notices.prepend(a);});}
+  const books=document.querySelector('#free-books .horizontal-cards');
+  if(books){books.querySelectorAll('[data-admin-item]').forEach(n=>n.remove());data.books.forEach(x=>{const card=document.createElement('article');card.className='book-card';card.dataset.adminItem='1';card.innerHTML='<div class="book-cover green"><span>📘</span>'+esc(x.subject||'अध्ययन सामग्री')+'</div><h3>'+esc(x.title)+'</h3><p class="gs-admin-note">'+esc(x.description||'परीक्षा उपयोगी नोट्स और अध्ययन सामग्री।')+'</p><a class="btn" href="'+esc(x.url)+'" target="_blank" rel="noopener">PDF खोलें</a>';books.prepend(card);});}
+  const tests=document.querySelector('#free-tests .horizontal-cards');
+  if(tests){tests.querySelectorAll('[data-admin-item]').forEach(n=>n.remove());data.quizzes.forEach(x=>{const card=document.createElement('article');card.className='test-card';card.dataset.adminItem='1';card.innerHTML='<div class="test-top"><span class="free-badge">अभ्यास प्रश्न</span></div><h3>'+esc(x.subject||'सामान्य ज्ञान')+'</h3><p>'+esc(x.question)+'</p><div class="gs-admin-note">A. '+esc(x.a)+'<br>B. '+esc(x.b)+'<br>C. '+esc(x.c)+'<br>D. '+esc(x.d)+'</div><details style="margin:10px 0"><summary>उत्तर और समाधान देखें</summary><p>सही उत्तर: '+esc(x.answer)+'<br>'+esc(x.explanation||'')+'</p></details>';tests.prepend(card);});}
+ }
+ $('gs-admin-export').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='gyansetu-content-backup.json';a.click();URL.revokeObjectURL(url);});
+ $('gs-admin-import-file').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{const parsed=JSON.parse(await file.text());if(!parsed||!Array.isArray(parsed.exams)||!Array.isArray(parsed.books)||!Array.isArray(parsed.quizzes))throw Error('invalid');data=parsed;save();alert('डेटा सफलतापूर्वक आयात हुआ।');}catch(_){alert('यह JSON बैकअप सही प्रारूप में नहीं है।');}e.target.value='';});
+ read();render();
+})();
+</script>
+
 </body></html>
