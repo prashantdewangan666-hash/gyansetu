@@ -51,8 +51,7 @@ if(header){
  const aiLink=document.createElement('a');aiLink.href='ai-assistant.html';addItem(aiLink,'🤖  AI गुरु');
  const toolsLink=document.createElement('a');toolsLink.href='academy.html';addItem(toolsLink,'🧰  टूल्स');
  const accountLink=document.createElement('a');accountLink.href='dashboard.html';addItem(accountLink,'👤  My Account');
- const examItem=document.createElement('div');examItem.className='gs-menu-item gs-menu-exam';examItem.innerHTML='<label for="gs-menu-target">🎯 लक्ष्य परीक्षा</label><select id="gs-menu-target" aria-label="लक्ष्य परीक्षा चुनें"></select>';panel.appendChild(examItem);
- const menuExam=examItem.querySelector('select');menuExam.innerHTML=['SSC','CGPSC','CG Vyapam','Railway','Banking','UPSC','CG Police','Agniveer'].map(x=>'<option>'+x+'</option>').join('');try{menuExam.value=localStorage.getItem('gyansetu-target-exam')||'SSC'}catch(_){}menuExam.addEventListener('change',()=>{try{localStorage.setItem('gyansetu-target-exam',menuExam.value)}catch(_){}});
+
 
  addDivider('जानकारी और नीतियाँ (Info & Policies)');
  const infoModal=document.createElement('div');infoModal.className='gs-info-modal';infoModal.hidden=true;infoModal.setAttribute('role','dialog');infoModal.setAttribute('aria-modal','true');infoModal.setAttribute('aria-labelledby','gs-info-title');
