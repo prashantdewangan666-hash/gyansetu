@@ -21,7 +21,7 @@ self.addEventListener("fetch", event => {
  const request=event.request;
  if(request.method!=="GET")return;
  const url=new URL(request.url);
- if(url.origin!==self.location.origin||/\\/rest\\/|\\/auth\\/|\\/functions\\//.test(url.pathname))return;
+ if(url.origin!==self.location.origin||/\/rest\/|\/auth\/|\/functions\//.test(url.pathname))return;
  if(request.mode==="navigate"){
   event.respondWith((async()=>{
    try{const response=await fetch(request);if(response.ok){const cache=await caches.open(CACHE_NAME);cache.put(request,response.clone());}return response;}
