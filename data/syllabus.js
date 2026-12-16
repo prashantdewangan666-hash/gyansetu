@@ -1,7 +1,6 @@
-/* GYANSETU clean subject catalog.
-   Add chapters to the matching chapters array when ready. */
+/* GYANSETU clean subject catalog. */
 window.GYANSETU_SYLLABUS = [
-  {id:"maths",name:"गणित",en:"Maths",icon:"➗",color:"#2563eb",chapters:[]},
+  {id:"maths",name:"गणित",en:"Maths",icon:"➗",color:"#2563eb",chapters:[["संख्या पद्धति"],["सरलीकरण"],["घातांक और करणी"],["लघुत्तम समापवर्त्य और महत्तम समापवर्तक"],["औसत"],["प्रतिशत"],["लाभ और हानि"],["बट्टा / छूट"],["साधारण ब्याज"],["चक्रवृद्धि ब्याज"],["अनुपात और समानुपात"],["मिश्रण"],["साझेदारी"],["आयु संबंधी प्रश्न"],["समय और कार्य"],["नल और टंकी"],["कार्य और मजदूरी"],["समय, चाल और दूरी"],["रेलगाड़ी संबंधी प्रश्न"],["नाव और धारा"],["दौड़ और खेल"],["बीजगणित"],["रैखिक और द्विघात समीकरण"],["त्रिकोणमिति"],["ऊँचाई और दूरी"],["ज्यामिति"],["निर्देशांक ज्यामिति"],["क्षेत्रमिति 2D"],["क्षेत्रमिति 3D"],["आंकड़ों की व्याख्या"],["सांख्यिकी और प्रायिकता"]]},
   {id:"reasoning",name:"रीज़निंग",en:"Reasoning",icon:"🧩",color:"#7c3aed",chapters:[]},
   {id:"gk-static",name:"सामान्य ज्ञान",en:"GK & Static",icon:"🌍",color:"#0f766e",chapters:[]},
   {id:"general-science",name:"सामान्य विज्ञान",en:"General Science",icon:"🔬",color:"#ea580c",chapters:[]},
