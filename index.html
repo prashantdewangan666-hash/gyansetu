@@ -503,6 +503,7 @@ current:{title:"📰 करंट अफेयर्स (Current Affairs)",chapt
 };
 const modal=document.getElementById("gsSubjectModal"),body=document.getElementById("gsSubjectDialogBody"),title=document.getElementById("gsSubjectTitle");
 function openSubject(key){
+if(key==="current"){location.href="resources.html#affairs";return;}
 const subject=data[key];if(!subject)return;title.textContent=subject.title;
 body.innerHTML=subject.chapters.length
 ?'<h4>📚 अध्यायवार पढ़ाई</h4><ol class="gs-chapter-list">'+subject.chapters.map(x=>'<li>'+String(x)+'</li>').join("")+'</ol>'
