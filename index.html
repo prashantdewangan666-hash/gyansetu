@@ -216,6 +216,7 @@ body{background:#f8fafc;color:#0f172a}
 .gs-quick-grid small{font-size:10px;color:#64748b;line-height:1.35}
 @media(max-width:520px){.header .nav{gap:7px!important;padding:8px 10px!important;min-height:58px!important}.header .brand{gap:6px!important}.header .brand-icon{width:34px!important;height:34px!important}.header .brand>span:last-child{font-size:14px!important}.header .brand small{font-size:9px!important}.header .navtools .login-btn{padding:8px 10px!important;font-size:11px!important}.header .gs-menu-wrap{gap:0!important}.header .gs-menu-toggle{width:34px!important;height:36px!important;flex-basis:34px!important}.gs-quick-access{padding:17px 0 22px}.gs-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gs-quick-grid a{min-height:92px;padding:11px;border-radius:13px}.gs-quick-head h2{font-size:19px}}
 body.dark .gs-quick-access{background:#0b1424}body.dark .gs-quick-head h2{color:#e2e8f0}body.dark .gs-quick-grid a{background:#111c2e;border-color:#263449;color:#e2e8f0}body.dark .gs-quick-grid small,body.dark .gs-quick-head>small{color:#9aabc2}
+.gs-quick-grid>a{pointer-events:auto!important;position:relative!important;z-index:3!important;cursor:pointer!important;touch-action:manipulation!important}
 /* Fixed quick access grid below the promo slider */
 #appTab-home .gs-quick-access{display:block!important;width:100%!important;overflow:visible!important;clear:both!important;padding:18px 0 26px!important}
 #appTab-home .gs-quick-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;overflow:visible!important;overflow-x:visible!important;white-space:normal!important;scroll-snap-type:none!important;gap:12px!important;width:100%!important}
@@ -231,10 +232,10 @@ body.dark .gs-quick-access{background:#0b1424}body.dark .gs-quick-head h2{color:
  <div class="container">
   <div class="gs-quick-head"><div><span>एक ही जगह सब कुछ</span><h2>क्विक एक्सेस</h2></div><small>अपनी पढ़ाई जल्दी शुरू करें</small></div>
   <div class="gs-quick-grid">
-   <a href="#subjects" data-app-tab="subjects"><i>📚</i><b>विषयवार पढ़ाई</b><small>सभी विषय और अध्याय</small></a>
-   <a href="#mock" data-app-tab="mock"><i>📝</i><b>मॉक टेस्ट</b><small>अपनी तैयारी जाँचें</small></a>
+   <a href="./subjects.html"><i>📚</i><b>विषयवार पढ़ाई</b><small>सभी विषय और अध्याय</small></a>
+   <a href="./practice-hub.html"><i>📝</i><b>मॉक टेस्ट</b><small>अपनी तैयारी जाँचें</small></a>
    <a href="./pyq.html"><i>📋</i><b>पिछले साल के प्रश्न</b><small>PYQ अभ्यास</small></a>
-   <a href="#notes" data-app-tab="subjects"><i>📖</i><b>स्टडी नोट्स</b><small>अध्यायवार नोट्स</small></a>
+   <a href="./materials.html"><i>📖</i><b>स्टडी नोट्स</b><small>अध्यायवार नोट्स</small></a>
    <a href="./gk-gs.html"><i>🌏</i><b>GK / GS</b><small>सामान्य अध्ययन</small></a>
    <a href="./exam-hub.html"><i>🎯</i><b>परीक्षा हब</b><small>परीक्षा की जानकारी</small></a>
    <a href="./resources.html"><i>📂</i><b>PDF लाइब्रेरी</b><small>अध्ययन सामग्री</small></a>
