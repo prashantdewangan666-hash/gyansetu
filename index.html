@@ -564,8 +564,6 @@ body.dark #exams .exam-card b{color:#dbeafe!important}
    });
  }
  // लॉगिन सूचना और सफल लॉगिन दृश्य केवल वास्तविक लॉगिन स्थिति में दिखें।
- const signed=byId('signed-in-view');
- if(signed)signed.classList.add('hidden');
  const modal=byId('auth-section');if(modal&&!modal.classList.contains('open'))modal.setAttribute('aria-hidden','true');
  byId('open-auth')?.addEventListener('click',()=>{modal?.setAttribute('aria-hidden','false');});
  byId('close-auth')?.addEventListener('click',()=>{modal?.setAttribute('aria-hidden','true');});
