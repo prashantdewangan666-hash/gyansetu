@@ -648,6 +648,9 @@ finally{busy=false;$("gsAiSend").disabled=false;messages.scrollTop=messages.scro
 <div id="auth-message" class="auth-message" role="status" aria-live="polite">अपने ईमेल और पासवर्ड से Login करें।</div><button type="button" class="auth-link" id="toggle-auth-mode">नया अकाउंट बनाएँ</button></div>
 <div id="signed-in-view" class="hidden"><h3 id="user-name" style="margin:8px 0">विद्यार्थी</h3><p id="user-email" style="font-size:13px;color:var(--muted)">आपका अकाउंट सक्रिय है</p><p style="font-size:12px">आप GYANSETU में Login हैं।</p><button type="button" class="auth-main" id="logout-button">Logout करें</button></div>
 </div></section>
+<script id="gyansetu-quick-access-hard-navigation">
+(()=>{const base="https://prashantdewangan666-hash.github.io/gyansetu/";document.addEventListener("click",e=>{const a=e.target.closest(".gs-quick-grid a");if(!a)return;e.preventDefault();e.stopPropagation();const href=a.getAttribute("href");if(href&&/^https:\/\/prashantdewangan666-hash\.github\.io\/gyansetu\//.test(href))window.location.assign(href);},true);})();
+</script>
 <script id="gyansetu-auth-open-bridge">
 (()=>{function openStudentLogin(e){const id=e.target.closest("#appProfileLogin,#gsProfileBtn,#loginBtn");if(!id)return;e.preventDefault();e.stopPropagation();if(typeof window.openGyansetuAuth==="function"){window.openGyansetuAuth();}else{const p=document.getElementById("auth-section");if(p){p.classList.add("open");p.setAttribute("aria-hidden","false");}}}
 document.addEventListener("click",openStudentLogin,true);
