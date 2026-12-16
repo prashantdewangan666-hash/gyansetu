@@ -40,6 +40,17 @@
 @media(max-width:520px){.admin-form{grid-template-columns:1fr}.admin-form .wide{grid-column:auto}.admin-row{align-items:flex-start}.admin-actions{flex-direction:column}.pdf-list,.dynamic-test-grid{grid-template-columns:1fr}.live-toolbar{align-items:flex-start;flex-direction:column}.admin-shell{padding:12px}.admin-login{margin:5vh 12px}}
 
 
+
+/* Official exam portals — theme-aware cards */
+.official-portals{margin-top:28px;padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--shadow)}
+.official-portals h3{margin:0 0 6px;font-size:18px}.official-portals>p{margin:0 0 16px;color:var(--muted);font-size:12px}
+.portal-category+.portal-category{margin-top:20px}.portal-category h4{margin:0 0 10px;font-size:14px;color:var(--text)}
+.official-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.official-link{min-width:0;display:flex;flex-direction:column;gap:8px;padding:13px;border:1px solid var(--line);border-radius:13px;background:var(--bg);color:var(--text);text-decoration:none;transition:transform .18s,border-color .18s}
+.official-link:hover{transform:translateY(-2px);border-color:var(--blue2)}.official-link strong{font-size:13px}.official-link span{font-size:11px;font-weight:800;color:var(--blue2)}
+@media(max-width:760px){.official-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.official-portals{padding:15px}}
+@media(max-width:360px){.official-link{padding:10px}.official-link strong{font-size:12px}}
+body.dark .official-link{background:var(--soft)}
 </style>
 <style id="gyansetu-redesign">:root{--orange:#f97316}body{background:#f8fafc}.header{background:#fff!important;color:#10264b!important;border-bottom:1px solid #e5eaf2}.brand{color:#1d4ed8!important}.ai-badge{font-size:10px;font-weight:800;color:#1d4ed8;background:#eff6ff;border-radius:20px;padding:4px 8px}.goal-select,.lang-btn{border:1px solid #dbe3ef;border-radius:9px;padding:8px;background:white;color:#10264b;font-weight:700}.navtools .btn.primary,.hero .btn.gold{background:#f97316!important;color:white!important}.hero{background:linear-gradient(115deg,#eff6ff,#dbeafe)!important;color:#10264b!important;border-radius:0 0 24px 24px}.hero h1{color:#10264b!important}.hero h1 span{color:#1d4ed8!important}.hero p{color:#475569!important}.hero .pill{background:#dbeafe;color:#1d4ed8}.story-row{display:flex;gap:16px;overflow:auto;padding:18px;max-width:1100px;margin:auto}.story{border:0;background:none;min-width:68px;display:grid;justify-items:center;gap:5px;color:var(--text)}.story span{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(white,white) padding-box,linear-gradient(135deg,#2563eb,#f97316,#a855f7) border-box;border:3px solid transparent;font-size:25px}.story small{font-size:10px;font-weight:700;white-space:nowrap}.dose-card{background:#fefce8;border:1px solid #fde68a;border-radius:16px;padding:17px;color:#713f12}.dose-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;font-size:13px}.dose-date{display:block;color:#78716c;margin-top:10px}.exam-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.exam-tile{display:flex;align-items:center;gap:10px;padding:13px;background:white;border:1px solid #e2e8f0;border-radius:14px;color:#172554;text-decoration:none}.exam-tile>span{width:42px;height:42px;display:grid;place-items:center;background:#eff6ff;border-radius:11px;font-size:22px}.exam-tile b,.exam-tile small{display:block}.exam-tile b{font-size:13px}.exam-tile small{font-size:10px;color:#64748b}.count-card{display:grid;grid-template-columns:1fr auto;gap:15px;align-items:center;background:white;border:1px solid #e2e8f0;border-radius:16px;padding:18px}.live-red{color:#dc2626;font-size:11px;font-weight:800}.countdown{background:#eff6ff;color:#1d4ed8;padding:13px;border-radius:12px;font-weight:800;text-align:center}.booster-banner{background:linear-gradient(110deg,#f97316,#f59e0b);color:white;border-radius:18px;padding:22px;display:flex;justify-content:space-between;align-items:center}.booster-art{font-size:50px}.white-btn{background:white!important;color:#c2410c!important}.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.quick-tile{background:white;border:1px solid #e2e8f0;border-radius:12px;padding:12px 4px;text-align:center;text-decoration:none;color:#172554;display:grid;justify-items:center;gap:5px}.quick-tile span{font-size:23px}.quick-tile small{font-size:10px;font-weight:700}.exam-card{display:none!important}.footer{padding-bottom:90px}.footer .footer-grid>div:first-child p{display:none}@media(max-width:760px){.nav{flex-wrap:wrap;padding:9px 0}.ai-badge{display:none}.goal-select{appearance:none;-webkit-appearance:none;border:1px solid #bfdbfe;background-color:#eff6ff;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%2712%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%231e40af%27 stroke-width=%273%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27m6 9 6 6 6-6%27/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;color:#1e40af;border-radius:10px;padding:9px 27px 9px 12px;font:700 12px inherit;max-width:145px}.navtools{gap:5px}.navtools .search{display:none}.navtools .btn{padding:8px;font-size:11px}.hero-inner{grid-template-columns:1fr;padding:35px 0!important}.hero-art{display:none}.dose-grid{grid-template-columns:1fr}.count-card{grid-template-columns:1fr}.booster-art{font-size:34px}.exam-grid{gap:8px}.exam-tile{padding:9px;gap:7px}.exam-tile>span{width:34px;height:34px;font-size:18px}.exam-tile b{font-size:11px}.exam-tile small{font-size:9px}.quick-grid{gap:6px}.quick-tile small{font-size:9px}}#adminApp .admin-login:after{content:"Admin Signup बंद है। केवल अधिकृत Admin अकाउंट से लॉगिन करें।";display:block;color:#94a3b8;font-size:12px;margin-top:12px}</style><style id="gyansetu-professional-upgrade">
 :root{--navy:#0F172A;--blue:#2563EB;--good:#16A34A}
@@ -242,6 +253,33 @@ body.dark .gs-quick-access{background:#0b1424}body.dark .gs-quick-head h2{color:
    <a href="exam-hub.html"><i>🎯</i><b>परीक्षा हब</b><small>परीक्षा की जानकारी</small></a>
    <a href="resources.html"><i>📂</i><b>PDF लाइब्रेरी</b><small>अध्ययन सामग्री</small></a>
    <a href="ai-assistant.html"><i>🤖</i><b>AI गुरु</b><small>सवाल पूछें</small></a>
+   <a href="resources.html"><i>📰</i><b>Daily Current Affairs</b><small>रोज़ाना खबरें और क्विज़</small></a>
+   <a href="#alerts"><i>🏛️</i><b>Job Alert & Official Links</b><small>भर्ती और सरकारी पोर्टल</small></a>
+  </div>
+ </div>
+</section>
+<section class="section" id="alerts" aria-label="एग्जाम और भर्ती अपडेट">
+ <div class="container">
+  <div class="section-head"><span class="kicker">JOB ALERT</span><h2>एग्जाम और भर्ती अपडेट</h2><p>भर्ती, एडमिट कार्ड, रिज़ल्ट और Answer Key के अपडेट</p></div>
+  <div class="live-toolbar"><small id="alertsUpdated">अपडेट लोड हो रहे हैं…</small><button class="btn outline" id="refreshAlerts" type="button">↻ रीफ्रेश</button></div>
+  <div class="live-grid">
+   <div class="live-column"><h3>📢 भर्ती / आवेदन</h3><div id="recruitmentFeed" class="alert-list"></div></div>
+   <div class="live-column"><h3>🎫 एडमिट कार्ड</h3><div id="admitFeed" class="alert-list"></div></div>
+   <div class="live-column"><h3>🏆 रिज़ल्ट / Answer Key</h3><div id="resultFeed" class="alert-list"></div></div>
+  </div>
+  <div class="official-portals">
+   <h3>🌐 Official Exam Portals</h3><p>परीक्षा और भर्ती की जानकारी के लिए केवल आधिकारिक सरकारी वेबसाइट देखें।</p>
+   <div class="portal-category"><h4>केंद्रीय परीक्षाएँ (Central Exams)</h4><div class="official-grid">
+    <a class="official-link" href="https://ssc.gov.in" target="_blank" rel="noopener noreferrer"><strong>SSC Official</strong><span>Official Site ↗</span></a>
+    <a class="official-link" href="https://www.rrbcdg.gov.in" target="_blank" rel="noopener noreferrer"><strong>RRB Railway</strong><span>Official Site ↗</span></a>
+    <a class="official-link" href="https://www.ibps.in" target="_blank" rel="noopener noreferrer"><strong>IBPS Banking</strong><span>Official Site ↗</span></a>
+    <a class="official-link" href="https://upsc.gov.in" target="_blank" rel="noopener noreferrer"><strong>UPSC</strong><span>Official Site ↗</span></a>
+   </div></div>
+   <div class="portal-category"><h4>छत्तीसगढ़ राज्य परीक्षाएँ (Chhattisgarh State Exams)</h4><div class="official-grid">
+    <a class="official-link" href="https://psc.cg.gov.in" target="_blank" rel="noopener noreferrer"><strong>CGPSC</strong><span>Official Site ↗</span></a>
+    <a class="official-link" href="https://vyapamcg.cgstate.gov.in" target="_blank" rel="noopener noreferrer"><strong>CG Vyapam / CGSSB</strong><span>Official Site ↗</span></a>
+    <a class="official-link" href="https://cgpolice.gov.in" target="_blank" rel="noopener noreferrer"><strong>CG Police</strong><span>Official Site ↗</span></a>
+   </div></div>
   </div>
  </div>
 </section>
