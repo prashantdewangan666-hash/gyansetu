@@ -7,7 +7,7 @@
 <h2>इस विषय के अध्याय</h2><p id="chapterStatus" class="muted">अध्याय लोड हो रहे हैं...</p><div id="chapters"></div>
 <h2>नोट्स और PDF</h2><p id="materialStatus" class="muted">सामग्री लोड हो रही है...</p><div id="materials"></div>
 <p><a href="gk-gs.html">← GK & GS पर वापस जाएँ</a></p></main>
-<script src="data/syllabus.js?v=20261216-2"></script><script src="data/ancientHistoryData.js?v=20261216-2"></script><script>
+<script src="data/syllabus.js?v=20261216-2"></script><script src="data/ancientHistoryData.js?v=20261216-3"></script><script>
 const params=new URLSearchParams(location.search),query=params.get('q')||'सामान्य अध्ययन';
 const all=window.GYANSETU_SYLLABUS||[];
 const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -18,11 +18,13 @@ function renderHistoryTopic(item){
  document.getElementById('topicTitle').textContent=item.title;
  document.getElementById('topicDescription').textContent=item.period+' | GYANSETU प्राचीन इतिहास अध्ययन';
  document.getElementById('askAI').href='ai-assistant.html?topic='+encodeURIComponent(item.title);
+ const intro=item.intro?'<section class="history-section"><h3>परिचय</h3><p>'+safe(item.intro)+'</p></section>':'';
+ const images=(item.images||[]).map(im=>'<figure class="history-section" style="margin:12px 0"><img src="'+safe(im.src)+'" alt="'+safe(im.alt)+'" loading="lazy" style="display:block;width:100%;max-height:280px;object-fit:contain;border-radius:10px;background:#f1f5f9"><figcaption class="muted" style="padding-top:8px">'+safe(im.caption)+'</figcaption></figure>').join('');
  document.getElementById('chapterStatus').textContent='विस्तृत अध्ययन सामग्री · '+(item.sections||[]).length+' खंड · '+(item.practice||[]).length+' अभ्यास प्रश्न';
  const sections=(item.sections||[]).map((sec,i)=>'<article class="history-section"><h3>'+(i+1)+'. '+safe(sec.heading)+'</h3><ul>'+sec.points.map(p=>'<li>'+safe(p)+'</li>').join('')+'</ul></article>').join('');
  const facts='<section class="history-section"><h3>परीक्षा उपयोगी एक-पंक्तियाँ</h3><div class="history-facts">'+(item.facts||[]).map(x=>'<div class="history-fact">• '+safe(x)+'</div>').join('')+'</div></section>';
  const quiz='<section class="history-section"><h3>अभ्यास प्रश्न</h3><p class="muted">ये अभ्यास प्रश्न हैं; इन्हें वास्तविक परीक्षा PYQ के रूप में प्रस्तुत नहीं किया गया है।</p>'+(item.practice||[]).map((x,i)=>'<details class="history-quiz"><summary>प्रश्न '+(i+1)+': '+safe(x.q)+'</summary><ol type="A">'+x.o.map((v,j)=>'<li>'+safe(v)+'</li>').join('')+'</ol><p><b>सही उत्तर:</b> '+safe(x.o[x.a])+'</p><p><b>व्याख्या:</b> '+safe(x.e)+'</p></details>').join('')+'</section>';
- document.getElementById('chapters').innerHTML=sections+facts+quiz;
+ document.getElementById('chapters').innerHTML=intro+images+sections+facts+quiz;
  document.getElementById('materialStatus').textContent='अध्यायवार नोट्स वेबसाइट के अध्ययन डेटा से लोड किए गए हैं।';
  document.getElementById('materials').innerHTML='<div class="material"><b>'+safe(item.title)+'</b><p>स्रोत-आधारित अध्ययन सामग्री। वास्तविक PYQ केवल परीक्षा और वर्ष की पुष्टि होने पर अलग से जोड़े जाएँगे।</p><a class="btn" href="ai-assistant.html?topic='+encodeURIComponent(item.title)+'">AI शिक्षक से पढ़ें →</a></div>';
 }
