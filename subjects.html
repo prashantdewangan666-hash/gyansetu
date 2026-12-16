@@ -16,7 +16,7 @@ main{max-width:1100px;margin:auto;padding:16px}.search{width:100%;padding:14px;b
 <script src="data/syllabus.js?v=20261216-2"></script><script>
 const all=window.GYANSETU_SYLLABUS||[],grid=document.getElementById('grid');
 const legacyGKGS=new Set(['history','geography','polity','economy','physics','chemistry','biology','science-tech','environment','static-gk','cg-gk','art-culture']);
-const visible=[{id:'gkgs',name:'सामान्य ज्ञान एवं सामान्य अध्ययन',en:'GK & GS · 14 विषय',icon:'🌍',color:'#1d4ed8',href:'gk-gs.html'},...all.filter(s=>!legacyGKGS.has(s.id)).map(s=>({...s,href:'curriculum.html?subject='+encodeURIComponent(s.name)}))];
-function render(q=''){grid.innerHTML=visible.filter(s=>(s.name+' '+s.en).toLowerCase().includes(q.toLowerCase())).map(s=>'<a class="card" style="--tint:'+s.color+'18" href="'+s.href+'"><span class="ico">'+s.icon+'</span><b>'+s.name+'</b><small>'+s.en+'</small><div class="meta">'+(s.id==='gkgs'?'14 विषय · नया सिलेबस':s.chapters.length+' अध्याय')+'</div></a>').join('')||'<p>कोई विषय नहीं मिला।</p>'}
+const visible=all.filter(s=>!legacyGKGS.has(s.id)).map(s=>({...s,href:'curriculum.html?subject='+encodeURIComponent(s.name)}));
+function render(q=''){grid.innerHTML=visible.filter(s=>(s.name+' '+s.en).toLowerCase().includes(q.toLowerCase())).map(s=>'<a class="card" style="--tint:'+s.color+'18" href="'+s.href+'"><span class="ico">'+s.icon+'</span><b>'+s.name+'</b><small>'+s.en+'</small><div class="meta">'+s.chapters.length+' अध्याय</div></a>').join('')||'<p>कोई विषय नहीं मिला।</p>'}
 document.getElementById('search').addEventListener('input',e=>render(e.target.value));render();
 </script><script src="app-shell.js?v=darkfix1"></script></body></html>
