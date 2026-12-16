@@ -16,7 +16,7 @@ import requests
 
 IST = ZoneInfo("Asia/Kolkata")
 UTC = timezone.utc
-MODEL = "gemini-2.5-flash"
+MODEL = "gemini-3.5-flash-lite"
 # PIB's own RSS sometimes blocks hosted runners (HTTP 403). Keep it first,
 # then use Google News RSS queries restricted to PIB and public broadcaster sources.
 RSS_FEEDS = [
