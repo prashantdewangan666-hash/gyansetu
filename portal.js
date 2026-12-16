@@ -1,7 +1,7 @@
 "use strict";
 /* GYANSETU live SSC/RRB portal — Supabase public client + RLS-protected admin */
 const SUPABASE_URL = "https://wxbwqjvhosjjdigyhmxa.supabase.co";
-const SUPABASE_KEY = "sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk";
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind4YndxanZob3NqamRpZ3lobXhhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1MzAzNjksImV4cCI6MjExMjEwNjM2OX0.tJVJEukyqS44jPU5x-MiHVDQFPhPvXNEGCKYsyj5Dtw";
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const isAdminRoute = location.pathname.replace(/\/+$/, "").endsWith("/admin");
 const escPortal = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
