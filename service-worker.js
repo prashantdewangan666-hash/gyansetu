@@ -7,7 +7,7 @@ const APP_SHELL = [
   './icons/gyansetu-192.png',
   './icons/gyansetu-512.png',
   './offline.html',
-  './app-shell.js?v=homepagefix2',
+  './app-shell.js?v=homepagefix3',
   './subjects.html',
   './gk-gs.html',
   './curriculum.html',
