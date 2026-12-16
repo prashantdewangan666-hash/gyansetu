@@ -106,6 +106,24 @@ body.dark .nav-links a,body.dark .feature-card h3,body.dark .exam-card b,body.da
 body.dark .hero{background:linear-gradient(120deg,#101d35,#0b1220)!important}body.dark .hero h1{color:#dbeafe!important}body.dark .hero-copy,body.dark .section-sub{color:#94a3b8!important}
 .site-header,.site-header .nav-wrap{width:100%!important;max-width:100vw!important;box-sizing:border-box!important}
 @media(max-width:768px){.site-header{margin:0!important}.site-header .nav-wrap{width:100%!important;max-width:100vw!important;padding:8px 12px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:6px!important}.section{width:100%!important;max-width:100%!important;padding-left:12px!important;padding-right:12px!important}#subjects .card-grid{display:grid!important;grid-template-columns:repeat(2,1fr)!important;gap:10px!important}#subjects .feature-card{min-width:0!important;padding:12px!important}}
+
+/* Homepage refresh: clear hierarchy, compact shortcuts, equal cards and accessible themes. */
+.sunday-countdown{max-width:1160px;margin:18px auto;padding:18px 22px;border:1px solid #bfdbfe;border-radius:18px;background:linear-gradient(110deg,#eff6ff,#fff7ed);display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 8px 24px #1d4ed80c}
+.sunday-copy{display:grid;gap:3px}.sunday-copy>span{font-size:11px;font-weight:900;color:#c2410c}.sunday-copy strong{font-size:17px;color:#172554}.sunday-copy small{font-size:11px;color:#64748b}
+.sunday-clock{font:800 17px Poppins,"Noto Sans Devanagari",sans-serif;color:#1d4ed8;background:#fff;border:1px solid #dbeafe;border-radius:12px;padding:10px 14px;text-align:center;font-variant-numeric:tabular-nums}
+.home-shortcuts{max-width:1160px;margin:12px auto 24px;padding:0 20px}.shortcut-heading{margin-bottom:12px}.shortcut-heading h2{font-size:19px;color:#172f69;margin:0}.shortcut-heading p{font-size:11px;color:#64748b;margin:3px 0 0}
+.shortcut-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}.shortcut-grid a{min-width:0;min-height:100px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px 7px;text-align:center;text-decoration:none;border:1px solid var(--line);border-radius:15px;background:var(--surface);color:var(--ink);box-shadow:0 4px 14px #0f172a08;transition:transform .2s,box-shadow .2s,border-color .2s}.shortcut-grid a:hover{transform:translateY(-4px);border-color:#93c5fd;box-shadow:0 12px 24px #1d4ed81a}.shortcut-grid i{font-style:normal;font-size:25px}.shortcut-grid b{font-size:11px}
+.exam-grid{grid-auto-rows:1fr}.exam-card{height:100%;min-height:88px}.card-grid{grid-auto-rows:1fr}.feature-card,.test-card,.book-card{height:100%}
+.app-screen .section{width:100%}.app-screen .exam-grid,.app-screen .card-grid{align-items:stretch}.app-screen .exam-card,.app-screen .feature-card{min-width:0}
+body.dark .sunday-countdown{background:linear-gradient(110deg,#132440,#241c20);border-color:#334b70}
+body.dark .sunday-copy strong,body.dark .shortcut-heading h2{color:#dbeafe}
+body.dark .sunday-copy small,body.dark .shortcut-heading p{color:#a8b6ca}
+body.dark .sunday-clock{background:#172338;color:#bfdbfe;border-color:#334155}
+body.dark .shortcut-grid a{background:#111c2e;color:#e2e8f0;border-color:#263449}
+body.dark .shortcut-grid a:hover{border-color:#3b82f6}
+@media(max-width:768px){.sunday-countdown{margin:12px;padding:14px;display:grid;gap:10px}.sunday-copy strong{font-size:14px}.sunday-clock{font-size:14px;padding:9px}.home-shortcuts{padding:0 12px;margin:12px auto 20px}.shortcut-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.shortcut-grid a{min-height:88px;padding:9px 5px}.shortcut-grid b{font-size:10px}#exams.section{padding-top:18px;padding-bottom:18px}}
+@media(max-width:380px){.shortcut-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style></head><body>
 <header class="site-header"><div class="nav-wrap">
 <a class="brand" href="index.html"><img class="brand-mark" src="icons/gyansetu.svg" alt="GYANSETU लोगो"><span><span class="brand-name">GYANSETU</span><span class="brand-tag">ज्ञान से सफलता तक</span></span></a>
@@ -220,7 +238,14 @@ body.dark .hero{background:linear-gradient(120deg,#101d35,#0b1220)!important}bod
  const move=(sel,to)=>{const n=document.querySelector(sel);if(n)to.appendChild(n);return n};
  // Home: welcome, shortcuts, daily quiz, notifications and concise footer.
  const hero=move('.hero',home); if(hero){hero.style.display='block';}
- const carousel=move('.app-carousel',home); if(carousel)carousel.style.display='block'; const examFilter=document.querySelector('.exam-filter');if(examFilter)examFilter.remove(); const quick=move('.quick-section',home); if(quick)quick.style.display='block';
+ // One exam chooser directly after the hero; remove the old three overlapping shortcut groups.
+ const exams=move('#exams',home);const examFilter=document.querySelector('.exam-filter');if(examFilter)examFilter.remove();
+ const oldQuick=move('.quick-section',home);if(oldQuick)oldQuick.remove();
+ const countdown=document.createElement('section');countdown.className='sunday-countdown';countdown.setAttribute('aria-live','polite');
+ countdown.innerHTML='<div class="sunday-copy"><span>🏆 हर रविवार • मेगा मॉक टेस्ट</span><strong>अगला टेस्ट: रविवार सुबह 11:00 बजे</strong><small>अपनी तैयारी जाँचें और अपनी गति बेहतर बनाएँ।</small></div><div class="sunday-clock" id="home-sunday-countdown">समय गणना हो रही है…</div>';home.appendChild(countdown);
+ const carousel=move('.app-carousel',home);if(carousel)carousel.style.display='block';
+ const shortcuts=document.createElement('section');shortcuts.className='home-shortcuts';
+ shortcuts.innerHTML='<div class="shortcut-heading"><div><h2>त्वरित पहुँच</h2><p>अपनी तैयारी के लिए ज़रूरी सेक्शन खोलें।</p></div></div><div class="shortcut-grid"><a href="subjects.html"><i>📚</i><b>सभी विषय</b></a><a href="materials.html"><i>📄</i><b>नोट्स और PDF</b></a><a href="test.html"><i>📝</i><b>मॉक टेस्ट</b></a><a href="pyq.html"><i>📑</i><b>PYQ बैंक</b></a><a href="gk-gs.html"><i>🌍</i><b>GK और GS</b></a><a href="resources.html"><i>🎥</i><b>वीडियो क्लास</b></a><a href="calculation.html"><i>⚡</i><b>गणना अभ्यास</b></a><a href="academy.html"><i>🧰</i><b>सभी टूल्स</b></a></div>';home.appendChild(shortcuts);
  const update=move('#updates',home); if(update){const h=update.querySelector('h2');if(h)h.textContent='आज का प्रश्न और नवीनतम परीक्षा सूचनाएँ';}
  if(update){const quizPanel=update.querySelector('.two-col .panel');if(quizPanel&&!quizPanel.querySelector('.daily-dose')){const dose=document.createElement('div');dose.className='daily-dose';dose.style.cssText='margin-top:14px;padding:12px;border-radius:12px;background:#eff6ff;border:1px solid #dbeafe';dose.innerHTML='<b style="color:#1e3a8a">📌 आज का डोज़</b><p style="margin:5px 0 0;font-size:12px;color:#475569">आज 20 मिनट GK-GS, 20 मिनट गणित और 10 मिनट रीविजन करें। अपनी तैयारी के अनुसार लक्ष्य बदलें।</p>';quizPanel.appendChild(dose);}}
  
@@ -231,7 +256,7 @@ body.dark .hero{background:linear-gradient(120deg,#101d35,#0b1220)!important}bod
  const sn=document.createElement('div');sn.className='app-subpanel active';sn.dataset.panel='notes';study.appendChild(sn);
  const ss=document.createElement('div');ss.className='app-subpanel';ss.dataset.panel='syllabus';study.appendChild(ss);
  const sl=document.createElement('div');sl.className='app-subpanel';sl.dataset.panel='library';study.appendChild(sl);
- move('#subjects',sn);move('#exams',home);move('#free-books',sl);
+ move('#subjects',sn);move('#free-books',sl);
  // Add Computer as the seventh subject without duplicating existing cards.
  const subjectGrid=sn.querySelector('.card-grid');if(subjectGrid&&!subjectGrid.querySelector('[data-computer-card]')){const x=document.createElement('article');x.className='feature-card';x.dataset.computerCard='1';x.innerHTML='<div class="round-icon">💻</div><h3>Computer</h3><p>कंप्यूटर मूलभूत ज्ञान, हार्डवेयर, सॉफ्टवेयर, इंटरनेट और ऑफिस।</p><a class="main-link" href="subjects.html">Computer विषय खोलें →</a>';subjectGrid.appendChild(x);}
  // Tests: mock tests, PYQ, smart practice.
@@ -288,7 +313,7 @@ document.getElementById('auth-section').addEventListener('click',e=>{if(e.target
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('auth-section').classList.remove('open')});
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js',{scope:'./'}).catch(()=>{}));
 </script>
-<script type="module" src="./auth.js"></script><script src="app-shell.js?v=homepagefix2"></script>
+<script type="module" src="./auth.js"></script><script src="app-shell.js?v=homepagefix3"></script>
 <div id="gs-splash" class="gs-splash" aria-label="GYANSETU स्वागत स्क्रीन"><img src="icons/gyansetu.svg" alt="GYANSETU लोगो"><div class="gs-splash-name">GYANSETU</div><div class="gs-splash-tag">ज्ञान से सफलता तक</div><div class="gs-splash-track"><span></span></div></div><style>
 .brand-mark{object-fit:cover;border:1px solid #F59E0B;background:#0F172A}.gs-splash{position:fixed;inset:0;z-index:1000000;background:linear-gradient(145deg,#0F172A,#1E3A8A);display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;transition:opacity .45s ease,visibility .45s ease}.gs-splash img{width:148px;height:148px;filter:drop-shadow(0 14px 28px #0007)}.gs-splash-name{font:900 32px Poppins,sans-serif;letter-spacing:3px;margin-top:18px}.gs-splash-tag{font-size:16px;color:#FDE68A;margin-top:5px}.gs-splash-track{width:190px;height:5px;border-radius:9px;background:#ffffff30;margin-top:28px;overflow:hidden}.gs-splash-track span{display:block;height:100%;width:0;background:#F59E0B;animation:gsload 1.5s ease forwards}@keyframes gsload{to{width:100%}}.gs-splash.hide{opacity:0;visibility:hidden;pointer-events:none}
 </style><script>(function(){const s=document.getElementById('gs-splash');if(!s)return;document.documentElement.style.overflow='hidden';setTimeout(()=>{s.classList.add('hide');document.documentElement.style.overflow='';setTimeout(()=>s.remove(),500)},1500)})();</script></body></html>
