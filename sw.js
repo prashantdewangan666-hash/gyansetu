@@ -1,7 +1,7 @@
 /* GYANSETU offline app shell. Dynamic/API responses are never cached. */
-const CACHE_NAME = "gyansetu-shell-v5";
+const CACHE_NAME = "gyansetu-shell-v6";
 const APP_SHELL = [
- "./","./index.html","./manifest.webmanifest","./icons/gyansetu-192.png","./icons/gyansetu-512.png","./student.html","./admin/","./admin/index.html","./admin.html",
+ "./","./index.html","./manifest.webmanifest","./icons/gyansetu.svg","./student.html","./admin/","./admin/index.html","./admin.html",
  "./dashboard.html","./subjects.html","./gk-gs.html","./curriculum.html",
  "./topic.html","./practice-hub.html","./materials.html","./pyq.html",
  "./test.html","./resources.html","./portal.js","./app-shell.js",
