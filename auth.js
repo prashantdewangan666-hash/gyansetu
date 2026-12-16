@@ -2,7 +2,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const db = createClient(
   "https://wxbwqjvhosjjdigyhmxa.supabase.co",
-  "sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk"
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJ3eGJ3cWp2aG9zampkaWd5aG14YSIsInJvbGUiOiJhbm9uIiwiaWF0IjoxNzk2NTMwMzY5LCJleHAiOjIxMTIxMDYzNjl9.tJVJEukyqS44jPU5x-MiHVDQFPhPvXNEGCKYsyj5Dtw"
 );
 const $ = (id) => document.getElementById(id);
 const authSection=$("auth-section"), authForms=$("auth-forms"), signedInView=$("signed-in-view");
@@ -19,11 +19,15 @@ function friendlyError(e){
 }
 function showSignedIn(user){
  authForms.classList.add("hidden");signedInView.classList.remove("hidden");
+ try{if(user.user_metadata?.full_name)localStorage.setItem("gyansetu-student-name",user.user_metadata.full_name);}catch(e){}
  $("user-name").textContent=user.user_metadata?.full_name||user.user_metadata?.name||"GYANSETU विद्यार्थी";
  $("user-email").textContent=user.email||user.phone||"आपका अकाउंट सक्रिय है";$("open-auth").textContent="My Account";
 }
 function showAuthForms(){signedInView.classList.add("hidden");authForms.classList.remove("hidden");$("open-auth").textContent="Login / Signup";}
-function showPanel(){authSection.classList.add("open");}
+function showPanel(){authSection.classList.add("open");authSection.setAttribute("aria-hidden","false");}
+function hidePanel(){authSection.classList.remove("open");authSection.setAttribute("aria-hidden","true");}
+$("auth-close").addEventListener("click",hidePanel);
+authSection.addEventListener("click",e=>{if(e.target===authSection)hidePanel();});
 window.openGyansetuAuth=showPanel; // Open only when the student requests Login / Signup.
 function setEmailMode(next){
  mode=next;$("email-submit").textContent=mode==="signup"?"अकाउंट बनाएँ":"Login करें";
@@ -46,9 +50,9 @@ emailForm.addEventListener("submit",async e=>{
   if(mode==="signup"){
    if(!name)throw new Error("कृपया अपना पूरा नाम लिखें।");
    if(password.length<8)throw new Error("पासवर्ड कम से कम 8 अक्षरों का रखें।");
-   const {error}=await db.auth.signUp({email,password,options:{data:{full_name:name},emailRedirectTo:"https://prashantdewangan666-hash.github.io/gyansetu/"}});
+   const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name},emailRedirectTo:"https://prashantdewangan666-hash.github.io/gyansetu/"}});
    if(error)throw error;
-   message("अकाउंट बनाने का अनुरोध सफल रहा। Inbox में आया पुष्टि लिंक खोलें; वह GYANSETU पर वापस लाएगा।","success");
+   message(data?.session?"अकाउंट बन गया और Login सफल रहा।":"अकाउंट बनाने का अनुरोध सफल रहा। Inbox में आया पुष्टि लिंक खोलें; फिर Login करें।","success");
   }else{const {error}=await db.auth.signInWithPassword({email,password});if(error)throw error;message("Login सफल रहा।","success");}
  }catch(err){message(friendlyError(err),"error");}finally{$("email-submit").disabled=false;}
 });
