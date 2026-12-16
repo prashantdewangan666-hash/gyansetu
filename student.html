@@ -139,7 +139,7 @@ async function submitForm(){
  try{
   let result;
   if(registerMode){
-   result=await db.auth.signUp({email,password,options:{data:{full_name:document.getElementById('name').value.trim()}}});
+   result=await db.auth.signUp({email,password,options:{data:{full_name:document.getElementById('name').value.trim()},emailRedirectTo:location.href.split(/[?#]/)[0]}});
   }else{
    result=await db.auth.signInWithPassword({email,password});
   }
