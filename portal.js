@@ -130,7 +130,7 @@ function renderPortalTests() {
     '<article class="dynamic-test-card searchable-item" data-global-search="'+escPortal(t.title)+'">'+
     '<span class="pill">SSC / RAILWAY · SECURE CBT</span>'+
     '<h3>'+escPortal(t.title)+'</h3><p>'+Number(t.total_marks || 0)+' अंक · '+Number(t.duration_minutes || 15)+' मिनट · उत्तर जमा होने पर सर्वर पर जाँच</p>'+
-    '<a class="btn primary" href="test.html?id='+encodeURIComponent(t.id)+'">टेस्ट शुरू करें →</a></article>'
+    '<button type="button" class="btn primary" data-run-dynamic="'+escPortal(t.id)+'">टेस्ट शुरू करें →</button></article>'
   ).join("") || '<div class="live-empty">अभी कोई नया सुरक्षित CBT टेस्ट प्रकाशित नहीं है। नीचे दिए गए अभ्यास सेट से तैयारी जारी रखें।</div>';
 }
 
