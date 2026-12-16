@@ -228,7 +228,7 @@
  document.querySelectorAll('.app-subtabs').forEach(bar=>{bar.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{bar.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));const root=bar.parentElement;root.querySelectorAll(':scope > .app-subpanel').forEach(p=>p.classList.toggle('active',p.dataset.panel===b.dataset.sub));}));});
  document.querySelectorAll('a[href="#study"],a[href="#tests"],a[href="#tools"],a[href="#account"],a[href="#home"]').forEach(a=>{a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1);if(['study','tests','tools','account','home'].includes(id)){e.preventDefault();show(id);}})});
  // Hide obsolete duplicate sections that were not assigned to one of the five tabs.
- const advancedHub=document.querySelector('#advanced-practice');if(advancedHub){const liveMock=advancedHub.querySelector('div[style*="margin-top:18px"]');if(liveMock)home.appendChild(liveMock);advancedHub.remove();}
+ const advancedHub=document.querySelector('#advanced-practice');if(advancedHub){const liveMock=advancedHub.querySelector('div[style*="margin-top:18px"]');if(liveMock)home.insertBefore(liveMock,footer);advancedHub.remove();}
  ['.stats','#learning','#all-in-one-academy','#about'].forEach(sel=>{const n=document.querySelector(sel);if(n)n.remove();});
  const initial=['home','study','tests','tools','account','admin'].includes(location.hash.slice(1))?location.hash.slice(1):'home';show(initial);
 })();
