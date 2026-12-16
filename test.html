@@ -56,6 +56,8 @@ availableTests=tests;
 $('testSelect').innerHTML=availableTests.map((t,i)=>'<option value="'+i+'">'+escapeHTML(t.title)+'</option>').join('');
 $('testSelect').style.display='block';
 $('testSelect').addEventListener('change',loadSelectedTest);
+const requestedTestId=new URLSearchParams(location.search).get('id');
+if(requestedTestId){const requestedIndex=availableTests.findIndex(t=>t.id===requestedTestId);if(requestedIndex>=0)$('testSelect').value=String(requestedIndex);}
 await loadSelectedTest();
 }catch(e){$('status').textContent='लोड नहीं हुआ: '+e.message;}
 }
