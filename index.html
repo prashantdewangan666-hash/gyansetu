@@ -573,4 +573,29 @@ body.dark #exams .exam-card b{color:#dbeafe!important}
 })();
 </script>
 
+<script id="gyansetu-final-dedup">
+(()=> {
+  // एक ही सुविधा को अलग-अलग जगह दोहराने के बजाय उसे सही श्रेणी में रखें।
+  document.querySelectorAll('#screen-study .feature-card').forEach(card=>{
+    const heading=card.querySelector('h3')?.textContent?.trim()||'';
+    if(/Calculation Booster/i.test(heading)) card.remove();
+  });
+  const toolGrid=document.querySelector('#screen-tools .app-tool-grid');
+  if(toolGrid){
+    toolGrid.querySelectorAll('.app-tool').forEach(card=>{
+      const title=card.querySelector('strong')?.textContent||'';
+      if(/मेरी गलतियाँ|3D फ्लैशकार्ड/i.test(title)) card.remove();
+    });
+  }
+  document.querySelectorAll('#all-in-one-academy .feature-card').forEach(card=>{
+    const heading=card.querySelector('h3')?.textContent?.trim()||'';
+    if(/Digital OMR/i.test(heading)) card.remove();
+  });
+  // विषय कार्ड में गणना अभ्यास का लिंक केवल टूल श्रेणी में रहे।
+  document.querySelectorAll('#subjects .feature-card .sample-links a').forEach(link=>{
+    if(/Calculation Speed Booster|गणना अभ्यास/i.test(link.textContent)) link.remove();
+  });
+})();
+</script>
+
 </body></html>
