@@ -133,28 +133,40 @@ function renderPortalTests() {
   ).join("") || '<div class="live-empty">अभी कोई नया सुरक्षित CBT टेस्ट प्रकाशित नहीं है। नीचे दिए गए अभ्यास सेट से तैयारी जारी रखें।</div>';
 }
 
+const demoPortalData = {
+ alerts:[
+ {category:"recruitment",title:"SSC — आधिकारिक भर्ती पोर्टल",organization:"Staff Selection Commission",status:"आधिकारिक वेबसाइट",body:"नई भर्ती, आवेदन और नोटिफिकेशन की पुष्टि SSC के आधिकारिक पोर्टल पर करें।",link:"https://ssc.gov.in/"},
+ {category:"admit_card",title:"SSC — Admit Card और Exam Status",organization:"SSC",status:"आधिकारिक अपडेट",body:"एडमिट कार्ड और परीक्षा स्थिति के लिए क्षेत्रीय SSC वेबसाइट/पोर्टल देखें।",link:"https://ssc.gov.in/"},
+ {category:"result",title:"RRB — Result और Answer Key",organization:"Railway Recruitment Boards",status:"आधिकारिक अपडेट",body:"परिणाम, उत्तर कुंजी और उम्मीदवार लॉगिन के लिए आधिकारिक RRB पोर्टल देखें।",link:"https://www.rrbcdg.gov.in/"}
+ ],
+ affairs:[{title:"भारतीय संविधान: महत्वपूर्ण परीक्षा तथ्य",category:"Static GK · Demo",article_date:new Date().toISOString().slice(0,10),content:"भारतीय संविधान सभा ने संविधान को 26 नवंबर 1949 को अंगीकृत किया। संविधान 26 जनवरी 1950 को लागू हुआ। निर्माण में 2 वर्ष, 11 माह और 18 दिन लगे।",source_url:"https://legislative.gov.in/constitution-of-india/",quiz:[{question:"भारतीय संविधान कब अंगीकृत किया गया?",options:["15 अगस्त 1947","26 नवंबर 1949","26 जनवरी 1950","2 अक्टूबर 1950"],answer:1,explanation:"संविधान सभा ने 26 नवंबर 1949 को संविधान अंगीकृत किया।"},{question:"संविधान कब लागू हुआ?",options:["26 जनवरी 1950","26 नवंबर 1949","15 अगस्त 1947","1 जनवरी 1950"],answer:0,explanation:"संविधान 26 जनवरी 1950 को लागू हुआ।"}]}],
+ pdfs:[{title:"भारतीय संविधान — महत्वपूर्ण अनुच्छेद एवं अनुसूचियाँ",subject:"General Studies · Hindi Notes",public_url:"notes/ssc-railway-polity-articles-schedules.html"},{title:"भारतीय संविधान — मूल बातें",subject:"General Studies · Hindi Notes",public_url:"notes/ssc-railway-indian-polity-basics.html"}],
+ tests:[]
+};
+function useDemoPortalData(){
+ portalAlerts=demoPortalData.alerts;portalAffairs=demoPortalData.affairs;portalPdfs=demoPortalData.pdfs;portalTests=demoPortalData.tests;
+ renderPortalAlerts();renderPortalAffairs();renderPortalPdfs();renderPortalTests();
+ if($("#alertsUpdated"))$("#alertsUpdated").textContent="डेमो/सैंपल सामग्री — आधिकारिक लिंक से पुष्टि करें";
+}
 async function loadPortalContent() {
-  try {
-    const [alerts,affairs,pdfs,tests] = await Promise.all([
-      sb.from("exam_notifications").select("*").order("created_at",{ascending:false}).limit(80),
-      sb.from("current_affairs").select("*").eq("is_published",true).order("article_date",{ascending:false}).limit(60),
-      sb.from("study_pdfs").select("*").order("created_at",{ascending:false}).limit(60),
-      sb.from("tests").select("id,title,description,duration_minutes,total_marks").eq("is_published",true).order("created_at",{ascending:false}).limit(60)
-    ]);
-    for (const result of [alerts,affairs,pdfs,tests]) if (result.error) throw result.error;
-    portalAlerts = alerts.data || [];
-    portalAffairs = affairs.data || [];
-    portalPdfs = pdfs.data || [];
-    portalTests = tests.data || [];
-    renderPortalAlerts(); renderPortalAffairs(); renderPortalPdfs(); renderPortalTests();
-  } catch (error) {
-    console.error("GYANSETU live content load:",error);
-    if ($("#alertsUpdated")) $("#alertsUpdated").textContent = "डेटा लोड नहीं हो पाया — रीफ्रेश करें";
-    ["recruitmentFeed","admitFeed","resultFeed","affairsFeed","dailyQuiz","pdfLibrary","dynamicTests"].forEach(id => {
-      const el = $("#"+id);
-      if (el) el.innerHTML = '<div class="live-empty">डेटाबेस से डेटा नहीं मिल पाया। कृपया थोड़ी देर बाद रीफ्रेश करें।</div>';
-    });
-  }
+ try {
+  const [alerts,affairs,pdfs,tests]=await Promise.all([
+   sb.from("exam_notifications").select("*").order("created_at",{ascending:false}).limit(80),
+   sb.from("current_affairs").select("*").eq("is_published",true).order("article_date",{ascending:false}).limit(60),
+   sb.from("study_pdfs").select("*").order("created_at",{ascending:false}).limit(60),
+   sb.from("tests").select("id,title,description,duration_minutes,total_marks").eq("is_published",true).order("created_at",{ascending:false}).limit(60)
+  ]);
+  const failed=[alerts,affairs,pdfs,tests].some(x=>x.error);
+  if(failed){console.warn("GYANSETU sample fallback used because a content query failed");useDemoPortalData();return;}
+  portalAlerts=alerts.data?.length?alerts.data:demoPortalData.alerts;
+  portalAffairs=affairs.data?.length?affairs.data:demoPortalData.affairs;
+  portalPdfs=pdfs.data?.length?pdfs.data:demoPortalData.pdfs;
+  portalTests=tests.data||[];
+  renderPortalAlerts();renderPortalAffairs();renderPortalPdfs();renderPortalTests();
+  if($("#alertsUpdated"))$("#alertsUpdated").textContent="अंतिम अपडेट: "+new Date().toLocaleString("hi-IN")+(alerts.data?.length?"":" · सैंपल अलर्ट");
+ } catch(error) {
+  console.error("GYANSETU live content load:",error);useDemoPortalData();
+ }
 }
 if ($("#refreshAlerts")) $("#refreshAlerts").addEventListener("click",loadPortalContent);
 if ($("#siteSearch")) $("#siteSearch").addEventListener("input",e => {
