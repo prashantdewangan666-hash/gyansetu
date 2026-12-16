@@ -480,4 +480,100 @@ body.dark{--gs-app-bg:#0b1220;--gs-app-card:#111c2e;--gs-app-ink:#e2e8f0;--gs-ap
 body.dark #exams .exam-card{background:#111c2e!important;border-color:#334155!important}
 body.dark #exams .exam-card b{color:#dbeafe!important}
 </style>
-<script id="gyansetu-remove-header-exam">(()=>{const removeHeaderExam=()=>{document.querySelectorAll(".site-header .target-pill").forEach(el=>el.remove())};removeHeaderExam();new MutationObserver(removeHeaderExam).observe(document.querySelector(".site-header")||document.body,{childList:true,subtree:true})})();</script></body></html>
+<script id="gyansetu-remove-header-exam">(()=>{const removeHeaderExam=()=>{document.querySelectorAll(".site-header .target-pill").forEach(el=>el.remove())};removeHeaderExam();new MutationObserver(removeHeaderExam).observe(document.querySelector(".site-header")||document.body,{childList:true,subtree:true})})();</script>
+<!-- GYANSETU सुधार: भाषा, विषय, एकल टूल सूची, खोज और लॉगिन दृश्य -->
+<style id="gyansetu-content-refresh">
+@media(max-width:768px){
+ .site-header .nav-wrap{height:auto!important;min-height:54px!important;flex-wrap:wrap!important;justify-content:space-between!important;gap:7px!important;padding:8px 12px!important}
+ .site-header .brand{order:1!important;flex:1 1 auto!important}
+ .site-header .gs-menu-wrap,.site-header .gs-static-menu{order:2!important}
+ .site-header .nav-links{display:none!important}
+ .site-header .search{display:flex!important;order:3!important;flex:1 1 100%!important;width:100%!important;max-width:none!important;min-width:0!important;margin:2px 0 5px!important}
+ .site-header .search input{min-width:0!important;flex:1!important}
+ .site-header .header-tools{display:flex!important;order:4!important;margin:0!important}
+ .site-header .header-tools>a,.site-header .header-tools #theme-toggle,.site-header .header-tools #notification-btn{display:none!important}
+ .site-header .header-tools #open-auth{display:inline-flex!important;align-items:center!important;margin:0!important}
+}
+#subjects .feature-card h3{line-height:1.5}
+#subjects .feature-card p{line-height:1.75}
+#screen-tools .app-tool-grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.auth-message{display:none}
+#auth-section.open .auth-message{display:block}
+</style>
+<script id="gyansetu-content-refresh-script">
+(function(){
+ const byId=id=>document.getElementById(id);
+ // स्लाइडर में किसी एकल टूल का बार-बार प्रचार न हो; इसे सामान्य स्वागत संदेश बनाएँ।
+ const slides=document.querySelectorAll('.promo-slide');
+ if(slides.length){
+   slides[0].querySelector('.promo-kicker')?.replaceChildren(document.createTextNode('GYANSETU • आपका अध्ययन साथी'));
+   const heading=slides[0].querySelector('h2'); if(heading)heading.textContent='हर लक्ष्य के लिए व्यवस्थित तैयारी';
+   const para=slides[0].querySelector('p'); if(para)para.textContent='विषयवार पढ़ाई, अभ्यास प्रश्न और परीक्षा उपयोगी नोट्स एक ही मंच पर।';
+   const link=slides[0].querySelector('a'); if(link){link.href='subjects.html';link.textContent='पढ़ाई शुरू करें →';}
+   slides[0].querySelector('.promo-art')?.replaceChildren(document.createTextNode('📚'));
+   for(let i=1;i<slides.length;i++)slides[i].remove();
+   const dots=byId('promo-dots'); if(dots)dots.remove();
+ }
+ // त्वरित पहुँच में केवल मुख्य सेक्शन रखें; टूल अपने अलग टैब में उपलब्ध रहें।
+ document.querySelectorAll('.shortcut-grid a[href="calculation.html"]').forEach(a=>a.remove());
+ // विषयवार पढ़ाई में आवश्यक सभी प्रमुख विषय जोड़ें।
+ const grid=document.querySelector('#subjects .card-grid');
+ if(grid){
+   const subjects=[
+    {key:'gkgs',icon:'🌏',title:'सामान्य ज्ञान एवं सामान्य अध्ययन',desc:'भारतीय इतिहास, भूगोल, संविधान, अर्थव्यवस्था और सामान्य विज्ञान।',href:'gk-gs.html',items:['भारतीय संविधान के मूल अधिकार','प्राचीन भारत का इतिहास','भारत का भौतिक भूगोल']},
+    {key:'current',icon:'📰',title:'समसामयिक घटनाएँ',desc:'राष्ट्रीय, अंतरराष्ट्रीय, अर्थव्यवस्था, विज्ञान और खेल जगत की प्रमुख घटनाएँ।',href:'resources.html',items:['राष्ट्रीय घटनाक्रम','सरकारी योजनाएँ और बजट','विज्ञान एवं खेल समाचार']},
+    {key:'cg',icon:' छत्तीसगढ़',title:'छत्तीसगढ़ सामान्य ज्ञान',desc:'छत्तीसगढ़ का इतिहास, भूगोल, संस्कृति, जनजातियाँ और अर्थव्यवस्था।',href:'gk-gs.html?category=cg',items:['छत्तीसगढ़ का इतिहास','नदियाँ, जलप्रपात और राष्ट्रीय उद्यान','लोककला, त्योहार और जनजातियाँ']}
+   ];
+   subjects.forEach(s=>{
+     if(grid.querySelector('[data-subject-card="'+s.key+'"]'))return;
+     const card=document.createElement('article');card.className='feature-card';card.dataset.subjectCard=s.key;
+     const icon=s.icon===' छत्तीसगढ़'?'🏞️':s.icon;
+     card.innerHTML='<div class="round-icon">'+icon+'</div><h3>'+s.title+'</h3><p>'+s.desc+'</p><a class="main-link" href="'+s.href+'">विषय खोलें →</a><div class="sample-links">'+s.items.map(x=>'<a href="'+s.href+'">'+x+'</a>').join('')+'</div>';
+     grid.appendChild(card);
+   });
+ }
+ // अस्पष्ट स्थानापन्न वाक्यों के स्थान पर ठोस अध्ययन उदाहरण रखें।
+ const replacements=[
+  ['उपलब्ध अध्ययन सामग्री','भारतीय संविधान नोट्स (PDF)'],
+  ['उपलब्ध वीडियो/संसाधन','छत्तीसगढ़ का इतिहास — वीडियो पाठ'],
+  ['लाइब्रेरी में उपलब्ध अध्ययन सामग्री देखें।','गणित सूत्र, भारतीय संविधान और इतिहास के निःशुल्क नोट्स पढ़ें।'],
+  ['उपलब्ध टेस्ट देखें','SSC प्रारंभिक अभ्यास — 25 प्रश्न'],
+  ['अध्यायवार नोट्स और डाउनलोड करने योग्य अध्ययन सामग्री।','भारतीय संविधान, आधुनिक इतिहास और सामान्य विज्ञान के अध्यायवार नोट्स।'],
+  ['वीडियो आधारित सीखने के लिए अध्ययन सेक्शन।','इतिहास, भूगोल और गणित के विषयवार वीडियो पाठ।'],
+  ['GYANSETU Learning Zone','अध्ययन सामग्री और अभ्यास']
+ ];
+ document.querySelectorAll('body *').forEach(el=>{
+   if(el.children.length===0){
+     let t=el.textContent;
+     replacements.forEach(([a,b])=>{t=t.split(a).join(b)});
+     if(t!==el.textContent)el.textContent=t;
+   }
+ });
+ // टूल टैब में प्रत्येक विशेष सुविधा केवल एक बार दिखाएँ।
+ const toolGrid=document.querySelector('#screen-tools .app-tool-grid');
+ if(toolGrid){
+   const extras=[
+    ['⚡','गणना अभ्यास','प्रतिशत, भिन्न, वर्ग, घन और 60 सेकंड की गति परीक्षा','calculation.html'],
+    ['📕','मेरी गलतियाँ','गलत हल किए गए प्रश्नों को दोहराएँ और अपनी कमजोरियाँ पहचानें','practice-hub.html'],
+    ['🧠','3D फ्लैशकार्ड','सामान्य ज्ञान, छत्तीसगढ़ सामान्य ज्ञान और अंग्रेज़ी शब्दावली का दोहराव','practice-hub.html']
+   ];
+   extras.forEach(([icon,title,desc,href])=>{
+     if([...toolGrid.querySelectorAll('a')].some(a=>a.textContent.includes(title)))return;
+     const a=document.createElement('a');a.className='app-tool';a.href=href;
+     a.innerHTML='<i>'+icon+'</i><strong>'+title+'</strong><small>'+desc+'</small>';toolGrid.appendChild(a);
+   });
+ }
+ // लॉगिन सूचना और सफल लॉगिन दृश्य केवल वास्तविक लॉगिन स्थिति में दिखें।
+ const signed=byId('signed-in-view');
+ if(signed&&!signed.classList.contains('hidden'))signed.classList.add('hidden');
+ const msg=byId('auth-message');if(msg){msg.style.display='none';}
+ const modal=byId('auth-section');if(modal&&!modal.classList.contains('open'))modal.setAttribute('aria-hidden','true');
+ byId('open-auth')?.addEventListener('click',()=>{modal?.setAttribute('aria-hidden','false');});
+ byId('close-auth')?.addEventListener('click',()=>{modal?.setAttribute('aria-hidden','true');});
+ // खोज बॉक्स सभी स्क्रीन आकारों पर सक्रिय और कीबोर्ड-अनुकूल रहे।
+ const form=byId('nav-search'),input=byId('site-search');
+ if(form&&input){input.setAttribute('autocomplete','off');input.setAttribute('aria-label','विषय, नोट्स या प्रश्न खोजें');}
+})();
+</script>
+
+</body></html>
