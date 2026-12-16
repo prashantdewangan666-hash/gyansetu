@@ -7,44 +7,27 @@
 <h2>इस विषय के अध्याय</h2><p id="chapterStatus" class="muted">अध्याय लोड हो रहे हैं...</p><div id="chapters"></div>
 <h2>नोट्स और PDF</h2><p id="materialStatus" class="muted">सामग्री लोड हो रही है...</p><div id="materials"></div>
 <p><a href="gk-gs.html">← GK & GS पर वापस जाएँ</a></p></main>
-<script src="data/mathsData.js"></script><script src="data/cggkData.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
-const params=new URLSearchParams(location.search),topic=params.get('q')||'सामान्य अध्ययन';
-document.getElementById('topicTitle').textContent=topic;
-document.getElementById('askAI').href='ai-assistant.html?topic='+encodeURIComponent(topic);
-const db=supabase.createClient('https://wxbwqjvhosjjdigyhmxa.supabase.co','sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk');
-function safe(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function renderModular(){
- const q=(new URLSearchParams(location.search).get('q')||'').toLocaleLowerCase();
- const isMath=/math|गणित|अंकगणित/.test(q),isCG=/chhattisgarh|छत्तीसगढ़|cg\s*gk/.test(q);
- const rows=isMath?window.mathsData:isCG?window.cggkData:null;
- if(!rows)return false;
- const exact=rows.find(x=>x.title.toLocaleLowerCase()===q);
- const title=isMath?'गणित (Maths)': 'छत्तीसगढ़ सामान्य ज्ञान (CG GK)';
- document.getElementById('topicTitle').textContent=exact?exact.title:title+' — 15 मुख्य अध्याय';
- document.getElementById('topicDescription').textContent='मॉड्यूलर विषय सूची। अध्याय चुनकर उपलब्ध अवधारणा, सूत्र/अध्ययन संकेत और उदाहरण देखें।';
- document.getElementById('askAI').href='ai-assistant.html?topic='+encodeURIComponent(exact?exact.title:title);
- const cs=document.getElementById('chapterStatus'),cb=document.getElementById('chapters');
- document.getElementById('materialStatus').textContent='इन मॉड्यूलर अध्यायों के विस्तृत क्लास नोट्स चरणबद्ध रूप से जोड़े जा रहे हैं।';
- document.getElementById('materials').innerHTML='<div class="material"><b>GYANSETU AI Teacher</b><p>किसी अध्याय का विस्तृत स्पष्टीकरण और अभ्यास तैयार कराने के लिए AI शिक्षक खोलें।</p><a class="btn" href="'+document.getElementById('askAI').href+'">AI से विस्तृत नोट्स पूछें →</a></div>';
- if(exact){
-  cs.textContent='अध्याय रूपरेखा';cb.innerHTML='<article class="chapter"><div style="flex:1"><h3>1. संपूर्ण अवधारणा — प्रारंभिक रूपरेखा</h3><p>'+safe(exact.concept)+'</p><h3>2. सूत्र एवं अध्ययन संकेत</h3><p>'+safe(exact.formulaTricks)+'</p><h3>3. उदाहरण / तथ्य</h3><p>'+safe(exact.quickExample)+'</p><p class="muted">यह अभी पूर्ण 400–500 शब्दों का नोट, पाँच विस्तृत हल और दस सत्यापित MCQ सेट नहीं है। AI शिक्षक से आगे समझें।</p><a class="btn" href="'+document.getElementById('askAI').href+'">AI से पूरा अध्याय समझें →</a></div></article>';
- }else{
-  cs.textContent=rows.length+' मुख्य अध्याय';
-  cb.innerHTML=rows.map((x,i)=>'<article class="chapter"><span class="num">'+(i+1)+'</span><div style="flex:1"><h3>'+safe(x.title)+'</h3><p>'+safe(x.concept)+'</p><a class="btn" href="topic.html?q='+encodeURIComponent(x.title)+'">अध्याय खोलें →</a> <a class="btn" href="ai-assistant.html?topic='+encodeURIComponent(title+' — '+x.title)+'">AI शिक्षक</a></div></article>').join('');
- }
- return true;
+<script src="data/syllabus.js"></script><script>
+const params=new URLSearchParams(location.search),query=params.get('q')||'सामान्य अध्ययन';
+const all=window.GYANSETU_SYLLABUS||[];
+const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=v=>String(v||'').trim().toLocaleLowerCase('hi');
+document.getElementById('topicTitle').textContent=query;
+document.getElementById('askAI').href='ai-assistant.html?topic='+encodeURIComponent(query);
+function render(){
+ const q=norm(query);
+ let subject=all.find(s=>norm(s.name)===q||norm(s.id)===q||norm(s.en)===q);
+ let found=null,chapter=null;
+ for(const s of all){for(const c of s.chapters||[]){if(c.slice(1).some(x=>norm(x)===q)||norm(c[0])===q){subject=s;chapter=c;found=c.slice(1).find(x=>norm(x)===q)||null;break;}}if(chapter)break;}
+ if(!subject){document.getElementById('chapterStatus').textContent='यह टॉपिक पाठ्यक्रम में नहीं मिला।';document.getElementById('materialStatus').textContent='';return;}
+ document.getElementById('topicTitle').textContent=found||query;
+ document.getElementById('topicDescription').textContent=subject.name+(chapter?' → '+chapter[0]:'')+' | GYANSETU विषयवार पाठ्यक्रम';
+ document.getElementById('askAI').href='ai-assistant.html?topic='+encodeURIComponent((chapter?chapter[0]+' — ':'')+(found||query));
+ const chapters=chapter?[chapter]:(subject.chapters||[]);
+ document.getElementById('chapterStatus').textContent=chapters.length+' अध्याय / टॉपिक उपलब्ध';
+ document.getElementById('chapters').innerHTML=chapters.map((c,i)=>'<article class="chapter"><span class="num">'+(i+1)+'</span><div style="flex:1"><h3>'+safe(c[0])+'</h3><ul style="padding-left:20px;line-height:1.8;color:#52627a">'+c.slice(1).map(x=>'<li>'+safe(x)+'</li>').join('')+'</ul><a class="btn" href="ai-assistant.html?topic='+encodeURIComponent(subject.name+' — '+c[0])+'">🤖 AI शिक्षक से समझें</a></div></article>').join('');
+ document.getElementById('materialStatus').textContent='स्थानीय पाठ्यक्रम उपलब्ध है। विस्तृत नोट्स और PDF धीरे-धीरे जोड़े जाएँगे।';
+ document.getElementById('materials').innerHTML='<div class="material"><b>'+safe(subject.name)+'</b><p>इस विषय के अध्याय और सब-टॉपिक ऊपर उपलब्ध हैं। विस्तृत पाठ के लिए AI शिक्षक खोलें।</p><a class="btn" href="ai-assistant.html?topic='+encodeURIComponent(found||query)+'">AI से नोट्स समझें →</a></div>';
 }
-async function load(){if(renderModular())return;const cs=document.getElementById('chapterStatus'),ms=document.getElementById('materialStatus'),cb=document.getElementById('chapters'),mb=document.getElementById('materials');try{
-let {data:subjects,error}=await db.from('subjects').select('id,name,description').eq('is_published',true);
-if(error)throw error;const normalized=topic.toLocaleLowerCase();let subject=(subjects||[]).find(s=>s.name.toLocaleLowerCase()===normalized)||(subjects||[]).find(s=>s.name.toLocaleLowerCase().includes(normalized)||normalized.includes(s.name.toLocaleLowerCase()));
-if(!subject){cs.textContent='इस विषय का विवरण नहीं मिला।';ms.textContent='';return;}
-document.getElementById('topicTitle').textContent=subject.name;document.getElementById('topicDescription').textContent=subject.description||'इस विषय की अध्यायवार तैयारी करें।';
-const [chapterRes,materialRes]=await Promise.all([
-db.from('chapters').select('id,title,description,chapter_order').eq('subject_id',subject.id).eq('is_published',true).order('chapter_order',{ascending:true}),
-db.from('study_materials').select('id,title,description,material_type,file_url').eq('subject_id',subject.id).eq('is_published',true).order('created_at',{ascending:false})
-]);
-if(chapterRes.error)throw chapterRes.error;const chapters=chapterRes.data||[];cs.textContent=chapters.length+' अध्याय उपलब्ध';cb.innerHTML=chapters.length?chapters.map((c,i)=>{const parts=(c.description||'').split(/[,;،।]/).map(x=>x.trim()).filter(Boolean);const subs=parts.length?parts:['आधारभूत अवधारणा','मुख्य बिंदु एवं उदाहरण','परीक्षा उपयोगी अभ्यास'];return '<article class="chapter"><span class="num">'+(i+1)+'</span><div style="flex:1"><h3>'+safe(c.title)+'</h3><p>'+(c.description?safe(c.description):'इस टॉपिक के मुख्य उप-विषय और अभ्यास बिंदु')+'</p><strong style="font-size:13px;color:#19375d">इस टॉपिक के Sub-topics</strong><ul style="margin:8px 0 10px 18px;color:#52627a;line-height:1.8">'+subs.map(x=>'<li>'+safe(x)+'</li>').join('')+'</ul><a class="btn" href="ai-assistant.html?topic='+encodeURIComponent(subject.name+' — '+c.title)+'">AI से अध्याय समझें</a></div></article>';}).join(''):'<div class="empty">अध्याय जल्द जोड़े जाएँगे।</div>';
-if(materialRes.error)throw materialRes.error;const mats=materialRes.data||[];ms.textContent=mats.length+' सामग्री उपलब्ध';mb.innerHTML=mats.length?mats.map(m=>{let url='';try{const u=new URL(m.file_url||'');if(u.protocol==='https:')url=u.href;}catch(e){}return '<div class="material"><h3>'+safe(m.title)+'</h3><p>'+safe(m.description)+'</p><p class="muted">'+safe(m.material_type||'Study Material')+'</p>'+(url?'<a class="btn" target="_blank" rel="noopener" href="'+safe(url)+'">सामग्री खोलें</a>':'<span class="muted">फाइल लिंक उपलब्ध नहीं है।</span>')+'</div>';}).join(''):'<div class="empty"><strong>नोट्स/PDF अभी अपलोड नहीं हुए हैं।</strong><p class="muted">अध्यायों से पढ़ाई शुरू करें या AI से समझें। Admin द्वारा सामग्री प्रकाशित होने पर यहाँ दिखाई देगी।</p></div>';
-}catch(e){cs.textContent='अध्याय लोड नहीं हो सके: '+e.message;}}
-load();
+render();
 </script><script src="app-shell.js"></script></body></html>
