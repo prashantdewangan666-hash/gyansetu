@@ -14,7 +14,9 @@ button{background:#d9a441;color:#10264b;border:0;padding:12px 20px;border-radius
 #quiz,#result{display:none}.analysis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:15px 0}.analysis-stat{background:#eff6ff;border-radius:10px;padding:12px;text-align:center}.analysis-stat b{display:block;font-size:21px;color:#1d4ed8}.solution{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:13px;margin:10px 0}.solution.correct{border-left:4px solid #10b981}.solution.wrong{border-left:4px solid #ef4444}.solution small{color:#64748b}
 a{color:#315b9a}
 </style>
-</head>
+<style>
+.test-heading{display:flex;justify-content:space-between;align-items:center;gap:14px}.test-heading p{margin:5px 0;color:#64748b;font-size:12px}#timer{font-weight:800;color:#b45309}.test-layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:14px}.question-card{min-height:350px}.question-card h3{margin-top:0}.question-card .option{cursor:pointer}.question-actions{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:8px;margin-top:18px}.question-actions button,.submit-btn{padding:11px 8px;border:0;border-radius:8px;font-weight:800;cursor:pointer}.secondary{background:#e2e8f0;color:#334155}.review-btn{background:#7c3aed;color:#fff}.save-btn,.submit-btn{background:#16a34a;color:#fff}.question-palette{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.question-palette button{aspect-ratio:1;border:0;border-radius:8px;background:#e2e8f0;color:#334155;font-weight:800;cursor:pointer}.question-palette button.answered{background:#16a34a;color:#fff}.question-palette button.skipped{background:#dc2626;color:#fff}.question-palette button.review{background:#7c3aed;color:#fff}.question-palette button.review-answered{background:linear-gradient(135deg,#16a34a 0 50%,#7c3aed 50%);color:#fff}.question-palette button.current{outline:3px solid #2563eb;outline-offset:2px}.palette-legend{display:grid;gap:8px;font-size:11px;color:#475569;margin:14px 0}.palette-legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;background:#16a34a}.palette-legend .lg-skipped:before{background:#dc2626}.palette-legend .lg-review:before{background:#7c3aed}.palette-legend .lg-unseen:before{background:#e2e8f0}.submit-btn{width:100%}@media(max-width:720px){.test-layout{grid-template-columns:1fr}.palette-card{order:-1}.question-actions{grid-template-columns:1fr 1fr}.question-actions #clearResponse{grid-column:1/-1}}
+</style></head>
 <body>
 <header><h2>GYANSETU</h2><p>ज्ञान से सफलता तक</p></header>
 <main>
@@ -28,9 +30,8 @@ a{color:#315b9a}
 <p><a href="dashboard.html">Dashboard पर वापस जाएँ</a></p>
 </div>
 <div id="quiz">
-<div class="card"><strong id="testTitle"></strong><p id="timer">15:00</p><p id="progress" aria-live="polite">उत्तर दिए: 0 / 0</p><div style="height:9px;background:#e2e8f0;border-radius:99px;overflow:hidden"><div id="progressBar" style="height:100%;width:0%;background:#1d4ed8;transition:width .2s"></div></div></div>
-<div id="questions"></div>
-<div class="card"><button onclick="submitTest()">Submit Test</button></div>
+<div class="card test-heading"><div><strong id="testTitle"></strong><p id="progress" aria-live="polite">उत्तर दिए: 0 / 0</p><div style="height:9px;background:#e2e8f0;border-radius:99px;overflow:hidden"><div id="progressBar" style="height:100%;width:0%;background:#16a34a;transition:width .2s"></div></div></div><p id="timer">15:00</p></div>
+<div class="test-layout"><div class="card question-card"><div id="questions"></div><div class="question-actions"><button id="clearResponse" class="secondary">Clear Response</button><button id="markReview" class="review-btn">Mark for Review &amp; Next</button><button id="saveNext" class="save-btn">Save &amp; Next</button></div></div><aside class="card palette-card"><h3>Question Palette</h3><div id="questionPalette" class="question-palette"></div><div class="palette-legend"><span class="lg-answered">उत्तर दिया</span><span class="lg-skipped">छोड़ा / देखा</span><span class="lg-review">Mark for Review</span><span class="lg-unseen">नहीं देखा</span></div><button id="submitCbt" class="submit-btn">Submit Test</button></aside></div>
 </div>
 <div class="card" id="result">
 <h2>टेस्ट जमा हुआ</h2><h3 id="score"></h3><p id="message"></p>
@@ -40,7 +41,7 @@ a{color:#315b9a}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const db=supabase.createClient('https://wxbwqjvhosjjdigyhmxa.supabase.co','sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk');
-let testData,availableTests=[],questions=[],seconds=900,timer,submitted=false;
+let testData,availableTests=[],questions=[],seconds=900,timer,submitted=false,currentQuestion=0,answers=[],visited=[],marked=[];
 const $=id=>document.getElementById(id);
 function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 async function loadTest(){
@@ -80,37 +81,46 @@ async function loadSelectedTest(){
 }
 function startTest(){
 $('home').style.display='none';$('quiz').style.display='block';$('testTitle').textContent=testData.title;
-seconds=(testData.duration_minutes||15)*60;
+seconds=(testData.duration_minutes||15)*60;currentQuestion=0;
+answers=Array(questions.length).fill(null);visited=Array(questions.length).fill(false);marked=Array(questions.length).fill(false);
 $('timer').textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
-$('questions').innerHTML=questions.map((q,i)=>'<div class="card"><h3>'+(i+1)+'. '+escapeHTML(q.question_text)+'</h3>'+['A','B','C','D'].map((letter,j)=>'<label class="option"><input type="radio" name="q'+i+'" value="'+letter+'"> '+letter+'. '+escapeHTML([q.option_a,q.option_b,q.option_c,q.option_d][j])+'</label>').join('')+'</div>').join('');
-document.querySelectorAll('#questions input[type=radio]').forEach(input=>input.addEventListener('change',updateProgress));
-updateProgress();
+renderQuestion();
 timer=setInterval(()=>{seconds--;$('timer').textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');if(seconds<=0)submitTest(true);},1000);
 }
-function updateProgress(){
- const answered=questions.filter((q,i)=>document.querySelector('input[name="q'+i+'"]:checked')).length;
- const total=questions.length;
- $('progress').textContent='उत्तर दिए: '+answered+' / '+total+' | बाकी: '+(total-answered);
- $('progressBar').style.width=(total?answered/total*100:0)+'%';
+function renderQuestion(){
+ const q=questions[currentQuestion];visited[currentQuestion]=true;
+ $('questions').innerHTML='<small>प्रश्न '+(currentQuestion+1)+' / '+questions.length+'</small><h3>'+(currentQuestion+1)+'. '+escapeHTML(q.question_text)+'</h3>'+['A','B','C','D'].map((letter,j)=>'<label class="option"><input type="radio" name="currentAnswer" value="'+letter+'" '+(answers[currentQuestion]===letter?'checked':'')+'> '+letter+'. '+escapeHTML([q.option_a,q.option_b,q.option_c,q.option_d][j])+'</label>').join('');
+ document.querySelectorAll('#questions input[type=radio]').forEach(input=>input.addEventListener('change',()=>{answers[currentQuestion]=input.value;updateProgress();}));
+ updateProgress();
 }
+function renderPalette(){
+ $('questionPalette').innerHTML=questions.map((q,i)=>{const state=marked[i]?(answers[i]?'review-answered':'review'):answers[i]?'answered':visited[i]?'skipped':'unseen';return '<button type="button" class="'+(i===currentQuestion?'current ':'')+state+'" data-index="'+i+'">'+(i+1)+'</button>';}).join('');
+ document.querySelectorAll('#questionPalette button').forEach(button=>button.addEventListener('click',()=>{currentQuestion=Number(button.dataset.index);renderQuestion();}));
+}
+function updateProgress(){
+ const answered=answers.filter(Boolean).length,total=questions.length;
+ $('progress').textContent='उत्तर दिए: '+answered+' / '+total+' | बाकी: '+(total-answered)+' | Review: '+marked.filter(Boolean).length;
+ $('progressBar').style.width=(total?answered/total*100:0)+'%';renderPalette();
+}
+$('clearResponse').addEventListener('click',()=>{answers[currentQuestion]=null;renderQuestion();});
+$('markReview').addEventListener('click',()=>{marked[currentQuestion]=true;if(currentQuestion<questions.length-1)currentQuestion++;renderQuestion();});
+$('saveNext').addEventListener('click',()=>{if(currentQuestion<questions.length-1)currentQuestion++;renderQuestion();});
+$('submitCbt').addEventListener('click',()=>submitTest());
 async function submitTest(autoSubmit=false){
 if(submitted)return;
-const answered=questions.filter((q,i)=>document.querySelector('input[name="q'+i+'"]:checked')).length;
+const answered=answers.filter(Boolean).length;
 if(!autoSubmit&&answered<questions.length&&!confirm('आपने '+answered+' में से '+questions.length+' प्रश्नों के उत्तर दिए हैं। '+(questions.length-answered)+' प्रश्न बाकी हैं। क्या फिर भी टेस्ट जमा करना चाहते हैं?'))return;
 submitted=true;clearInterval(timer);
 const button=document.querySelector('#quiz button');
 if(button)button.disabled=true;
-const answers=[];
-questions.forEach((q,i)=>{
- const selected=document.querySelector('input[name="q'+i+'"]:checked');
- if(selected)answers.push({question_id:q.question_id,selected_answer:selected.value});
-});
+const submittedAnswers=[];
+questions.forEach((q,i)=>{if(answers[i])submittedAnswers.push({question_id:q.question_id,selected_answer:answers[i]});});
 $('status').textContent='उत्तर सुरक्षित रूप से जमा और जाँचे जा रहे हैं...';
 try{
  const {data:{session},error:sessionError}=await db.auth.getSession();
  if(sessionError)throw sessionError;
  if(!session)throw new Error('आपका Login समाप्त हो गया है। फिर Login करें।');
- const {data,error}=await db.rpc('submit_test_attempt',{p_test_id:testData.id,p_answers:answers});
+ const {data,error}=await db.rpc('submit_test_attempt',{p_test_id:testData.id,p_answers:submittedAnswers});
  if(error)throw error;
  $('quiz').style.display='none';$('result').style.display='block';
  const accuracy=data.answered_count?data.correct_count/data.answered_count*100:0;
@@ -122,7 +132,7 @@ try{
  if(detailError)throw detailError;
  const detailMap=new Map((detailRows||[]).map(q=>[q.question_id,q]));
  $('solutionList').innerHTML=questions.map((q,i)=>{
-  const d=detailMap.get(q.question_id),picked=document.querySelector('input[name="q'+i+'"]:checked')?.value||'उत्तर नहीं दिया';
+  const d=detailMap.get(q.question_id),picked=answers[i]||'उत्तर नहीं दिया';
   if(!d)return '';
   return '<div class="solution '+(picked===d.correct_answer?'correct':'wrong')+'"><b>'+(i+1)+'. '+escapeHTML(d.question_text)+'</b><p>आपका उत्तर: '+escapeHTML(picked)+' | सही उत्तर: '+escapeHTML(d.correct_answer)+'</p><p>A. '+escapeHTML(d.option_a)+'<br>B. '+escapeHTML(d.option_b)+'<br>C. '+escapeHTML(d.option_c)+'<br>D. '+escapeHTML(d.option_d)+'</p><p><b>समाधान:</b> '+escapeHTML(d.explanation||'इस प्रश्न का विस्तृत समाधान अभी उपलब्ध नहीं है।')+'</p></div>';
  }).join('');
