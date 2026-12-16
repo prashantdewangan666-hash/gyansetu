@@ -76,7 +76,7 @@ if(header&&header.querySelector('.target-pill')){
  // Keep Login/Signup and Dark/Light controls visible in the navbar.
  // The three-dot menu is reserved for secondary navigation and secure Admin entry.
  const admin=document.createElement('a');admin.href='admin.html';addItem(admin,'🛡️  एडमिन लॉगिन');
- menu.append(toggle,panel);header.appendChild(menu);header.insertBefore(target,menu);
+ menu.append(toggle,panel);header.appendChild(menu);target.remove();
 
  toggle.addEventListener('click',e=>{e.stopPropagation();panel.hidden=!panel.hidden;toggle.setAttribute('aria-expanded',String(!panel.hidden));});
  const closeMenu=()=>{panel.hidden=true;toggle.setAttribute('aria-expanded','false');};
