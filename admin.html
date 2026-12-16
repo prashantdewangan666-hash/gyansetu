@@ -65,6 +65,12 @@ small{color:#b9c5d8}
 <option value="">Subject चुनें</option>
 </select>
 
+<label>अध्याय चुनें</label>
+<select id="chapter" aria-label="अध्याय चुनें" disabled>
+<option value="">पहले Subject चुनें</option>
+</select>
+<small>GK/GS की PDF संबंधित अध्याय के अंदर दिखाई देगी।</small>
+
 <label>Material Type</label>
 <select id="type">
 <option value="pdf">PDF Notes</option>
@@ -296,6 +302,19 @@ async function loadSubjects(){
     videoOption.textContent=item.name;
     $("videoSubject").appendChild(videoOption);
   });
+  $("chapter").disabled=false;
+  $("subject").onchange=loadChapters;
+  await loadChapters();
+}
+
+async function loadChapters(){
+  const subjectId=$("subject").value;
+  $("chapter").innerHTML='<option value="">अध्याय चुनें (वैकल्पिक)</option>';
+  if(!subjectId){$("chapter").disabled=true;$("chapter").innerHTML='<option value="">पहले Subject चुनें</option>';return;}
+  $("chapter").disabled=false;
+  const {data,error}=await db.from("chapters").select("id,title").eq("subject_id",subjectId).eq("is_published",true).order("chapter_order").order("title");
+  if(error){$("chapter").innerHTML='<option value="">अध्याय लोड नहीं हुए</option>';message("uploadMessage","अध्याय सूची लोड नहीं हुई: "+error.message);return;}
+  (data||[]).forEach(ch=>{const o=document.createElement("option");o.value=ch.id;o.textContent=ch.title;$("chapter").appendChild(o);});
 }
 
 
@@ -609,16 +628,16 @@ async function uploadMaterial(){
       .from("study-materials")
       .getPublicUrl(path);
 
-    const {error:insertError} = await db
-      .from("study_materials")
-      .insert({
-        title,
-        description,
-        subject_id:subjectId,
-        material_type:type,
-        file_url:urlData.publicUrl,
-        is_published:true
-      });
+    const materialRow={
+      title,
+      description,
+      subject_id:subjectId,
+      material_type:type,
+      file_url:urlData.publicUrl,
+      is_published:true
+    };
+    if($("chapter").value) materialRow.chapter_id=$("chapter").value;
+    const {error:insertError} = await db.from("study_materials").insert(materialRow);
 
     if(insertError){
       const {error:cleanupError}=await db.storage.from("study-materials").remove([path]);
@@ -630,6 +649,8 @@ async function uploadMaterial(){
     $("title").value="";
     $("description").value="";
     $("subject").value="";
+    $("chapter").innerHTML='<option value="">पहले Subject चुनें</option>';
+    $("chapter").disabled=true;
     $("file").value="";
   }catch(error){
     message("uploadMessage","Error: "+error.message);
