@@ -45,9 +45,12 @@ if(header&&header.querySelector('.target-pill')){
  const addItem=(node,label,href)=>{if(!node)return;const item=document.createElement('div');item.className='gs-menu-item';if(node.tagName==='A'){node.textContent=label;node.className='gs-menu-link';if(href)node.href=href;item.appendChild(node);}else{node.textContent=label;node.classList.add('gs-menu-action');item.appendChild(node);}panel.appendChild(item);};
  const addButton=(label,action)=>{const item=document.createElement('div');item.className='gs-menu-item';const b=document.createElement('button');b.type='button';b.className='gs-menu-action';b.textContent=label;b.addEventListener('click',()=>{closeMenu();action();});item.appendChild(b);panel.appendChild(item);return b;};
  const addDivider=(label)=>{const d=document.createElement('div');d.className='gs-menu-section-title';d.textContent=label;panel.appendChild(d);};
- // Existing quick controls remain available from the drawer as well as their original header controls.
+ // Compact home header: secondary controls live only inside this menu.
  addButton('🔐  Login / Signup',()=>document.getElementById('open-auth')?.click());
  addButton('🌙  Dark Mode',()=>document.getElementById('theme-toggle')?.click());
+ const aiLink=document.createElement('a');aiLink.href='ai-assistant.html';addItem(aiLink,'🤖  AI गुरु');
+ const toolsLink=document.createElement('a');toolsLink.href='academy.html';addItem(toolsLink,'🧰  टूल्स');
+ const accountLink=document.createElement('a');accountLink.href='dashboard.html';addItem(accountLink,'👤  My Account');
  const examItem=document.createElement('div');examItem.className='gs-menu-item gs-menu-exam';examItem.innerHTML='<label for="gs-menu-target">🎯 लक्ष्य परीक्षा</label><select id="gs-menu-target" aria-label="लक्ष्य परीक्षा चुनें"></select>';panel.appendChild(examItem);
  const sourceExam=document.getElementById('target-exam'),menuExam=examItem.querySelector('select');
  if(sourceExam){menuExam.innerHTML=sourceExam.innerHTML;menuExam.value=sourceExam.value;menuExam.addEventListener('change',()=>{sourceExam.value=menuExam.value;sourceExam.dispatchEvent(new Event('change',{bubbles:true}));});sourceExam.addEventListener('change',()=>{menuExam.value=sourceExam.value;});}
@@ -69,7 +72,7 @@ if(header&&header.querySelector('.target-pill')){
  [['about','ℹ️  हमारे बारे में'],['contact','📞  संपर्क करें'],['privacy','🔒  प्राइवेसी पॉलिसी'],['terms','📜  नियम एवं शर्तें'],['disclaimer','⚠️  अस्वीकरण']].forEach(([key,label])=>addButton(label,()=>openInfo(key)));
  addDivider(' ');
 
- const ai=document.createElement('a');ai.href='ai-assistant.html';ai.className='gs-header-ai';ai.textContent='🤖 AI गुरु';ai.setAttribute('aria-label','AI गुरु खोलें');header.insertBefore(ai,target);
+
  // Keep Login/Signup and Dark/Light controls visible in the navbar.
  // The three-dot menu is reserved for secondary navigation and secure Admin entry.
  const admin=document.createElement('a');admin.href='admin.html';addItem(admin,'🛡️  एडमिन लॉगिन');
