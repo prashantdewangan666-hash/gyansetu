@@ -459,7 +459,7 @@ function activate(tab){if(!panels[tab])tab="home";Object.entries(panels).forEach
 document.addEventListener("click",e=>{const item=e.target.closest("[data-app-tab]");if(!item)return;e.preventDefault();e.stopImmediatePropagation();const tab=item.dataset.appTab;activate(tab);if(tab==="ai"){const b=$("#gsAiChatBtn");if(b){b.removeAttribute("data-app-tab");b.click();b.dataset.appTab="ai"}}if(tab==="profile"&&item.id==="loginBtn"){$("#loginModal")?.classList.add("show");document.body.style.overflow="hidden"}},true);
 $("#appOpenAi")?.addEventListener("click",()=>{const b=$("#gsAiChatBtn");if(b){b.removeAttribute("data-app-tab");b.click();b.dataset.appTab="ai"}});
 $("#appAiSettings")?.addEventListener("click",()=>{const b=$("#gsAiChatBtn");if(b){b.removeAttribute("data-app-tab");b.click();b.dataset.appTab="ai"}setTimeout(()=>$("#gsAiSettings")?.click(),180)});
-$("#appEditProfile")?.addEventListener("click",()=>{$("#loginModal")?.classList.add("show");document.body.style.overflow="hidden"});$("#appProfileLogin")?.addEventListener("click",()=>{if(window.openGyansetuAuth)window.openGyansetuAuth();});
+$("#appEditProfile")?.addEventListener("click",()=>{$("#loginModal")?.classList.add("show");document.body.style.overflow="hidden"});$("#appProfileLogin")?.addEventListener("click",()=>{const panel=document.getElementById("auth-section");if(panel){panel.classList.add("open");panel.setAttribute("aria-hidden","false");}else{alert("Login panel load nahi hua. Page refresh karke dobara try karein.");}});
 $("#appShowBookmarks")?.addEventListener("click",()=>{activate("subjects");setTimeout(()=>{const b=$("#savedNotesFilter");if(b&&!b.classList.contains("active"))b.click();$("#notes")?.scrollIntoView({behavior:"smooth",block:"start"})},80)});
 $("#goalSelect")?.addEventListener("change",refreshProfile);
 function saveStudentProfile(){
@@ -558,7 +558,7 @@ finally{busy=false;$("gsAiSend").disabled=false;messages.scrollTop=messages.scro
 });
 })();
 </script>
-\n<section id="auth-section" aria-hidden="true" style="position:fixed;inset:0;z-index:100500;background:#071329cc;display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(5px)">
+<section id="auth-section" aria-hidden="true" style="position:fixed;inset:0;z-index:100500;background:#071329cc;display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(5px)">
 <style>
 #auth-section.open{display:flex!important}#auth-section .auth-card{width:min(100%,440px);max-height:90vh;overflow:auto;background:var(--surface,#fff);color:var(--text,#17233b);border-radius:20px;padding:22px;box-shadow:0 24px 80px #0007}
 #auth-section .auth-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}#auth-section .auth-head h2{margin:0;font-size:20px}#auth-section .auth-close{border:0;border-radius:10px;width:36px;height:36px;background:var(--soft,#edf3ff);color:inherit;font-size:22px}
