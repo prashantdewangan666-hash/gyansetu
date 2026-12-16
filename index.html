@@ -430,5 +430,32 @@ body.dark{--gs-app-bg:#0b1220;--gs-app-card:#111c2e;--gs-app-ink:#e2e8f0;--gs-ap
  body.dark .app-screen .app-bottom-nav button.profile-tab{background:linear-gradient(145deg,#2563eb,#173e9e)!important;color:#fff!important}
  body.dark .gs-dose{background:#111c2e!important}
 }
+
+/* GYANSETU compact exam selector: keep all eight choices, save vertical space. */
+#exams .exam-grid{
+ display:flex!important;flex-wrap:nowrap!important;gap:8px!important;
+ overflow-x:auto!important;overflow-y:hidden!important;
+ padding:2px 2px 9px!important;margin:0!important;
+ scroll-snap-type:x mandatory!important;-webkit-overflow-scrolling:touch!important;
+ scrollbar-width:none!important;
+}
+#exams .exam-grid::-webkit-scrollbar{display:none!important}
+#exams .exam-card{
+ flex:0 0 auto!important;display:inline-flex!important;align-items:center!important;
+ gap:7px!important;min-height:42px!important;height:42px!important;
+ width:auto!important;padding:6px 11px!important;border-radius:999px!important;
+ box-shadow:0 2px 8px #0f172a0b!important;scroll-snap-align:start!important;
+}
+#exams .exam-ico{width:27px!important;height:27px!important;flex:0 0 27px!important;border-radius:50%!important;font-size:15px!important}
+#exams .exam-card b{font-size:11px!important;line-height:1.2!important;white-space:nowrap!important}
+#exams .exam-card small{display:none!important}
+#exams .section-head{margin-bottom:9px!important}
+@media(max-width:768px){
+ #exams{padding-top:16px!important;padding-bottom:16px!important}
+ #exams .exam-grid{gap:7px!important;padding-bottom:7px!important}
+ #exams .exam-card{height:40px!important;min-height:40px!important;padding:5px 10px!important}
+}
+body.dark #exams .exam-card{background:#111c2e!important;border-color:#334155!important}
+body.dark #exams .exam-card b{color:#dbeafe!important}
 </style>
 <script id="gyansetu-remove-header-exam">(()=>{const removeHeaderExam=()=>{document.querySelectorAll(".site-header .target-pill").forEach(el=>el.remove())};removeHeaderExam();new MutationObserver(removeHeaderExam).observe(document.querySelector(".site-header")||document.body,{childList:true,subtree:true})})();</script></body></html>
