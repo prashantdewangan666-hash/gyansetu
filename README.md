@@ -128,3 +128,14 @@ The database Security Advisor no longer reports exposed `SECURITY DEFINER` funct
 - Student Dashboard shows the latest completed test attempts, test names, dates, saved published materials, and a performance summary (average and best percentage) when the test's total marks are available.
 - Students can save or remove bookmarks directly from the Study Material Library. Bookmarks are scoped to the signed-in student and protected by the `bookmarks` table RLS policy.
 - These features are frontend-integrated with Supabase. They still require end-to-end verification with a real student account on the deployed website; automated validation checks HTML structure and JavaScript syntax, not live authentication or database behavior.
+
+## December 16 release hardening
+
+- Corrected the live portal's Supabase publishable-key typo so public exam alerts, current affairs, PDFs, and CBT cards can load from the configured project.
+- Corrected the /admin/ route's relative portal.js path.
+- Changed the homepage Login / Signup action to open the real Supabase student authentication page instead of the older device-only local profile prompt.
+- The homepage's published CBT cards now use the protected tests / test_questions model and link directly to the secure test page. The older JSON-based mock_tests runner is no longer used for public CBT cards.
+- Added get_test_attempt_review(p_attempt_id): the private implementation checks that the signed-in user owns a completed attempt; the public API wrapper is SECURITY INVOKER and executable only by authenticated users. This lets a student view their own answer explanations without granting direct SELECT access to answer-key columns.
+- Updated the service-worker cache version and offline shell to include the main student pages, admin tools, manifest, and app icons.
+
+The GitHub Actions frontend validation and GitHub Pages deployment completed successfully for the previous release commit. A real student-account end-to-end login/test submission still requires a browser session with that account.
