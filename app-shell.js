@@ -54,10 +54,10 @@ if(header){
  const loginMenuButton=addButton('👤  Login / Signup',()=>{const signed=document.getElementById('signed-in-view');if(signed&&!signed.classList.contains('hidden'))location.href='dashboard.html';else document.getElementById('open-auth')?.click();});
  const themeMenuButton=addButton('🌙  Dark / Light Mode',()=>{const dark=!document.body.classList.contains('dark');document.body.classList.toggle('dark',dark);try{localStorage.setItem('gyansetu-theme',dark?'dark':'light')}catch(_){}const headerTheme=document.getElementById('theme-toggle');if(headerTheme)headerTheme.textContent=dark?'☀️  लाइट मोड':'🌙  डार्क मोड';themeMenuButton.textContent=dark?'☀️  Light Mode':'🌙  Dark Mode';});
  try{themeMenuButton.textContent=localStorage.getItem('gyansetu-theme')==='dark'?'☀️  Light Mode':'🌙  Dark Mode'}catch(_){}
- const logoutMenuButton=addButton('🚪  Logout',()=>document.getElementById('logout-button')?.click());logoutMenuButton.hidden=true;
+ const logoutMenuButton=addButton('🚪  Logout',async()=>{try{if(!window.__gyansetuMenuAuth&&window.supabase?.createClient)window.__gyansetuMenuAuth=window.supabase.createClient('https://wxbwqjvhosjjdigyhmxa.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXAiLCJyZWYiOiJ3eGJ3cWp2aG9zamppZG9naHlteG1hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1MzAzNjksImV4cCI6MjExMjEwNjM2OX0.tJVJEukyqS44jPU5x-MiHVDQFPhPvXNEGCKYsyj5Dtw');const client=window.__gyansetuMenuAuth;if(client){const {error}=await client.auth.signOut();if(error)throw error;}location.href='index.html';}catch(e){alert('Logout नहीं हो सका: '+(e.message||'कृपया फिर प्रयास करें।'));}});logoutMenuButton.hidden=true;
  addButton('💬  Feedback / समस्या भेजें',()=>openInfo('contact'));
- const syncAuthMenu=()=>{const signed=document.getElementById('signed-in-view');const active=!!(signed&&!signed.classList.contains('hidden'));loginMenuButton.textContent=active?'👤  Student Dashboard':'👤  Login / Signup';logoutMenuButton.hidden=!active;};
- const authView=document.getElementById('signed-in-view');if(authView)new MutationObserver(syncAuthMenu).observe(authView,{attributes:true,attributeFilter:['class']});setTimeout(syncAuthMenu,700);
+ const syncAuthMenu=async()=>{let active=false;const signed=document.getElementById('signed-in-view');if(signed&&!signed.classList.contains('hidden'))active=true;try{if(window.supabase?.createClient){if(!window.__gyansetuMenuAuth)window.__gyansetuMenuAuth=window.supabase.createClient('https://wxbwqjvhosjjdigyhmxa.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXAiLCJyZWYiOiJ3eGJ3cWp2aG9zamppZG9naHlteG1hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1MzAzNjksImV4cCI6MjExMjEwNjM2OX0.tJVJEukyqS44jPU5x-MiHVDQFPhPvXNEGCKYsyj5Dtw');const {data}=await window.__gyansetuMenuAuth.auth.getSession();active=!!data?.session;}}catch(_){}loginMenuButton.textContent=active?'👤  Student Dashboard':'👤  Login / Signup';logoutMenuButton.hidden=!active;};
+ const authView=document.getElementById('signed-in-view');if(authView)new MutationObserver(()=>syncAuthMenu()).observe(authView,{attributes:true,attributeFilter:['class']});setTimeout(()=>syncAuthMenu(),700);
  addDivider('📚 पढ़ाई और अभ्यास');
   const subjectsLink=document.createElement('a');subjectsLink.href='subjects.html';addItem(subjectsLink,'📘  विषयवार पढ़ाई');
   const examHubLink=document.createElement('a');examHubLink.href='exam-hub.html';addItem(examHubLink,'🎯  परीक्षा तैयारी');
@@ -66,8 +66,12 @@ if(header){
   const pyqLink=document.createElement('a');pyqLink.href='pyq.html';addItem(pyqLink,'📄  पिछले वर्षों के प्रश्न (PYQ)');
   const materialsLink=document.createElement('a');materialsLink.href='materials.html';addItem(materialsLink,'📚  नोट्स और PDF');
   const currentAffairsLink=document.createElement('a');currentAffairsLink.href='resources.html#affairs';addItem(currentAffairsLink,'📰  डेली करंट अफेयर्स');
+  const todayQuestionLink=document.createElement('a');todayQuestionLink.href='index.html#daily-question';addItem(todayQuestionLink,'❓  आज का प्रश्न');
+  const dailyQuizLink=document.createElement('a');dailyQuizLink.href='practice-hub.html';addItem(dailyQuizLink,'🧠  Daily Quiz');
   const aiLink=document.createElement('a');aiLink.href='ai-assistant.html';addItem(aiLink,'🤖  AI गुरु');
+  const toolsLink=document.createElement('a');toolsLink.href='calculation.html';addItem(toolsLink,'🧰  टूल्स');
   const accountLink=document.createElement('a');accountLink.href='dashboard.html';addItem(accountLink,'👤  स्टूडेंट डैशबोर्ड');
+  const myAccountLink=document.createElement('a');myAccountLink.href='profile.html';addItem(myAccountLink,'🙍  My Account');
 
   addDivider('जानकारी और नीतियाँ (Info & Policies)');
  const infoModal=document.createElement('div');infoModal.className='gs-info-modal';infoModal.hidden=true;infoModal.setAttribute('role','dialog');infoModal.setAttribute('aria-modal','true');infoModal.setAttribute('aria-labelledby','gs-info-title');
