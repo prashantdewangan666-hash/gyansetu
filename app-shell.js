@@ -41,6 +41,7 @@ const bar=document.createElement('nav');bar.className='gs-bottom';const items=[[
 const wallet=document.createElement('div');wallet.className='gs-wallet';wallet.innerHTML='🪙 <span id="gs-coins">0</span> Coins <small id="gs-level">🥉 Beginner</small>';
 const header=document.querySelector('.site-header .nav-wrap');
 if(header){
+ header.style.setProperty('display','flex','important');header.style.setProperty('flex-wrap','nowrap','important');header.style.setProperty('align-items','center','important');header.style.setProperty('justify-content','space-between','important');header.style.setProperty('overflow','visible','important');
  const target=header.querySelector('.target-pill'),tools=header.querySelector('.header-tools');
  const menu=document.createElement('div');menu.className='gs-menu-wrap';menu.style.cssText='position:relative!important;display:flex!important;visibility:visible!important;opacity:1!important;align-items:center!important;gap:7px!important;flex:0 0 auto!important;margin-left:auto!important;z-index:100010!important;';
  const toggle=document.createElement('button');toggle.type='button';toggle.className='gs-menu-toggle';toggle.setAttribute('aria-label','मेन्यू खोलें');toggle.setAttribute('aria-expanded','false');toggle.textContent='⋮';toggle.style.cssText='display:grid!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:100020!important;flex:0 0 38px!important;width:38px!important;height:38px!important;min-width:38px!important;border:1px solid #cbd5e1!important;border-radius:11px!important;background:#ffffff!important;color:#1e3a8a!important;font-size:28px!important;font-weight:900!important;line-height:1!important;place-items:center!important;cursor:pointer!important;padding:0!important;';
@@ -84,7 +85,7 @@ if(header){
  try{examSelect.value=localStorage.getItem('gyansetu-selected-exam')||'';}catch(_){}
  examSelect.addEventListener('change',()=>{try{localStorage.setItem('gyansetu-selected-exam',examSelect.value);}catch(_){}});
  examWrap.appendChild(examSelect);
- menu.append(examWrap,toggle,panel);header.appendChild(menu);if(target)target.remove();
+ menu.append(examWrap,toggle,panel);menu.style.setProperty('display','flex','important');menu.style.setProperty('visibility','visible','important');menu.style.setProperty('opacity','1','important');menu.style.setProperty('position','relative','important');menu.style.setProperty('z-index','100010','important');toggle.style.setProperty('display','grid','important');toggle.style.setProperty('visibility','visible','important');toggle.style.setProperty('opacity','1','important');toggle.style.setProperty('color','#1e3a8a','important');header.appendChild(menu);if(target)target.remove();
 
  toggle.addEventListener('click',e=>{e.stopPropagation();panel.hidden=!panel.hidden;toggle.setAttribute('aria-expanded',String(!panel.hidden));});
  const closeMenu=()=>{panel.hidden=true;toggle.setAttribute('aria-expanded','false');};
