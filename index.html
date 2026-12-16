@@ -238,14 +238,14 @@ body.dark .gs-quick-access{background:#0b1424}body.dark .gs-quick-head h2{color:
  <div class="container">
   <div class="gs-quick-head"><div><span>एक ही जगह सब कुछ</span><h2>क्विक एक्सेस</h2></div><small>अपनी पढ़ाई जल्दी शुरू करें</small></div>
   <div class="gs-quick-grid">
-   <a href="https://prashantdewangan666-hash.github.io/gyansetu/subjects.html" target="_top" rel="noopener"><i>📚</i><b>विषयवार पढ़ाई</b><small>सभी विषय और अध्याय</small></a>
-   <a href="https://prashantdewangan666-hash.github.io/gyansetu/practice-hub.html" target="_top" rel="noopener"><i>📝</i><b>मॉक टेस्ट</b><small>अपनी तैयारी जाँचें</small></a>
-   <a href="https://prashantdewangan666-hash.github.io/gyansetu/pyq.html" target="_top" rel="noopener"><i>📋</i><b>पिछले साल के प्रश्न</b><small>PYQ अभ्यास</small></a>
-   <a href="https://prashantdewangan666-hash.github.io/gyansetu/materials.html" target="_top" rel="noopener"><i>📖</i><b>स्टडी नोट्स</b><small>अध्यायवार नोट्स</small></a>
-   <a href="https://prashantdewangan666-hash.github.io/gyansetu/gk-gs.html" target="_top" rel="noopener"><i>🌏</i><b>GK / GS</b><small>सामान्य अध्ययन</small></a>
-   <a href="https://prashantdewangan666-hash.github.io/gyansetu/exam-hub.html" target="_top" rel="noopener"><i>🎯</i><b>परीक्षा हब</b><small>परीक्षा की जानकारी</small></a>
-   <a href="https://prashantdewangan666-hash.github.io/gyansetu/resources.html" target="_top" rel="noopener"><i>📂</i><b>PDF लाइब्रेरी</b><small>अध्ययन सामग्री</small></a>
-   <a href="https://prashantdewangan666-hash.github.io/gyansetu/ai-assistant.html" target="_top" rel="noopener"><i>🤖</i><b>AI गुरु</b><small>सवाल पूछें</small></a>
+   <a href="https://prashantdewangan666-hash.github.io/gyansetu/subjects.html" target="_self"><i>📚</i><b>विषयवार पढ़ाई</b><small>सभी विषय और अध्याय</small></a>
+   <a href="https://prashantdewangan666-hash.github.io/gyansetu/practice-hub.html" target="_self"><i>📝</i><b>मॉक टेस्ट</b><small>अपनी तैयारी जाँचें</small></a>
+   <a href="https://prashantdewangan666-hash.github.io/gyansetu/pyq.html" target="_self"><i>📋</i><b>पिछले साल के प्रश्न</b><small>PYQ अभ्यास</small></a>
+   <a href="https://prashantdewangan666-hash.github.io/gyansetu/materials.html" target="_self"><i>📖</i><b>स्टडी नोट्स</b><small>अध्यायवार नोट्स</small></a>
+   <a href="https://prashantdewangan666-hash.github.io/gyansetu/gk-gs.html" target="_self"><i>🌏</i><b>GK / GS</b><small>सामान्य अध्ययन</small></a>
+   <a href="https://prashantdewangan666-hash.github.io/gyansetu/exam-hub.html" target="_self"><i>🎯</i><b>परीक्षा हब</b><small>परीक्षा की जानकारी</small></a>
+   <a href="https://prashantdewangan666-hash.github.io/gyansetu/resources.html" target="_self"><i>📂</i><b>PDF लाइब्रेरी</b><small>अध्ययन सामग्री</small></a>
+   <a href="https://prashantdewangan666-hash.github.io/gyansetu/ai-assistant.html" target="_self"><i>🤖</i><b>AI गुरु</b><small>सवाल पूछें</small></a>
   </div>
  </div>
 </section>
@@ -649,10 +649,7 @@ finally{busy=false;$("gsAiSend").disabled=false;messages.scrollTop=messages.scro
 <div id="signed-in-view" class="hidden"><h3 id="user-name" style="margin:8px 0">विद्यार्थी</h3><p id="user-email" style="font-size:13px;color:var(--muted)">आपका अकाउंट सक्रिय है</p><p style="font-size:12px">आप GYANSETU में Login हैं।</p><button type="button" class="auth-main" id="logout-button">Logout करें</button></div>
 </div></section>
 <script id="gyansetu-quick-access-hard-navigation">
-(()=>{"use strict";let last=0;function openCard(e){const a=e.target&&e.target.closest?e.target.closest(".gs-quick-grid a"):null;if(!a)return;const href=a.href;if(!href||!href.startsWith("https://prashantdewangan666-hash.github.io/gyansetu/"))return;const now=Date.now();if(now-last<700)return;last=now;e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();window.location.href=href;}
-document.addEventListener("pointerup",openCard,true);
-document.addEventListener("click",openCard,true);
-})();
+(()=>{"use strict";document.addEventListener("click",function(e){const a=e.target.closest&&e.target.closest(".gs-quick-grid a");if(!a)return;const href=a.getAttribute("href");if(!href)return;e.preventDefault();window.location.assign(href);},true);})();
 </script>
 <script id="gyansetu-auth-open-bridge">
 (()=>{function openStudentLogin(e){const id=e.target.closest("#appProfileLogin,#gsProfileBtn,#loginBtn");if(!id)return;e.preventDefault();e.stopPropagation();if(typeof window.openGyansetuAuth==="function"){window.openGyansetuAuth();}else{const p=document.getElementById("auth-section");if(p){p.classList.add("open");p.setAttribute("aria-hidden","false");}}}
