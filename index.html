@@ -316,4 +316,78 @@ if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serv
 <script type="module" src="./auth.js"></script><script src="app-shell.js?v=homepagefix3"></script>
 <div id="gs-splash" class="gs-splash" aria-label="GYANSETU स्वागत स्क्रीन"><img src="icons/gyansetu.svg" alt="GYANSETU लोगो"><div class="gs-splash-name">GYANSETU</div><div class="gs-splash-tag">ज्ञान से सफलता तक</div><div class="gs-splash-track"><span></span></div></div><style>
 .brand-mark{object-fit:cover;border:1px solid #F59E0B;background:#0F172A}.gs-splash{position:fixed;inset:0;z-index:1000000;background:linear-gradient(145deg,#0F172A,#1E3A8A);display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;transition:opacity .45s ease,visibility .45s ease}.gs-splash img{width:148px;height:148px;filter:drop-shadow(0 14px 28px #0007)}.gs-splash-name{font:900 32px Poppins,sans-serif;letter-spacing:3px;margin-top:18px}.gs-splash-tag{font-size:16px;color:#FDE68A;margin-top:5px}.gs-splash-track{width:190px;height:5px;border-radius:9px;background:#ffffff30;margin-top:28px;overflow:hidden}.gs-splash-track span{display:block;height:100%;width:0;background:#F59E0B;animation:gsload 1.5s ease forwards}@keyframes gsload{to{width:100%}}.gs-splash.hide{opacity:0;visibility:hidden;pointer-events:none}
-</style><script>(function(){const s=document.getElementById('gs-splash');if(!s)return;document.documentElement.style.overflow='hidden';setTimeout(()=>{s.classList.add('hide');document.documentElement.style.overflow='';setTimeout(()=>s.remove(),500)},1500)})();</script></body></html>
+</style><script>(function(){const s=document.getElementById('gs-splash');if(!s)return;document.documentElement.style.overflow='hidden';setTimeout(()=>{s.classList.add('hide');document.documentElement.style.overflow='';setTimeout(()=>s.remove(),500)},1500)})();</script>
+<style id="gyansetu-native-app-polish">
+/* GYANSETU mobile app visual refresh */
+:root{--gs-app-bg:#f3f6fc;--gs-app-card:#fff;--gs-app-ink:#152544;--gs-app-muted:#71809a;--gs-app-line:#e5ebf4}
+@media(max-width:768px){
+ html,body{background:var(--gs-app-bg)!important}
+ body{font-family:"Noto Sans Devanagari","Poppins",sans-serif!important;padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
+ .site-header{background:rgba(255,255,255,.94)!important;border-bottom:1px solid var(--gs-app-line)!important;box-shadow:0 4px 18px #13294b0a!important}
+ .site-header .nav-wrap{min-height:60px!important;padding:9px 14px!important}
+ .site-header .brand-mark{width:37px!important;height:37px!important;border-radius:12px!important;box-shadow:0 5px 12px #1d4ed825!important}
+ .site-header .brand-name{font-size:16px!important;letter-spacing:.2px;color:#12264a!important}
+ .site-header .gs-header-ai{border:1px solid #dbeafe!important;background:#eff6ff!important;border-radius:11px!important;padding:7px 9px!important;font-size:10px!important}
+ .site-header .header-tools #theme-toggle,.site-header .gs-menu-toggle{border:1px solid #e4eaf3!important;border-radius:11px!important;background:#fff!important;box-shadow:0 2px 7px #1525440a!important}
+ .app-screen{padding:12px 13px calc(96px + env(safe-area-inset-bottom))!important;max-width:100%!important;min-height:calc(100dvh - 60px)!important}
+ .app-screen>.section,.app-screen>.premium-section{padding:15px 0!important}
+ .app-screen .hero{margin:4px 0 15px!important;border:0!important;border-radius:22px!important;overflow:hidden!important;background:radial-gradient(circle at 100% 0,#93c5fd55,transparent 42%),linear-gradient(135deg,#e8f1ff,#fff 78%)!important;box-shadow:0 10px 28px #1e40af12!important}
+ .app-screen .hero-inner{padding:23px 19px!important}
+ .app-screen .eyebrow{background:#dbeafe!important;color:#1e40af!important;border:1px solid #bfdbfe!important}
+ .app-screen .hero h1{font-size:clamp(23px,6vw,29px)!important;line-height:1.35!important;color:#132c5c!important;margin:9px 0!important}
+ .app-screen .hero-copy{font-size:12px!important;line-height:1.8!important;color:#5b6c86!important}
+ .app-screen .hero-actions{display:grid!important;grid-template-columns:1fr!important;gap:9px!important}
+ .app-screen .hero-actions .btn{width:100%!important;min-height:46px!important;border-radius:13px!important;font-size:12px!important}
+ .app-screen .section-head{align-items:center!important;margin:4px 0 13px!important}
+ .app-screen .section h2{font-size:18px!important;font-weight:800!important;letter-spacing:-.2px;color:#172f60!important}
+ .app-screen .section-sub{font-size:11px!important;line-height:1.7!important;color:#7a879c!important}
+ .app-screen .card-grid,.app-screen .exam-grid{gap:10px!important;grid-auto-rows:1fr!important}
+ .app-screen .feature-card{min-height:158px!important;padding:14px 12px!important;border:1px solid #e7edf6!important;border-radius:17px!important;background:#fff!important;box-shadow:0 5px 16px #142b4d09!important}
+ .app-screen .feature-card:active,.app-screen .exam-card:active{transform:scale(.98)!important}
+ .app-screen .round-icon{width:42px!important;height:42px!important;border-radius:14px!important;background:#edf4ff!important;font-size:21px!important;margin-bottom:10px!important}
+ .app-screen .feature-card h3{font-size:13px!important;line-height:1.5!important;color:#1a376e!important}
+ .app-screen .feature-card p{font-size:10px!important;line-height:1.65!important;color:#74829a!important}
+ .app-screen .feature-card>a.main-link{font-size:10px!important;color:#2455bf!important}
+ .app-screen .exam-card{min-height:72px!important;padding:11px!important;border:1px solid #e7edf6!important;border-radius:15px!important;background:#fff!important;box-shadow:0 4px 13px #142b4d08!important}
+ .app-screen .exam-ico{width:39px!important;height:39px!important;border-radius:12px!important;background:#edf4ff!important}
+ .app-screen .exam-card b{font-size:11px!important;color:#1b3973!important}
+ .app-screen .exam-card small{font-size:9px!important}
+ .app-screen .panel{border:1px solid #e7edf6!important;border-radius:18px!important;padding:16px!important;background:#fff!important;box-shadow:0 5px 17px #142b4d08!important}
+ .app-screen .panel-title{font-size:15px!important}
+ .app-screen .quiz-option{border-radius:12px!important;padding:12px!important;font-size:11px!important}
+ .app-screen .app-subtabs{top:58px!important;padding:9px 0 13px!important;background:var(--gs-app-bg)!important}
+ .app-screen .app-subtabs button{border-radius:12px!important;padding:10px 13px!important;font-size:10px!important}
+ .app-screen .app-bottom-nav{position:fixed!important;left:10px!important;right:10px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;width:auto!important;border:1px solid #e2e9f3!important;border-radius:19px!important;background:rgba(255,255,255,.96)!important;backdrop-filter:blur(18px)!important;box-shadow:0 8px 30px #10264a20!important;padding:7px 5px!important;min-height:65px!important;z-index:3000!important}
+ .app-screen .app-bottom-nav button{border-radius:13px!important;color:#8491a5!important;font-size:9px!important;gap:3px!important}
+ .app-screen .app-bottom-nav button span{font-size:19px!important}
+ .app-screen .app-bottom-nav button.active{background:#edf4ff!important;color:#1d4ed8!important}
+ .app-screen .app-bottom-nav button.profile-tab{margin-top:-12px!important;border:3px solid #fff!important;border-radius:16px!important;background:linear-gradient(145deg,#2563eb,#173e9e)!important;color:#fff!important;box-shadow:0 6px 16px #1d4ed844!important}
+ .app-screen .ai-inner{border-radius:18px!important;padding:20px!important}
+ .app-screen .footer{border-radius:18px 18px 0 0!important}
+ .gs-stories{gap:10px!important;padding:9px 13px!important}
+ .gs-story{flex-basis:62px!important;font-size:10px!important}
+ .gs-ring{width:52px!important;height:52px!important}
+ .gs-dose{margin:10px 13px!important;border-radius:14px!important;padding:12px!important;background:#fff!important;border-color:#e7edf6!important;box-shadow:0 4px 14px #142b4d08!important}
+}
+@media(max-width:380px){.app-screen{padding-left:10px!important;padding-right:10px!important}.app-screen .feature-card{padding:11px 10px!important}.app-screen .feature-card h3{font-size:12px!important}}
+body.dark{--gs-app-bg:#0b1220;--gs-app-card:#111c2e;--gs-app-ink:#e2e8f0;--gs-app-muted:#9aabc2;--gs-app-line:#263449}
+@media(max-width:768px){
+ body.dark,.dark .app-screen{background:#0b1220!important}
+ body.dark .site-header{background:rgba(15,25,43,.96)!important;border-color:#263449!important}
+ body.dark .site-header .brand-name{color:#e2e8f0!important}
+ body.dark .app-screen .hero{background:radial-gradient(circle at 100% 0,#1d4ed833,transparent 42%),linear-gradient(135deg,#14233d,#101a2d)!important}
+ body.dark .app-screen .hero h1,body.dark .app-screen .section h2{color:#e2e8f0!important}
+ body.dark .app-screen .hero-copy,body.dark .app-screen .section-sub{color:#a8b6ca!important}
+ body.dark .app-screen .feature-card,body.dark .app-screen .exam-card,body.dark .app-screen .panel,body.dark .gs-dose{background:#111c2e!important;border-color:#263449!important;color:#e2e8f0!important}
+ body.dark .app-screen .feature-card h3,body.dark .app-screen .exam-card b,body.dark .app-screen .panel-title{color:#dbeafe!important}
+ body.dark .app-screen .feature-card p,body.dark .app-screen .exam-card small{color:#9aabc2!important}
+ body.dark .app-screen .round-icon,body.dark .app-screen .exam-ico{background:#1b2c47!important}
+ body.dark .app-screen .app-subtabs{background:#0b1220!important}
+ body.dark .app-screen .app-bottom-nav{background:rgba(17,28,46,.97)!important;border-color:#263449!important}
+ body.dark .app-screen .app-bottom-nav button{color:#9aabc2!important}
+ body.dark .app-screen .app-bottom-nav button.active{background:#1b2e50!important;color:#93c5fd!important}
+ body.dark .app-screen .app-bottom-nav button.profile-tab{background:linear-gradient(145deg,#2563eb,#173e9e)!important;color:#fff!important}
+ body.dark .gs-dose{background:#111c2e!important}
+}
+</style>
+</body></html>
