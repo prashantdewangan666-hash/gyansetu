@@ -7,30 +7,34 @@
 <title>GYANSETU Student Dashboard</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172554}
-header{background:#10264b;color:white;padding:18px}
-header h2{margin:0}
-header p{margin:6px 0 0}
-nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
-nav a{color:white;text-decoration:none;background:#ffffff20;padding:9px 12px;border-radius:7px}
-main{max-width:1100px;margin:auto;padding:18px}
-.welcome{background:#10264b;color:white;padding:25px;border-radius:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px;margin:20px 0}
-.card{background:white;padding:18px;border-radius:12px;box-shadow:0 2px 10px #0001}
-.card h3{margin-top:0}
-.number{font-size:28px;font-weight:bold;color:#b78320}
-button{background:#d9a441;color:#10264b;border:0;padding:11px 16px;border-radius:8px;font-weight:bold;cursor:pointer}
-.item{border-bottom:1px solid #eee;padding:13px 0}
-.item:last-child{border:0}
-a.link{color:#315b9a}
-#status{color:#64748b}
+:root{--navy:#0f172a;--blue:#1d4ed8;--orange:#f97316;--bg:#f1f5f9;--line:#e2e8f0;--muted:#64748b}
+body{margin:0;font-family:"Noto Sans Devanagari",Arial,sans-serif;background:var(--bg);color:#172554;padding-bottom:90px}
+header{background:linear-gradient(120deg,#0f172a,#1d4ed8);color:white;padding:18px 16px 20px;box-shadow:0 8px 24px #0f172a20}
+.brand-line{max-width:1100px;margin:auto;display:flex;align-items:center;gap:12px}
+.brand-line img{width:54px;height:54px;border-radius:15px;background:#fff;box-shadow:0 5px 18px #0002}
+header h2{margin:0;font-size:21px;letter-spacing:.4px}header p{margin:3px 0 0;color:#dbeafe;font-size:12px}
+nav{max-width:1100px;margin:16px auto 0;display:flex;gap:8px;flex-wrap:wrap}
+nav a,nav button{color:white;text-decoration:none;background:#ffffff18;border:1px solid #ffffff30;padding:9px 12px;border-radius:10px;font:600 12px inherit}
+nav a:hover,nav button:hover{background:#ffffff30}
+main{max-width:1100px;margin:auto;padding:20px 16px 35px}
+.welcome{background:linear-gradient(120deg,#172554,#1d4ed8);color:white;padding:24px;border-radius:20px;box-shadow:0 12px 28px #1d4ed826}
+.welcome h2{margin:0 0 7px;font-size:23px}.welcome p{margin:0;color:#dbeafe;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px;margin:18px 0}
+.card{background:white;padding:18px;border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 18px #0f172a0a;margin:14px 0}
+.card h3{margin:0 0 12px;font-size:16px;color:#0f172a}
+.number{font-size:28px;font-weight:900;color:var(--blue)}
+.item{border-bottom:1px solid #edf0f5;padding:13px 0;font-size:13px}.item:last-child{border:0}
+.item p{margin:5px 0;color:var(--muted);line-height:1.6}
+a.link{color:var(--blue);font-weight:700;text-decoration:none}
+button{background:var(--orange);color:white;border:0;padding:10px 15px;border-radius:10px;font-weight:800;cursor:pointer}
+#status{color:#64748b;font-size:12px}
+@media(max-width:560px){header{padding:15px 13px}.brand-line img{width:46px;height:46px}.welcome{padding:20px}.welcome h2{font-size:20px}main{padding:15px 12px 30px}.card{padding:15px}}
 </style>
 </head>
 <body>
 
 <header>
-<h2>GYANSETU</h2>
-<p>ज्ञान से सफलता तक</p>
+<div class="brand-line"><img src="icons/gyansetu.svg" alt="GYANSETU ऐप लोगो"><div><h2>GYANSETU</h2><p>ज्ञान से सफलता तक</p></div></div>
 <nav>
 <a href="index.html">Home</a>
 <a href="subjects.html">सभी विषय</a>
