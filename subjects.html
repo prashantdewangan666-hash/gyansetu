@@ -12,7 +12,7 @@ main{max-width:1100px;margin:auto;padding:16px}.search{width:100%;padding:14px;b
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head><body><header><a href="index.html">← होम</a><h1>📚 विषयवार पढ़ाई</h1><p>अपना विषय चुनें और अध्यायवार पढ़ाई शुरू करें।</p></header>
-<main><input id="search" class="search" placeholder="विषय या टॉपिक खोजें..."><div id="grid" class="grid"></div></main>
+<main><a class="card gkgs-entry" href="gk-gs.html" style="display:block;margin:0 0 14px;border-left:5px solid #F97316"><span class="ico" style="--tint:#dbeafe">📚</span><b>GK और GS — नया सिलेबस</b><small>14 विषयों की पूरी अध्यायवार सूची देखें →</small></a><input id="search" class="search" placeholder="विषय या टॉपिक खोजें..."><div id="grid" class="grid"></div></main>
 <script src="data/syllabus.js?v=20261216-2"></script><script>
 const all=window.GYANSETU_SYLLABUS||[],grid=document.getElementById('grid');
 const legacyGKGS=new Set(['history','geography','polity','economy','physics','chemistry','biology','science-tech','environment','static-gk','cg-gk','art-culture']);
