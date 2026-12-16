@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1b3a">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/gyansetu.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="GYANSETU — SSC और Railway प्रतियोगी परीक्षाओं की तैयारी का आपका अध्ययन मंच।">
 <title>GYANSETU | ज्ञान से सफलता तक</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -138,5 +142,10 @@ function finishTest(){if(testFinished)return;testFinished=true;clearInterval(tim
 $(".test-set").forEach(b=>b.addEventListener("click",()=>{$(".test-set").forEach(x=>x.classList.toggle("active",x===b));selectedSet=b.dataset.set;$("#startTestBtn").textContent="मॉक टेस्ट शुरू करें → (Best: "+(localStorage.getItem("gyansetu-best-"+selectedSet)||0)+"/20)"}));$("#startTestBtn").addEventListener("click",startTest);$("#prevQ").addEventListener("click",()=>{if(current>0){current--;renderQuestion()}});$("#nextQ").addEventListener("click",()=>{if(current<questions.length-1){current++;renderQuestion()}else alert("यह अंतिम प्रश्न है। आप टेस्ट सबमिट कर सकते हैं।")});$("#clearAnswer").addEventListener("click",()=>{answers[current]=null;renderQuestion()});$("#submitTest").addEventListener("click",()=>{if(confirm("क्या आप टेस्ट सबमिट करना चाहते हैं?"))finishTest()});
 const speed={score:0,left:60,answer:null,timer:null,active:false};function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a}function nextSpeedQuestion(){const k=rand(1,4);let a,b,q,ans;if(k===1){a=rand(12,99);b=rand(3,19);q=a+" × "+b;ans=a*b}else if(k===2){a=rand(1,30);q=a+" का वर्ग";ans=a*a}else if(k===3){a=rand(1,20);q=a+" का घन";ans=a*a*a}else{a=rand(2,19)*5;b=[10,20,25,30,40,50,75][rand(0,6)];q=a+" का "+b+"%";ans=a*b/100}speed.answer=ans;$("#speedQuestion").textContent=q+" = ?";$("#speedAnswer").value=""}function finishSpeed(){clearInterval(speed.timer);speed.active=false;$("#speedAnswer").disabled=true;const best=Math.max(speed.score,Number(localStorage.getItem("gyansetu-speed-best")||0));localStorage.setItem("gyansetu-speed-best",best);$("#speedBest").textContent=best;$("#speedQuestion").textContent="चैलेंज पूरा!";$("#speedResult").textContent="कुल स्कोर: "+speed.score+" | स्पीड: "+speed.score+" Questions/Min | बेस्ट: "+best;$("#speedStart").disabled=false;$("#speedStart").textContent="फिर से खेलें"}$("#speedBest").textContent=localStorage.getItem("gyansetu-speed-best")||0;$("#speedStart").addEventListener("click",()=>{clearInterval(speed.timer);speed.score=0;speed.left=60;speed.active=true;$("#speedScore").textContent=0;$("#speedTimer").textContent=60;$("#speedResult").textContent="";$("#speedAnswer").disabled=false;$("#speedStart").disabled=true;nextSpeedQuestion();speed.timer=setInterval(()=>{speed.left--;$("#speedTimer").textContent=speed.left;if(speed.left<=0)finishSpeed()},1000)});$("#speedAnswer").addEventListener("input",()=>{if(speed.active&&$("#speedAnswer").value!==""&&Number($("#speedAnswer").value)===speed.answer){speed.score++;$("#speedScore").textContent=speed.score;nextSpeedQuestion()}});const backTop=$("#backTop");window.addEventListener("scroll",()=>backTop.classList.toggle("visible",window.scrollY>350),{passive:true});backTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="portal.js"></script>
+<script>
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+ window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(error => console.warn("GYANSETU offline mode unavailable:", error)));
+}
+</script>
 </body>
 </html>
