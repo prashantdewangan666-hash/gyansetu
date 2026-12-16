@@ -54,7 +54,7 @@ if(header&&header.querySelector('.target-pill')){
  const examItem=document.createElement('div');examItem.className='gs-menu-item gs-menu-exam';examItem.innerHTML='<label for="gs-menu-target">🎯 लक्ष्य परीक्षा</label><select id="gs-menu-target" aria-label="लक्ष्य परीक्षा चुनें"></select>';panel.appendChild(examItem);
  const sourceExam=document.getElementById('target-exam'),menuExam=examItem.querySelector('select');
  if(sourceExam){menuExam.innerHTML=sourceExam.innerHTML;menuExam.value=sourceExam.value;menuExam.addEventListener('change',()=>{sourceExam.value=menuExam.value;sourceExam.dispatchEvent(new Event('change',{bubbles:true}));});sourceExam.addEventListener('change',()=>{menuExam.value=sourceExam.value;});}
- addButton('🧠  Daily Quiz',()=>{const quiz=document.getElementById('daily-options')||document.getElementById('daily-quiz');if(quiz){quiz.scrollIntoView({behavior:'smooth',block:'center'});}else{alert('आज का Daily Quiz होम पेज पर उपलब्ध है।');}});
+
  addDivider('जानकारी और नीतियाँ (Info & Policies)');
  const infoModal=document.createElement('div');infoModal.className='gs-info-modal';infoModal.hidden=true;infoModal.setAttribute('role','dialog');infoModal.setAttribute('aria-modal','true');infoModal.setAttribute('aria-labelledby','gs-info-title');
  infoModal.innerHTML='<section class="gs-info-card"><header class="gs-info-head"><h2 id="gs-info-title">GYANSETU</h2><button type="button" class="gs-info-close" aria-label="बंद करें">×</button></header><div class="gs-info-body" id="gs-info-body"></div><footer class="gs-info-foot">GYANSETU • ज्ञान से सफलता तक</footer></section>';document.body.appendChild(infoModal);
