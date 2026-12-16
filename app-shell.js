@@ -42,8 +42,8 @@ const wallet=document.createElement('div');wallet.className='gs-wallet';wallet.i
 const header=document.querySelector('.site-header .nav-wrap');
 if(header){
  const target=header.querySelector('.target-pill'),tools=header.querySelector('.header-tools');
- const menu=document.createElement('div');menu.className='gs-menu-wrap';
- const toggle=document.createElement('button');toggle.type='button';toggle.className='gs-menu-toggle';toggle.setAttribute('aria-label','मेन्यू खोलें');toggle.setAttribute('aria-expanded','false');toggle.innerHTML='⋮';
+ const menu=document.createElement('div');menu.className='gs-menu-wrap';menu.style.cssText='position:relative!important;display:flex!important;visibility:visible!important;opacity:1!important;align-items:center!important;gap:7px!important;flex:0 0 auto!important;margin-left:auto!important;z-index:100010!important;';
+ const toggle=document.createElement('button');toggle.type='button';toggle.className='gs-menu-toggle';toggle.setAttribute('aria-label','मेन्यू खोलें');toggle.setAttribute('aria-expanded','false');toggle.textContent='⋮';toggle.style.cssText='display:grid!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:100020!important;flex:0 0 38px!important;width:38px!important;height:38px!important;min-width:38px!important;border:1px solid #cbd5e1!important;border-radius:11px!important;background:#ffffff!important;color:#1e3a8a!important;font-size:28px!important;font-weight:900!important;line-height:1!important;place-items:center!important;cursor:pointer!important;padding:0!important;';
  const panel=document.createElement('div');panel.className='gs-menu-panel';panel.hidden=true;
  const row=document.createElement('div');row.className='gs-menu-wallet';row.appendChild(wallet);panel.appendChild(row);
  const addItem=(node,label,href)=>{if(!node)return;const item=document.createElement('div');item.className='gs-menu-item';if(node.tagName==='A'){node.textContent=label;node.className='gs-menu-link';if(href)node.href=href;item.appendChild(node);}else{node.textContent=label;node.classList.add('gs-menu-action');item.appendChild(node);}panel.appendChild(item);};
@@ -78,7 +78,7 @@ if(header){
  // Keep Login/Signup and Dark/Light controls visible in the navbar.
  // The three-dot menu is reserved for secondary navigation and secure Admin entry.
  const admin=document.createElement('a');admin.href='admin.html';addItem(admin,'🛡️  एडमिन लॉगिन');
- const examWrap=document.createElement('label');examWrap.className='gs-header-exam';examWrap.setAttribute('aria-label','परीक्षा चुनें');
+ const examWrap=document.createElement('label');examWrap.className='gs-header-exam';examWrap.setAttribute('aria-label','परीक्षा चुनें');examWrap.style.cssText='display:flex!important;visibility:visible!important;flex:0 1 auto!important;min-width:0!important;align-items:center!important;';
  const examSelect=document.createElement('select');examSelect.className='gs-header-exam-select';examSelect.setAttribute('aria-label','अपनी परीक्षा चुनें');
  examSelect.innerHTML='<option value="">परीक्षा चुनें</option><option value="SSC">SSC</option><option value="CGPSC">CGPSC</option><option value="CG Vyapam">CG Vyapam</option><option value="Railway">Railway</option><option value="Banking">Banking</option><option value="UPSC">UPSC</option><option value="CG Police">CG Police</option><option value="Agniveer">Agniveer</option>';
  try{examSelect.value=localStorage.getItem('gyansetu-selected-exam')||'';}catch(_){}
