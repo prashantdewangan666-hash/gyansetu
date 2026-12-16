@@ -1,8 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="104" fill="#101d38"/>
-<path d="M70 174c68-30 130-20 186 18v204c-56-38-118-48-186-18z" fill="#fff"/>
-<path d="M442 174c-68-30-130-20-186 18v204c56-38 118-48 186-18z" fill="#f2c45e"/>
-<path d="M256 192v204" stroke="#d7a93d" stroke-width="14" stroke-linecap="round"/>
-<path d="M108 219c42-13 79-7 116 12M108 264c42-13 79-7 116 12M404 219c-42-13-79-7-116 12M404 264c-42-13-79-7-116 12" fill="none" stroke="#244a79" stroke-width="10" stroke-linecap="round"/>
-<path d="M256 76l15 34 37 3-28 24 9 36-33-19-33 19 9-36-28-24 37-3z" fill="#f2c45e"/>
+<defs><linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0F172A"/><stop offset="1" stop-color="#1E3A8A"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FDE68A"/><stop offset="1" stop-color="#F59E0B"/></linearGradient></defs>
+<rect x="18" y="18" width="476" height="476" rx="112" fill="url(#navy)" stroke="url(#gold)" stroke-width="15"/>
+<g fill="none" stroke="url(#gold)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M256 95V170M256 170L148 225M256 170L364 225M148 225V270M364 225V270"/><path d="M145 224Q256 180 367 224"/></g>
+<g fill="url(#gold)"><path d="M256 54l10 23 25 2-19 16 6 24-22-13-22 13 6-24-19-16 25-2z"/><path d="M117 105l6 13 14 1-11 9 4 14-13-8-13 8 4-14-11-9 14-1z"/><path d="M395 105l6 13 14 1-11 9 4 14-13-8-13 8 4-14-11-9 14-1z"/></g>
+<path d="M95 285Q176 245 250 292V420Q176 373 95 405Z" fill="#fff" stroke="#F59E0B" stroke-width="9"/><path d="M417 285Q336 245 262 292V420Q336 373 417 405Z" fill="#fff" stroke="#F59E0B" stroke-width="9"/>
+<path d="M256 293V420" stroke="#F59E0B" stroke-width="9"/><g fill="none" stroke="#2563EB" stroke-width="10" stroke-linecap="round"><path d="M118 318q58-22 111 9M118 350q58-22 111 9M394 318q-58-22-111 9M394 350q-58-22-111 9"/></g>
+<path d="M220 112l36-20 36 20-36 20z" fill="url(#gold)" stroke="#FDE68A" stroke-width="4"/><path d="M290 111v25q-13 14-27 0" fill="none" stroke="#F59E0B" stroke-width="7" stroke-linecap="round"/>
 </svg>
