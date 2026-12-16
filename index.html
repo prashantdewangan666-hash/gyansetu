@@ -73,6 +73,23 @@
 .exam-filter{max-width:1200px;margin:12px auto 0;padding:0 20px;display:flex;align-items:center;gap:12px}.exam-filter>strong{font-size:12px;color:#1e3a8a;white-space:nowrap}.exam-filter-track{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:5px 0}.exam-filter-track a{flex:none;padding:7px 12px;border:1px solid #bfdbfe;border-radius:99px;background:#eff6ff;color:#1e40af;text-decoration:none;font-size:11px;font-weight:800}
 @media(max-width:700px){.nav-wrap{gap:8px}.nav-links{order:5;justify-content:flex-start;flex-wrap:nowrap;width:100%;padding:5px 0}.search{order:4;flex:1 1 100%;max-width:none}.header-tools{order:3}.site-header .nav-links a{font-size:10px}.exam-filter{padding:0 12px;display:block}.exam-filter>strong{display:block}.quick-section{padding:0 12px}.quick-category{padding:13px 9px}.quick-category .quick-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px 5px}.quick-card{font-size:9px;min-height:88px}.qicon{width:46px;height:46px}.qbadge{font-size:7px}.app-carousel{padding:0 12px}.promo-slide{min-height:170px}}
 @media(max-width:390px){.quick-category .quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.quick-card b{font-size:9px}}
+
+/* Edge-to-edge responsive layout */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+@media(max-width:768px){
+ html,body{margin:0!important;padding:0!important;width:100%!important;max-width:100%!important;overflow-x:hidden!important}
+ .site-header,.site-header .nav-wrap,.gs-bottom{width:100%!important;max-width:none!important}
+ .site-header .nav-wrap{margin:0!important;padding-left:12px!important;padding-right:12px!important}
+ .hero-inner,.section,.premium-section,.app-carousel,.quick-section,.ai-banner,.stats{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important}
+ .hero-inner,.section,.premium-section{padding-left:12px!important;padding-right:12px!important}
+ .app-carousel,.quick-section,.ai-banner{padding-left:12px!important;padding-right:12px!important}
+ .stats{padding-left:12px!important;padding-right:12px!important}
+ .footer{width:100%!important;padding-left:12px!important;padding-right:12px!important}
+ .footer-inner,.copyright{width:100%!important;max-width:none!important}
+ main,.main-container,.page-container,.content-wrap{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;padding-left:12px!important;padding-right:12px!important}
+ .gs-bottom{left:0!important;right:0!important;bottom:0!important;transform:none!important;border-radius:16px 16px 0 0!important;border-left:0!important;border-right:0!important;border-bottom:0!important;padding-bottom:calc(5px + env(safe-area-inset-bottom))!important;height:calc(66px + env(safe-area-inset-bottom))!important}
+ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
+}
 </style></head><body>
 <header class="site-header"><div class="nav-wrap">
 <a class="brand" href="index.html"><img class="brand-mark" src="icons/gyansetu.svg" alt="GYANSETU लोगो"><span><span class="brand-name">GYANSETU</span><span class="brand-tag">ज्ञान से सफलता तक</span></span></a>
