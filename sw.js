@@ -1,8 +1,8 @@
 /* GYANSETU offline app shell. Dynamic/API responses are never cached. */
-const CACHE_NAME = "gyansetu-shell-v8";
+const CACHE_NAME = "gyansetu-shell-v9";
 const APP_SHELL = [
  "./","./index.html","./manifest.webmanifest","./icons/gyansetu.svg","./student.html","./admin/","./admin/index.html","./admin.html",
- "./dashboard.html","./subjects.html","./gk-gs.html","./curriculum.html",
+ "./dashboard.html","./offline.html","./subjects.html","./gk-gs.html","./curriculum.html",
  "./topic.html","./practice-hub.html","./materials.html","./pyq.html",
  "./test.html","./resources.html","./portal.js","./app-shell.js",
  "./data/syllabus.js","./data/gkgsData.js"
@@ -25,7 +25,7 @@ self.addEventListener("fetch", event => {
  if(request.mode==="navigate"){
   event.respondWith((async()=>{
    try{const response=await fetch(request);if(response.ok){const cache=await caches.open(CACHE_NAME);cache.put(request,response.clone());}return response;}
-   catch{return (await caches.match(request))||(await caches.match("./index.html"))||Response.error();}
+   catch{return (await caches.match(request))||(await caches.match("./offline.html"))||(await caches.match("./index.html"))||Response.error();}
   })());return;
  }
  event.respondWith((async()=>{
