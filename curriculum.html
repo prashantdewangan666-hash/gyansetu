@@ -8,7 +8,7 @@ function openSubject(s){
  let n=leaves(s).length,d=count(s),p=n?Math.round(d/n*100):0;
  const heading='<h2>'+s.icon+' '+esc(s.name)+'</h2>';
  if(chapterOnly(s)){
-  document.getElementById('detailContent').innerHTML=heading+'<p>'+s.chapters.length+' पूर्ण अध्याय</p><div class="topic-grid">'+s.chapters.map((c,i)=>'<article class="topic"><strong>'+(i+1)+'. '+esc(c[0])+'</strong></article>').join('')+'</div>';
+  document.getElementById('detailContent').innerHTML=heading+'<p>'+s.chapters.length+' पूर्ण अध्याय — किसी अध्याय पर टैप करके उसे खोलें और पढ़ाई शुरू करें।</p><div class="topic-grid">'+s.chapters.map((c,i)=>'<article class="topic"><strong>'+(i+1)+'. '+esc(c[0])+'</strong><div class="actions"><a href="topic.html?q='+encodeURIComponent(c[0])+'">📖 अध्याय खोलें</a><a href="ai-assistant.html?topic='+encodeURIComponent(s.name+' — '+c[0])+'">🤖 AI से पढ़ें</a></div></article>').join('')+'</div>';
   return;
  }
  document.getElementById('detailContent').innerHTML=heading+'<p>'+s.chapters.length+' अध्याय · '+n+' सब-टॉपिक · '+p+'% पूरा</p><div class="bar"><span style="width:'+p+'%;background:'+s.color+'"></span></div>'+s.chapters.map((c,i)=>'<details class="chapter"><summary>'+(i+1)+'. '+esc(c[0])+' ('+(c.length-1)+' टॉपिक)</summary><div class="topic-grid">'+c.slice(1).map(t=>{let k=s.id+'|'+t;return '<article class="topic"><strong>'+esc(t)+'</strong><div class="actions"><a href="topic.html?q='+encodeURIComponent(t)+'">📖 नोट्स</a><a href="test.html?topic='+encodeURIComponent(t)+'">📝 MCQ</a><button class="'+(done[k]?'done':'')+'" data-done="'+encodeURIComponent(k)+'">'+(done[k]?'✓ पूरा':'✓ पूरा करें')+'</button></div></article>'}).join('')+'</div></details>').join('');
