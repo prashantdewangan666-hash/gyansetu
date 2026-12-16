@@ -25,14 +25,14 @@ if(header&&header.querySelector('.target-pill')){
  const panel=document.createElement('div');panel.className='gs-menu-panel';panel.hidden=true;
  const row=document.createElement('div');row.className='gs-menu-wallet';row.appendChild(wallet);panel.appendChild(row);
  const addItem=(node,label,href)=>{if(!node)return;const item=document.createElement('div');item.className='gs-menu-item';if(node.tagName==='A'){node.textContent=label;node.className='gs-menu-link';if(href)node.href=href;item.appendChild(node);}else{node.textContent=label;node.classList.add('gs-menu-action');item.appendChild(node);}panel.appendChild(item);};
+ const ai=document.createElement('a');ai.href='ai-assistant.html';addItem(ai,'🤖  AI गुरु');
  if(tools){
   const tool=tools.querySelector('a[href="academy.html"]');if(tool)addItem(tool,'🧰  टूल्स');
+  const account=tools.querySelector('#open-auth');if(account)addItem(account,'👤  My Account');
   const theme=tools.querySelector('#theme-toggle');if(theme)addItem(theme,'🌙  डार्क / लाइट मोड');
   const notice=tools.querySelector('#notification-btn');if(notice)addItem(notice,'🔔  सूचनाएँ');
-  const account=tools.querySelector('#open-auth');if(account)addItem(account,'👤  My Account');
   tools.remove();
  }
- const ai=document.createElement('a');ai.href='ai-assistant.html';addItem(ai,'🤖  AI गुरु');
  menu.append(toggle,panel);header.appendChild(menu);header.insertBefore(target,menu);
  const brand=header.querySelector('.brand');if(brand)brand.style.marginRight='auto';
  toggle.addEventListener('click',e=>{e.stopPropagation();panel.hidden=!panel.hidden;toggle.setAttribute('aria-expanded',String(!panel.hidden));});
