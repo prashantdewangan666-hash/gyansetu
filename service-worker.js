@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gyansetu-shell-v14';
+const CACHE_NAME = 'gyansetu-shell-v15';
 const APP_SHELL = [
   './',
   './index.html',
@@ -13,7 +13,8 @@ const APP_SHELL = [
   './curriculum.html',
   './topic.html',
   './data/syllabus.js?v=20261216-2',
-  './data/ancientHistoryData.js?v=20261216-1'
+  './data/ancientHistoryData.js?v=20261216-2',
+  './data/harappanSitesData.js?v=20261216-1'
 ];
 
 self.addEventListener('install', event => {
