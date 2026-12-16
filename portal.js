@@ -14,7 +14,7 @@ const officialPortalUrl = value => {
   try {
     const u = new URL(value);
     const host = u.hostname.toLowerCase();
-    const allowed = host === "ssc.gov.in" || host === "rrbcdg.gov.in" || host === "rrbapply.gov.in" || host.endsWith(".rrbcdg.gov.in") || host.endsWith(".indianrailways.gov.in");
+    const allowed = ["ssc.gov.in","rrbcdg.gov.in","rrbapply.gov.in","ibps.in","upsc.gov.in","psc.cg.gov.in","vyapamcg.cgstate.gov.in","cgpolice.gov.in"].some(domain => host === domain || host.endsWith("."+domain)) || host.endsWith(".indianrailways.gov.in");
     return u.protocol === "https:" && allowed ? u.href : "";
   } catch { return ""; }
 };
