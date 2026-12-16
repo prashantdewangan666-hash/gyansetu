@@ -479,3 +479,10 @@ async function finishPortalTest() {
 
 if (isAdminRoute) verifyAdminSession();
 loadPortalContent();
+
+const gyansetuLiveChannel = sb.channel("gyansetu-live-content")
+  .on("postgres_changes",{event:"*",schema:"public",table:"exam_notifications"},loadPortalContent)
+  .on("postgres_changes",{event:"*",schema:"public",table:"current_affairs"},loadPortalContent)
+  .on("postgres_changes",{event:"*",schema:"public",table:"study_pdfs"},loadPortalContent)
+  .on("postgres_changes",{event:"*",schema:"public",table:"mock_tests"},loadPortalContent)
+  .subscribe();
