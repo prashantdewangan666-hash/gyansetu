@@ -74,6 +74,7 @@ function renderDailyQuiz() {
     const best = Math.max(Number(localStorage.getItem("gyansetu-daily-best") || 0),score);
     localStorage.setItem("gyansetu-daily-best",String(best));
     $("#dailyQuizResult").textContent = "आपका स्कोर: "+score+"/"+dailyQuizQuestions.length+" · बेस्ट: "+best;
+    const challenge=document.createElement("a");challenge.className="whatsapp-challenge";challenge.textContent="📲 WhatsApp पर दोस्तों को चैलेंज करें";challenge.href="https://wa.me/?text="+encodeURIComponent("मैंने GYANSETU Daily Mini Quiz में "+score+"/"+dailyQuizQuestions.length+" अंक पाए। आप भी खेलें: https://prashantdewangan666-hash.github.io/gyansetu/");challenge.target="_blank";challenge.rel="noopener";$("#dailyQuizResult").insertAdjacentElement("afterend",challenge);
     if (portalUser) {
       const {error} = await sb.from("quiz_results").insert({
         student_id:portalUser.id, score, total_questions:dailyQuizQuestions.length, answers
