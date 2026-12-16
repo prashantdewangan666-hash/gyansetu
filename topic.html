@@ -7,7 +7,7 @@
 <h2>इस विषय के अध्याय</h2><p id="chapterStatus" class="muted">अध्याय लोड हो रहे हैं...</p><div id="chapters"></div>
 <h2>नोट्स और PDF</h2><p id="materialStatus" class="muted">सामग्री लोड हो रही है...</p><div id="materials"></div>
 <p><a href="gk-gs.html">← GK & GS पर वापस जाएँ</a></p></main>
-<script src="data/syllabus.js?v=20261216-2"></script><script src="data/ancientHistoryData.js?v=20261216-2"></script><script src="data/harappanSitesData.js?v=20261216-1"></script><script>
+<script src="data/syllabus.js?v=20261216-2"></script><script src="data/ancientHistoryData.js?v=20261216-2"></script><script>
 const params=new URLSearchParams(location.search),query=params.get('q')||'सामान्य अध्ययन';
 const all=window.GYANSETU_SYLLABUS||[];
 const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -29,8 +29,8 @@ function renderHistoryTopic(item){
 function renderHistoryIndex(){
  document.getElementById('topicTitle').textContent='प्राचीन भारतीय इतिहास';
  document.getElementById('topicDescription').textContent='पाषाण काल से संगम काल तक क्रमबद्ध अध्ययन';
- document.getElementById('chapterStatus').textContent='इस खंड में '+(window.GYANSETU_HISTORY_DATA.length+(window.GYANSETU_HARAPPAN_SITES||[]).length)+' काल, सभ्यताएँ और स्थल-विशेष अध्याय उपलब्ध हैं।';
- const entries=[...window.GYANSETU_HISTORY_DATA,...(window.GYANSETU_HARAPPAN_SITES||[])];
+ document.getElementById('chapterStatus').textContent='इस खंड में '+(window.GYANSETU_HISTORY_DATA.length)+' काल, सभ्यताएँ और स्थल-विशेष अध्याय उपलब्ध हैं।';
+ const entries=[...window.GYANSETU_HISTORY_DATA];
  document.getElementById('chapters').innerHTML='<section class="history-section history-list"><h3>अध्ययन क्रम</h3>'+entries.map((x,i)=>'<a href="topic.html?q='+encodeURIComponent(x.title)+'">'+(i+1)+'. '+safe(x.title)+' →</a>').join('')+'</section>';
  document.getElementById('materialStatus').textContent='पाषाण काल से संगम काल तक अध्ययन सूची।';
  document.getElementById('materials').innerHTML='';
@@ -38,9 +38,9 @@ function renderHistoryIndex(){
 function render(){
  const q=norm(query);
  const historyData=window.GYANSETU_HISTORY_DATA||[];
- const siteData=window.GYANSETU_HARAPPAN_SITES||[];
+ 
  if(['प्राचीन इतिहास','प्रागैतिहासिक काल','प्राचीन भारतीय इतिहास'].includes(q)){renderHistoryIndex();return;}
- const historyTopic=siteData.find(x=>(x.aliases||[]).some(a=>norm(a)===q)||norm(x.title)===q)||historyData.find(x=>(x.aliases||[]).some(a=>norm(a)===q)||norm(x.title)===q);
+ const historyTopic=historyData.find(x=>(x.aliases||[]).some(a=>norm(a)===q)||norm(x.title)===q);
  if(historyTopic){renderHistoryTopic(historyTopic);return;}
 
  let subject=all.find(s=>norm(s.name)===q||norm(s.id)===q||norm(s.en)===q);
