@@ -2,7 +2,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const db = createClient(
   "https://wxbwqjvhosjjdigyhmxa.supabase.co",
-  "sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk"
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind4YndxanZob3NqamRpZ3lobXhhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1MzAzNjksImV4cCI6MjExMjEwNjM2OX0.tJVJEukyqS44jPU5x-MiHVDQFPhPvXNEGCKYsyj5Dtw"
 );
 const $ = (id) => document.getElementById(id);
 const authSection=$("auth-section"), authForms=$("auth-forms"), signedInView=$("signed-in-view");
