@@ -98,7 +98,7 @@ function renderPortalAffairs() {
   feed.innerHTML = sorted.map(a =>
     '<article class="affair-item searchable-item" data-global-search="'+escPortal([a.title,a.content,a.category].join(" "))+'">'+
     '<div class="live-meta"><span class="live-tag">'+datePortal(a.article_date)+'</span><span class="live-tag">'+escPortal(a.category || "Current Affairs")+'</span></div>'+
-    '<h3>'+escPortal(a.title)+'</h3><p>'+escPortal(a.content || "")+'</p></article>'
+    '<h3>'+escPortal(a.title)+'</h3><p>'+escPortal(a.content || "")+'</p>'+(a.source_url && /^https:\/\//i.test(a.source_url) ? '<a class="live-link" href="'+escPortal(a.source_url)+'" target="_blank" rel="noopener">मूल सरकारी स्रोत ↗</a>' : '')+'</article>'
   ).join("");
   const seenMonths = new Set();
   const monthly = sorted.filter(a => {
@@ -298,7 +298,7 @@ if ($("#affairForm")) $("#affairForm").addEventListener("submit",async e => {
   const payload = {
     title:$("#affairTitle").value.trim(),content:$("#affairContent").value.trim(),
     category:$("#affairCategory").value,article_date:$("#affairDate").value,
-    monthly_pdf_url:$("#affairPdf").value.trim() || null,quiz,is_published:$("#affairPublished").checked
+    monthly_pdf_url:$("#affairPdf").value.trim() || null,source_url:$("#affairSource").value.trim() || null,quiz,is_published:$("#affairPublished").checked
   };
   const query = id ? sb.from("current_affairs").update(payload).eq("id",id) : sb.from("current_affairs").insert(payload);
   const {error} = await query;
@@ -364,7 +364,7 @@ document.addEventListener("click",async e => {
     });
     if (type === "affairs") populateForm("affairForm",{
       affairId:row.id,affairTitle:row.title,affairCategory:row.category,affairContent:row.content,
-      affairDate:row.article_date,affairPdf:row.monthly_pdf_url,affairQuiz:JSON.stringify(row.quiz || [],null,2),
+      affairDate:row.article_date,affairPdf:row.monthly_pdf_url,affairSource:row.source_url,affairQuiz:JSON.stringify(row.quiz || [],null,2),
       affairPublished:row.is_published
     });
     if (type === "pdfs") populateForm("pdfForm",{pdfId:row.id,pdfTitle:row.title,pdfSubject:row.subject,pdfUrl:row.public_url});
