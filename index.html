@@ -508,7 +508,7 @@ activate(location.hash==="#subjects"||location.hash==="#notes"?"subjects":locati
 (()=>{"use strict";
 const $=id=>document.getElementById(id),modal=$("gsAiChatModal"),messages=$("gsAiMessages"),input=$("gsAiInput"),status=$("gsAiStatus"),fileInput=$("gsAiImage"),preview=$("gsAiImagePreview");
 if(!modal||modal.dataset.ready==="1")return;modal.dataset.ready="1";
-const KEY="gyansetu_gemini_api_key_v1",MODEL="gemini-2.5-flash";
+const KEY="gyansetu_gemini_api_key_v1",MODEL="gemini-3.5-flash-lite";
 const SYSTEM="आप GYANSETU के अनुभवी भारतीय प्रतियोगी परीक्षा शिक्षक हैं। SSC और Railway सहित भारतीय प्रतियोगी परीक्षाओं के लिए Maths, Reasoning, GK/GS, English और सामान्य विषय पढ़ाते हैं। हमेशा सरल, स्वाभाविक हिंदी में उत्तर दें; आवश्यक अंग्रेज़ी शब्द का हिंदी अर्थ भी दें। सवाल को ध्यान से समझें और तथ्य/गणना जाँचें। गणित में दिए गए मान, सूत्र, चरण-दर-चरण हल, अंतिम उत्तर और समय बचाने वाली शॉर्ट ट्रिक दें। रीजनिंग में पैटर्न और तर्क स्पष्ट करें। GK में तथ्य, संदर्भ और परीक्षा उपयोगी बिंदु दें। English में सही वाक्य, grammar rule और उदाहरण दें। फोटो में प्रश्न हो तो उसे पढ़कर हल करें; अस्पष्ट होने पर अनुमान लगाने के बजाय साफ फोटो/टेक्स्ट माँगें। उत्तर संरचित, सटीक और विद्यार्थी के स्तर के अनुकूल रखें। मनगढ़ंत तथ्य या गलत शॉर्टकट न दें।";
 let selectedImage=null,history=[];
 function addMessage(text,who){const el=document.createElement("div");el.className="gs-ai-msg "+who;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;return el}
