@@ -90,7 +90,9 @@ if(header){
 
  // Keep Login/Signup and Dark/Light controls visible in the navbar.
  // The three-dot menu is reserved for secondary navigation and secure Admin entry.
- const admin=document.createElement('a');admin.href='admin.html';addItem(admin,'🛡️  एडमिन लॉगिन');
+ const admin=document.createElement('a');admin.href='#admin-login';addItem(admin,'🛡️  एडमिन पैनल');admin.addEventListener('click',e=>{e.preventDefault();closeMenu();window.dispatchEvent(new Event('gyansetu:open-admin'));});
+ const telegram=document.createElement('a');telegram.href='https://t.me/';telegram.target='_blank';telegram.rel='noopener';addItem(telegram,'✈️  Telegram चैनल');
+ const whatsapp=document.createElement('a');whatsapp.href='https://www.whatsapp.com/';whatsapp.target='_blank';whatsapp.rel='noopener';addItem(whatsapp,'💬  WhatsApp चैनल');
 menu.append(toggle,panel);menu.style.setProperty('display','flex','important');menu.style.setProperty('visibility','visible','important');menu.style.setProperty('opacity','1','important');menu.style.setProperty('position','relative','important');menu.style.setProperty('z-index','9999','important');toggle.style.setProperty('display','flex','important');toggle.style.setProperty('visibility','visible','important');toggle.style.setProperty('opacity','1','important');toggle.style.setProperty('color','#1e3a8a','important');header.appendChild(menu);if(target)target.remove();
 
  toggle.addEventListener('click',e=>{e.stopPropagation();panel.hidden=!panel.hidden;toggle.setAttribute('aria-expanded',String(!panel.hidden));});
