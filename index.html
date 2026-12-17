@@ -728,7 +728,7 @@ addHomeCollapse("daily-question",".card","gsDailyToggle","❓ Daily Quiz — आ
   <div class="gs-ai-preview" id="gsAiImagePreview"></div>
   <form class="gs-ai-form" id="gsAiForm">
    <input type="file" id="gsAiImage" accept="image/*" capture="environment" hidden>
-   <button type="button" class="gs-photo-btn" id="gsAiPhoto">📷 फोटो अपलोड करें</button>
+   <button type="button" class="gs-photo-btn" id="gsAiPhoto">📷 Photo Question Solver</button>
    <input type="text" id="gsAiInput" placeholder="अपना सवाल यहाँ लिखें..." autocomplete="off" aria-label="अपना सवाल लिखें">
    <button type="submit" id="gsAiSend">भेजें ➤</button>
   </form>
@@ -753,6 +753,11 @@ modal.addEventListener("click",e=>{if(e.target===modal)close()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("open"))close()});
 $("gsAiSettings").addEventListener("click",()=>{const current=getKey();const value=window.prompt("Google AI Studio से Gemini API Key पेस्ट करें। खाली छोड़कर OK दबाने पर सेव की हुई Key हट जाएगी।\n\nसुरक्षा: यह Key इसी ब्राउज़र के localStorage में रहेगी और वेबसाइट के JavaScript से पढ़ी जा सकती है।",current);if(value===null)return;const k=value.trim();if(!setKey(k)){alert("इस ब्राउज़र में API Key सेव नहीं हो सकी।");return}status.textContent=k?"Gemini "+MODEL+" सक्रिय · API Key इस डिवाइस में सेव है।":"Smart Fallback सक्रिय · API Key हटा दी गई।";});
 $("gsAiPhoto").addEventListener("click",()=>fileInput.click());
+const voiceButton=$("gsAiVoice"),speakButton=$("gsAiSpeak");
+const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!Recognition){voiceButton.title="इस ब्राउज़र में वॉइस इनपुट उपलब्ध नहीं है";voiceButton.addEventListener("click",()=>{status.textContent="आपके ब्राउज़र में बोलकर सवाल पूछने की सुविधा उपलब्ध नहीं है। Chrome में कोशिश करें।"});}
+else voiceButton.addEventListener("click",()=>{const rec=new Recognition();rec.lang="hi-IN";rec.interimResults=false;rec.maxAlternatives=1;voiceButton.textContent="🎙️ सुन रहा हूँ…";rec.onresult=e=>{input.value=e.results[0][0].transcript;input.focus();status.textContent="आपकी आवाज़ टेक्स्ट में बदल गई। अब भेजें दबाएँ।"};rec.onerror=()=>{status.textContent="आवाज़ समझ नहीं आई। माइक्रोफोन अनुमति जाँचकर फिर कोशिश करें।"};rec.onend=()=>{voiceButton.textContent="🎙️ Voice Learning"};rec.start();});
+speakButton.addEventListener("click",()=>{const last=[...messages.querySelectorAll(".gs-ai-msg.bot")].pop();if(!last){status.textContent="अभी सुनने के लिए AI जवाब नहीं है।";return;}if(!("speechSynthesis"in window)){status.textContent="इस ब्राउज़र में जवाब सुनने की सुविधा उपलब्ध नहीं है।";return;}speechSynthesis.cancel();const utter=new SpeechSynthesisUtterance(last.textContent);utter.lang="hi-IN";utter.rate=.95;speechSynthesis.speak(utter);});
 fileInput.addEventListener("change",()=>{const f=fileInput.files&&fileInput.files[0];if(!f){selectedImage=null;preview.classList.remove("show");return}if(!f.type.startsWith("image/")){alert("कृपया JPG, PNG या WEBP फोटो चुनें।");fileInput.value="";return}if(f.size>8*1024*1024){alert("फोटो 8 MB से छोटी रखें।");fileInput.value="";return}const reader=new FileReader();reader.onload=()=>{const data=String(reader.result||"");selectedImage={mimeType:f.type,data:data.split(",")[1]||"",name:f.name};preview.textContent="📎 चुनी गई फोटो: "+f.name;preview.classList.add("show")};reader.readAsDataURL(f)});
 document.querySelectorAll("#gsAiChatModal [data-prompt]").forEach(b=>b.addEventListener("click",()=>{input.value=b.dataset.prompt;input.focus()}));
 function fallback(question,hasImage){const q=question.toLowerCase();let subject="सामान्य अध्ययन",answer="";
