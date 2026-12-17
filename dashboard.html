@@ -17,8 +17,13 @@ nav{max-width:1100px;margin:16px auto 0;display:flex;gap:8px;flex-wrap:wrap}
 nav a,nav button{color:white;text-decoration:none;background:#ffffff18;border:1px solid #ffffff30;padding:9px 12px;border-radius:10px;font:600 12px inherit}
 nav a:hover,nav button:hover{background:#ffffff30}
 main{max-width:1100px;margin:auto;padding:20px 16px 35px}
-.welcome{background:linear-gradient(120deg,#172554,#1d4ed8);color:white;padding:24px;border-radius:20px;box-shadow:0 12px 28px #1d4ed826}
-.welcome h2{margin:0 0 7px;font-size:23px}.welcome p{margin:0;color:#dbeafe;font-size:13px}
+.welcome{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -2px 18px;padding:2px 2px 8px}.welcome::-webkit-scrollbar{display:none}
+.welcome-slide{position:relative;isolation:isolate;flex:0 0 88%;min-height:158px;scroll-snap-align:start;overflow:hidden;border-radius:22px;padding:22px;color:white;background:linear-gradient(125deg,#101b3c,#1d4ed8 72%,#4778ee);box-shadow:0 14px 28px #1d4ed82b}
+.welcome-slide:nth-child(2){background:linear-gradient(125deg,#0f766e,#0d9488 70%,#34b3a1)}
+.welcome-slide:nth-child(3){background:linear-gradient(125deg,#7c2d12,#ea580c 70%,#fb923c)}
+.welcome-slide:after{content:"";position:absolute;z-index:-1;width:170px;height:170px;border-radius:50%;right:-35px;top:-75px;background:#ffffff18;box-shadow:0 0 0 22px #ffffff0b}
+.welcome-slide h2{margin:0 0 8px;font-size:22px}.welcome-slide p{margin:0;color:#e0ecff;font-size:13px;line-height:1.7}.welcome-kicker{font-size:10px;letter-spacing:1.4px;font-weight:900;opacity:.85;margin-bottom:12px}.welcome-icon{font-size:27px;float:right}
+@media(min-width:700px){.welcome-slide{flex-basis:48%}}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px;margin:18px 0}
 .card{background:white;padding:18px;border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 18px #0f172a0a;margin:14px 0}
 .card h3{margin:0 0 12px;font-size:16px;color:#0f172a}
@@ -47,9 +52,10 @@ button{background:var(--orange);color:white;border:0;padding:10px 15px;border-ra
 </header>
 
 <main>
-<section class="welcome">
-<h2 id="studentName">नमस्ते विद्यार्थी!</h2>
-<p id="studentEmail">आपके Student Dashboard में स्वागत है।</p>
+<section class="welcome" aria-label="विद्यार्थी डैशबोर्ड स्लाइडर">
+<article class="welcome-slide"><span class="welcome-icon">👋</span><div class="welcome-kicker">WELCOME TO GYANSETU</div><h2 id="studentName">नमस्ते विद्यार्थी!</h2><p id="studentEmail">आपकी पढ़ाई, आपकी प्रगति—सब एक जगह।</p></article>
+<article class="welcome-slide"><span class="welcome-icon">🎯</span><div class="welcome-kicker">YOUR LEARNING JOURNEY</div><h2>आज का लक्ष्य</h2><p>रोज़ थोड़ा सीखें, नियमित अभ्यास करें और अपने लक्ष्य की ओर आगे बढ़ें।</p></article>
+<article class="welcome-slide"><span class="welcome-icon">🏆</span><div class="welcome-kicker">KEEP IMPROVING</div><h2>हर दिन बेहतर बनें</h2><p>मॉक टेस्ट और अपनी प्रदर्शन रिपोर्ट से अपनी तैयारी को मजबूत करें।</p></article>
 </section>
 
 <div class="grid">
