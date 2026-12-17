@@ -6,7 +6,7 @@
 </style></head><body>
 <header class="hero"><div class="wrap"><a href="./subjects.html">← विषयवार पढ़ाई</a><h1>📚 GK और GS — विषयवार सेक्शन</h1><p>इतिहास, भूगोल, संविधान, अर्थव्यवस्था और अन्य विषय अलग-अलग चुनें।</p></div></header>
 <main><input class="search" id="search" placeholder="🔎 विषय या अध्याय खोजें..."><div class="grid" id="grid"></div><section class="panel" id="panel"><h2>विषय चुनें</h2><p>ऊपर दिए गए किसी विषय पर टैप करें।</p></section></main>
-<script src="data/syllabus.js?v=20261217-final2"></script><script src="data/geographyData.js?v=20261217-3"></script><script>
+<script src="data/syllabus.js?v=20261217-final3"></script><script src="data/geographyData.js?v=20261217-3"></script><script>
 const source=window.GYANSETU_SYLLABUS||[];
 const ids=["history","geography","polity","economy","static-gk","cggk"];
 const catalog=ids.map(id=>{const s=source.find(x=>x.id===id);return s?{...s,chapters:s.chapters.map(x=>x[0])}:null;}).filter(Boolean);
