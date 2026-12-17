@@ -303,7 +303,7 @@ body:after{content:"GYANSETU • ज्ञान से सफलता तक";
    <a href="./subjects.html"><i>📚</i><b>विषयवार पढ़ाई</b><small>सभी विषय और अध्याय</small></a>
    <a href="ai-assistant.html"><i>🤖</i><b>AI गुरु</b><small>सवाल पूछें</small></a>
    <a href="resources.html#affairs"><i>📰</i><b>Daily Current Affairs</b><small>रोज़ाना खबरें और क्विज़</small></a>
-   <a href="#jobLinksModal" data-open-job-links aria-haspopup="dialog" onclick="event.preventDefault();event.stopPropagation();var m=document.getElementById('jobLinksModal');if(m){m.classList.add('show');m.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}"><i>🏛️</i><b>Job Alert & Official Links</b><small>Live भर्ती अपडेट और Official पोर्टल</small></a>
+   <button type="button" class="quick-tile job-alert-trigger" aria-haspopup="dialog" aria-controls="jobLinksModal" onclick="var m=document.getElementById('jobLinksModal');if(m){m.classList.add('show');m.style.setProperty('display','flex','important');m.style.setProperty('z-index','100500','important');m.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}"><i>🏛️</i><b>Job Alert & Official Links</b><small>Live भर्ती अपडेट और Official पोर्टल</small></button>
   </div>
   <div class="gs-quick-head" style="margin-top:30px"><div><span>पढ़ाई और परीक्षा के उपयोगी फीचर्स</span><h2>🧰 TOOLS</h2></div><small>सभी जरूरी टूल्स एक जगह</small></div>
   <div class="gs-quick-grid" aria-label="GYANSETU Tools">
@@ -311,9 +311,10 @@ body:after{content:"GYANSETU • ज्ञान से सफलता तक";
    <a href="#practice" data-app-tab="practice"><i>🏆</i><b>Daily Challenge</b><small>रोज़ाना सवालों की चुनौती</small></a>
   </div> </div>
 </section>
+<style id="gyansetu-job-alert-button-fix">.gs-quick-grid .job-alert-trigger{width:100%;text-align:left;appearance:none;-webkit-appearance:none;color:inherit;cursor:pointer;touch-action:manipulation}.gs-quick-grid .job-alert-trigger i{font-style:normal}.gs-quick-grid .job-alert-trigger b{font-weight:800}.gs-quick-grid .job-alert-trigger small{display:block}.job-links-modal{position:relative;z-index:100501}#jobLinksModal.show{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}</style>
 <div class="modal" id="jobLinksModal" role="dialog" aria-modal="true" aria-labelledby="jobLinksTitle" aria-hidden="true">
  <div class="modal-box job-links-modal">
-  <div class="modal-head"><div><span class="kicker">GYANSETU CAREER DESK</span><h2 id="jobLinksTitle">🏛️ Job Alert &amp; Official Links</h2></div><button class="close" type="button" data-close-job-links aria-label="बंद करें" onclick="var m=document.getElementById('jobLinksModal');if(m){m.classList.remove('show');m.setAttribute('aria-hidden','true');document.body.style.overflow='';}">×</button></div>
+  <div class="modal-head"><div><span class="kicker">GYANSETU CAREER DESK</span><h2 id="jobLinksTitle">🏛️ Job Alert &amp; Official Links</h2></div><button class="close" type="button" data-close-job-links aria-label="बंद करें" onclick="var m=document.getElementById('jobLinksModal');if(m){m.classList.remove('show');m.style.removeProperty('display');m.style.removeProperty('z-index');m.setAttribute('aria-hidden','true');document.body.style.overflow='';}">×</button></div>
   <section class="job-live-section" aria-labelledby="liveJobsHeading">
    <div class="job-section-heading"><div><span class="job-eyebrow">LIVE UPDATES</span><h3 id="liveJobsHeading">🔴 Live Job Alerts</h3><p>भर्ती, एडमिट कार्ड, रिज़ल्ट और Answer Key के सत्यापित नोटिस</p></div><button class="btn outline" id="refreshAlerts" type="button">↻ रीफ्रेश</button></div>
    <div class="live-toolbar"><small id="alertsUpdated">अभी कोई नया अलर्ट नहीं है</small></div>
