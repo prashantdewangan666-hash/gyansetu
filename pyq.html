@@ -122,7 +122,7 @@ return url.protocol==='https:'?url.href:'';
 }
 
 function render(){
-if(!document.getElementById('exam').value){renderExamPicker();return;}
+if(!selectedExamGroup&&!document.getElementById('exam').value){renderExamPicker();return;}
 const type=document.getElementById('type').value;
 const exam=document.getElementById('exam').value;
 const subject=document.getElementById('subject').value;
