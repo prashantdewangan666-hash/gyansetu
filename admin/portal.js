@@ -222,6 +222,46 @@ async function refreshAdminLists() {
   $("#statPdfs").textContent = adminRecords.pdfs.length;
   $("#statTests").textContent = adminRecords.tests.length;
 }
+let mathsSubjectId=null, mathsAdminChapters=[], chapterMaterials=[];
+async function refreshChapterMaterialManager(){
+ const select=$("#chapterMaterialChapter"),list=$("#chapterMaterialList");
+ if(!select||!list)return;
+ const subjectResult=await sb.from("subjects").select("id").eq("name","Mathematics").limit(1).maybeSingle();
+ if(subjectResult.error||!subjectResult.data){select.innerHTML='<option value="">Maths विषय नहीं मिला</option>';return;}
+ mathsSubjectId=subjectResult.data.id;
+ const chapterResult=await sb.from("chapters").select("id,title,chapter_order").eq("subject_id",mathsSubjectId).order("chapter_order");
+ if(chapterResult.error)throw chapterResult.error;
+ mathsAdminChapters=chapterResult.data||[];
+ select.innerHTML='<option value="">अध्याय चुनें</option>'+mathsAdminChapters.map(c=>'<option value="'+escPortal(c.id)+'">'+c.chapter_order+'. '+escPortal(c.title)+'</option>').join("");
+ const ids=mathsAdminChapters.map(c=>c.id);
+ if(!ids.length){chapterMaterials=[];list.innerHTML='<div class="live-empty">अभी अध्याय उपलब्ध नहीं हैं।</div>';return;}
+ const materialResult=await sb.from("study_materials").select("*").in("chapter_id",ids).order("created_at",{ascending:false});
+ if(materialResult.error)throw materialResult.error;
+ chapterMaterials=materialResult.data||[];
+ const chapterNames=new Map(mathsAdminChapters.map(c=>[c.id,c.title]));
+ list.innerHTML=chapterMaterials.map(m=>'<div class="admin-row"><div><b>'+escPortal(m.title)+'</b><small>'+escPortal(chapterNames.get(m.chapter_id)||"Maths")+" · "+escPortal(m.material_type||"notes")+(m.is_published?" · Published":" · Draft")+'</small></div><div class="admin-actions"><button type="button" data-chapter-material-edit="'+escPortal(m.id)+'">Edit</button><button type="button" data-chapter-material-delete="'+escPortal(m.id)+'">Delete</button></div></div>').join("")||'<div class="live-empty">अभी कोई अध्याय सामग्री नहीं है। ऊपर फॉर्म से पहली सामग्री जोड़ें।</div>';
+}
+function resetChapterMaterialForm(){
+ const f=$("#chapterMaterialForm");if(!f)return;f.reset();$("#chapterMaterialId").value="";$("#chapterMaterialPublished").checked=true;
+}
+if($("#chapterMaterialForm"))$("#chapterMaterialForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const chapterId=$("#chapterMaterialChapter").value;
+ if(!chapterId||!mathsSubjectId){alert("पहले अध्याय चुनें।");return;}
+ const id=$("#chapterMaterialId").value;
+ const payload={title:$("#chapterMaterialTitle").value.trim(),description:$("#chapterMaterialDescription").value.trim()||null,subject_id:mathsSubjectId,chapter_id:chapterId,material_type:$("#chapterMaterialType").value,content:$("#chapterMaterialContent").value.trim()||null,file_url:$("#chapterMaterialUrl").value.trim()||null,is_published:$("#chapterMaterialPublished").checked};
+ const query=id?sb.from("study_materials").update(payload).eq("id",id):sb.from("study_materials").insert(payload);
+ const {error}=await query;
+ if(error){alert("अध्याय सामग्री सेव नहीं हुई: "+error.message);return;}
+ resetChapterMaterialForm();await refreshChapterMaterialManager();alert("अध्याय की सामग्री सफलतापूर्वक सेव हो गई।");
+});
+if($("#chapterMaterialReset"))$("#chapterMaterialReset").addEventListener("click",resetChapterMaterialForm);
+document.addEventListener("click",async e=>{
+ const edit=e.target.closest("[data-chapter-material-edit]");
+ if(edit){const m=chapterMaterials.find(x=>String(x.id)===edit.dataset.chapterMaterialEdit);if(!m)return;populateForm("chapterMaterialForm",{chapterMaterialId:m.id,chapterMaterialChapter:m.chapter_id,chapterMaterialType:m.material_type,chapterMaterialTitle:m.title,chapterMaterialDescription:m.description,chapterMaterialContent:m.content,chapterMaterialUrl:m.file_url,chapterMaterialPublished:m.is_published});$("#chapterMaterialForm").scrollIntoView({behavior:"smooth",block:"center"});}
+ const del=e.target.closest("[data-chapter-material-delete]");
+ if(del){const m=chapterMaterials.find(x=>String(x.id)===del.dataset.chapterMaterialDelete);if(!m||!confirm('"'+m.title+'" हटाना चाहते हैं?'))return;const {error}=await sb.from("study_materials").delete().eq("id",m.id);if(error){alert("डिलीट नहीं हुआ: "+error.message);return;}await refreshChapterMaterialManager();}
+});
 async function verifyAdminSession() {
   const {data:{session},error:sessionError} = await sb.auth.getSession();
   if (sessionError || !session) {
@@ -243,7 +283,7 @@ async function verifyAdminSession() {
   $("#adminDashboard").style.display = "block";
   $("#adminLogout").style.display = "inline-flex";
   $("#adminWelcome").textContent = (profile.full_name || session.user.email)+" — आप कंटेंट मैनेज कर सकते हैं।";
-  try { await refreshAdminLists(); }
+  try { await refreshAdminLists(); await refreshChapterMaterialManager(); }
   catch (error) { adminStatus("डेटा लोड त्रुटि: "+error.message); }
 }
 if ($("#adminLoginForm")) $("#adminLoginForm").addEventListener("submit",async e => {
