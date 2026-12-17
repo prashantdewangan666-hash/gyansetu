@@ -1,57 +1,14 @@
 <!doctype html>
 <html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0F172A"><title>GK और GS सिलेबस | GYANSETU</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#17243b;font-family:"Noto Sans Devanagari","Poppins",sans-serif;padding-bottom:90px}
-header{background:linear-gradient(135deg,#0F172A,#1D4ED8);color:#fff;padding:22px max(18px,calc((100% - 1180px)/2))}header a{color:#fed7aa;text-decoration:none;font-weight:700;font-size:13px}header h1{font-size:clamp(24px,4vw,34px);margin:15px 0 5px}header p{margin:0;color:#dbeafe;font-size:13px}
-main{max-width:1200px;margin:auto;padding:20px}.search{width:100%;padding:13px 15px;border:1px solid #cbd5e1;border-radius:13px;font:inherit;font-size:14px;margin:0 0 18px;background:#fff;outline:none}.search:focus{border-color:#1d4ed8;box-shadow:0 0 0 3px #1d4ed81a}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;align-items:stretch}
-.card{background:#fff;border:1px solid #e2e8f0;border-radius:17px;padding:17px;box-shadow:0 6px 20px #0f172a0d;min-width:0}
-.card-head{display:flex;align-items:center;gap:11px;padding-bottom:12px;margin-bottom:10px;border-bottom:1px solid #edf1f7}
-.ico{width:45px;height:45px;flex:0 0 45px;border-radius:14px;display:grid;place-items:center;font-size:23px;background:#eff6ff}
-h2{font-size:16px;line-height:1.45;color:#173675;margin:0}.en{font:600 10px Poppins,sans-serif;color:#64748b;margin-top:2px}
-ul{margin:0;padding-left:20px;display:grid;gap:7px}li{font-size:12px;line-height:1.65;color:#334155;padding-left:2px}li::marker{color:#f97316}
-.chapter-link{display:flex;justify-content:space-between;gap:8px;color:#334155;text-decoration:none}.chapter-link span{color:#1d4ed8;font-size:10px;font-weight:700;white-space:nowrap}.chapter-link:hover{color:#1d4ed8}.count{display:inline-block;margin-top:12px;color:#1d4ed8;background:#eff6ff;border-radius:99px;padding:4px 9px;font-size:10px;font-weight:800}
-.empty{grid-column:1/-1;text-align:center;padding:30px;color:#64748b}
-@media(min-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
-@media(min-width:1080px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:420px){main{padding:13px}.grid{grid-template-columns:1fr;gap:12px}.card{padding:15px}h2{font-size:15px}li{font-size:12px}}
+*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#17243b;font-family:"Noto Sans Devanagari","Poppins",sans-serif;padding-bottom:90px}header{background:linear-gradient(135deg,#0F172A,#1D4ED8);color:#fff;padding:22px max(18px,calc((100% - 1180px)/2))}header a{color:#fed7aa;text-decoration:none;font-weight:700;font-size:13px}header h1{font-size:clamp(24px,4vw,34px);margin:15px 0 5px}header p{margin:0;color:#dbeafe;font-size:13px}main{max-width:1000px;margin:auto;padding:20px}.search{width:100%;padding:13px 15px;border:1px solid #cbd5e1;border-radius:13px;font:inherit;font-size:14px;margin:0 0 18px;background:#fff;outline:none}.card{background:#fff;border:1px solid #e2e8f0;border-radius:17px;padding:17px;box-shadow:0 6px 20px #0f172a0d}.card-head{display:flex;align-items:center;gap:11px;padding-bottom:12px;margin-bottom:10px;border-bottom:1px solid #edf1f7}.ico{width:45px;height:45px;display:grid;place-items:center;font-size:23px;background:#eff6ff;border-radius:14px}h2{font-size:18px;color:#173675;margin:0}.en{font:600 11px Poppins,sans-serif;color:#64748b;margin-top:3px}.chapters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;list-style:none;padding:0;margin:14px 0 0;counter-reset:chapter}.chapters li{counter-increment:chapter;min-width:0}.chapter{height:100%;display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #e2e8f0;border-radius:12px;text-decoration:none;color:#334155;background:#fff;font-size:13px;line-height:1.55}.chapter:before{content:counter(chapter);flex:0 0 27px;width:27px;height:27px;display:grid;place-items:center;border-radius:8px;background:#eff6ff;color:#1d4ed8;font:800 11px Poppins}.chapter span{margin-left:auto;color:#1d4ed8;font-weight:800;white-space:nowrap;font-size:11px}.chapter:hover{border-color:#93c5fd;background:#f8fbff}.count{display:inline-block;margin-top:14px;color:#1d4ed8;background:#eff6ff;border-radius:99px;padding:5px 10px;font-size:11px;font-weight:800}.empty{text-align:center;padding:25px;color:#64748b}@media(max-width:600px){main{padding:13px}.chapters{grid-template-columns:1fr}.card{padding:14px}}
 </style></head><body>
-<header><a href="subjects.html">← विषयवार पढ़ाई</a><h1>📚 GK और GS — नया सिलेबस</h1><p>14 विषय • अध्यायवार सूची</p></header>
-<main><input id="search" class="search" placeholder="विषय या चैप्टर खोजें..."><p id="loadStatus" style="color:#64748b;font-size:13px">विषय और अध्याय लोड हो रहे हैं...</p><div id="grid" class="grid"></div></main>
-<script src="data/gkgsData.js?v=20261216-1"></script><script>
-const SUPABASE_URL="https://wxbwqjvhosjjdigyhmxa.supabase.co";
-const SUPABASE_KEY="sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-const data=window.GYANSETU_GKGS||[],grid=document.getElementById('grid');
-let subjects=[];
+<header><a href="subjects.html">← विषयवार पढ़ाई</a><h1>📚 GK और GS — नया सिलेबस</h1><p>भूगोल • 16 अध्याय • SSC, Railway, CGPSC और Vyapam</p></header>
+<main><input id="search" class="search" placeholder="भूगोल का अध्याय खोजें..."><section class="card"><div class="card-head"><span class="ico">🌍</span><div><h2>भूगोल (Geography)</h2><div class="en">विश्व भूगोल और भारत का भूगोल</div></div></div><ol id="chapters" class="chapters"></ol><span class="count">16 अध्याय</span></section></main>
+<script src="data/geographyData.js?v=20261217-1"></script><script>
+const list=document.getElementById('chapters'),all=window.GYANSETU_GEOGRAPHY||[];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function render(q=''){
- const term=q.trim().toLocaleLowerCase('hi');
- const items=data.filter(s=>(s.name+' '+s.en+' '+s.chapters.join(' ')).toLocaleLowerCase('hi').includes(term));
- grid.innerHTML=items.map(s=>{
-  const subject=subjects.find(x=>x.name===s.name);
-  const chapterList=s.chapters.map(c=>{
-   const row=subject?.chapters?.find(x=>x.title===c);
-   return row?'<li><a class="chapter-link" href="gkgs-topic.html?chapter='+encodeURIComponent(row.id)+'">'+esc(c)+' <span>खोलें →</span></a></li>':'<li>'+esc(c)+'</li>';
-  }).join('');
-  return '<article class="card"><div class="card-head"><span class="ico">'+esc(s.icon)+'</span><div><h2>'+esc(s.name)+'</h2><div class="en">'+esc(s.en)+'</div></div></div><ul>'+chapterList+'</ul><span class="count">'+s.chapters.length+' अध्याय</span></article>';
- }).join('')||'<p class="empty">कोई विषय या चैप्टर नहीं मिला।</p>';
-}
-document.getElementById('search').addEventListener('input',e=>render(e.target.value));
-(async()=>{
- try{
-  const {data,error}=await db.from('subjects').select('id,name,chapters(id,title,chapter_order,is_published)').in('name',data.map(x=>x.name)).eq('is_published',true).order('name');
-  if(error)throw error;
-  subjects=(data||[]).map(s=>({...s,chapters:(s.chapters||[]).filter(c=>c.is_published).sort((a,b)=>a.chapter_order-b.chapter_order)}));
-  const total=subjects.reduce((n,s)=>n+s.chapters.length,0);
-  document.getElementById('loadStatus').textContent=subjects.length+' विषय और '+total+' अध्याय उपलब्ध हैं। किसी अध्याय पर टैप करके पढ़ाई और PDF खोलें।';
-  render();
- }catch(e){document.getElementById('loadStatus').textContent='अभी विषय लोड नहीं हो पाए: '+e.message;render();}
-})();
-</script><script>
-const data=window.GYANSETU_GKGS||[],grid=document.getElementById('grid');
-function render(q=''){const term=q.trim().toLocaleLowerCase('hi');const items=data.filter(s=>(s.name+' '+s.en+' '+s.chapters.join(' ')).toLocaleLowerCase('hi').includes(term));grid.innerHTML=items.map(s=>'<article class="card"><div class="card-head"><span class="ico">'+s.icon+'</span><div><h2>'+s.name+'</h2><div class="en">'+s.en+'</div></div></div><ul>'+s.chapters.map(c=>'<li>'+c+'</li>').join('')+'</ul><span class="count">'+s.chapters.length+' अध्याय</span></article>').join('')||'<p class="empty">कोई विषय या चैप्टर नहीं मिला।</p>'}
+function render(q=''){const term=q.trim().toLocaleLowerCase('hi');list.innerHTML=all.filter(x=>(x.title+' '+x.en).toLocaleLowerCase('hi').includes(term)).map(x=>'<li><a class="chapter" href="geography-chapter.html?id='+encodeURIComponent(x.id)+'">'+esc(x.title)+'<span>खोलें →</span></a></li>').join('')||'<li class="empty">कोई अध्याय नहीं मिला।</li>'}
 document.getElementById('search').addEventListener('input',e=>render(e.target.value));render();
-</script><script src="app-shell.js?v=darkfix1"></script><script>if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js',{scope:'./'}).catch(()=>{}));</script></body></html>
+</script><script src="app-shell.js?v=darkfix1"></script></body></html>
