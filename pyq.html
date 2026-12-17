@@ -75,13 +75,14 @@ const examGroups=[
  {id:'central',name:'Other Central Exams',icon:'🇮🇳',desc:'अन्य केंद्र सरकार की भर्ती परीक्षाएँ',test:n=>true}
 ];
 let selectedExamGroup=null;
-function groupForExam(name){return examGroups.find(g=>g.id!=='central'&&g.test(name))||examGroups[4];}
+function groupForExam(name){if(!name)return null;return examGroups.find(g=>g.id!=='central'&&g.test(name))||examGroups[4];}
 function renderExamPicker(){
- const counts={}; questions.forEach(q=>{const name=q.exams?.name||'अन्य परीक्षाएँ';const group=groupForExam(name);counts[group.id]=(counts[group.id]||0)+1;});
- const active=examGroups.filter(g=>counts[g.id]);
- document.getElementById('totalCount').textContent=questions.length;
+ const counts={}; questions.forEach(q=>{const group=groupForExam(q.exams?.name);if(group)counts[group.id]=(counts[group.id]||0)+1;});
+ const active=examGroups;
+ const mappedCount=questions.filter(q=>q.exams?.name).length;
+ document.getElementById('totalCount').textContent=mappedCount;
  document.getElementById('examCount').textContent=active.length;
- document.getElementById('examCards').innerHTML=active.length?active.map(g=>'<button class="exam-tile" onclick="selectExam(\''+g.id+'\')"><span class="arrow">›</span><span class="exam-icon">'+g.icon+'</span><strong>'+g.name+'</strong><small>'+counts[g.id]+' प्रश्न उपलब्ध · '+safe(g.desc)+'</small></button>').join(''):'<div class="card">अभी परीक्षा-वार प्रश्न उपलब्ध नहीं हैं।</div>';
+ document.getElementById('examCards').innerHTML=active.map(g=>'<button class="exam-tile" onclick="selectExam(\\''+g.id+'\\')"><span class="arrow">›</span><span class="exam-icon">'+g.icon+'</span><strong>'+g.name+'</strong><small>'+(counts[g.id]||0)+' प्रश्न उपलब्ध · '+(counts[g.id]?safe(g.desc):'अभी इस श्रेणी के प्रश्न जोड़े जाने बाकी हैं।')+'</small></button>').join('');
 }
 function selectExam(groupId){selectedExamGroup=groupId;const group=examGroups.find(g=>g.id===groupId);document.getElementById('exam').value='';document.getElementById('selectedExamTitle').textContent=group.name+' PYQ';document.getElementById('questionArea').hidden=false;document.getElementById('examPicker').hidden=true;render();window.scrollTo({top:0,behavior:'smooth'});}
 function backToExams(){selectedExamGroup=null;document.getElementById('exam').value='';document.getElementById('questionArea').hidden=true;document.getElementById('examPicker').hidden=false;renderExamPicker();window.scrollTo({top:0,behavior:'smooth'});}
@@ -137,7 +138,7 @@ const questionYear=q.exam_date
 ?String(q.exam_date).slice(0,4)
 :String(q.exam_year||'');
 
-const inSelectedGroup=!selectedExamGroup||groupForExam(examName).id===selectedExamGroup;
+const inSelectedGroup=!selectedExamGroup||(groupForExam(examName)?.id===selectedExamGroup);
 return inSelectedGroup&&(!type||questionType===type)&&
 (!exam||examName===exam)&&
 (!subject||subjectName===subject)&&
