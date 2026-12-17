@@ -938,6 +938,8 @@ const tabForHash={"#subjects":"subjects","#mock":"mock","#notes":"subjects"};
 window.addEventListener("click",event=>{
  const link=event.target.closest(".gs-quick-grid a");
  if(!link)return;
+ // Job Alert opens its own modal; do not route it through the quick-access hash handler.
+ if(link.hasAttribute("data-open-job-links"))return;
  const href=link.getAttribute("href");
  if(!href)return;
  event.preventDefault();
