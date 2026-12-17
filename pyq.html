@@ -67,16 +67,24 @@ const db=supabase.createClient(
 
 let questions=[];
 
-const examIcons=['🎯','🚆','🏦','🏛️','📘','📝','🌟','📚'];
+const examGroups=[
+ {id:'ssc',name:'SSC',icon:'🎯',desc:'CGL, CHSL, MTS, GD, CPO, Stenographer और अन्य SSC पेपर',test:n=>/\\bssc\\b|staff selection|combined graduate|chsl|cgl|mts|constable gd|cpo|stenographer|selection post/i.test(n)},
+ {id:'railway',name:'Railway',icon:'🚆',desc:'RRB NTPC, Group D, ALP, Technician, JE, RPF आदि',test:n=>/railway|\\brrb\\b|ntpc|group ?d|\\balp\\b|technician|\\brpf\\b/i.test(n)},
+ {id:'banking',name:'Banking',icon:'🏦',desc:'Bank PO, Clerk और अन्य बैंकिंग परीक्षाएँ',test:n=>/bank|ibps|sbi|rbi|nabard|insurance|lic|niacl/i.test(n)},
+ {id:'state',name:'State Government',icon:'🏛️',desc:'राज्य स्तरीय PSC, व्यापम और अन्य सरकारी परीक्षाएँ',test:n=>/cgpsc|vyapam|mppsc|uppsc|bpsc|state|patwari|police|teacher|sub.?inspector/i.test(n)},
+ {id:'central',name:'Other Central Exams',icon:'🇮🇳',desc:'अन्य केंद्र सरकार की भर्ती परीक्षाएँ',test:n=>true}
+];
+let selectedExamGroup=null;
+function groupForExam(name){return examGroups.find(g=>g.id!=='central'&&g.test(name))||examGroups[4];}
 function renderExamPicker(){
- const counts={}; questions.forEach(q=>{const name=q.exams?.name||'अन्य परीक्षाएँ';counts[name]=(counts[name]||0)+1;});
- const names=Object.keys(counts).sort((a,b)=>a.localeCompare(b,'hi'));
+ const counts={}; questions.forEach(q=>{const name=q.exams?.name||'अन्य परीक्षाएँ';const group=groupForExam(name);counts[group.id]=(counts[group.id]||0)+1;});
+ const active=examGroups.filter(g=>counts[g.id]);
  document.getElementById('totalCount').textContent=questions.length;
- document.getElementById('examCount').textContent=names.length;
- document.getElementById('examCards').innerHTML=names.length?names.map((name,i)=>'<button class="exam-tile" onclick="selectExam('+JSON.stringify(name).replace(/</g,'\\u003c')+')"><span class="arrow">›</span><span class="exam-icon">'+examIcons[i%examIcons.length]+'</span><strong>'+safe(name)+'</strong><small>'+counts[name]+' प्रश्न उपलब्ध · शुरू करें</small></button>').join(''):'<div class="card">अभी परीक्षा-वार प्रश्न उपलब्ध नहीं हैं।</div>';
+ document.getElementById('examCount').textContent=active.length;
+ document.getElementById('examCards').innerHTML=active.length?active.map(g=>'<button class="exam-tile" onclick="selectExam('+JSON.stringify(g.id)+')"><span class="arrow">›</span><span class="exam-icon">'+g.icon+'</span><strong>'+g.name+'</strong><small>'+counts[g.id]+' प्रश्न उपलब्ध · '+safe(g.desc)+'</small></button>').join(''):'<div class="card">अभी परीक्षा-वार प्रश्न उपलब्ध नहीं हैं।</div>';
 }
-function selectExam(name){document.getElementById('exam').value=name;document.getElementById('selectedExamTitle').textContent=name+' PYQ';document.getElementById('examPicker').hidden=true;document.getElementById('questionArea').hidden=false;render();window.scrollTo({top:0,behavior:'smooth'});}
-function backToExams(){document.getElementById('exam').value='';document.getElementById('questionArea').hidden=true;document.getElementById('examPicker').hidden=false;renderExamPicker();window.scrollTo({top:0,behavior:'smooth'});}
+function selectExam(groupId){selectedExamGroup=groupId;const group=examGroups.find(g=>g.id===groupId);document.getElementById('exam').value='';document.getElementById('selectedExamTitle').textContent=group.name+' PYQ';document.getElementById('questionArea').hidden=false;document.getElementById('examPicker').hidden=true;render();window.scrollTo({top:0,behavior:'smooth'});}
+function backToExams(){selectedExamGroup=null;document.getElementById('exam').value='';document.getElementById('questionArea').hidden=true;document.getElementById('examPicker').hidden=false;renderExamPicker();window.scrollTo({top:0,behavior:'smooth'});}
 
 async function loadQuestions(){
 const {data,error}=await db.from('questions')
@@ -129,7 +137,8 @@ const questionYear=q.exam_date
 ?String(q.exam_date).slice(0,4)
 :String(q.exam_year||'');
 
-return (!type||questionType===type)&&
+const inSelectedGroup=!selectedExamGroup||groupForExam(examName).id===selectedExamGroup;
+return inSelectedGroup&&(!type||questionType===type)&&
 (!exam||examName===exam)&&
 (!subject||subjectName===subject)&&
 (!year||questionYear===year)&&
