@@ -60,5 +60,6 @@ $("instantGenerate").addEventListener("click", async () => {
  finally{btn.disabled=false;}
 });
 $("testList").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)startTest(b.dataset.id)});$("examFilter").addEventListener("change",renderTests);$("subjectFilter").addEventListener("change",renderTests);$("palette").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b&&!done){idx=Number(b.dataset.i);renderQuestion()}});$("previous").addEventListener("click",()=>{if(idx>0){idx--;renderQuestion()}});$("clear").addEventListener("click",()=>{answers[idx]=-1;renderQuestion()});$("mark").addEventListener("click",()=>{review[idx]=true;if(idx<qs.length-1)idx++;renderQuestion()});$("saveNext").addEventListener("click",()=>{review[idx]=false;if(idx<qs.length-1)idx++;renderQuestion()});$("submit").addEventListener("click",()=>finish(false));$("exitTest").addEventListener("click",()=>{if(confirm("टेस्ट बंद करने पर आपका प्रयास समाप्त हो जाएगा। बंद करें?"))closeRunner()});
+const requestedTopic=new URLSearchParams(location.search).get('topic');if(requestedTopic){$('instantTopic').value=requestedTopic;$('instantStatus').textContent='चुना गया विषय: '+requestedTopic+' · AI टेस्ट बनाने के लिए Student Login आवश्यक है।';}
 loadTests();
 </script><script src="app-shell.js?v=cbt-v2"></script></body></html>
