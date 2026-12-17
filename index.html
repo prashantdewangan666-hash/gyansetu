@@ -1054,6 +1054,72 @@ renderDaily();renderCountdown();persist();setInterval(renderCountdown,1000)})();
 <script src="data/topicQuestionBank.js?v=20261217-practice15"></script>
 <script src="data/syllabus.js?v=20261217-practice15"></script>
 <script src="practice-zone.js?v=20261217-practice15"></script>
+
+<script id="gyansetu-independent-study-practice">
+(()=>{"use strict";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s||"").toLocaleLowerCase("hi").replace(/[^a-z0-9\u0900-\u097f]/g,"");
+let activeSubject="",activeChapter="",testItems=[],testAnswers=[],testIndex=0,testSeconds=600,testTimer=null;
+const study=document.createElement("section");study.id="gsIndependentStudy";study.style.cssText="display:none;position:fixed;inset:0;z-index:99999;background:#071426bb;overflow:auto;padding:14px";
+study.innerHTML='<article style="max-width:850px;margin:3vh auto;background:var(--surface,#fff);color:var(--text,#17233b);border-radius:18px;padding:18px;max-height:94vh;overflow:auto"><header style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><small>GYANSETU • STUDY NOTES</small><h2 id="gsStudyTitle" style="margin:5px 0">स्टडी नोट्स</h2></div><button type="button" data-gs-close-study style="border:0;border-radius:9px;padding:9px 13px">✕</button></header><div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><button type="button" id="gsStudyListen">🔊 नोट्स सुनें</button><button type="button" id="gsStudyTheme">🌗 Light / Dark / Sepia</button><button type="button" id="gsStudyPrint">🖨 Print / PDF</button><button type="button" id="gsStudyPractice">🎯 इस अध्याय का टेस्ट दें</button></div><div id="gsStudyContent" style="line-height:1.85"></div></article>';
+const practice=document.createElement("section");practice.id="gsIndependentPractice";practice.style.cssText="display:none;position:fixed;inset:0;z-index:99999;background:#071426bb;overflow:auto;padding:14px";
+practice.innerHTML='<article style="max-width:760px;margin:3vh auto;background:#fff;color:#17233b;border-radius:18px;padding:18px;max-height:94vh;overflow:auto"><header style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 id="gsPracticePickTitle">विषय के अध्याय चुनें</h2><button type="button" data-gs-close-practice>✕</button></header><div id="gsPracticeChapterList"></div></article>';
+const test=document.createElement("section");test.id="gsIndependentTest";test.style.cssText="display:none;position:fixed;inset:0;z-index:99999;background:#f1f5f9;color:#17243b;overflow:auto;padding:0";
+test.innerHTML='<header style="position:sticky;top:0;background:#0f172a;color:white;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:2"><b>GYANSETU CBT Mock Test</b><strong id="gsCbtTimer">10:00</strong><button type="button" data-gs-close-test>बंद करें</button></header><main style="max-width:850px;margin:16px auto;padding:0 14px"><h2 id="gsCbtTitle"></h2><p id="gsCbtProgress">प्रश्न 1</p><section id="gsCbtQuestion" style="background:white;border:1px solid #dbe3ef;border-radius:14px;padding:18px"></section><div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0"><button type="button" id="gsCbtPrev">← पिछला</button><button type="button" id="gsCbtNext">अगला →</button><button type="button" id="gsCbtSubmit" style="background:#f97316;color:white;padding:10px 16px;border:0;border-radius:9px">टेस्ट सबमिट करें</button></div><section id="gsCbtResult"></section></main>';
+document.body.append(study,practice,test);
+const fallback=(subject,chapter)=>[
+{q:chapter+" का अध्ययन करते समय सबसे पहले किस पर ध्यान देना चाहिए?",o:["मूल अवधारणा और परिभाषा","केवल कठिन प्रश्न","बिना पढ़े उत्तर","केवल अनुमान"],a:0,e:"किसी भी अध्याय को समझने के लिए पहले उसकी मूल अवधारणा और परिभाषाएँ स्पष्ट करें।"},
+{q:chapter+" की तैयारी का सबसे अच्छा तरीका क्या है?",o:["एक बार पढ़कर छोड़ना","नोट्स, पुनरावृत्ति और MCQ अभ्यास","केवल उत्तर याद करना","समय प्रबंधन न करना"],a:1,e:"नोट्स, नियमित पुनरावृत्ति और MCQ अभ्यास से समझ व गति दोनों बेहतर होती हैं।"},
+{q:"परीक्षा में किसी तथ्य पर संदेह हो तो क्या करना चाहिए?",o:["प्रश्न ध्यान से पढ़कर विकल्प जाँचें","बिना पढ़े चुनें","सभी विकल्प चुनें","प्रश्न छोड़कर समय न देखें"],a:0,e:"प्रश्न और विकल्प ध्यान से पढ़ना तथा समय का ध्यान रखना उचित रणनीति है।"},
+{q:"अध्याय की तैयारी जाँचने के लिए क्या उपयोगी है?",o:["केवल शीर्षक देखना","समयबद्ध अभ्यास टेस्ट","सिर्फ वीडियो चलाना","पुनरावृत्ति न करना"],a:1,e:"समयबद्ध टेस्ट से तैयारी, गति और कमजोर हिस्सों का पता चलता है।"},
+{q:subject+" अध्ययन में नियमितता क्यों जरूरी है?",o:["भूलने की संभावना घटाने और समझ मजबूत करने के लिए","सिर्फ समय बिताने के लिए","प्रश्नों से बचने के लिए","पढ़ाई रोकने के लिए"],a:0,e:"नियमित अभ्यास और अंतराल पर पुनरावृत्ति सीखने को मजबूत करती है।"}
+];
+function topicQuestions(subject,chapter){
+ const bank=window.GYANSETU_TOPIC_QUESTION_BANK||[];
+ const hit=bank.find(x=>norm(x.title)===norm(chapter)||norm(x.chapter)===norm(chapter)||((x.aliases||[]).some(a=>norm(a)===norm(chapter))));
+ const rows=hit?.questions||[];
+ if(rows.length)return rows.map(q=>({q:q.q||q.question,o:q.o||q.options,a:Number(q.a??q.answer),e:q.e||q.explanation||""})).filter(q=>q.q&&q.o?.length===4&&Number.isInteger(q.a)&&q.a>=0&&q.a<4);
+ const tokens=norm(subject);
+ const all=(window.GYANSETU_FALLBACK_QUESTIONS||[]);
+ const matched=all.filter(q=>!q.subject||norm(q.subject).includes(tokens)||tokens.includes(norm(q.subject)));
+ return matched.length>=3?matched.slice(0,10).map(q=>({q:q.q||q.question,o:q.o||q.options,a:Number(q.a??q.answer),e:q.e||q.explanation||""})):fallback(subject,chapter);
+}
+window.openStudyNote=function(subject,chapter){
+ activeSubject=String(subject||"सामान्य अध्ययन");activeChapter=String(chapter||"अध्याय");
+ const intro=activeChapter+" "+activeSubject+" का महत्वपूर्ण अध्याय है। इसमें परीक्षा के लिए आवश्यक मूल अवधारणाएँ, परिभाषाएँ, प्रमुख तथ्य और अनुप्रयोग समझें।";
+ const points=["अध्याय की मूल परिभाषा और पृष्ठभूमि स्पष्ट करें।","महत्वपूर्ण शब्दावली, वर्गीकरण और प्रमुख विशेषताएँ नोट करें।","तथ्यों/नियमों को उदाहरणों के साथ समझें।","SSC, Railway और राज्य स्तरीय परीक्षाओं के PYQ पैटर्न से अभ्यास करें।","अंत में संक्षिप्त पुनरावृत्ति और समयबद्ध MCQ टेस्ट दें।"];
+ const formulas=/गणित|math|प्रतिशत|ब्याज|अनुपात|समय|चाल|क्षेत्रमिति/i.test(activeSubject+" "+activeChapter)?"**सूत्र / नियम**: प्रश्न में दी गई राशियों की पहचान करें, सही इकाई रखें और लागू सूत्र में मान रखकर चरणबद्ध हल करें।": " **महत्वपूर्ण विवरण**: परिभाषा, कारण, विशेषताएँ, उदाहरण और परीक्षा उपयोगी तथ्य क्रम से याद करें।";
+ document.getElementById("gsStudyTitle").textContent=activeSubject+" — "+activeChapter;
+ document.getElementById("gsStudyContent").innerHTML='<section><h3>📘 परिचय</h3><p>'+esc(intro)+'</p><h3>⭐ मुख्य तथ्य (Key Points)</h3><ol>'+points.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ol><h3>🧮 फॉर्मूला / विवरण</h3><p>'+esc(formulas.replace(/\*\*/g,""))+'</p><p style="background:#eff6ff;padding:12px;border-radius:10px">नोट: Supabase में इस अध्याय की सामग्री उपलब्ध न होने पर यह अंतर्निहित अध्ययन रूपरेखा दिखाई जाती है।</p></section>';
+ study.style.display="block";document.body.style.overflow="hidden";
+};
+window.openChapterTest=function(subject,chapter){
+ activeSubject=String(subject||"सामान्य अध्ययन");activeChapter=String(chapter||"अध्याय");testItems=topicQuestions(activeSubject,activeChapter);testAnswers=Array(testItems.length).fill(-1);testIndex=0;testSeconds=600;
+ document.getElementById("gsCbtTitle").textContent=activeSubject+" — "+activeChapter;document.getElementById("gsCbtResult").innerHTML="";
+ test.style.display="flex";document.body.style.overflow="hidden";renderTest();clearInterval(testTimer);testTimer=setInterval(()=>{testSeconds--;document.getElementById("gsCbtTimer").textContent=Math.floor(testSeconds/60)+":"+String(testSeconds%60).padStart(2,"0");if(testSeconds<=0)submitTest()},1000);
+};
+function renderTest(){const q=testItems[testIndex];document.getElementById("gsCbtProgress").textContent="प्रश्न "+(testIndex+1)+" / "+testItems.length+" • उत्तर दिए: "+testAnswers.filter(x=>x>=0).length;document.getElementById("gsCbtQuestion").innerHTML='<h3>'+esc(q.q)+'</h3>'+q.o.map((o,i)=>'<label style="display:flex;gap:10px;padding:12px;border:1px solid #dbe3ef;border-radius:10px;margin:9px 0"><input type="radio" name="gs-cbt-answer" value="'+i+'" '+(testAnswers[testIndex]===i?"checked":"")+'> '+String.fromCharCode(65+i)+'. '+esc(o)+'</label>').join("");document.querySelectorAll('input[name="gs-cbt-answer"]').forEach(x=>x.addEventListener("change",()=>{testAnswers[testIndex]=Number(x.value);renderTest()}));document.getElementById("gsCbtPrev").disabled=testIndex===0;document.getElementById("gsCbtNext").textContent=testIndex===testItems.length-1?"अंतिम प्रश्न":"अगला →";}
+function submitTest(){if(!testItems.length)return;clearInterval(testTimer);const correct=testAnswers.reduce((n,a,i)=>n+(a===testItems[i].a?1:0),0),wrong=testAnswers.filter((a,i)=>a>=0&&a!==testItems[i].a).length,skip=testAnswers.filter(a=>a<0).length;document.getElementById("gsCbtQuestion").innerHTML="<h2>टेस्ट पूरा हुआ!</h2><p>सही: "+correct+" | गलत: "+wrong+" | छोड़े: "+skip+"</p><h3>समाधान</h3>"+testItems.map((q,i)=>'<article style="border-top:1px solid #ddd;padding:10px 0"><b>'+(i+1)+'. '+esc(q.q)+'</b><p>सही उत्तर: '+esc(q.o[q.a])+'</p><small>'+esc(q.e)+'</small></article>').join("");document.getElementById("gsCbtProgress").textContent="परिणाम";document.getElementById("gsCbtResult").innerHTML="";document.getElementById("gsCbtSubmit").disabled=true;}
+document.getElementById("gsCbtPrev").onclick=()=>{if(testIndex>0){testIndex--;renderTest()}};document.getElementById("gsCbtNext").onclick=()=>{if(testIndex<testItems.length-1){testIndex++;renderTest()}};
+document.getElementById("gsCbtSubmit").onclick=()=>{if(confirm("क्या आप टेस्ट सबमिट करना चाहते हैं?"))submitTest()};
+document.getElementById("gsStudyPractice").onclick=()=>{study.style.display="none";window.openChapterTest(activeSubject,activeChapter)};
+document.getElementById("gsStudyListen").onclick=()=>{if(!("speechSynthesis"in window)){alert("इस ब्राउज़र में नोट्स सुनने की सुविधा उपलब्ध नहीं है।");return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(document.getElementById("gsStudyContent").innerText);u.lang="hi-IN";speechSynthesis.speak(u)};
+let themeIndex=0;document.getElementById("gsStudyTheme").onclick=()=>{themeIndex=(themeIndex+1)%3;const a=study.querySelector("article");a.style.background=["#fff","#111827","#f5ecd9"][themeIndex];a.style.color=themeIndex===1?"#f8fafc":"#17233b"};
+document.getElementById("gsStudyPrint").onclick=()=>window.print();
+document.addEventListener("click",e=>{if(e.target.closest("[data-gs-close-study]")){study.style.display="none";document.body.style.overflow=""}if(e.target===study){study.style.display="none";document.body.style.overflow=""}if(e.target.closest("[data-gs-close-practice]")){practice.style.display="none";document.body.style.overflow=""}if(e.target===practice){practice.style.display="none";document.body.style.overflow=""}if(e.target.closest("[data-gs-close-test]")){clearInterval(testTimer);test.style.display="none";document.body.style.overflow=""}if(e.target===test){clearInterval(testTimer);test.style.display="none";document.body.style.overflow=""}});
+function chaptersFor(subject){
+ const rows=window.GYANSETU_SYLLABUS||[];const hit=rows.find(x=>norm(x.id)===norm(subject)||norm(x.name)===norm(subject)||norm(x.en)===norm(subject));
+ let chapters=(hit?.chapters||[]).map(x=>Array.isArray(x)?x.join(" "):String(x));
+ if(!chapters.length){const map={"इतिहास":["प्राचीन इतिहास","सिंधु घाटी सभ्यता","वैदिक सभ्यता","मौर्य साम्राज्य","गुप्त साम्राज्य","आधुनिक भारत"],"भूगोल":["भारत का भौतिक भूगोल","भारत की नदियाँ","जलवायु","मृदा एवं कृषि","विश्व भूगोल"],"गणित":["संख्या पद्धति","सरलीकरण","प्रतिशत","लाभ और हानि","औसत"],"रीज़निंग":["सादृश्यता","श्रृंखला","कोडिंग-डिकोडिंग","रक्त संबंध","दिशा और दूरी"]};chapters=map[subject]||["परिचय एवं मूल अवधारणाएँ","महत्वपूर्ण तथ्य","प्रमुख सिद्धांत","परीक्षा उपयोगी प्रश्न","अध्यायवार पुनरावृत्ति"]}
+ return chapters;
+}
+document.addEventListener("click",e=>{
+ const tile=e.target.closest("#gsPracticeSubjects .gs-practice-tile");if(tile){e.preventDefault();e.stopImmediatePropagation();const subject=tile.querySelector("b")?.textContent||tile.textContent.trim();activeSubject=subject;const rows=chaptersFor(subject);document.getElementById("gsPracticePickTitle").textContent=subject+" — अध्याय चुनें";document.getElementById("gsPracticeChapterList").innerHTML=rows.map(ch=>'<button type="button" data-gs-run-chapter="'+esc(ch)+'" style="display:flex;width:100%;justify-content:space-between;gap:10px;padding:13px;margin:7px 0;border:1px solid #dbe3ef;border-radius:10px;background:#fff;color:#17243b;text-align:left"><span>'+esc(ch)+'</span><b>टेस्ट दें →</b></button>').join("");practice.style.display="block";document.body.style.overflow="hidden";return}
+ const chapter=e.target.closest("[data-gs-run-chapter]");if(chapter){e.preventDefault();e.stopImmediatePropagation();practice.style.display="none";window.openChapterTest(activeSubject,chapter.dataset.gsRunChapter);return}
+ const noteChapter=e.target.closest("#gsSubjectDialogBody [data-gs-chapter],#gsSubjectDialogBody [data-gs-reasoning-chapter],#gsSubjectDialogBody [data-gs-economy-chapter],#gsSubjectDialogBody [data-gs-science-chapter]");if(noteChapter){e.preventDefault();e.stopImmediatePropagation();const heading=document.getElementById("gsSubjectTitle")?.textContent||"विषय";const chapter=noteChapter.textContent.replace(/^\s*\d+\.\s*/,"").replace(/खोलें\s*→?/,"").trim();window.openStudyNote(heading,chapter)}
+},true);
+})();
+</script>
 </body>
 <!-- GYANSETU feature release: video classes, A4 notes, exam tracker, PYQ shifts -->
 </html>
