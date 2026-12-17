@@ -3,6 +3,9 @@
 const SUPABASE_URL = "https://wxbwqjvhosjjdigyhmxa.supabase.co";
 const SUPABASE_KEY = "sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk";
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const LOCAL_CONTENT_KEY = "gyansetu-admin-local-content-v1";
+function readLocalContent(){try{const v=JSON.parse(localStorage.getItem(LOCAL_CONTENT_KEY)||"{}");return {alerts:Array.isArray(v.alerts)?v.alerts:[],affairs:Array.isArray(v.affairs)?v.affairs:[],pdfs:Array.isArray(v.pdfs)?v.pdfs:[],tests:Array.isArray(v.tests)?v.tests:[]};}catch(e){console.warn("GYANSETU local backup read failed:",e);return {alerts:[],affairs:[],pdfs:[],tests:[]};}}
+function combineLocal(type,remote){const local=readLocalContent()[type],ids=new Set((remote||[]).map(x=>String(x.id)));return [...local.filter(x=>!ids.has(String(x.id))),...(remote||[])];}
 const isAdminRoute = location.pathname.replace(/\/+$/, "").endsWith("/admin");
 const escPortal = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const datePortal = v => {
@@ -160,14 +163,21 @@ async function loadPortalContent() {
   const [alerts,affairs,pdfs,tests]=await Promise.race([queryBatch,new Promise((_,reject)=>setTimeout(()=>reject(new Error("Content request timed out")),9000))]);
   const failed=[alerts,affairs,pdfs,tests].some(x=>x.error);
   if(failed){console.warn("GYANSETU sample fallback used because a content query failed");useDemoPortalData();return;}
-  portalAlerts=alerts.data||[];
-  portalAffairs=affairs.data?.length?affairs.data:demoPortalData.affairs;
-  portalPdfs=pdfs.data?.length?pdfs.data:demoPortalData.pdfs;
-  portalTests=tests.data||[];
+  portalAlerts=combineLocal("alerts",alerts.data||[]);
+  portalAffairs=combineLocal("affairs",affairs.data?.length?affairs.data:demoPortalData.affairs).filter(x=>x.is_published!==false);
+  portalPdfs=combineLocal("pdfs",pdfs.data?.length?pdfs.data:demoPortalData.pdfs);
+  portalTests=combineLocal("tests",tests.data||[]).filter(x=>x.is_published!==false);
   renderPortalAlerts();renderPortalAffairs();renderPortalPdfs();renderPortalTests();
   if($("#alertsUpdated"))$("#alertsUpdated").textContent="अंतिम अपडेट: "+new Date().toLocaleString("hi-IN")+(alerts.data?.length?"":" · कोई नया अलर्ट नहीं");
  } catch(error) {
-  console.error("GYANSETU live content load:",error);useDemoPortalData();if($("#alertsUpdated"))$("#alertsUpdated").textContent="अभी कोई नया अलर्ट नहीं है · सर्वर से अपडेट नहीं मिल पाया";
+  console.error("GYANSETU live content load failed; using local backup:",error);
+  const local=readLocalContent();
+  portalAlerts=local.alerts;portalAffairs=local.affairs.filter(x=>x.is_published!==false);
+  portalPdfs=local.pdfs;portalTests=local.tests.filter(x=>x.is_published!==false);
+  if(!portalAffairs.length)portalAffairs=demoPortalData.affairs;
+  if(!portalPdfs.length)portalPdfs=demoPortalData.pdfs;
+  renderPortalAlerts();renderPortalAffairs();renderPortalPdfs();renderPortalTests();
+  if($("#alertsUpdated"))$("#alertsUpdated").textContent="स्थानीय बैकअप दिखाया जा रहा है · सर्वर सिंक उपलब्ध नहीं";
  }
 }
 /* Quick Access Job Alert modal */
