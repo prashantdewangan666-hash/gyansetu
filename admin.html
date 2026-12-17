@@ -92,7 +92,7 @@ small{color:#b9c5d8}
 <label>नया अध्याय / Chapter का नाम</label><input id="smChapter" maxlength="180" placeholder="जैसे: प्रतिशत, सिंधु घाटी सभ्यता" required>
 <label>सामग्री का प्रकार</label><select id="smType"><option value="notes">Notes</option><option value="formulas">Formula Sheet</option><option value="pdf">PDF Link</option><option value="practice">Practice Quiz</option></select>
 <label>नोट्स का शीर्षक</label><input id="smTitle" maxlength="180" placeholder="जैसे: प्रतिशत — बेसिक टू एडवांस नोट्स" required>
-<label id="smContentLabel">अध्याय के टेक्स्ट नोट्स</label><textarea id="smContent" rows="9" required placeholder="यहाँ पूरा अध्याय नोट्स, परिभाषाएँ, महत्वपूर्ण तथ्य, सूत्र और उदाहरण लिखें"></textarea>
+<label id="smContentLabel">अध्याय के टेक्स्ट नोट्स</label><textarea id="smContent" rows="9" required placeholder="यहाँ पूरा अध्याय नोट्स, परिभाषाएँ, महत्वपूर्ण तथ्य, सूत्र और उदाहरण लिखें"></textarea><label>YouTube Video URL (वैकल्पिक)</label><input id="smYoutubeUrl" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=..."><small>वीडियो क्लास Notes के ऊपर दिखाई देगी।</small>
 <div id="smPdfWrap" class="hidden"><label>PDF का HTTPS लिंक</label><input id="smPdfUrl" type="url" placeholder="https://..."></div>
 <button type="button" id="publishSubjectMaterialBtn" onclick="publishSubjectMaterial()">वेबसाइट पर प्रकाशित करें</button>
 <p id="smMessage" role="status" aria-live="polite"></p>
@@ -177,6 +177,8 @@ small{color:#b9c5d8}
 <textarea id="testDescriptionInput" placeholder="टेस्ट के बारे में लिखें"></textarea>
 <label>समय (मिनट)</label>
 <input id="testDurationInput" type="number" min="1" max="300" value="15">
+<label>परीक्षा का वर्ष (वैकल्पिक)</label><input id="testYearInput" type="number" min="1950" max="2100" placeholder="जैसे 2024">
+<label>शिफ्ट (वैकल्पिक)</label><input id="testShiftInput" maxlength="80" placeholder="जैसे Shift 1 / Morning">
 <label>हर गलत उत्तर पर Negative Marks</label>
 <input id="testNegativeInput" type="number" min="0" max="100" step="0.01" value="0.25">
 <label style="display:flex;align-items:center;gap:10px"><input id="publishTestNow" type="checkbox" style="width:auto;margin:0"> बनते ही विद्यार्थियों के लिए Publish करें</label>
@@ -457,7 +459,7 @@ async function loadTestBuilderQuestions(){
 async function loadExistingTests(){
   message("existingTestsMessage","Tests लोड हो रहे हैं...");
   const {data,error}=await db.from("tests")
-    .select("id,title,is_published,duration_minutes,total_marks,test_questions(question_id)")
+    .select("id,title,is_published,duration_minutes,total_marks,exam_year,exam_shift,test_questions(question_id)")
     .order("created_at",{ascending:false}).limit(50);
   if(error){message("existingTestsMessage","Tests लोड नहीं हुए: "+error.message);return;}
   const rows=data||[];
@@ -465,7 +467,7 @@ async function loadExistingTests(){
   $("existingTestsList").innerHTML=rows.length?rows.map(t=>`
     <div style="border:1px solid #46536b;border-radius:8px;padding:12px;margin:10px 0">
       <b>${safeHTML(t.title)}</b>
-      <p><small>${t.is_published?"Published":"Draft"} | ${(t.test_questions||[]).length} प्रश्न | ${safeHTML(t.duration_minutes||0)} मिनट | ${safeHTML(t.total_marks||0)} अंक</small></p>
+      <p><small>${t.is_published?"Published":"Draft"} | ${(t.test_questions||[]).length} प्रश्न | ${safeHTML(t.duration_minutes||0)} मिनट | ${safeHTML(t.total_marks||0)} अंक | वर्ष: ${safeHTML(t.exam_year||"उपलब्ध नहीं")} | शिफ्ट: ${safeHTML(t.exam_shift||"उपलब्ध नहीं")}</small></p>
       <button type="button" data-toggle-test="${safeHTML(t.id)}" data-current="${t.is_published?"true":"false"}">${t.is_published?"Unpublish करें":"Publish करें"}</button>
     </div>`).join(""):'<p>अभी कोई Test नहीं है।</p>';
   $("existingTestsList").querySelectorAll("[data-toggle-test]").forEach(btn=>{
@@ -488,11 +490,14 @@ async function createOnlineTest(){
   const title=$("testTitleInput").value.trim();
   const description=$("testDescriptionInput").value.trim();
   const duration=Number($("testDurationInput").value);
+  const examYear=$("testYearInput").value.trim();
+  const examShift=$("testShiftInput").value.trim();
   const negative=Number($("testNegativeInput").value);
   const selected=[...$("testQuestionPicker").querySelectorAll("[data-test-question]:checked")];
   if(title.length<3){message("testBuilderMessage","टेस्ट का नाम कम से कम 3 अक्षर का होना चाहिए।");return;}
   if(!Number.isInteger(duration)||duration<1||duration>300){message("testBuilderMessage","समय 1 से 300 मिनट के बीच रखें।");return;}
   if(!Number.isFinite(negative)||negative<0||negative>100){message("testBuilderMessage","Negative Marks सही भरें।");return;}
+  if(examYear&&(!Number.isInteger(Number(examYear))||Number(examYear)<1950||Number(examYear)>2100)){message("testBuilderMessage","परीक्षा का वर्ष 1950 से 2100 के बीच रखें।");return;}
   if(!selected.length){message("testBuilderMessage","कम से कम एक प्रश्न चुनें।");return;}
   if(selected.length>100){message("testBuilderMessage","एक टेस्ट में अधिकतम 100 प्रश्न चुन सकते हैं।");return;}
   const ids=[],marks=[];
@@ -512,8 +517,11 @@ async function createOnlineTest(){
       p_publish:$("publishTestNow").checked
     });
     if(error)throw error;
+    const createdTestId=typeof data==="string"?data:(data?.id||data?.test_id||data?.[0]?.id);
+    if((examYear||examShift)&&createdTestId){const metadata={exam_year:examYear?Number(examYear):null,exam_shift:examShift||null};const {error:metadataError}=await db.from("tests").update(metadata).eq("id",createdTestId);if(metadataError)throw new Error("Test बन गया, लेकिन Year/Shift सेव नहीं हुए: "+metadataError.message);}
+    else if((examYear||examShift)&&!createdTestId)throw new Error("Test बन गया, लेकिन उसका ID न मिलने के कारण Year/Shift सेव नहीं हुए।");
     message("testBuilderMessage","Test सफलतापूर्वक बन गया। ID: "+data);
-    $("testTitleInput").value="";$("testDescriptionInput").value="";
+    $("testTitleInput").value="";$("testDescriptionInput").value="";$("testYearInput").value="";$("testShiftInput").value="";
     $("testQuestionPicker").querySelectorAll("[data-test-question]").forEach(x=>x.checked=false);
     await loadExistingTests();
   }catch(e){message("testBuilderMessage","Test नहीं बना: "+e.message);}
@@ -679,11 +687,13 @@ async function publishSubjectMaterial(){
    const {error:updateChapterError}=await db.from("chapters").update({is_published:true}).eq("id",chapter.id);
    if(updateChapterError)throw updateChapterError;
   }
-  const payload={subject_id:subjectId,chapter_id:chapter.id,title,description:content||null,content:content||null,material_type:kind,file_url:fileUrl,is_published:true};
+  const youtubeInput=$("smYoutubeUrl").value.trim();let youtubeUrl=null;
+  if(youtubeInput){try{const u=new URL(youtubeInput),host=u.hostname.replace(/^www\./,"").toLowerCase();const videoId=host==="youtu.be"?u.pathname.slice(1).split("/")[0]:(host==="youtube.com"||host==="m.youtube.com")?(u.searchParams.get("v")||u.pathname.split("/").filter(Boolean).pop()):"";if(!["youtube.com","m.youtube.com","youtu.be"].includes(host)||!videoId||!/^[A-Za-z0-9_-]{11}$/.test(videoId))throw new Error();youtubeUrl=u.href;}catch(e){message("smMessage","कृपया वैध YouTube वीडियो URL भरें।");return;}}
+  const payload={subject_id:subjectId,chapter_id:chapter.id,title,description:content||null,content:content||null,material_type:kind,file_url:fileUrl,youtube_url:youtubeUrl,is_published:true};
   const {error:materialError}=await db.from("study_materials").insert(payload);
   if(materialError)throw materialError;
   message("smMessage","सफलता! अध्याय और सामग्री प्रकाशित हो गई। अब विद्यार्थियों के विषय टैब में दिखाई देगी।");
-  ["smChapter","smTitle","smContent","smPdfUrl"].forEach(id=>$(id).value="");$("smType").value="notes";$("smPdfWrap").classList.add("hidden");
+  ["smChapter","smTitle","smContent","smPdfUrl","smYoutubeUrl"].forEach(id=>$(id).value="");$("smType").value="notes";$("smPdfWrap").classList.add("hidden");
  }catch(error){message("smMessage","प्रकाशित नहीं हुआ: "+error.message);}
  finally{button.disabled=false;}
 }
