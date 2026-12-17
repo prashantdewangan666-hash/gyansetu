@@ -24,7 +24,7 @@ main{max-width:1080px;margin:-12px auto 0;padding:0 16px}.searchbox{background:w
 <div class="heading"><h2>सभी विषय</h2><small id="resultCount">लोड हो रहे हैं...</small></div>
 <div id="grid" class="grid"><div class="empty" id="empty">कोई विषय नहीं मिला। दूसरा शब्द खोजें।</div></div>
 </main>
-<script src="./data/syllabus.js?v=20261217-final1"></script>
+<script src="./data/syllabus.js?v=20261217-final3"></script>
 <script>
 (()=>{const all=window.GYANSETU_SYLLABUS||[],grid=document.getElementById('grid'),search=document.getElementById('search'),count=document.getElementById('resultCount'),empty=document.getElementById('empty');const visible=all;function render(){const q=search.value.trim().toLocaleLowerCase('hi');const list=visible.filter(s=>(s.name+' '+s.en).toLocaleLowerCase('hi').includes(q));grid.querySelectorAll('.card').forEach(x=>x.remove());list.forEach(s=>{const a=document.createElement('a');a.className='card';a.href=['gk-static','history','geography','polity','economy','static-gk','cggk'].includes(s.id)?'./gs-subjects.html?subject='+encodeURIComponent(s.id==='gk-static'?'static':s.id):'./curriculum.html?subject='+encodeURIComponent(s.id);a.style.setProperty('--tint',(s.color||'#dbeafe')+'20');const chapters=Array.isArray(s.chapters)?s.chapters.length:0;a.innerHTML='<div class="cardtop"><span class="ico"></span><span class="count">'+chapters+' अध्याय</span></div><b></b><small></small><span class="open">अध्याय खोलें →</span>';a.querySelector('.ico').textContent=s.icon||'📘';a.querySelector('b').textContent=s.name;a.querySelector('small').textContent=s.en||'';grid.insertBefore(a,empty)});empty.style.display=list.length?'none':'block';count.textContent=list.length+' विषय';}search.addEventListener('input',render);render()})();
 </script>
