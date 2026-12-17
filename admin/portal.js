@@ -387,7 +387,19 @@ if ($("#pdfForm")) $("#pdfForm").addEventListener("submit",async e => {
     if (file.type !== "application/pdf" || file.size > 50*1024*1024) { alert("कृपया 50 MB से छोटी PDF फ़ाइल चुनें।"); return; }
     storagePath = "gyansetu/"+Date.now()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
     const upload = await sb.storage.from("study-pdfs").upload(storagePath,file,{contentType:"application/pdf",upsert:false});
-    if (upload.error) { alert("PDF अपलोड नहीं हुई: "+upload.error.message); return; }
+    if (upload.error) {
+      console.error("PDF storage upload failed:",upload.error);
+      if(file.size<=2*1024*1024){
+        try{
+          const localUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(reader.error||new Error("PDF read failed"));reader.readAsDataURL(file);});
+          const localPayload={title:$("#pdfTitle").value.trim(),subject:$("#pdfSubject").value,storage_path:"local-browser",public_url:localUrl};
+          const localRow=saveLocalContent("pdfs",localPayload,id||undefined);
+          if(localRow){resetAdminForm("pdfForm");await refreshAdminLists();await loadPortalContent();alert("PDF इस ब्राउज़र में स्थानीय बैकअप के रूप में सेव है। यह दूसरे डिवाइस पर उपलब्ध नहीं होगी।");return;}
+        }catch(localError){console.error("Local PDF backup failed:",localError);}
+      }
+      alert("PDF सर्वर पर अपलोड नहीं हुई। 2 MB तक की PDF ही ब्राउज़र में स्थानीय बैकअप हो सकती है; बड़ी PDF के लिए कनेक्शन ठीक होने पर दोबारा अपलोड करें।");
+      return;
+    }
     publicUrl = sb.storage.from("study-pdfs").getPublicUrl(storagePath).data.publicUrl;
   }
   if (!publicUrl) { alert("PDF अपलोड करें या सार्वजनिक PDF URL डालें।"); return; }
