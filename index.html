@@ -289,60 +289,16 @@ body.dark .gs-quick-access{background:#0b1424}body.dark .gs-quick-head h2{color:
 <div class="trust-stat"><b>TCS</b><strong>शैली का CBT अनुभव</strong><small>आधिकारिक परीक्षा नहीं</small></div>
 <div class="trust-stat"><b>24/7</b><strong>नोट्स एक्सेस</strong><small>ऑनलाइन उपलब्धता के अनुसार</small></div>
 </div><p class="trust-note">छात्रों की वास्तविक संख्या और प्रकाशित टेस्ट की गिनती सत्यापित होने तक बढ़ा-चढ़ाकर नहीं दिखाई जाती।</p></section><section class="section" style="padding:8px 0 22px"><div class="container"><div class="dose-card"><h2>☀️ आज का डोज़</h2><div class="dose-grid"><div>💡 <b>मोटिवेशन:</b> आज का एक घंटा, कल की बड़ी उड़ान।</div><div>⚡ <b>गणित ट्रिक:</b> किसी संख्या का 25% = उसका चौथाई (÷ 4)।</div><div>🔤 <b>Word:</b> Resilient — कठिनाई से उबरने वाला</div><div>📍 <b>GK तथ्य:</b> संविधान बनने में 2 वर्ष, 11 माह और 18 दिन लगे।</div></div><small id="doseDate" class="dose-date"></small></div></div></section>
-<section class="section" id="subjects" aria-label="विषयवार पढ़ाई"><div class="container"><div class="section-head"><span class="kicker">SUBJECT-WISE LEARNING</span><h2>📚 विषयवार पढ़ाई (Subjects)</h2><p>अपना विषय चुनें और उसके प्रमुख अध्याय तुरंत देखें।</p></div><div id="gsHomeSubjectsGrid" class="gs-subject-grid"></div></div></section>
-<div id="gsHomeSubjectModal" class="gs-home-subject-modal" aria-hidden="true"><div class="gs-home-subject-dialog" role="dialog" aria-modal="true" aria-labelledby="gsHomeSubjectTitle"><div class="gs-home-subject-head"><div><h3 id="gsHomeSubjectTitle">विषय</h3><p id="gsHomeSubjectSubtitle">प्रमुख अध्याय</p></div><button type="button" id="gsHomeSubjectClose" aria-label="बंद करें">×</button></div><div class="gs-home-subject-body"><ol id="gsHomeChapterList"></ol><p id="gsHomeChapterEmpty" hidden>इस विषय के अध्याय जल्द जोड़े जाएंगे।</p></div></div></div>
-<script src="./data/syllabus.js?v=20261217-subjects2"></script>
-<script id="gyansetu-home-subjects">(()=>{"use strict";
-const catalog=[
-["maths","गणित","Maths","➗","संख्या, बीजगणित और अंकगणित",["Mathematics","Maths","गणित"]],
-["reasoning","रीज़निंग","Reasoning","🧠","तर्कशक्ति और मानसिक योग्यता",["Reasoning","रीज़निंग"]],
-["general-science","सामान्य विज्ञान","General Science","🔬","भौतिकी, रसायन और जीव विज्ञान",["General Science","Science","सामान्य विज्ञान"]],
-["english","अंग्रेजी","English","🔤","Grammar, Vocabulary और अभ्यास",["English","अंग्रेजी"]],
-["history","इतिहास","History","🏛️","प्राचीन, मध्यकालीन और आधुनिक भारत",["History","इतिहास"]],
-["geography","भूगोल","Geography","🌍","भारत और विश्व का भूगोल",["Geography","भूगोल"]],
-["polity","राजव्यवस्था","Polity","⚖️","संविधान और शासन व्यवस्था",["Polity","Indian Polity","राजव्यवस्था"]],
-["economy","अर्थव्यवस्था","Economy","📈","भारतीय अर्थव्यवस्था के आधार",["Economy","Indian Economy","अर्थव्यवस्था"]],
-["static-gk","Static GK","Static GK","📚","महत्वपूर्ण स्थिर सामान्य ज्ञान",["Static GK","स्टैटिक जीके"]],
-["cggk","छत्तीसगढ़ GK","Chhattisgarh GK","🏞️","छत्तीसगढ़ का इतिहास, भूगोल और संस्कृति",["Chhattisgarh GK","CG GK","छत्तीसगढ़ GK"]],
-["current-affairs","करंट अफेयर्स","Current Affairs","📰","राष्ट्रीय और अंतरराष्ट्रीय घटनाएँ",["Current Affairs","करंट अफेयर्स"]]];
-const fallbacks={
-maths:["संख्या पद्धति","सरलीकरण","प्रतिशत","लाभ और हानि","औसत","अनुपात और समानुपात","समय और कार्य","समय, चाल और दूरी"],
-reasoning:["सादृश्य","वर्गीकरण","श्रृंखला","कोडिंग-डिकोडिंग","रक्त संबंध","दिशा और दूरी","क्रम एवं रैंकिंग","वेन आरेख"],
-"general-science":["भौतिक विज्ञान (Physics)","रसायन विज्ञान (Chemistry)","जीव विज्ञान (Biology)","मापन एवं इकाइयाँ","गति और बल","कार्य, ऊर्जा एवं शक्ति","ऊष्मा","प्रकाश","ध्वनि","परमाणु संरचना","मानव शरीर"],
-english:["Parts of Speech","Noun","Pronoun","Verb and Tenses","Subject-Verb Agreement","Articles","Prepositions","Vocabulary"],
-history:["सिंधु घाटी सभ्यता","वैदिक सभ्यता","महाजनपद और मौर्य काल","गुप्त काल","दिल्ली सल्तनत","मुगल साम्राज्य","1857 का विद्रोह","राष्ट्रीय आंदोलन"],
-geography:["पृथ्वी और सौरमंडल","भारत की भौतिक संरचना","नदियाँ और झीलें","जलवायु","मिट्टी","कृषि","खनिज एवं ऊर्जा संसाधन","विश्व भूगोल"],
-polity:["संविधान का निर्माण","संविधान की विशेषताएँ","प्रस्तावना","मौलिक अधिकार","मौलिक कर्तव्य","राष्ट्रपति","संसद","न्यायपालिका"],
-economy:["अर्थव्यवस्था का परिचय और प्रकार","राष्ट्रीय आय","मुद्रा और बैंकिंग प्रणाली","मुद्रास्फीति और महंगाई","भारतीय कर प्रणाली और GST","केंद्रीय बजट","गरीबी और बेरोजगारी"],
-"static-gk":["भारत के राष्ट्रीय प्रतीक","महत्वपूर्ण दिवस","पुरस्कार एवं सम्मान","खेलकूद","पुस्तकें एवं लेखक","नृत्य एवं संगीत","विश्व संगठन","देश, राजधानी और मुद्रा"],
-cggk:["छत्तीसगढ़ का इतिहास","छत्तीसगढ़ का भूगोल","नदियाँ और जलप्रपात","जनजातियाँ","लोकनृत्य और लोकगीत","त्योहार एवं मेले","राष्ट्रीय उद्यान","प्रमुख योजनाएँ"],
-"current-affairs":["राष्ट्रीय घटनाक्रम","अंतरराष्ट्रीय घटनाक्रम","सरकारी योजनाएँ","अर्थव्यवस्था","विज्ञान एवं तकनीक","खेल","पुरस्कार एवं नियुक्तियाँ","रिपोर्ट और सूचकांक"]};
-const grid=document.getElementById("gsHomeSubjectsGrid"),modal=document.getElementById("gsHomeSubjectModal"),title=document.getElementById("gsHomeSubjectTitle"),subtitle=document.getElementById("gsHomeSubjectSubtitle"),list=document.getElementById("gsHomeChapterList"),empty=document.getElementById("gsHomeChapterEmpty");
-if(!grid||!modal)return;
-const URL="https://wxbwqjvhosjjdigyhmxa.supabase.co",KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhbGciOiJIUzI1NiIsInJlZiI6Ind4YndxanZob3NqamRpZ3lobXhhIiwicm9sZSI6ImFub24iLCJpYXQiMTc5NjUzMDM2OSwiZXhwIjoyMTEyMTA2MzY5fQ.tJVJEukyqS44jPU5x-MiHVDQFPhPvXNEGCKYsyj5Dtw";
-const client=window.supabase?.createClient(URL,KEY),syllabus=Array.isArray(window.GYANSETU_SYLLABUS)?window.GYANSETU_SYLLABUS:[];
-const norm=v=>String(v||"").toLowerCase().replace(/[^a-z0-9\u0900-\u097f]/g,"");
-const safe=v=>String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-let active=null,dbSubject=null;
-catalog.forEach(s=>{const b=document.createElement("button");b.type="button";b.className="gs-subject-card gs-home-subject-card";b.innerHTML='<span class="gs-subject-icon">'+s[3]+'</span><span class="gs-subject-title">'+s[1]+'</span><span class="gs-subject-desc">'+s[2]+' · '+s[4]+'</span><span class="gs-subject-cta">अध्याय और सामग्री देखें →</span>';b.addEventListener("click",()=>openSubject(s));grid.appendChild(b)});
-async function openSubject(s){active=s;title.textContent=s[1]+" ("+s[2]+")";subtitle.textContent="अध्याय लोड हो रहे हैं…";list.innerHTML='<li class="gs-home-loading">अध्याय सूची लोड हो रही है…</li>';empty.hidden=true;modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
-let dbChapters=[];dbSubject=null;
-if(client){try{const {data:subjects}=await client.from("subjects").select("id,name");dbSubject=(subjects||[]).find(x=>s[5].some(n=>norm(n)===norm(x.name)))||null;if(dbSubject){const {data,error}=await client.from("chapters").select("id,title,chapter_order").eq("subject_id",dbSubject.id).eq("is_published",true).order("chapter_order").order("title");if(!error)dbChapters=data||[];}}catch(e){console.warn("Subject chapter lookup:",e)}}
-const source=syllabus.find(x=>x.id===s[0])||(s[0]==="general-science"?syllabus.find(x=>x.id==="science"):null);
-let base=source&&Array.isArray(source.chapters)?source.chapters.flat(Infinity).filter(x=>typeof x==="string"&&x.trim()):fallbacks[s[0]]||[];
-const names=[...new Set([...base,...dbChapters.map(x=>x.title)])];subtitle.textContent=names.length+" अध्याय · किसी अध्याय पर टैप करें";renderChapterButtons(names,dbChapters);}
-function renderChapterButtons(names,dbRows){list.innerHTML="";names.forEach((name,i)=>{const row=dbRows.find(x=>x.title===name),li=document.createElement("li"),b=document.createElement("button");b.type="button";b.className="gs-home-chapter-button";b.textContent=(i+1)+". "+name+"  ›";b.addEventListener("click",()=>showMaterials(name,row));li.appendChild(b);list.appendChild(li)});empty.hidden=names.length>0;}
-async function showMaterials(name,row){title.textContent=name;subtitle.textContent="नोट्स, PDF और अभ्यास सामग्री";list.innerHTML='<li class="gs-home-loading">अध्ययन सामग्री लोड हो रही है…</li>';if(!client||!row){list.innerHTML='<li class="gs-home-no-material">इस अध्याय की सामग्री अभी उपलब्ध नहीं है। Admin Panel से सामग्री प्रकाशित होने पर यहाँ दिखेगी।</li>';addBack();return;}
-const {data,error}=await client.from("study_materials").select("id,title,description,material_type,content,file_url").eq("chapter_id",row.id).eq("is_published",true).order("created_at");
-if(error){list.innerHTML='<li class="gs-home-no-material">सामग्री लोड नहीं हो पाई। थोड़ी देर बाद पुनः प्रयास करें।</li>';addBack();return;}
-const rows=data||[];list.innerHTML="";if(!rows.length){const li=document.createElement("li");li.className="gs-home-no-material";li.textContent="इस अध्याय के नोट्स/PDF अभी प्रकाशित नहीं हैं।";list.appendChild(li);}
-rows.forEach(m=>{const li=document.createElement("li"),article=document.createElement("article"),kind=({notes:"📖 Notes",formulas:"🧮 Formula Sheet",pdf:"📄 PDF",practice:"🎯 Practice Quiz"})[m.material_type]||"📚 Study Material";article.className="gs-home-material";article.innerHTML='<b>'+kind+' · '+safe(m.title)+'</b>'+(m.description?'<p>'+safe(m.description)+'</p>':'')+(m.content?'<div class="gs-home-material-content">'+safe(m.content)+'</div>':'')+(m.file_url?'<a href="'+safe(m.file_url)+'" target="_blank" rel="noopener">PDF / सामग्री खोलें ↗</a>':'');li.appendChild(article);list.appendChild(li)});addBack();}
-function addBack(){const li=document.createElement("li"),b=document.createElement("button");b.type="button";b.className="gs-home-chapter-button";b.textContent="← सभी अध्याय";b.addEventListener("click",()=>openSubject(active));li.appendChild(b);list.appendChild(li);}
-function close(){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.style.overflow="";}
-document.getElementById("gsHomeSubjectClose").addEventListener("click",close);modal.addEventListener("click",e=>{if(e.target===modal)close()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("open"))close()});
-document.addEventListener("click",e=>{const a=e.target.closest('a[data-app-tab="subjects"]');if(!a)return;e.preventDefault();e.stopImmediatePropagation();if(typeof window.__gyansetuActivateTab==="function")window.__gyansetuActivateTab("subjects");else document.getElementById("subjects")?.scrollIntoView({behavior:"smooth",block:"start"});},true);
-})();</script>
-<style id="gyansetu-home-subjects-style">#subjects{scroll-margin-top:86px}.gs-home-subject-card{width:100%;font:inherit}.gs-home-subject-modal{position:fixed;inset:0;z-index:100250;display:none;align-items:center;justify-content:center;padding:12px;background:#071329bd}.gs-home-subject-modal.open{display:flex}.gs-home-subject-dialog{width:min(700px,100%);max-height:88vh;overflow:auto;background:#fff;border-radius:20px;color:#172554;box-shadow:0 25px 75px #0005}.gs-home-subject-head{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 19px;background:linear-gradient(115deg,#0f172a,#2563eb);color:#fff}.gs-home-subject-head h3{margin:0;font-size:18px}.gs-home-subject-head p{margin:3px 0 0;font-size:11px;color:#dbeafe}.gs-home-subject-head button{border:0;border-radius:10px;background:#ffffff25;color:#fff;font-size:25px;width:38px;height:38px}.gs-home-subject-body{padding:17px}.gs-home-subject-body ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}.gs-home-subject-body li{padding:11px;border:1px solid #e2e8f0;border-radius:11px;background:#f8fafc;font-size:13px}.gs-home-subject-body p{color:#64748b}@media(max-width:520px){.gs-home-subject-body ol{grid-template-columns:1fr}.gs-home-subject-dialog{max-height:92vh}}</style>
+<script id="gyansetu-subjects-route">
+/* All subject navigation must open the canonical subject-wise study page. */
+if(location.hash==="#subjects"){location.replace("./subjects.html");}
+document.addEventListener("click",function(e){
+ const link=e.target.closest('a[href="#subjects"],a[data-app-tab="subjects"]');
+ if(!link)return;
+ e.preventDefault();e.stopImmediatePropagation();location.href="./subjects.html";
+},true);
+</script>
+
 <section class="section" id="exams"><div class="container"><div class="section-head"><span class="kicker">आपका लक्ष्य</span><h2>अपनी परीक्षा चुनें</h2><p>सभी प्रमुख केंद्रीय सरकारी परीक्षाओं की तैयारी एक ही जगह।</p></div><div class="exam-grid">
 <a class="exam-tile" href="#exams"><span class="exam-icon">🏛️</span><div class="exam-copy"><b>SSC</b><small>CGL • CHSL • GD • MTS</small></div><span class="exam-cta">तैयारी शुरू करें →</span></a>
 <a class="exam-tile" href="#exams"><span class="exam-icon">🚆</span><div class="exam-copy"><b>Railway (RRB)</b><small>NTPC • Group D • ALP</small></div><span class="exam-cta">तैयारी शुरू करें →</span></a>
