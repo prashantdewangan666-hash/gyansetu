@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f172a"><title>Student Profile | GYANSETU</title><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#172554;font-family:"Noto Sans Devanagari",sans-serif;padding-bottom:90px}header{background:linear-gradient(120deg,#0b1730,#1d4ed8);color:white;padding:22px 18px 58px;position:relative;overflow:hidden}header:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-55px;top:-75px;background:#ffffff16;box-shadow:0 0 0 24px #ffffff09}header h1{position:relative;z-index:1}header p{display:none}header a{color:white;text-decoration:none;font-size:13px}header h1{margin:14px 0 4px;font-size:25px}header p{margin:0;color:#dbeafe;font-size:13px}main{max-width:620px;margin:-35px auto 30px;padding:0 15px;position:relative;z-index:2}.card{background:white;border:1px solid #e2e8f0;border-radius:22px;padding:22px;box-shadow:0 16px 38px #0f172a18}.avatar{width:76px;height:76px;border-radius:24px;background:linear-gradient(145deg,#dbeafe,#bfdbfe);color:#1d4ed8;display:grid;place-items:center;font-size:30px;font-weight:800;margin-bottom:17px;box-shadow:0 8px 20px #1d4ed81c}.avatar{width:66px;height:66px;border-radius:20px;background:#dbeafe;color:#1d4ed8;display:grid;place-items:center;font-size:28px;font-weight:800;margin-bottom:14px}label{display:block;font-size:13px;font-weight:700;margin:16px 0 6px}input{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:11px;font:inherit;font-size:14px;background:#f8fafc;color:#172554}input:focus{outline:2px solid #93c5fd;border-color:#2563eb}button,.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:11px;padding:12px 17px;background:#1d4ed8;color:white;font:inherit;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;margin-top:18px}.secondary{background:#e2e8f0;color:#172554;margin-left:7px}#message{font-size:13px;margin-top:14px;min-height:22px;color:#15803d}.hint{font-size:11px;color:#64748b;margin-top:7px}
-</style></head><body>
-<header><a href="dashboard.html">← Dashboard पर वापस जाएँ</a><h1>👤 Student Profile</h1></header>
-<main><section class="card"><div class="avatar" id="avatar">👤</div><form id="profileForm"><label for="fullName">पूरा नाम</label><input id="fullName" name="fullName" autocomplete="name" maxlength="80" placeholder="अपना पूरा नाम लिखें" required><label for="email">ईमेल पता</label><input id="email" type="email" readonly><p class="hint">ईमेल आपके लॉगिन अकाउंट से लिया गया है।</p><button id="saveBtn" type="submit">प्रोफाइल सेव करें</button><a class="btn secondary" href="dashboard.html">Dashboard</a><div id="message" role="status" aria-live="polite"></div></form></section></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
-const db=supabase.createClient("https://wxbwqjvhosjjdigyhmxa.supabase.co","eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind4YndxanZob3NqamRpZ3lobXhhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1MzAzNjksImV4cCI6MjExMjEwNjM2OX0.tJVJEukyqS44jPU5x-MiHVDQFPhPvXNEGCKYsyj5Dtw");
-const form=document.getElementById("profileForm"),nameInput=document.getElementById("fullName"),emailInput=document.getElementById("email"),msg=document.getElementById("message"),save=document.getElementById("saveBtn"),avatar=document.getElementById("avatar");let currentUser=null;
-function say(t,bad=false){msg.textContent=t;msg.style.color=bad?"#dc2626":"#15803d"}
-async function init(){try{const {data:{session},error}=await db.auth.getSession();if(error)throw error;if(!session){location.href="student.html";return}currentUser=session.user;emailInput.value=currentUser.email||"";const {data:profile,error:profileError}=await db.from("profiles").select("full_name").eq("id",currentUser.id).maybeSingle();if(profileError)throw profileError;const saved=profile?.full_name||currentUser.user_metadata?.full_name||localStorage.getItem("gyansetu_student_name")||"";nameInput.value=saved;avatar.textContent=saved.trim()?saved.trim().charAt(0).toUpperCase():"👤"}catch(e){say("प्रोफाइल लोड नहीं हुई: "+(e.message||"कृपया फिर कोशिश करें।"),true)}}
-form.addEventListener("submit",async e=>{e.preventDefault();if(!currentUser)return;const fullName=nameInput.value.trim();if(!fullName){say("कृपया अपना पूरा नाम लिखें।",true);return}save.disabled=true;save.textContent="सेव हो रहा है…";say("");try{const {error:upsertError}=await db.from("profiles").upsert({id:currentUser.id,full_name:fullName},{onConflict:"id"});if(upsertError)throw upsertError;const {error:metaError}=await db.auth.updateUser({data:{full_name:fullName}});if(metaError)throw metaError;localStorage.setItem("gyansetu_student_name",fullName);avatar.textContent=fullName.charAt(0).toUpperCase();say("✅ आपकी प्रोफाइल सफलतापूर्वक सेव हो गई।")}catch(e){say("सेव नहीं हुआ: "+(e.message||"कृपया फिर कोशिश करें।"),true)}finally{save.disabled=false;save.textContent="प्रोफाइल सेव करें"}});
-init();
-</script><script src="app-shell.js?v=profile1"></script></body></html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f172a">
+<title>GYANSETU Student Dashboard</title>
+<meta http-equiv="refresh" content="0;url=dashboard.html">
+<script>location.replace("dashboard.html");</script>
+</head>
+<body style="font-family:Arial,sans-serif;padding:24px;text-align:center">
+<p>आपका Student Dashboard खोला जा रहा है…</p>
+<a href="dashboard.html">Dashboard खोलें</a>
+</body>
+</html>
