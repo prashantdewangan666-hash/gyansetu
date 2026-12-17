@@ -15,7 +15,7 @@ const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'
 const norm=v=>String(v||'').trim().toLocaleLowerCase('hi');
 document.getElementById('topicTitle').textContent=query;
 document.getElementById('askAI').href='ai-assistant.html?topic='+encodeURIComponent(query);
-document.getElementById('topicPracticeLink').href='topic-practice.html?topic='+encodeURIComponent(query);
+document.getElementById('topicPracticeLink').href='topic-practice.html?topic='+encodeURIComponent(query)+'&subject='+encodeURIComponent(subject?.name||'');
 function renderHistoryTopic(item){
  document.getElementById('topicTitle').textContent=item.title;
  document.getElementById('topicDescription').textContent=item.period+' | GYANSETU प्राचीन इतिहास अध्ययन';
@@ -53,7 +53,7 @@ function render(){
  for(const s of all){for(const c of s.chapters||[]){if(c.slice(1).some(x=>norm(x)===q)||norm(c[0])===q){subject=s;chapter=c;found=c.slice(1).find(x=>norm(x)===q)||null;break;}}if(chapter)break;}
  if(!subject){document.getElementById('chapterStatus').textContent='यह टॉपिक पाठ्यक्रम में नहीं मिला।';document.getElementById('materialStatus').textContent='';return;}
  document.getElementById('topicTitle').textContent=found||query;
- document.getElementById('topicPracticeLink').href='topic-practice.html?topic='+encodeURIComponent(found||query);
+ document.getElementById('topicPracticeLink').href='topic-practice.html?topic='+encodeURIComponent(found||query)+'&subject='+encodeURIComponent(subject.name);
  document.getElementById('topicDescription').textContent=subject.name+(chapter?' → '+chapter[0]:'')+' | GYANSETU विषयवार पाठ्यक्रम';
  document.getElementById('askAI').href='ai-assistant.html?topic='+encodeURIComponent((chapter?chapter[0]+' — ':'')+(found||query));
  const chapters=chapter?[chapter]:(subject.chapters||[]);
