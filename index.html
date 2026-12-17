@@ -1083,7 +1083,7 @@ function topicQuestions(subject,chapter){
  const tokens=norm(subject);
  const all=(window.GYANSETU_FALLBACK_QUESTIONS||[]);
  const matched=all.filter(q=>!q.subject||norm(q.subject).includes(tokens)||tokens.includes(norm(q.subject)));
- return matched.length>=3?matched.slice(0,10).map(q=>({q:q.q||q.question,o:q.o||q.options,a:Number(q.a??q.answer),e:q.e||q.explanation||""})):fallback(subject,chapter);
+ return matched.length>=3?matched.slice(0,10).map(q=>({q:q.q||q.question,o:q.o||q.options,a:Number(q.a??q.answer),e:q.e||q.explanation||""})):[];
 }
 window.openStudyNote=function(subject,chapter){
  activeSubject=String(subject||"सामान्य अध्ययन");activeChapter=String(chapter||"अध्याय");
