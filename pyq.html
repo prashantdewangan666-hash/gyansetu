@@ -68,8 +68,8 @@ const db=supabase.createClient(
 let questions=[];
 
 const examGroups=[
- {id:'ssc',name:'SSC',icon:'🎯',desc:'CGL, CHSL, MTS, GD, CPO, Stenographer और अन्य SSC पेपर',test:n=>/\\bssc\\b|staff selection|combined graduate|chsl|cgl|mts|constable gd|cpo|stenographer|selection post/i.test(n)},
- {id:'railway',name:'Railway',icon:'🚆',desc:'RRB NTPC, Group D, ALP, Technician, JE, RPF आदि',test:n=>/railway|\\brrb\\b|ntpc|group ?d|\\balp\\b|technician|\\brpf\\b/i.test(n)},
+ {id:'ssc',name:'SSC',icon:'🎯',desc:'CGL, CHSL, MTS, GD, CPO, Stenographer और अन्य SSC पेपर',test:n=>/\bssc\b|staff selection|combined graduate|chsl|cgl|mts|constable gd|cpo|stenographer|selection post/i.test(n)},
+ {id:'railway',name:'Railway',icon:'🚆',desc:'RRB NTPC, Group D, ALP, Technician, JE, RPF आदि',test:n=>/railway|\brrb\b|ntpc|group ?d|\balp\b|technician|\brpf\b/i.test(n)},
  {id:'banking',name:'Banking',icon:'🏦',desc:'Bank PO, Clerk और अन्य बैंकिंग परीक्षाएँ',test:n=>/bank|ibps|sbi|rbi|nabard|insurance|lic|niacl/i.test(n)},
  {id:'state',name:'State Government',icon:'🏛️',desc:'राज्य स्तरीय PSC, व्यापम और अन्य सरकारी परीक्षाएँ',test:n=>/cgpsc|vyapam|mppsc|uppsc|bpsc|state|patwari|police|teacher|sub.?inspector/i.test(n)},
  {id:'central',name:'Other Central Exams',icon:'🇮🇳',desc:'अन्य केंद्र सरकार की भर्ती परीक्षाएँ',test:n=>true}
