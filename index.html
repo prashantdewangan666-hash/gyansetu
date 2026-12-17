@@ -1009,6 +1009,42 @@ $("gsDailyTarget").addEventListener("change",()=>{state.dailyTarget=Math.max(15,
 function addMinutes(n){if(state.day!==today()){state.day=today();state.dailyDone=0}state.dailyTarget=Math.max(15,Math.min(720,Number($("gsDailyTarget").value)||120));state.dailyDone=Math.min(state.dailyTarget,(Number(state.dailyDone)||0)+n);persist();renderDaily();$("gsGoalMessage").textContent="आज की पढ़ाई का समय अपडेट हो गया।"}
 $("gsAdd15").addEventListener("click",()=>addMinutes(15));$("gsAdd30").addEventListener("click",()=>addMinutes(30));$("gsDailyReset").addEventListener("click",()=>{state.day=today();state.dailyDone=0;persist();renderDaily();$("gsGoalMessage").textContent="आज का पढ़ाई काउंटर रीसेट हो गया।"});
 renderDaily();renderCountdown();persist();setInterval(renderCountdown,1000)})();
-</script><script id="gs-note-print-handler">document.getElementById("printNote")?.addEventListener("click",()=>{if(!document.getElementById("noteContent")?.textContent?.trim()){alert("प्रिंट करने के लिए पहले नोट्स खोलें।");return}window.print()});</script></body>
+</script><script id="gs-note-print-handler">document.getElementById("printNote")?.addEventListener("click",()=>{if(!document.getElementById("noteContent")?.textContent?.trim()){alert("प्रिंट करने के लिए पहले नोट्स खोलें।");return}window.print()});</script>
+<script id="gyansetu-job-links-modal-final-fix">
+(()=> {
+ const init=()=>{
+  const modal=document.getElementById("jobLinksModal");
+  if(!modal)return;
+  // Keep the modal directly under body so hidden app-tab containers cannot hide it.
+  if(modal.parentElement!==document.body)document.body.appendChild(modal);
+  const open=()=>{
+   modal.classList.add("show");
+   modal.style.setProperty("display","flex","important");
+   modal.style.setProperty("visibility","visible","important");
+   modal.style.setProperty("opacity","1","important");
+   modal.style.setProperty("z-index","100500","important");
+   modal.setAttribute("aria-hidden","false");
+   document.body.style.overflow="hidden";
+  };
+  const close=()=>{
+   modal.classList.remove("show");
+   modal.style.removeProperty("display");
+   modal.style.removeProperty("visibility");
+   modal.style.removeProperty("opacity");
+   modal.style.removeProperty("z-index");
+   modal.setAttribute("aria-hidden","true");
+   document.body.style.overflow="";
+  };
+  document.addEventListener("click",e=>{
+   const trigger=e.target.closest(".job-alert-trigger,[data-open-job-links]");
+   if(trigger){e.preventDefault();e.stopPropagation();open();return;}
+   if(e.target.closest("[data-close-job-links]")){e.preventDefault();close();return;}
+   if(e.target===modal)close();
+  },true);
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("show"))close()});
+ };
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
+</script></body>
 <!-- GYANSETU feature release: video classes, A4 notes, exam tracker, PYQ shifts -->
 </html>
