@@ -13,11 +13,13 @@ const all=window.GYANSETU_SYLLABUS||[];
 const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=v=>String(v||'').trim().toLocaleLowerCase('hi');
 document.getElementById('topicTitle').textContent=query;
-document.getElementById('askAI').href='ai-assistant.html?topic='+encodeURIComponent(query);\ndocument.getElementById('topicPracticeLink').href='topic-practice.html?topic='+encodeURIComponent(query);
+document.getElementById('askAI').href='ai-assistant.html?topic='+encodeURIComponent(query);
+document.getElementById('topicPracticeLink').href='topic-practice.html?topic='+encodeURIComponent(query);
 function renderHistoryTopic(item){
  document.getElementById('topicTitle').textContent=item.title;
  document.getElementById('topicDescription').textContent=item.period+' | GYANSETU प्राचीन इतिहास अध्ययन';
- document.getElementById('askAI').href='ai-assistant.html?topic='+encodeURIComponent(item.title);\n document.getElementById('topicPracticeLink').href='topic-practice.html?topic='+encodeURIComponent(item.title);
+ document.getElementById('askAI').href='ai-assistant.html?topic='+encodeURIComponent(item.title);
+ document.getElementById('topicPracticeLink').href='topic-practice.html?topic='+encodeURIComponent(item.title);
  const intro=item.intro?'<section class="history-section"><h3>परिचय</h3><p>'+safe(item.intro)+'</p></section>':'';
  const images=(item.images||[]).map(im=>'<figure class="history-section" style="margin:12px 0"><img src="'+safe(im.src)+'" alt="'+safe(im.alt)+'" loading="lazy" style="display:block;width:100%;max-height:280px;object-fit:contain;border-radius:10px;background:#f1f5f9"><figcaption class="muted" style="padding-top:8px">'+safe(im.caption)+'</figcaption></figure>').join('');
  document.getElementById('chapterStatus').textContent='विस्तृत अध्ययन सामग्री · '+(item.sections||[]).length+' खंड · '+(item.practice||[]).length+' अभ्यास प्रश्न';
@@ -49,7 +51,8 @@ function render(){
  let found=null,chapter=null;
  for(const s of all){for(const c of s.chapters||[]){if(c.slice(1).some(x=>norm(x)===q)||norm(c[0])===q){subject=s;chapter=c;found=c.slice(1).find(x=>norm(x)===q)||null;break;}}if(chapter)break;}
  if(!subject){document.getElementById('chapterStatus').textContent='यह टॉपिक पाठ्यक्रम में नहीं मिला।';document.getElementById('materialStatus').textContent='';return;}
- document.getElementById('topicTitle').textContent=found||query;\n document.getElementById('topicPracticeLink').href='topic-practice.html?topic='+encodeURIComponent(found||query);
+ document.getElementById('topicTitle').textContent=found||query;
+ document.getElementById('topicPracticeLink').href='topic-practice.html?topic='+encodeURIComponent(found||query);
  document.getElementById('topicDescription').textContent=subject.name+(chapter?' → '+chapter[0]:'')+' | GYANSETU विषयवार पाठ्यक्रम';
  document.getElementById('askAI').href='ai-assistant.html?topic='+encodeURIComponent((chapter?chapter[0]+' — ':'')+(found||query));
  const chapters=chapter?[chapter]:(subject.chapters||[]);
