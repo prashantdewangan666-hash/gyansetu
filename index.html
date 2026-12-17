@@ -784,7 +784,7 @@ modal.querySelector(".gs-subject-dialog-close")?.addEventListener("click",close)
 const main=document.querySelector("main");if(!main||document.body.classList.contains("admin-route"))return;
 const $=s=>document.querySelector(s),root=document.createElement("div");root.id="appTabPanels";
 const tabs=["home","subjects","practice","ai","mock","profile"],panels={};
-tabs.forEach(k=>{const p=document.createElement("div");p.className="app-tab-panel";p.id="appTab-"+k;p.dataset.appTab=k;panels[k]=p;root.appendChild(p)});main.prepend(root);
+tabs.forEach(k=>{const p=document.createElement("div");p.className="app-tab-panel";p.id="appTab-"+k;p.dataset.appPanel=k;panels[k]=p;root.appendChild(p)});main.prepend(root);
 const move=(node,tab)=>{if(node)panels[tab].appendChild(node)};
 const quick=$(".gs-quick-access"),promo=$(".gs-promo-section"),stories=$(".story-row"),dose=$(".dose-card")?.closest("section"),exams=$("#exams"),count=$("#megaCountdown")?.closest("section"),subjects=$("#subjects"),notes=$("#notes"),currentAffairs=$("#currentAffairs"),speed=$("#speedBooster"),alerts=$("#alerts");
 dose?.remove();[promo,quick,stories,count].forEach(n=>move(n,"home"));if(subjects)move(subjects,"subjects");if(exams)move(exams,"home");[notes,currentAffairs].forEach(n=>move(n,"subjects"));exams?.remove();[speed,alerts].forEach(n=>move(n,"mock"));
