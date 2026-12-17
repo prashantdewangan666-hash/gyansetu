@@ -782,7 +782,7 @@ window.GYANSETU_SYLLABUS = [
         "Direct and Indirect Speech"
       ],
       [
-        " प्रश्न आधारित Sentence Improvement"
+        "Sentence Improvement"
       ],
       [
         "Error Spotting"
