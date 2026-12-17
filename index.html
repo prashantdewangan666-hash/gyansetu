@@ -53,6 +53,31 @@
 @media(max-width:760px){.official-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.official-portals{padding:15px}}
 @media(max-width:360px){.official-link{padding:10px}.official-link strong{font-size:12px}}
 body.dark .official-link{background:var(--soft)}
+
+/* Job Alert + official portals modal */
+.job-links-modal{width:min(1040px,100%);max-height:92vh;padding:22px}
+.job-links-modal .modal-head{position:sticky;top:-22px;z-index:4;background:var(--surface);padding:3px 0 13px}
+.job-links-modal .modal-head h2{margin:3px 0 0}
+.job-live-section,.job-portals-section{padding:8px 0 20px}
+.job-portals-section{border-top:1px solid var(--line);padding-top:22px}
+.job-section-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px}
+.job-section-heading h3{font-size:18px;margin:2px 0 3px}
+.job-section-heading p{font-size:12px;color:var(--muted);margin:0}
+.job-eyebrow{font-size:10px;font-weight:900;letter-spacing:.9px;color:var(--blue2)}
+.job-links-modal .live-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.job-links-modal .live-column h3{font-size:13px}
+.job-links-modal .official-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.job-links-modal .official-link{min-height:118px;gap:6px;padding:13px}
+.job-links-modal .official-link small{font-size:11px;line-height:1.5;color:var(--muted)}
+.job-links-modal .official-link span{align-self:flex-start;margin-top:auto;padding:4px 8px;border-radius:20px;background:var(--soft)}
+@media(max-width:760px){
+ .job-links-modal{padding:15px;max-height:94vh}
+ .job-links-modal .modal-head{top:-15px}
+ .job-links-modal .live-grid{grid-template-columns:1fr}
+ .job-links-modal .official-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .job-section-heading{align-items:flex-start}
+}
+@media(max-width:380px){.job-links-modal .official-grid{grid-template-columns:1fr}}
 </style>
 <style id="gyansetu-redesign">:root{--orange:#f97316}body{background:#f8fafc}.header{background:#fff!important;color:#10264b!important;border-bottom:1px solid #e5eaf2}.brand{color:#1d4ed8!important}.ai-badge{font-size:10px;font-weight:800;color:#1d4ed8;background:#eff6ff;border-radius:20px;padding:4px 8px}.goal-select,.lang-btn{border:1px solid #dbe3ef;border-radius:9px;padding:8px;background:white;color:#10264b;font-weight:700}.navtools .btn.primary,.hero .btn.gold{background:#f97316!important;color:white!important}.hero{background:linear-gradient(115deg,#eff6ff,#dbeafe)!important;color:#10264b!important;border-radius:0 0 24px 24px}.hero h1{color:#10264b!important}.hero h1 span{color:#1d4ed8!important}.hero p{color:#475569!important}.hero .pill{background:#dbeafe;color:#1d4ed8}.story-row,.story{display:none!important;visibility:hidden!important;height:0!important;min-height:0!important;overflow:hidden!important;padding:0!important;margin:0!important}.story{border:0;background:none;min-width:68px;display:grid;justify-items:center;gap:5px;color:var(--text)}.story span{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(white,white) padding-box,linear-gradient(135deg,#2563eb,#f97316,#a855f7) border-box;border:3px solid transparent;font-size:25px}.story small{font-size:10px;font-weight:700;white-space:nowrap}.dose-card{background:#fefce8;border:1px solid #fde68a;border-radius:16px;padding:17px;color:#713f12}.dose-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;font-size:13px}.dose-date{display:block;color:#78716c;margin-top:10px}.exam-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.exam-tile{display:flex;align-items:center;gap:10px;padding:13px;background:white;border:1px solid #e2e8f0;border-radius:14px;color:#172554;text-decoration:none}.exam-tile>span{width:42px;height:42px;display:grid;place-items:center;background:#eff6ff;border-radius:11px;font-size:22px}.exam-tile b,.exam-tile small{display:block}.exam-tile b{font-size:13px}.exam-tile small{font-size:10px;color:#64748b}.count-card{display:grid;grid-template-columns:1fr auto;gap:15px;align-items:center;background:white;border:1px solid #e2e8f0;border-radius:16px;padding:18px}.live-red{color:#dc2626;font-size:11px;font-weight:800}.countdown{background:#eff6ff;color:#1d4ed8;padding:13px;border-radius:12px;font-weight:800;text-align:center}.booster-banner{background:linear-gradient(110deg,#f97316,#f59e0b);color:white;border-radius:18px;padding:22px;display:flex;justify-content:space-between;align-items:center}.booster-art{font-size:50px}.white-btn{background:white!important;color:#c2410c!important}.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.quick-tile{background:white;border:1px solid #e2e8f0;border-radius:12px;padding:12px 4px;text-align:center;text-decoration:none;color:#172554;display:grid;justify-items:center;gap:5px}.quick-tile span{font-size:23px}.quick-tile small{font-size:10px;font-weight:700}.exam-card{display:none!important}.footer{padding-bottom:90px}.footer .footer-grid>div:first-child p{display:none}@media(max-width:760px){.nav{flex-wrap:wrap;padding:9px 0}.ai-badge{display:none}.goal-select{appearance:none;-webkit-appearance:none;border:1px solid #bfdbfe;background-color:#eff6ff;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%2712%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%231e40af%27 stroke-width=%273%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27m6 9 6 6 6-6%27/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;color:#1e40af;border-radius:10px;padding:9px 27px 9px 12px;font:700 12px inherit;max-width:145px}.navtools{gap:5px}.navtools .search{display:none}.navtools .btn{padding:8px;font-size:11px}.hero-inner{grid-template-columns:1fr;padding:35px 0!important}.hero-art{display:none}.dose-grid{grid-template-columns:1fr}.count-card{grid-template-columns:1fr}.booster-art{font-size:34px}.exam-grid{gap:8px}.exam-tile{padding:9px;gap:7px}.exam-tile>span{width:34px;height:34px;font-size:18px}.exam-tile b{font-size:11px}.exam-tile small{font-size:9px}.quick-grid{gap:6px}.quick-tile small{font-size:9px}}#adminApp .admin-login:after{content:"Admin Signup बंद है। केवल अधिकृत Admin अकाउंट से लॉगिन करें।";display:block;color:#94a3b8;font-size:12px;margin-top:12px}</style><style id="gyansetu-professional-upgrade">
 :root{--navy:#0F172A;--blue:#2563EB;--good:#16A34A}
@@ -256,7 +281,7 @@ body.dark .gs-quick-access{background:#0b1424}body.dark .gs-quick-head h2{color:
    <a href="./subjects.html"><i>📚</i><b>विषयवार पढ़ाई</b><small>सभी विषय और अध्याय</small></a>
    <a href="ai-assistant.html"><i>🤖</i><b>AI गुरु</b><small>सवाल पूछें</small></a>
    <a href="resources.html#affairs"><i>📰</i><b>Daily Current Affairs</b><small>रोज़ाना खबरें और क्विज़</small></a>
-   <a href="#alerts"><i>🏛️</i><b>Job Alert & Official Links</b><small>भर्ती और सरकारी पोर्टल</small></a>
+   <a href="#jobLinksModal" data-open-job-links aria-haspopup="dialog"><i>🏛️</i><b>Job Alert & Official Links</b><small>Live भर्ती अपडेट और Official पोर्टल</small></a>
   </div>
   <div class="gs-quick-head" style="margin-top:30px"><div><span>पढ़ाई और परीक्षा के उपयोगी फीचर्स</span><h2>🧰 TOOLS</h2></div><small>सभी जरूरी टूल्स एक जगह</small></div>
   <div class="gs-quick-grid" aria-label="GYANSETU Tools">
@@ -264,31 +289,42 @@ body.dark .gs-quick-access{background:#0b1424}body.dark .gs-quick-head h2{color:
    <a href="#practice" data-app-tab="practice"><i>🏆</i><b>Daily Challenge</b><small>रोज़ाना सवालों की चुनौती</small></a>
   </div> </div>
 </section>
-<section class="section" id="alerts" aria-label="एग्जाम और भर्ती अपडेट">
- <div class="container">
-  <div class="section-head"><span class="kicker">JOB ALERT</span><h2>एग्जाम और भर्ती अपडेट</h2><p>भर्ती, एडमिट कार्ड, रिज़ल्ट और Answer Key के अपडेट</p></div>
-  <div class="live-toolbar"><small id="alertsUpdated">अभी कोई नया अलर्ट नहीं है</small><button class="btn outline" id="refreshAlerts" type="button">↻ रीफ्रेश</button></div>
-  <div class="live-grid">
-   <div class="live-column"><h3>📢 भर्ती / आवेदन</h3><div id="recruitmentFeed" class="alert-list"><div class="live-empty">अभी कोई नया अलर्ट नहीं है।</div></div></div>
-   <div class="live-column"><h3>🎫 एडमिट कार्ड</h3><div id="admitFeed" class="alert-list"><div class="live-empty">अभी कोई नया एडमिट कार्ड अपडेट नहीं है।</div></div></div>
-   <div class="live-column"><h3>🏆 रिज़ल्ट / Answer Key</h3><div id="resultFeed" class="alert-list"><div class="live-empty">अभी कोई नया रिज़ल्ट या Answer Key अपडेट नहीं है।</div></div></div>
-  </div>
-  <div class="official-portals">
-   <h3>🌐 Official Exam Portals</h3><p>परीक्षा और भर्ती की जानकारी के लिए केवल आधिकारिक सरकारी वेबसाइट देखें।</p>
-   <div class="portal-category"><h4>केंद्रीय परीक्षाएँ (Central Exams)</h4><div class="official-grid">
-    <a class="official-link" href="https://ssc.gov.in" target="_blank" rel="noopener noreferrer"><strong>SSC Official</strong><span>Official Site ↗</span></a>
-    <a class="official-link" href="https://www.rrbcdg.gov.in" target="_blank" rel="noopener noreferrer"><strong>RRB Railway</strong><span>Official Site ↗</span></a>
-    <a class="official-link" href="https://www.ibps.in" target="_blank" rel="noopener noreferrer"><strong>IBPS Banking</strong><span>Official Site ↗</span></a>
-    <a class="official-link" href="https://upsc.gov.in" target="_blank" rel="noopener noreferrer"><strong>UPSC</strong><span>Official Site ↗</span></a>
+<div class="modal" id="jobLinksModal" role="dialog" aria-modal="true" aria-labelledby="jobLinksTitle" aria-hidden="true">
+ <div class="modal-box job-links-modal">
+  <div class="modal-head"><div><span class="kicker">GYANSETU CAREER DESK</span><h2 id="jobLinksTitle">🏛️ Job Alert &amp; Official Links</h2></div><button class="close" type="button" data-close-job-links aria-label="बंद करें">×</button></div>
+  <section class="job-live-section" aria-labelledby="liveJobsHeading">
+   <div class="job-section-heading"><div><span class="job-eyebrow">LIVE UPDATES</span><h3 id="liveJobsHeading">🔴 Live Job Alerts</h3><p>भर्ती, एडमिट कार्ड, रिज़ल्ट और Answer Key के सत्यापित नोटिस</p></div><button class="btn outline" id="refreshAlerts" type="button">↻ रीफ्रेश</button></div>
+   <div class="live-toolbar"><small id="alertsUpdated">अभी कोई नया अलर्ट नहीं है</small></div>
+   <div class="live-grid">
+    <div class="live-column"><h3>📢 भर्ती / आवेदन</h3><div id="recruitmentFeed" class="alert-list"><div class="live-empty">अभी कोई नया अलर्ट नहीं है।</div></div></div>
+    <div class="live-column"><h3>🎫 एडमिट कार्ड</h3><div id="admitFeed" class="alert-list"><div class="live-empty">अभी कोई नया एडमिट कार्ड अपडेट नहीं है।</div></div></div>
+    <div class="live-column"><h3>🏆 रिज़ल्ट / Answer Key</h3><div id="resultFeed" class="alert-list"><div class="live-empty">अभी कोई नया रिज़ल्ट या Answer Key अपडेट नहीं है।</div></div></div>
+   </div>
+  </section>
+  <section class="job-portals-section" aria-labelledby="officialPortalsHeading">
+   <div class="job-section-heading"><div><span class="job-eyebrow">VERIFIED GOVERNMENT WEBSITES</span><h3 id="officialPortalsHeading">🌐 आधिकारिक सरकारी पोर्टल</h3><p>आवेदन, एडमिट कार्ड, परीक्षा नोटिस और रिज़ल्ट के लिए सीधे सरकारी वेबसाइट खोलें।</p></div></div>
+   <div class="portal-category"><h4>🇮🇳 केंद्रीय परीक्षाएँ (Central Exams)</h4><div class="official-grid">
+    <a class="official-link" href="https://ssc.gov.in/" target="_blank" rel="noopener noreferrer"><strong>SSC</strong><small>Staff Selection Commission · आवेदन, नोटिस और रिज़ल्ट</small><span>Official Site ↗</span></a>
+    <a class="official-link" href="https://www.rrbapply.gov.in/" target="_blank" rel="noopener noreferrer"><strong>RRB Railway</strong><small>रेलवे भर्ती · आवेदन और उम्मीदवार अपडेट</small><span>Official Site ↗</span></a>
+    <a class="official-link" href="https://www.ibps.in/" target="_blank" rel="noopener noreferrer"><strong>IBPS Banking</strong><small>बैंकिंग परीक्षाएँ · नोटिफिकेशन और परिणाम</small><span>Official Site ↗</span></a>
+    <a class="official-link" href="https://upsc.gov.in/" target="_blank" rel="noopener noreferrer"><strong>UPSC</strong><small>सिविल सेवा · परीक्षा कैलेंडर और नोटिस</small><span>Official Site ↗</span></a>
+    <a class="official-link" href="https://www.nta.ac.in/" target="_blank" rel="noopener noreferrer"><strong>NTA</strong><small>CUET, UGC NET, JEE और NEET परीक्षाएँ</small><span>Official Site ↗</span></a>
+    <a class="official-link" href="https://joinindianarmy.nic.in/" target="_blank" rel="noopener noreferrer"><strong>Indian Army</strong><small>Join Indian Army · भर्ती और चयन अपडेट</small><span>Official Site ↗</span></a>
+    <a class="official-link" href="https://agnipathvayu.cdac.in/" target="_blank" rel="noopener noreferrer"><strong>Indian Airforce</strong><small>Agniveer Vayu · आवेदन और परीक्षा अपडेट</small><span>Official Site ↗</span></a>
+    <a class="official-link" href="https://www.joinindiannavy.gov.in/" target="_blank" rel="noopener noreferrer"><strong>Indian Navy</strong><small>नौसेना भर्ती · आवेदन और नोटिस</small><span>Official Site ↗</span></a>
+    <a class="official-link" href="https://ctet.nic.in/" target="_blank" rel="noopener noreferrer"><strong>CTET</strong><small>केंद्रीय शिक्षक पात्रता परीक्षा · नोटिस और परिणाम</small><span>Official Site ↗</span></a>
    </div></div>
-   <div class="portal-category"><h4>छत्तीसगढ़ राज्य परीक्षाएँ (Chhattisgarh State Exams)</h4><div class="official-grid">
-    <a class="official-link" href="https://psc.cg.gov.in" target="_blank" rel="noopener noreferrer"><strong>CGPSC</strong><span>Official Site ↗</span></a>
-    <a class="official-link" href="https://vyapamcg.cgstate.gov.in" target="_blank" rel="noopener noreferrer"><strong>CG Vyapam / CGSSB</strong><span>Official Site ↗</span></a>
-    <a class="official-link" href="https://cgpolice.gov.in" target="_blank" rel="noopener noreferrer"><strong>CG Police</strong><span>Official Site ↗</span></a>
+   <div class="portal-category"><h4>🏞️ छत्तीसगढ़ राज्य परीक्षाएँ (Chhattisgarh State Exams)</h4><div class="official-grid">
+    <a class="official-link" href="https://psc.cg.gov.in/" target="_blank" rel="noopener noreferrer"><strong>CGPSC</strong><small>छत्तीसगढ़ लोक सेवा आयोग · भर्ती और परिणाम</small><span>Official Site ↗</span></a>
+    <a class="official-link" href="https://vyapamcg.cgstate.gov.in/" target="_blank" rel="noopener noreferrer"><strong>CG Vyapam</strong><small>व्यापम परीक्षा मंडल · आवेदन और प्रवेश पत्र</small><span>Official Site ↗</span></a>
+    <a class="official-link" href="https://cgpolice.gov.in/" target="_blank" rel="noopener noreferrer"><strong>CG Police</strong><small>छत्तीसगढ़ पुलिस · भर्ती और चयन अपडेट</small><span>Official Site ↗</span></a>
+    <a class="official-link" href="https://forest.cg.gov.in/" target="_blank" rel="noopener noreferrer"><strong>CG Forest Department</strong><small>वन विभाग · भर्ती और विभागीय सूचना</small><span>Official Site ↗</span></a>
+    <a class="official-link" href="https://highcourt.cg.gov.in/" target="_blank" rel="noopener noreferrer"><strong>CG High Court</strong><small>बिलासपुर उच्च न्यायालय · भर्ती और नोटिस</small><span>Official Site ↗</span></a>
+    <a class="official-link" href="https://erojgar.cg.gov.in/" target="_blank" rel="noopener noreferrer"><strong>CG State Rojgar Portal</strong><small>रोजगार पंजीयन और रोजगार सेवाएँ</small><span>Official Site ↗</span></a>
    </div></div>
-  </div>
+  </section>
  </div>
-</section>
+</div>
 <section class="gs-promo-section" aria-label="GYANSETU खास सुविधाएँ"><div class="container"><div class="gs-promo-viewport" id="gsPromoSlider">
 <article class="gs-promo-slide gs-promo-blue" data-promo-slide="0"><div class="gs-promo-copy"><small>YOUR DIGITAL TEACHER</small><h2>🤖 GYANSETU AI शिक्षक</h2><p>किसी भी सवाल की फोटो या टेक्स्ट डालें और तुरंत हल पाएँ</p><button type="button" class="gs-promo-btn" data-promo-action="ai">AI से पूछें →</button></div><div class="gs-promo-art" aria-hidden="true">🤖✨</div></article>
 <article class="gs-promo-slide gs-promo-orange" data-promo-slide="1"><div class="gs-promo-copy"><small>SPEED UP YOUR PREP</small><h2>⚡ Calculation Booster &amp; Maths Formula Book</h2><p>तेज़ गणना, स्मार्ट शॉर्ट ट्रिक्स और रोज़ाना अभ्यास।</p><a class="gs-promo-btn" href="#speedBooster">अभ्यास शुरू करें →</a></div><div class="gs-promo-art" aria-hidden="true">🧮⚡</div></article>
