@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f172a"><title>Calculation Booster & Maths Formula Book | GYANSETU</title>
+<style>
+:root{--navy:#0f172a;--blue:#1d4ed8;--orange:#f97316;--green:#16a34a;--red:#dc2626;--ink:#172554;--muted:#64748b;--line:#dbe4f0;--bg:#f1f5f9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Devanagari",system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:24px}
+.top{background:linear-gradient(120deg,#0f172a,#1d4ed8);color:#fff;padding:18px 16px 24px}.top-inner{max-width:900px;margin:auto}.back{display:inline-block;color:#dbeafe;text-decoration:none;font-weight:700;font-size:13px;margin-bottom:16px}.top h1{font-size:clamp(22px,5vw,32px);margin:0 0 7px}.top p{margin:0;color:#dbeafe;font-size:13px;line-height:1.6}
+main{max-width:900px;margin:-12px auto 0;padding:0 12px}.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 12px 30px #0f172a0d;margin-bottom:14px}.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.field label{display:block;font-size:11px;color:var(--muted);font-weight:800;margin:0 0 6px}.field select{width:100%;min-height:44px;border:1px solid #cbd5e1;border-radius:11px;background:#fff;color:var(--ink);font:700 13px inherit;padding:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}.stat{background:#f8fafc;border:1px solid var(--line);border-radius:13px;padding:10px;text-align:center}.stat strong{display:block;font-size:23px;font-variant-numeric:tabular-nums}.stat small{font-size:10px;color:var(--muted);font-weight:800}
+.game{background:linear-gradient(145deg,#0f172a,#172554);color:#fff;border-radius:18px;padding:18px 14px;text-align:center}.game-label{font-size:11px;color:#bfdbfe;font-weight:800;letter-spacing:.08em}.question{font-size:clamp(32px,8vw,52px);font-weight:900;letter-spacing:1px;margin:14px 0 12px;min-height:60px;display:grid;place-items:center;font-variant-numeric:tabular-nums}.answer{display:block;width:min(340px,100%);height:56px;margin:0 auto;border:2px solid #93c5fd;border-radius:13px;background:#fff;color:#0f172a;text-align:center;font-size:27px;font-weight:900;outline:none;transition:background .1s,border-color .1s,box-shadow .1s}.answer:focus{box-shadow:0 0 0 4px #60a5fa55}.answer.correct{background:#bbf7d0;border-color:#22c55e;box-shadow:0 0 0 5px #22c55e44}.answer.wrong{background:#fee2e2;border-color:#ef4444;box-shadow:0 0 0 5px #ef444444}.hint{font-size:11px;color:#cbd5e1;margin:9px 0 0;min-height:17px}.actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:14px}.btn{min-height:44px;border:0;border-radius:12px;padding:0 18px;font-size:13px;font-weight:900;cursor:pointer}.primary{background:var(--orange);color:#fff}.secondary{background:#e2e8f0;color:#172554}.btn:disabled{opacity:.55;cursor:not-allowed}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:440px;margin:14px auto 0}.key{min-height:54px;border:1px solid #cbd5e1;border-radius:13px;background:#fff;color:#0f172a;font-size:22px;font-weight:900;box-shadow:0 3px 0 #cbd5e1;touch-action:manipulation}.key:active{transform:translateY(2px);box-shadow:0 1px 0 #cbd5e1;background:#eff6ff}.key.clear{font-size:14px;color:#b91c1c;background:#fff7ed}.key.zero{grid-column:2}
+.result{display:none;text-align:center}.result.show{display:block}.result h2{margin:0 0 8px}.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:15px 0}.result-item{background:#f8fafc;border:1px solid var(--line);border-radius:13px;padding:13px 6px}.result-item b{display:block;font-size:25px}.result-item small{color:var(--muted);font-size:10px;font-weight:800}
+.formula-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.formula-head h2{margin:0;font-size:18px}.formula-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.formula{padding:12px;border:1px solid var(--line);border-radius:12px;background:#f8fafc}.formula b{display:block;font-size:13px;margin-bottom:4px}.formula span{font-size:12px;color:#334155}
+@media(max-width:560px){.controls{grid-template-columns:1fr 1fr}.field:last-child{grid-column:1/-1}.panel{padding:12px}.stats{gap:6px}.stat strong{font-size:20px}.key{min-height:58px}.result-grid{gap:6px}.result-item b{font-size:21px}.formula-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner"><a class="back" href="./index.html">← GYANSETU होम</a><h1>🧮 Calculation Booster</h1><p>Maths Formula Book के साथ सुपर-फास्ट मानसिक गणना गेम। सही उत्तर लिखते ही अगला सवाल अपने-आप आएगा।</p></div></header>
+<main>
+<section class="panel" aria-label="Game settings">
+ <div class="controls">
+  <div class="field"><label for="mode">प्रैक्टिस मोड</label><select id="mode"><option value="mixed">मिक्स चैलेंज</option><option value="add">जोड़ (+)</option><option value="sub">घटाव (−)</option><option value="mul">गुणा (×)</option><option value="div">भाग (÷)</option><option value="power">वर्ग और घन</option></select></div>
+  <div class="field"><label for="level">कठिनाई स्तर</label><select id="level"><option value="easy">Easy · 1–2 अंक</option><option value="medium" selected>Medium · SSC/Railway</option><option value="hard">Hard · तेज़ मानसिक गणना</option></select></div>
+  <div class="field"><label for="duration">समय सीमा</label><select id="duration"><option value="30">30 सेकंड</option><option value="60" selected>60 सेकंड</option><option value="120">120 सेकंड</option></select></div>
+ </div>
+ <div class="stats"><div class="stat"><strong id="score">0</strong><small>स्कोर</small></div><div class="stat"><strong id="time">60</strong><small>बचा समय</small></div><div class="stat"><strong id="best">0</strong><small>Best High Score</small></div></div>
+ <div class="game">
+  <div class="game-label">SOLVE AS FAST AS YOU CAN</div>
+  <div class="question" id="question" aria-live="polite">तैयार हैं?</div>
+  <input id="answer" class="answer" type="text" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="उत्तर" aria-label="अपना उत्तर लिखें" disabled>
+  <p class="hint" id="hint">गेम शुरू करें और उत्तर टाइप करें। सही उत्तर पर अगला सवाल अपने-आप आएगा।</p>
+ </div>
+ <div class="actions"><button class="btn primary" id="start">गेम शुरू करें</button><button class="btn secondary" id="reset" type="button">रीसेट</button></div>
+ <div class="pad" id="pad" aria-label="ऑन स्क्रीन नंबर पैड">
+  <button class="key" data-key="1">1</button><button class="key" data-key="2">2</button><button class="key" data-key="3">3</button>
+  <button class="key" data-key="4">4</button><button class="key" data-key="5">5</button><button class="key" data-key="6">6</button>
+  <button class="key" data-key="7">7</button><button class="key" data-key="8">8</button><button class="key" data-key="9">9</button>
+  <button class="key clear" data-key="clear">Clear</button><button class="key zero" data-key="0">0</button><button class="key" data-key="back">⌫</button>
+ </div>
+</section>
+<section class="panel result" id="result" aria-live="polite"><h2>🏁 आपका रिज़ल्ट</h2><p id="resultMode" style="color:#64748b;margin:0"></p><div class="result-grid"><div class="result-item"><b id="resultSolved">0</b><small>हल किए सवाल</small></div><div class="result-item"><b id="resultAvg">0.0s</b><small>औसत समय / सवाल</small></div><div class="result-item"><b id="resultBest">0</b><small>Best High Score</small></div></div><button class="btn primary" id="again">फिर से खेलें</button></section>
+<section class="panel"><div class="formula-head"><h2>📘 Maths Formula Book</h2><span style="font-size:11px;color:#64748b">Quick Revision</span></div><div class="formula-grid">
+ <div class="formula"><b>वर्ग (Square)</b><span>(a+b)² = a² + 2ab + b²</span></div>
+ <div class="formula"><b>वर्ग का अंतर</b><span>a² − b² = (a−b)(a+b)</span></div>
+ <div class="formula"><b>घन (Cube)</b><span>(a+b)³ = a³ + 3a²b + 3ab² + b³</span></div>
+ <div class="formula"><b>प्रतिशत</b><span>x% of y = (x × y) ÷ 100</span></div>
+ <div class="formula"><b>औसत</b><span>औसत = कुल योग ÷ कुल संख्या</span></div>
+ <div class="formula"><b>गुणा की पहचान</b><span>a × b = b × a</span></div>
+</div></section>
+</main>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const els={mode:$('mode'),level:$('level'),duration:$('duration'),score:$('score'),time:$('time'),best:$('best'),question:$('question'),answer:$('answer'),hint:$('hint'),start:$('start'),reset:$('reset'),result:$('result'),pad:$('pad')};
+const state={active:false,score:0,left:60,total:60,answer:null,timer:null,startedAt:0,questionAt:0,solvedTime:0,attempts:0,wrongFlash:null};
+const BEST_KEY='gyansetu-calculation-booster-best-v1';
+const getBest=()=>{try{return Number(localStorage.getItem(BEST_KEY)||0)}catch(_){return 0}};
+const setBest=n=>{try{localStorage.setItem(BEST_KEY,String(n))}catch(_){}};
+const rand=(min,max)=>Math.floor(Math.random()*(max-min+1))+min;
+const digits=()=>stateLevel()==='easy'?[2,9]:stateLevel()==='medium'?[10,99]:[100,999];
+const stateLevel=()=>els.level.value;
+function intByLevel(){const [lo,hi]=digits();return rand(lo,hi)}
+function buildQuestion(){
+ const mode=els.mode.value,level=stateLevel(),pick=mode==='mixed'?['add','sub','mul','div','power'][rand(0,4)]:mode;
+ let a,b,q,ans;
+ if(pick==='add'){a=intByLevel();b=intByLevel();q=a+' + '+b;ans=a+b}
+ else if(pick==='sub'){a=intByLevel();b=intByLevel();if(b>a)[a,b]=[b,a];q=a+' − '+b;ans=a-b}
+ else if(pick==='mul'){const range=level==='easy'?[2,12]:level==='medium'?[11,99]:[21,99];a=rand(...range);b=rand(...(level==='hard'?[11,99]:level==='medium'?[2,19]:[2,12]));q=a+' × '+b;ans=a*b}
+ else if(pick==='div'){const range=level==='easy'?[2,12]:level==='medium'?[3,25]:[7,99];b=rand(...range);ans=rand(...(level==='hard'?[12,99]:level==='medium'?[5,40]:[2,12]));a=b*ans;q=a+' ÷ '+b}
+ else{const cube=rand(0,1)===1,base=level==='easy'?rand(2,12):level==='medium'?rand(3,18):rand(5,25);q=base+(cube?' का घन':' का वर्ग');ans=cube?base**3:base**2}
+ state.answer=ans;state.questionAt=performance.now();els.question.textContent=q+' = ?';els.answer.value='';els.answer.classList.remove('correct','wrong');els.hint.textContent='उत्तर लिखें — सही होते ही अगला सवाल!';
+}
+function updateBest(){els.best.textContent=getBest()}
+function startGame(){
+ clearInterval(state.timer);state.score=0;state.left=Number(els.duration.value);state.total=state.left;state.solvedTime=0;state.attempts=0;state.active=true;state.startedAt=performance.now();
+ els.score.textContent='0';els.time.textContent=state.left;els.answer.disabled=false;els.result.classList.remove('show');els.start.disabled=true;els.start.textContent='गेम चल रहा है…';els.hint.textContent='कीपैड या अपने मोबाइल नंबर पैड से उत्तर दें।';buildQuestion();els.answer.focus({preventScroll:true});
+ state.timer=setInterval(()=>{if(!state.active)return;state.left=Math.max(0,state.left-1);els.time.textContent=state.left;if(state.left<=0)finishGame()},1000);
+}
+function acceptInput(value){if(!state.active)return;els.answer.value=value;if(value==='')return;
+ const normalized=value.trim();if(!/^-?\d+$/.test(normalized))return;
+ if(Number(normalized)===state.answer){
+  const elapsed=(performance.now()-state.questionAt)/1000;state.solvedTime+=elapsed;state.score++;state.attempts++;els.score.textContent=state.score;els.answer.classList.remove('wrong');els.answer.classList.add('correct');els.hint.textContent='✓ सही! +1 अंक';const expected=String(state.answer);
+  // brief green confirmation, then advance without requiring Enter/Submit
+  setTimeout(()=>{if(state.active){buildQuestion();}},100);
+ }else{
+  const expected=String(state.answer);
+  if(normalized.length>=expected.length){els.answer.classList.remove('correct');els.answer.classList.add('wrong');els.hint.textContent='फिर कोशिश करें';clearTimeout(state.wrongFlash);state.wrongFlash=setTimeout(()=>{if(state.active){els.answer.classList.remove('wrong');els.hint.textContent='उत्तर लिखें — सही होते ही अगला सवाल!'}},240)}
+ }
+}
+function finishGame(){
+ if(!state.active)return;state.active=false;clearInterval(state.timer);state.timer=null;els.answer.disabled=true;els.start.disabled=false;els.start.textContent='फिर से खेलें';
+ const best=Math.max(state.score,getBest());setBest(best);updateBest();
+ const avg=state.score?state.solvedTime/state.score:0;
+ $('resultSolved').textContent=state.score;$('resultAvg').textContent=avg.toFixed(1)+'s';$('resultBest').textContent=best;
+ $('resultMode').textContent=els.mode.options[els.mode.selectedIndex].text+' · '+els.level.options[els.level.selectedIndex].text+' · '+state.total+' सेकंड';
+ els.result.classList.add('show');els.result.scrollIntoView({behavior:'smooth',block:'nearest'});els.question.textContent='समय पूरा!';els.hint.textContent='बहुत बढ़िया — आपका राउंड पूरा हुआ।';
+}
+function appendDigit(d){if(!state.active)return;let v=els.answer.value;if(v.length>=7)return;acceptInput(v+d)}
+function clearAnswer(){if(!state.active)return;els.answer.value='';els.answer.classList.remove('wrong','correct');els.hint.textContent='उत्तर लिखें — सही होते ही अगला सवाल!'}
+els.pad.addEventListener('click',e=>{const b=e.target.closest('[data-key]');if(!b||!state.active)return;const k=b.dataset.key;if(k==='clear')clearAnswer();else if(k==='back')acceptInput(els.answer.value.slice(0,-1));else appendDigit(k)});
+els.answer.addEventListener('input',()=>{if(state.active)acceptInput(els.answer.value.replace(/[^0-9-]/g,''))});
+els.answer.addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault();if(e.key==='Escape')clearAnswer()});
+els.start.addEventListener('click',startGame);$('again').addEventListener('click',startGame);els.reset.addEventListener('click',()=>{clearInterval(state.timer);state.active=false;els.answer.disabled=true;els.answer.value='';els.score.textContent='0';state.score=0;state.left=Number(els.duration.value);els.time.textContent=state.left;els.question.textContent='तैयार हैं?';els.hint.textContent='गेम शुरू करें और उत्तर टाइप करें।';els.answer.classList.remove('correct','wrong');els.start.disabled=false;els.start.textContent='गेम शुरू करें';els.result.classList.remove('show')});
+els.duration.addEventListener('change',()=>{if(!state.active){state.left=Number(els.duration.value);state.total=state.left;els.time.textContent=state.left}});
+updateBest();
+})();
+</script>
+</body></html>
