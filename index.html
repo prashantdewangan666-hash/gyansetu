@@ -482,6 +482,7 @@ refreshBookmarkButtons();
 window.gyansetuNotes=notes;window.gyansetuCurrentNoteId=null;
 })();
 </script><script id="gyansetu-bottom-nav-actions">document.getElementById("gsProfileBtn")?.addEventListener("click",()=>{const m=document.getElementById("loginModal");if(m){m.classList.add("show");document.body.style.overflow="hidden";}else location.href="student.html";});</script><section id="gsSubjectModal" aria-hidden="true"><div class="gs-subject-dialog" role="dialog" aria-modal="true" aria-labelledby="gsSubjectTitle"><header class="gs-subject-dialog-head"><div><h3 id="gsSubjectTitle">विषय</h3><p>अध्यायवार नोट्स • फॉर्मूला शीट • अभ्यास</p></div><button type="button" class="gs-subject-dialog-close" aria-label="बंद करें">×</button></header><div class="gs-subject-dialog-body" id="gsSubjectDialogBody"></div></div></section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script id="gyansetu-subject-system">
 (()=>{"use strict";
 const data={
@@ -493,11 +494,44 @@ english:{title:"🔤 अंग्रेजी (English)",chapters:[]},
 current:{title:"📰 करंट अफेयर्स (Current Affairs)",chapters:[]}
 };
 const modal=document.getElementById("gsSubjectModal"),body=document.getElementById("gsSubjectDialogBody"),title=document.getElementById("gsSubjectTitle");
-function openSubject(key){
+const SUPABASE_URL="https://wxbwqjvhosjjdigyhmxa.supabase.co";
+const SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind4YndxanZob3NqamRpZ3lobXhhIiwicm9sZSI6IkFub24iLCJpYXQiOjE3OTY1MzAzNjksImV4cCI6MjExMjEwNjM2OX0.tJVJEukyqS44jPU5x-MiHVDQFPhPvXNEGCKYsyj5Dtw";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const supabaseClient=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
+let activeChapterId=null,mathsChapterRows=[];
+async function loadMathsChapters(){
+ if(!supabaseClient)return [];
+ const {data:subjects}=await supabaseClient.from("subjects").select("id").eq("name","Mathematics").limit(1);
+ if(!subjects?.length)return [];
+ const {data}=await supabaseClient.from("chapters").select("id,title,chapter_order").eq("subject_id",subjects[0].id).eq("is_published",true).order("chapter_order");
+ mathsChapterRows=data||[];return mathsChapterRows;
+}
+async function showChapter(chapter){
+ activeChapterId=chapter.id;title.textContent=chapter.title;
+ body.innerHTML='<div style="padding:18px;text-align:center;color:#64748b">अध्याय की सामग्री लोड हो रही है…</div>';
+ const {data,error}=await supabaseClient.from("study_materials").select("id,title,description,material_type,content,file_url").eq("chapter_id",chapter.id).eq("is_published",true).order("created_at");
+ if(error){body.innerHTML='<p>सामग्री लोड नहीं हो पाई। कृपया दोबारा कोशिश करें।</p>';return;}
+ const rows=data||[];
+ const labels={notes:"📖 नोट्स",formulas:"🧮 सूत्र",examples:"✍️ उदाहरण",practice:"🎯 अभ्यास / PYQ",video:"🎬 वीडियो"};
+ body.innerHTML='<button type="button" class="btn outline" id="gsBackToChapters">← सभी अध्याय</button>'+
+ (rows.length?rows.map(m=>'<article style="border:1px solid #e2e8f0;border-radius:13px;padding:15px;margin-top:12px"><div style="font-size:12px;color:#2457c5;font-weight:800">'+(labels[m.material_type]||"📚 अध्ययन सामग्री")+'</div><h4 style="margin:5px 0 8px">'+esc(m.title)+'</h4>'+(m.description?'<p style="color:#64748b;font-size:12px">'+esc(m.description)+'</p>':'')+(m.content?'<div style="white-space:pre-wrap;line-height:1.8;font-size:14px">'+esc(m.content)+'</div>':'')+(m.file_url?'<p><a href="'+esc(m.file_url)+'" target="_blank" rel="noopener">📄 सामग्री / PDF खोलें ↗</a></p>':'')+'</article>').join(""):'<div style="padding:22px 8px;text-align:center"><div style="font-size:34px">📘</div><h4>इस अध्याय की सामग्री अभी तैयार की जा रही है</h4><p style="font-size:13px;color:#64748b">Admin Panel → Chapter Content से नोट्स, सूत्र, उदाहरण और PDF जोड़े जा सकते हैं।</p></div>');
+ document.getElementById("gsBackToChapters")?.addEventListener("click",()=>renderChapterList());
+}
+function renderChapterList(){
+ title.textContent=data.maths.title;
+ body.innerHTML='<h4>📚 अध्यायवार पढ़ाई — 31 अध्याय</h4><ol class="gs-chapter-list">'+data.maths.chapters.map((name,i)=>'<li><button type="button" data-gs-chapter="'+i+'" style="width:100%;text-align:left;border:0;background:transparent;color:inherit;padding:9px 4px;font:inherit;font-weight:600;cursor:pointer">'+esc(name)+' <span style="float:right;color:#2457c5">खोलें →</span></button></li>').join("")+'</ol>';
+ body.querySelectorAll("[data-gs-chapter]").forEach(b=>b.addEventListener("click",()=>{const chapter=mathsChapterRows[Number(b.dataset.gsChapter)];if(chapter)showChapter(chapter);else{const name=data.maths.chapters[Number(b.dataset.gsChapter)];body.innerHTML='<p>अध्याय '+esc(name)+' अभी डेटाबेस से लोड नहीं हो पाया। रीफ्रेश करके फिर खोलें।</p>';}}));
+}
+async function openSubject(key){
 if(key==="current"){location.href="resources.html#affairs";return;}
 const subject=data[key];if(!subject)return;title.textContent=subject.title;
+if(key==="maths"){
+ body.innerHTML='<div style="padding:18px;text-align:center;color:#64748b">अध्याय लोड हो रहे हैं…</div>';
+ modal.classList.add("open");modal.style.setProperty("display","flex","important");modal.style.setProperty("pointer-events","auto","important");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
+ await loadMathsChapters();renderChapterList();return;
+}
 body.innerHTML=subject.chapters.length
-?'<h4>📚 अध्यायवार पढ़ाई</h4><ol class="gs-chapter-list">'+subject.chapters.map(x=>'<li>'+String(x)+'</li>').join("")+'</ol>'
+?'<h4>📚 अध्यायवार पढ़ाई</h4><ol class="gs-chapter-list">'+subject.chapters.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ol>'
 :'<div role="status" style="text-align:center;padding:24px 12px"><div style="font-size:34px">📚</div><h4 style="margin:8px 0">अभी कोई अध्याय नहीं जोड़ा गया है</h4><p style="margin:0;color:#64748b;font-size:13px">इस विषय की अध्याय सूची खाली है। नए अध्याय जोड़ने पर वे यहाँ दिखाई देंगे।</p></div>';
 modal.classList.add("open");modal.style.setProperty("display","flex","important");modal.style.setProperty("pointer-events","auto","important");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
 }
