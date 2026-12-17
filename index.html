@@ -310,7 +310,7 @@ body:after{content:"GYANSETU • ज्ञान से सफलता तक";
    <a href="./pyq.html"><i>📚</i><b>PYQ Practice</b><small>परीक्षा और वर्षवार पुराने प्रश्न</small></a>
    <a href="./exam-photo-studio.html"><i>📸</i><b>Exam Photo & Signature Studio</b><small>फोटो रिसाइज़र और बैकग्राउंड चेंजर</small></a>
    <a href="./typing-speed-studio.html"><i>⌨️</i><b>Typing Speed Test & Certificate</b><small>1–15 मिनट टाइपिंग टेस्ट और प्रमाणपत्र</small></a>
-   <a href="#practice" data-app-tab="practice"><i>🏆</i><b>Daily Challenge</b><small>रोज़ाना सवालों की चुनौती</small></a>
+   
   </div> </div>
 </section>
 <style id="gyansetu-job-alert-button-fix">.gs-quick-grid .job-alert-trigger{width:100%;text-align:left;appearance:none;-webkit-appearance:none;color:inherit;cursor:pointer;touch-action:manipulation}.gs-quick-grid .job-alert-trigger i{font-style:normal}.gs-quick-grid .job-alert-trigger b{font-weight:800}.gs-quick-grid .job-alert-trigger small{display:block}.job-links-modal{position:relative;z-index:100501}#jobLinksModal.show{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}</style>
@@ -384,7 +384,7 @@ document.addEventListener("click",function(e){
 <a class="exam-tile" href="#notes"><span class="exam-icon">👩‍🏫</span><div class="exam-copy"><b>Teaching (CTET)</b><small>पेपर 1 और पेपर 2</small><em>📘 Study Material Available</em></div><span class="exam-cta">तैयारी शुरू करें →</span></a>
 <a class="exam-tile" href="#notes"><span class="exam-icon">🚔</span><div class="exam-copy"><b>Delhi Police / CAPF</b><small>कांस्टेबल और हेड कांस्टेबल</small><em>📘 Study Material Available</em></div><span class="exam-cta">तैयारी शुरू करें →</span></a>
 </div></div></section>
-<section class="section" id="daily-question"><div class="container"><div class="section-head"><span class="kicker">Daily Quiz</span><h2>आज का प्रश्न</h2><p>एक सवाल रोज़ — तैयारी को रखें धारदार।</p></div><div class="card" style="max-width:680px;margin:auto"><b>सिंधु घाटी सभ्यता का प्रसिद्ध बंदरगाह कौन-सा था?</b><div id="dailyOneQuiz" style="display:grid;gap:8px;margin:14px 0"><button type="button" class="btn outline daily-choice" data-answer="0" style="justify-content:flex-start">A. हड़प्पा</button><button type="button" class="btn outline daily-choice" data-answer="1" style="justify-content:flex-start">B. लोथल</button><button type="button" class="btn outline daily-choice" data-answer="2" style="justify-content:flex-start">C. मोहनजोदड़ो</button><button type="button" class="btn outline daily-choice" data-answer="3" style="justify-content:flex-start">D. कालीबंगा</button></div><p id="dailyOneFeedback" aria-live="polite"></p><small>सामान्य ज्ञान · 🔥 स्टडी स्ट्रीक: 2 दिन</small></div></div></section>
+
 
 
 
@@ -591,9 +591,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-bookmark]"
 document.addEventListener("click",e=>{const b=e.target.closest(".read-note");if(!b)return;const id=b.dataset.note,n=window.gyansetuNotes?.[id];if(!n)return;window.gyansetuCurrentNoteId=id;const content=$("#noteContent");if(!content)return;content.innerHTML=noteButton(id).replace('data-bookmark="'+id+'"','id="noteModalBookmark" data-bookmark="'+id+'"')+'<h3>त्वरित रिवीजन टेबल</h3><table class="note-study-table"><thead><tr><th>क्रम</th><th>महत्वपूर्ण तथ्य / सूत्र</th></tr></thead><tbody>'+n.points.map((p,i)=>'<tr><td>'+(i+1)+'</td><td>'+String(p).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]))+'</td></tr>').join("")+'</tbody></table>';$("#noteTitle").textContent=n.title||"स्टडी नोट्स";openModal("noteModal")});
 const oldOpen=window.open;
 function shareChallenge(label,score){const msg="मैंने GYANSETU पर "+label+" पूरा किया। मेरा स्कोर: "+score+"। आप भी चुनौती स्वीकार करें: https://prashantdewangan666-hash.github.io/gyansetu/";window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank","noopener")}
-$$(".daily-choice").forEach(b=>b.addEventListener("click",()=>{if(!b.dataset.challengeBound){b.dataset.challengeBound="1";} }));
-const dailyFeedback=$("#dailyOneFeedback");
-if(dailyFeedback){const observer=new MutationObserver(()=>{if(!$("#dailyOneChallenge"))dailyFeedback.insertAdjacentHTML("afterend",'<button id="dailyOneChallenge" class="whatsapp-challenge" type="button">📲 WhatsApp पर दोस्तों को चैलेंज करें</button>');$("#dailyOneChallenge").onclick=()=>shareChallenge("Daily Quiz",dailyFeedback.textContent.trim().startsWith("✓")?"1/1":"0/1")});observer.observe(dailyFeedback,{childList:true,subtree:true,characterData:true})}
+
+
 const speedResult=$("#speedResult");if(speedResult){const observer=new MutationObserver(()=>{if(speedResult.textContent.includes("कुल स्कोर:")&&!$("#speedChallenge"))speedResult.insertAdjacentHTML("beforeend",'<br><button id="speedChallenge" class="whatsapp-challenge" type="button">📲 WhatsApp पर दोस्तों को चैलेंज करें</button>');if($("#speedChallenge"))$("#speedChallenge").onclick=()=>shareChallenge("Maths Speed Booster",speedResult.textContent.replace("📲 WhatsApp पर दोस्तों को चैलेंज करें","").trim())});observer.observe(speedResult,{childList:true,subtree:true,characterData:true})}
 const installBanner=document.createElement("div");installBanner.className="pwa-install-banner";installBanner.hidden=true;installBanner.innerHTML='<div style="font-size:25px">📲</div><div class="pwa-copy"><b>GYANSETU ऐप इंस्टॉल करें</b><small>होम स्क्रीन पर जोड़ें और ऐप की तरह खोलें</small></div><button type="button" id="pwaInstallAction">इंस्टॉल</button><button type="button" class="pwa-close" id="pwaInstallClose" aria-label="बंद करें">×</button>';document.body.appendChild(installBanner);
 let deferredInstall=null;
@@ -824,7 +823,7 @@ function addHomeCollapse(sectionId,contentSelector,buttonId,label){
  button.onclick=()=>{const open=content.hidden;content.hidden=!open;if(open)content.style.removeProperty("display");else content.style.setProperty("display","none","important");button.setAttribute("aria-expanded",String(open));button.lastElementChild.textContent=open?"−":"＋"};
 }
 addHomeCollapse("exams",".exam-grid","gsExamToggle","🎯 अपनी परीक्षा चुनें");
-addHomeCollapse("daily-question",".card","gsDailyToggle","❓ Daily Quiz — आज का प्रश्न");
+
 
 })();
 </script>
