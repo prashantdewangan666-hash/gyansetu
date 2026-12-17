@@ -1080,10 +1080,10 @@ function topicQuestions(subject,chapter){
  const hit=bank.find(x=>norm(x.title)===norm(chapter)||norm(x.chapter)===norm(chapter)||((x.aliases||[]).some(a=>norm(a)===norm(chapter))));
  const rows=hit?.questions||[];
  if(rows.length)return rows.map(q=>({q:q.q||q.question,o:q.o||q.options,a:Number(q.a??q.answer),e:q.e||q.explanation||""})).filter(q=>q.q&&q.o?.length===4&&Number.isInteger(q.a)&&q.a>=0&&q.a<4);
- const tokens=norm(subject);
- const all=(window.GYANSETU_FALLBACK_QUESTIONS||[]);
- const matched=all.filter(q=>!q.subject||norm(q.subject).includes(tokens)||tokens.includes(norm(q.subject)));
- return matched.length>=3?matched.slice(0,10).map(q=>({q:q.q||q.question,o:q.o||q.options,a:Number(q.a??q.answer),e:q.e||q.explanation||""})):[];
+ const generated=window.GYANSETU_TOPIC_QUESTIONS?.generate(subject,chapter)||[];
+ if(generated.length)return generated;
+ return [];
+
 }
 window.openStudyNote=function(subject,chapter){
  activeSubject=String(subject||"सामान्य अध्ययन");activeChapter=String(chapter||"अध्याय");
