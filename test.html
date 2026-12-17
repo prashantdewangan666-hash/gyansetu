@@ -71,8 +71,7 @@ async function finish(auto=false){
    const summary=Array.isArray(summaryData)?summaryData[0]:summaryData;
    if(!summary?.attempt_id)throw new Error("सर्वर से टेस्ट परिणाम की पुष्टि नहीं मिली।");
    const {data:reviewData,error:reviewError}=await db.rpc("get_test_attempt_review",{p_attempt_id:summary.attempt_id});
-   if(reviewError)throw reviewError;
-   reviewRows=Array.isArray(reviewData)?reviewData:[];
+   if(reviewError)console.warn("Test review could not be loaded:",reviewError.message);else reviewRows=Array.isArray(reviewData)?reviewData:[];
    correct=Number(summary.correct_count||0);wrong=Number(summary.wrong_count||0);skip=Math.max(0,Number(summary.question_count||qs.length)-Number(summary.answered_count||0));
    score=Number(summary.score||0);maxScore=Number(summary.total_marks||activeTest.total_marks||0);
   }else{
