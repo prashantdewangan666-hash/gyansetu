@@ -359,9 +359,10 @@ if ($("#alertForm")) $("#alertForm").addEventListener("submit",async e => {
     link,status:$("#alertStatus").value,is_published:$("#alertPublished").checked
   };
   const query = id ? sb.from("exam_notifications").update(payload).eq("id",id).select("id").single() : sb.from("exam_notifications").insert(payload).select("id").single();
+  const pendingLocal=saveLocalContent("alerts",payload,id||undefined);
   const {data,error} = await query;
-  if (error) { console.error("Exam alert Supabase save failed:",error); const localRow=saveLocalContent("alerts",payload,id||undefined); alert(localRow?"सर्वर पर सेव नहीं हुआ। यह अलर्ट इस ब्राउज़र में स्थानीय बैकअप के रूप में सेव है।":"सेव नहीं हुआ। ब्राउज़र का स्थानीय स्टोरेज उपलब्ध नहीं है।"); }
-  else saveLocalContent("alerts",payload,id||data?.id,false);
+  if (error) { console.error("Exam alert Supabase save failed:",error); alert(pendingLocal?"सर्वर पर सेव नहीं हुआ। यह अलर्ट इस ब्राउज़र में स्थानीय बैकअप के रूप में सेव है।":"सेव नहीं हुआ। ब्राउज़र का स्थानीय स्टोरेज उपलब्ध नहीं है।"); }
+  else { if(pendingLocal) removeLocalContent("alerts",pendingLocal.id); saveLocalContent("alerts",payload,id||data?.id,false); }
   resetAdminForm("alertForm"); await refreshAdminLists(); await loadPortalContent();
 });
 if ($("#affairForm")) $("#affairForm").addEventListener("submit",async e => {
@@ -378,9 +379,10 @@ if ($("#affairForm")) $("#affairForm").addEventListener("submit",async e => {
     monthly_pdf_url:$("#affairPdf").value.trim() || null,source_url:$("#affairSource").value.trim() || null,quiz,is_published:$("#affairPublished").checked
   };
   const query = id ? sb.from("current_affairs").update(payload).eq("id",id).select("id").single() : sb.from("current_affairs").insert(payload).select("id").single();
+  const pendingLocal=saveLocalContent("affairs",payload,id||undefined);
   const {data,error} = await query;
-  if (error) { console.error("Current Affairs Supabase save failed:",error); const localRow=saveLocalContent("affairs",payload,id||undefined); alert(localRow?"सर्वर पर सेव नहीं हुआ। Current Affairs इस ब्राउज़र में स्थानीय बैकअप के रूप में सेव है।":"सेव नहीं हुआ। स्थानीय स्टोरेज उपलब्ध नहीं है।"); }
-  else saveLocalContent("affairs",payload,id||data?.id,false);
+  if (error) { console.error("Current Affairs Supabase save failed:",error); alert(pendingLocal?"सर्वर पर सेव नहीं हुआ। Current Affairs इस ब्राउज़र में स्थानीय बैकअप के रूप में सेव है।":"सेव नहीं हुआ। स्थानीय स्टोरेज उपलब्ध नहीं है।"); }
+  else { if(pendingLocal) removeLocalContent("affairs",pendingLocal.id); saveLocalContent("affairs",payload,id||data?.id,false); }
   resetAdminForm("affairForm"); await refreshAdminLists(); await loadPortalContent();
 });
 if ($("#pdfForm")) $("#pdfForm").addEventListener("submit",async e => {
@@ -415,9 +417,10 @@ if ($("#pdfForm")) $("#pdfForm").addEventListener("submit",async e => {
     storage_path:storagePath || (old ? old.storage_path : "external"),public_url:publicUrl
   };
   const query = id ? sb.from("study_pdfs").update(payload).eq("id",id).select("id").single() : sb.from("study_pdfs").insert(payload).select("id").single();
+  const pendingLocal=saveLocalContent("pdfs",payload,id||undefined);
   const {data,error} = await query;
-  if (error) { console.error("PDF metadata Supabase save failed:",error); const localRow=saveLocalContent("pdfs",payload,id||undefined); alert(localRow?"PDF लिंक इस ब्राउज़र में स्थानीय बैकअप के रूप में सेव है; सर्वर पर रिकॉर्ड सेव नहीं हुआ।":"PDF रिकॉर्ड सेव नहीं हुआ।"); }
-  else saveLocalContent("pdfs",payload,id||data?.id,false);
+  if (error) { console.error("PDF metadata Supabase save failed:",error); alert(pendingLocal?"PDF लिंक इस ब्राउज़र में स्थानीय बैकअप के रूप में सेव है; सर्वर पर रिकॉर्ड सेव नहीं हुआ।":"PDF रिकॉर्ड सेव नहीं हुआ।"); }
+  else { if(pendingLocal) removeLocalContent("pdfs",pendingLocal.id); saveLocalContent("pdfs",payload,id||data?.id,false); }
   resetAdminForm("pdfForm"); await refreshAdminLists(); await loadPortalContent();
 });
 if ($("#testForm")) $("#testForm").addEventListener("submit",async e => {
@@ -437,9 +440,10 @@ if ($("#testForm")) $("#testForm").addEventListener("submit",async e => {
     updated_at:new Date().toISOString()
   };
   const query = id ? sb.from("mock_tests").update(payload).eq("id",id).select("id").single() : sb.from("mock_tests").insert(payload).select("id").single();
+  const pendingLocal=saveLocalContent("tests",payload,id||undefined);
   const {data,error} = await query;
-  if (error) { console.error("CBT test Supabase save failed:",error); const localRow=saveLocalContent("tests",payload,id||undefined); alert(localRow?"CBT टेस्ट इस ब्राउज़र में स्थानीय बैकअप के रूप में सेव है; सर्वर पर सेव नहीं हुआ।":"टेस्ट सेव नहीं हुआ।"); }
-  else saveLocalContent("tests",payload,id||data?.id,false);
+  if (error) { console.error("CBT test Supabase save failed:",error); alert(pendingLocal?"CBT टेस्ट इस ब्राउज़र में स्थानीय बैकअप के रूप में सेव है; सर्वर पर सेव नहीं हुआ।":"टेस्ट सेव नहीं हुआ।"); }
+  else { if(pendingLocal) removeLocalContent("tests",pendingLocal.id); saveLocalContent("tests",payload,id||data?.id,false); }
   resetAdminForm("testForm"); await refreshAdminLists(); await loadPortalContent();
 });
 
