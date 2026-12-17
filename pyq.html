@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GYANSETU - PYQ Zone</title>
 <style>
-:root{--blue:#1d4ed8;--ink:#172554;--muted:#64748b;--line:#e2e8f0}*{box-sizing:border-box}body{margin:0;font-family:Inter,'Noto Sans Devanagari',system-ui,Arial,sans-serif;background:#f1f5f9;color:var(--ink)}header{background:linear-gradient(125deg,#0f172a,#1e40af);color:#fff;text-align:left;padding:16px max(18px,calc((100% - 1080px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}header h2{font-size:18px;margin:0}header p{font-size:12px;margin:3px 0 0;color:#cbd5e1}main{max-width:1080px;margin:auto;padding:20px 16px 48px}.hero{background:linear-gradient(120deg,#111c39,#1d4ed8);color:white;padding:26px;border-radius:22px;box-shadow:0 12px 30px #1e3a8a20}.hero h2{font-size:clamp(25px,5vw,36px);margin:8px 0}.hero p{color:#dbeafe;margin:0;line-height:1.6}.filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;background:white;border:1px solid var(--line);border-radius:18px;padding:16px;margin:18px 0}select,input{width:100%;min-width:0;padding:13px;border:1px solid #d7dfeb;border-radius:12px;background:#f8fafc;color:#172554;font:inherit;font-size:14px}#search{background:white;margin-bottom:8px}#status{color:var(--muted);font-size:13px}.card{background:white;padding:18px;border:1px solid var(--line);border-radius:17px;margin:13px 0;box-shadow:0 5px 18px #0f172a08}.type{display:inline-block;padding:5px 10px;border-radius:30px;font-size:11px;font-weight:800;background:#eff6ff;color:#1d4ed8}.real{background:#dcfce7;color:#166534}.small{font-size:12px;color:var(--muted)}.card h3{font-size:17px;line-height:1.6;color:#0f172a}.option{display:block;padding:12px;border:1px solid #e2e8f0;border-radius:11px;margin:8px 0;background:#fbfdff;font-size:14px;line-height:1.5}button{background:var(--blue);color:white;border:0;padding:12px 16px;border-radius:11px;font-weight:800;cursor:pointer;font:inherit;font-size:13px}.answer{display:none;background:#f0fdf4;border:1px solid #bbf7d0;color:#14532d;padding:14px;border-radius:12px;margin-top:13px;line-height:1.7}a{color:var(--blue)}@media(max-width:680px){main{padding:14px 12px 35px}.hero{padding:21px 18px}.filters{grid-template-columns:repeat(2,minmax(0,1fr));padding:13px}.card{padding:14px}.card h3{font-size:16px}}@media(max-width:360px){.filters{grid-template-columns:1fr}}
+:root{--blue:#1d4ed8;--ink:#172554;--muted:#64748b;--line:#e2e8f0}body{margin:0;font-family:Inter,'Noto Sans Devanagari',system-ui,Arial,sans-serif;background:#f1f5f9;color:var(--ink)}header{background:linear-gradient(125deg,#0f172a,#1e40af);color:#fff;text-align:left;padding:16px max(18px,calc((100% - 1080px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}header h2{font-size:18px;margin:0}header p{font-size:12px;margin:3px 0 0;color:#cbd5e1}main{max-width:1080px;margin:auto;padding:20px 16px 48px}.hero{background:linear-gradient(120deg,#111c39,#1d4ed8);color:white;padding:26px;border-radius:22px;box-shadow:0 12px 30px #1e3a8a20}.hero h2{font-size:clamp(25px,5vw,36px);margin:8px 0}.hero p{color:#dbeafe;margin:0;line-height:1.6}.filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;background:white;border:1px solid var(--line);border-radius:18px;padding:16px;margin:18px 0}select,input{width:100%;min-width:0;padding:13px;border:1px solid #d7dfeb;border-radius:12px;background:#f8fafc;color:#172554;font:inherit;font-size:14px}#search{background:white;margin-bottom:8px}#status{color:var(--muted);font-size:13px}.card{background:white;padding:18px;border:1px solid var(--line);border-radius:17px;margin:13px 0;box-shadow:0 5px 18px #0f172a08}.type{display:inline-block;padding:5px 10px;border-radius:30px;font-size:11px;font-weight:800;background:#eff6ff;color:#1d4ed8}.real{background:#dcfce7;color:#166534}.small{font-size:12px;color:var(--muted)}.card h3{font-size:17px;line-height:1.6;color:#0f172a}.option{display:block;padding:12px;border:1px solid #e2e8f0;border-radius:11px;margin:8px 0;background:#fbfdff;font-size:14px;line-height:1.5}button{background:var(--blue);color:white;border:0;padding:12px 16px;border-radius:11px;font-weight:800;cursor:pointer;font:inherit;font-size:13px}.answer{display:none;background:#f0fdf4;border:1px solid #bbf7d0;color:#14532d;padding:14px;border-radius:12px;margin-top:13px;line-height:1.7}a{color:var(--blue)}.eyebrow,.section-heading small,.question-top small{font-size:10px;letter-spacing:2px;font-weight:900;color:#bfdbfe}.hero-stats{display:flex;gap:26px;margin-top:22px}.hero-stats span{display:grid;gap:3px}.hero-stats b{font-size:19px}.hero-stats small{font-size:11px;color:#cbd5e1}.exam-picker{margin:25px 0}.section-heading{margin-bottom:16px}.section-heading small,.question-top small{color:#64748b}.section-heading h2,.question-top h2{font-size:22px;margin:5px 0;color:#0f172a}.section-heading p{margin:0;color:#64748b;font-size:13px}.exam-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.exam-tile{position:relative;text-align:left;background:white;color:#0f172a;border:1px solid #e2e8f0;border-radius:19px;padding:18px;min-height:135px;box-shadow:0 8px 22px #0f172a08;transition:.2s}.exam-tile:active{transform:scale(.98)}.exam-icon{display:grid;place-items:center;width:43px;height:43px;border-radius:14px;background:#eff6ff;font-size:22px;margin-bottom:13px}.exam-tile strong{display:block;font-size:16px}.exam-tile small{display:block;color:#64748b;margin-top:5px;font-size:12px}.exam-tile .arrow{position:absolute;right:16px;top:18px;color:#2563eb;font-size:20px}.question-top{display:flex;align-items:center;gap:15px;margin:24px 0 14px}.back-btn{background:#eaf0ff;color:#1d4ed8;white-space:nowrap}.filters{margin:0 0 14px}.home-link{margin-top:30px}.card h3{margin:13px 0}@media(max-width:680px){.exam-grid{gap:10px}.exam-tile{padding:15px;min-height:128px}.hero-stats{gap:18px}.question-top{align-items:flex-start;flex-direction:column}}@media(max-width:680px){main{padding:14px 12px 35px}.hero{padding:21px 18px}.filters{grid-template-columns:repeat(2,minmax(0,1fr));padding:13px}.card{padding:14px}.card h3{font-size:16px}}@media(max-width:360px){.filters{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -17,10 +17,14 @@
 
 <main>
 <section class="hero">
-<h2>PYQ Zone</h2>
-<p>Previous Year Questions - पुराने प्रश्नों से तैयारी मजबूत करें।</p>
+<div class="eyebrow">GYANSETU • EXAM PRACTICE</div>
+<h2>अपनी परीक्षा चुनें</h2>
+<p>पिछले वर्षों के वास्तविक प्रश्न हल करें, अपनी तैयारी जाँचें और हर उत्तर का समाधान समझें।</p>
+<div class="hero-stats"><span><b id="totalCount">0</b><small>उपलब्ध प्रश्न</small></span><span><b id="examCount">0</b><small>परीक्षा श्रेणियाँ</small></span><span><b>वर्षवार</b><small>अभ्यास</small></span></div>
 </section>
 
+<section id="examPicker" class="exam-picker"><div class="section-heading"><div><small>CHOOSE YOUR EXAM</small><h2>परीक्षा के अनुसार PYQ</h2><p>शुरू करने के लिए अपनी परीक्षा चुनें</p></div></div><div id="examCards" class="exam-grid"></div></section>
+<section id="questionArea" hidden><div class="question-top"><button class="back-btn" onclick="backToExams()">← सभी परीक्षाएँ</button><div><small>SELECTED EXAM</small><h2 id="selectedExamTitle">PYQ Practice</h2></div></div>
 <div class="filters">
 <select id="type">
 <option value="">सभी प्रकार</option>
@@ -46,12 +50,12 @@
 </select>
 </div>
 
-<input id="search" placeholder="प्रश्न खोजें...">
+<input id="search" placeholder="इस परीक्षा में प्रश्न खोजें...">
 
 <p id="status">प्रश्न लोड हो रहे हैं...</p>
-<div id="questionList"></div>
+<div id="questionList"></div></section>
 
-<p><a href="index.html">← मुख्य वेबसाइट पर वापस जाएँ</a></p>
+<p class="home-link"><a href="index.html">← मुख्य वेबसाइट पर वापस जाएँ</a></p>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -62,6 +66,17 @@ const db=supabase.createClient(
 );
 
 let questions=[];
+
+const examIcons=['🎯','🚆','🏦','🏛️','📘','📝','🌟','📚'];
+function renderExamPicker(){
+ const counts={}; questions.forEach(q=>{const name=q.exams?.name||'अन्य परीक्षाएँ';counts[name]=(counts[name]||0)+1;});
+ const names=Object.keys(counts).sort((a,b)=>a.localeCompare(b,'hi'));
+ document.getElementById('totalCount').textContent=questions.length;
+ document.getElementById('examCount').textContent=names.length;
+ document.getElementById('examCards').innerHTML=names.length?names.map((name,i)=>'<button class="exam-tile" onclick="selectExam('+JSON.stringify(name).replace(/</g,'\\u003c')+')"><span class="arrow">›</span><span class="exam-icon">'+examIcons[i%examIcons.length]+'</span><strong>'+safe(name)+'</strong><small>'+counts[name]+' प्रश्न उपलब्ध · शुरू करें</small></button>').join(''):'<div class="card">अभी परीक्षा-वार प्रश्न उपलब्ध नहीं हैं।</div>';
+}
+function selectExam(name){document.getElementById('exam').value=name;document.getElementById('selectedExamTitle').textContent=name+' PYQ';document.getElementById('examPicker').hidden=true;document.getElementById('questionArea').hidden=false;render();window.scrollTo({top:0,behavior:'smooth'});}
+function backToExams(){document.getElementById('exam').value='';document.getElementById('questionArea').hidden=true;document.getElementById('examPicker').hidden=false;renderExamPicker();window.scrollTo({top:0,behavior:'smooth'});}
 
 async function loadQuestions(){
 const {data,error}=await db.from('questions')
@@ -75,6 +90,7 @@ return;
 }
 
 questions=data||[];
+renderExamPicker();
 const examNames=[...new Set(questions.map(q=>q.exams?.name).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'hi'));
 const subjectNames=[...new Set(questions.map(q=>q.subjects?.name).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'hi'));
 const years=[...new Set(questions.map(q=>q.exam_date?String(q.exam_date).slice(0,4):String(q.exam_year||'')).filter(Boolean))].sort((a,b)=>Number(b)-Number(a));
@@ -98,6 +114,7 @@ return url.protocol==='https:'?url.href:'';
 }
 
 function render(){
+if(!document.getElementById('exam').value){renderExamPicker();return;}
 const type=document.getElementById('type').value;
 const exam=document.getElementById('exam').value;
 const subject=document.getElementById('subject').value;
