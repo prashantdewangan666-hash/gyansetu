@@ -592,7 +592,8 @@ async function openSubject(key){
 if(key==="current"){location.href="resources.html#affairs";return;}
 if(key==="economy"){renderEconomyChapters();modal.classList.add("open");modal.style.setProperty("display","flex","important");modal.style.setProperty("pointer-events","auto","important");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";return;}
 const subject=data[key];if(!subject)return;title.textContent=subject.title;
-if(key==="reasoning"){renderReasoningList();modal.classList.add("open");modal.style.setProperty("display","flex","important");modal.style.setProperty("pointer-events","auto","important");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";return;}\nif(key==="gk"){renderStaticGKList();modal.classList.add("open");modal.style.setProperty("display","flex","important");modal.style.setProperty("pointer-events","auto","important");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";return;}
+if(key==="reasoning"){renderReasoningList();modal.classList.add("open");modal.style.setProperty("display","flex","important");modal.style.setProperty("pointer-events","auto","important");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";return;}
+if(key==="gk"){renderStaticGKList();modal.classList.add("open");modal.style.setProperty("display","flex","important");modal.style.setProperty("pointer-events","auto","important");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";return;}
 if(key==="maths"){
  body.innerHTML='<div style="padding:18px;text-align:center;color:#64748b">अध्याय लोड हो रहे हैं…</div>';
  modal.classList.add("open");modal.style.setProperty("display","flex","important");modal.style.setProperty("pointer-events","auto","important");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
