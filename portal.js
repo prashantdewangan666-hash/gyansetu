@@ -5,7 +5,7 @@ const SUPABASE_KEY = "sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk";
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const LOCAL_CONTENT_KEY = "gyansetu-admin-local-content-v1";
 function readLocalContent(){try{const v=JSON.parse(localStorage.getItem(LOCAL_CONTENT_KEY)||"{}");return {alerts:Array.isArray(v.alerts)?v.alerts:[],affairs:Array.isArray(v.affairs)?v.affairs:[],pdfs:Array.isArray(v.pdfs)?v.pdfs:[],tests:Array.isArray(v.tests)?v.tests:[]};}catch(e){console.warn("GYANSETU local backup read failed:",e);return {alerts:[],affairs:[],pdfs:[],tests:[]};}}
-function combineLocal(type,remote){const local=readLocalContent()[type],ids=new Set(local.map(x=>String(x.id)));return [...local,...(remote||[]).filter(x=>!ids.has(String(x.id)))];}
+function combineLocal(type,remote){const local=readLocalContent()[type].filter(x=>x._localOnly),ids=new Set(local.map(x=>String(x.id)));return [...local,...(remote||[]).filter(x=>!ids.has(String(x.id)))];}
 const isAdminRoute = location.pathname.replace(/\/+$/, "").endsWith("/admin");
 const escPortal = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const datePortal = v => {
