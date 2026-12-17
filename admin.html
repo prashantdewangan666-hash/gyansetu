@@ -207,6 +207,7 @@ const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const $ = id => document.getElementById(id);
 function message(id, text){ $(id).textContent = text; }
+function safeAdminError(context,error){console.error("GYANSETU "+context+" failed:",error);return "सेवा से कनेक्शन नहीं हो पाया। कृपया थोड़ी देर बाद प्रयास करें।";}
 
 async function forgotAdminPassword(){
   const email=$("email").value.trim();
@@ -217,7 +218,7 @@ async function forgotAdminPassword(){
     const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.href.split(/[?#]/)[0]});
     if(error)throw error;
     message("loginMessage","यदि यह Gmail अकाउंट से जुड़ा है, तो रीसेट लिंक भेज दिया गया है। Gmail के Inbox और Spam फ़ोल्डर देखें।");
-  }catch(e){message("loginMessage","रीसेट लिंक नहीं भेजा जा सका: "+e.message);}
+  }catch(e){message("loginMessage","रीसेट लिंक नहीं भेजा जा सका: "+safeAdminError("Admin action",e));}
   finally{$("forgotPasswordBtn").disabled=false;}
 }
 function showAdminRecovery(){
@@ -239,7 +240,7 @@ async function saveAdminPassword(){
     $("newAdminPassword").value="";$("confirmAdminPassword").value="";
     message("loginMessage","पासवर्ड बदल गया। अब नए पासवर्ड से Admin Login करें।");
     await db.auth.signOut();
-  }catch(e){message("loginMessage","पासवर्ड नहीं बदला: "+e.message);}
+  }catch(e){message("loginMessage","पासवर्ड नहीं बदला: "+safeAdminError("Admin action",e));}
 }
 async function login(){
   const email = $("email").value.trim();
@@ -256,7 +257,7 @@ async function login(){
   $("loginBtn").disabled = false;
 
   if(error){
-    message("loginMessage","Login Error: " + error.message);
+    message("loginMessage","Login Error: " + safeAdminError("Admin action",error));
     return;
   }
   await checkAdmin();
@@ -295,7 +296,7 @@ async function loadSubjects(){
     .order("name");
 
   if(error){
-    message("uploadMessage","Subjects लोड नहीं हुए: "+error.message);
+    message("uploadMessage","Subjects लोड नहीं हुए: "+safeAdminError("Admin action",error));
     return;
   }
 
@@ -330,7 +331,7 @@ async function loadChapters(){
   if(!subjectId){$("chapter").disabled=true;$("chapter").innerHTML='<option value="">पहले Subject चुनें</option>';return;}
   $("chapter").disabled=false;
   const {data,error}=await db.from("chapters").select("id,title").eq("subject_id",subjectId).eq("is_published",true).order("chapter_order").order("title");
-  if(error){$("chapter").innerHTML='<option value="">अध्याय लोड नहीं हुए</option>';message("uploadMessage","अध्याय सूची लोड नहीं हुई: "+error.message);return;}
+  if(error){$("chapter").innerHTML='<option value="">अध्याय लोड नहीं हुए</option>';message("uploadMessage","अध्याय सूची लोड नहीं हुई: "+safeAdminError("Admin action",error));return;}
   (data||[]).forEach(ch=>{const o=document.createElement("option");o.value=ch.id;o.textContent=ch.title;$("chapter").appendChild(o);});
 }
 
@@ -369,7 +370,7 @@ async function loadDrafts(){
   const {data,error}=await db.from("questions")
     .select("id,question_text,exam_year,question_type,exams(name),subjects(name)")
     .eq("is_published",false).order("id",{ascending:false}).limit(100);
-  if(error){message("draftMessage","Draft लोड नहीं हुए: "+error.message);$("draftList").innerHTML="";return;}
+  if(error){message("draftMessage","Draft लोड नहीं हुए: "+safeAdminError("Admin action",error));$("draftList").innerHTML="";return;}
   const drafts=data||[];
   message("draftMessage",drafts.length+" Draft प्रश्न मिले।");
   $("draftList").innerHTML=drafts.length?drafts.map(item=>`
@@ -396,7 +397,7 @@ async function publishPYQ(id,button){
     if(!data)throw new Error("प्रश्न अपडेट नहीं हुआ।");
     message("draftMessage","प्रश्न प्रकाशित हो गया है।");
     await loadDrafts();
-  }catch(e){message("draftMessage","Publish नहीं हुआ: "+e.message);button.disabled=false;}
+  }catch(e){message("draftMessage","Publish नहीं हुआ: "+safeAdminError("Admin action",e));button.disabled=false;}
 }
 async function verifyAdminAction(){
   const {data:{user},error:userError}=await db.auth.getUser();
@@ -428,7 +429,7 @@ async function savePYQ(){
     await loadDrafts();
     ["qText","qA","qB","qC","qD","qExplanation","qYear","qDate","qShift","qSource"].forEach(id=>$(id).value="");
     $("qAnswer").value="";$("qExam").value="";$("qSubject").value="";
-  }catch(e){message("pyqMessage","सेव नहीं हुआ: "+e.message);}
+  }catch(e){message("pyqMessage","सेव नहीं हुआ: "+safeAdminError("Admin action",e));}
   finally{$("savePyqBtn").disabled=false;}
 }
 
@@ -452,7 +453,7 @@ function renderTestBuilderQuestions(){
 async function loadTestBuilderQuestions(){
   message("testQuestionMessage","प्रश्न लोड हो रहे हैं...");
   const {data,error}=await db.from("questions").select("id,question_text,exams(name),subjects(name)").eq("is_published",true).order("id",{ascending:false}).limit(100);
-  if(error){message("testQuestionMessage","प्रश्न लोड नहीं हुए: "+error.message);return;}
+  if(error){message("testQuestionMessage","प्रश्न लोड नहीं हुए: "+safeAdminError("Admin action",error));return;}
   testBuilderQuestionRows=data||[];
   renderTestBuilderQuestions();
   $("testSubjectFilter")?.addEventListener("change",renderTestBuilderQuestions);
@@ -462,7 +463,7 @@ async function loadExistingTests(){
   const {data,error}=await db.from("tests")
     .select("id,title,is_published,duration_minutes,total_marks,exam_year,exam_shift,test_questions(question_id)")
     .order("created_at",{ascending:false}).limit(50);
-  if(error){message("existingTestsMessage","Tests लोड नहीं हुए: "+error.message);return;}
+  if(error){message("existingTestsMessage","Tests लोड नहीं हुए: "+safeAdminError("Admin action",error));return;}
   const rows=data||[];
   message("existingTestsMessage",rows.length+" Tests मिले।");
   $("existingTestsList").innerHTML=rows.length?rows.map(t=>`
@@ -485,7 +486,7 @@ async function toggleTestPublish(id,isPublished,button){
     if(!data)throw new Error("Test अपडेट नहीं हुआ।");
     message("testBuilderMessage",!isPublished?"Test विद्यार्थियों के लिए Publish हो गया।":"Test Unpublish हो गया।");
     await loadExistingTests();
-  }catch(e){message("testBuilderMessage","Test अपडेट नहीं हुआ: "+e.message);button.disabled=false;}
+  }catch(e){message("testBuilderMessage","Test अपडेट नहीं हुआ: "+safeAdminError("Admin action",e));button.disabled=false;}
 }
 async function createOnlineTest(){
   const title=$("testTitleInput").value.trim();
@@ -525,7 +526,7 @@ async function createOnlineTest(){
     $("testTitleInput").value="";$("testDescriptionInput").value="";$("testYearInput").value="";$("testShiftInput").value="";
     $("testQuestionPicker").querySelectorAll("[data-test-question]").forEach(x=>x.checked=false);
     await loadExistingTests();
-  }catch(e){message("testBuilderMessage","Test नहीं बना: "+e.message);}
+  }catch(e){message("testBuilderMessage","Test नहीं बना: "+safeAdminError("Admin action",e));}
   finally{$("createTestBtn").disabled=false;}
 }
 
@@ -549,13 +550,13 @@ async function saveCurrentAffair(){
     message("caMessage","करेंट अफेयर्स Draft सेव हो गया। जाँचकर सूची से Publish करें।");
     ["caTitle","caContent","caCategory","caDate","caImage"].forEach(id=>$(id).value="");
     await loadCurrentAffairs();
-  }catch(e){message("caMessage","सेव नहीं हुआ: "+e.message);}
+  }catch(e){message("caMessage","सेव नहीं हुआ: "+safeAdminError("Admin action",e));}
   finally{$("saveCaBtn").disabled=false;}
 }
 async function loadCurrentAffairs(){
   message("caListMessage","सूची लोड हो रही है...");
   const {data,error}=await db.from("current_affairs").select("id,title,category,article_date,is_published").order("article_date",{ascending:false}).limit(100);
-  if(error){message("caListMessage","सूची लोड नहीं हुई: "+error.message);return;}
+  if(error){message("caListMessage","सूची लोड नहीं हुई: "+safeAdminError("Admin action",error));return;}
   const rows=data||[];message("caListMessage",rows.length+" लेख मिले।");
   $("caList").innerHTML=rows.length?rows.map(x=>`<div style="border:1px solid #46536b;border-radius:8px;padding:12px;margin:10px 0"><b>${safeHTML(x.title)}</b><p><small>${safeHTML(x.category||"सामान्य")} | ${safeHTML(x.article_date||"")} | ${x.is_published?"Published":"Draft"}</small></p><button type="button" data-ca-toggle="${safeHTML(x.id)}" data-current="${x.is_published?"true":"false"}">${x.is_published?"Unpublish करें":"Publish करें"}</button></div>`).join(""):'<p>अभी कोई लेख नहीं है।</p>';
   $("caList").querySelectorAll("[data-ca-toggle]").forEach(btn=>btn.addEventListener("click",()=>toggleCurrentAffair(btn.dataset.caToggle,btn.dataset.current==="true",btn)));
@@ -563,7 +564,7 @@ async function loadCurrentAffairs(){
 async function toggleCurrentAffair(id,published,button){
   button.disabled=true;
   try{await verifyAdminAction();const {data,error}=await db.from("current_affairs").update({is_published:!published}).eq("id",id).select("id").single();if(error)throw error;if(!data)throw new Error("लेख अपडेट नहीं हुआ।");message("caMessage",!published?"लेख प्रकाशित हो गया।":"लेख Unpublish हो गया।");await loadCurrentAffairs();}
-  catch(e){message("caMessage","अपडेट नहीं हुआ: "+e.message);button.disabled=false;}
+  catch(e){message("caMessage","अपडेट नहीं हुआ: "+safeAdminError("Admin action",e));button.disabled=false;}
 }
 async function saveVideo(){
   const title=$("videoTitle").value.trim(),description=$("videoDescription").value.trim();
@@ -580,13 +581,13 @@ async function saveVideo(){
     message("videoMessage","वीडियो Draft सेव हो गया। जाँचकर सूची से Publish करें।");
     ["videoTitle","videoDescription","videoUrl","videoThumbnail"].forEach(id=>$(id).value="");$("videoSubject").value="";
     await loadVideos();
-  }catch(e){message("videoMessage","सेव नहीं हुआ: "+e.message);}
+  }catch(e){message("videoMessage","सेव नहीं हुआ: "+safeAdminError("Admin action",e));}
   finally{$("saveVideoBtn").disabled=false;}
 }
 async function loadVideos(){
   message("videoListMessage","वीडियो सूची लोड हो रही है...");
   const {data,error}=await db.from("videos").select("id,title,video_url,is_published,subjects(name)").order("created_at",{ascending:false}).limit(100);
-  if(error){message("videoListMessage","सूची लोड नहीं हुई: "+error.message);return;}
+  if(error){message("videoListMessage","सूची लोड नहीं हुई: "+safeAdminError("Admin action",error));return;}
   const rows=data||[];message("videoListMessage",rows.length+" वीडियो मिले।");
   $("videoList").innerHTML=rows.length?rows.map(x=>`<div style="border:1px solid #46536b;border-radius:8px;padding:12px;margin:10px 0"><b>${safeHTML(x.title)}</b><p><small>${safeHTML(x.subjects?.name||"सामान्य")} | ${x.is_published?"Published":"Draft"}</small></p><button type="button" data-video-toggle="${safeHTML(x.id)}" data-current="${x.is_published?"true":"false"}">${x.is_published?"Unpublish करें":"Publish करें"}</button></div>`).join(""):'<p>अभी कोई वीडियो नहीं है।</p>';
   $("videoList").querySelectorAll("[data-video-toggle]").forEach(btn=>btn.addEventListener("click",()=>toggleVideo(btn.dataset.videoToggle,btn.dataset.current==="true",btn)));
@@ -594,7 +595,7 @@ async function loadVideos(){
 async function toggleVideo(id,published,button){
   button.disabled=true;
   try{await verifyAdminAction();const {data,error}=await db.from("videos").update({is_published:!published}).eq("id",id).select("id").single();if(error)throw error;if(!data)throw new Error("वीडियो अपडेट नहीं हुआ।");message("videoMessage",!published?"वीडियो प्रकाशित हो गया।":"वीडियो Unpublish हो गया।");await loadVideos();}
-  catch(e){message("videoMessage","अपडेट नहीं हुआ: "+e.message);button.disabled=false;}
+  catch(e){message("videoMessage","अपडेट नहीं हुआ: "+safeAdminError("Admin action",e));button.disabled=false;}
 }
 
 async function saveBiography(){
@@ -611,13 +612,13 @@ async function saveBiography(){
     message("bioMessage","जीवन परिचय Draft सेव हो गया। सूची से Publish करें।");
     ["bioName","bioCategory","bioBirth","bioText","bioContribution","bioImage"].forEach(id=>$(id).value="");
     await loadBiographies();
-  }catch(e){message("bioMessage","सेव नहीं हुआ: "+e.message);}
+  }catch(e){message("bioMessage","सेव नहीं हुआ: "+safeAdminError("Admin action",e));}
   finally{$("saveBioBtn").disabled=false;}
 }
 async function loadBiographies(){
   message("bioListMessage","सूची लोड हो रही है...");
   const {data,error}=await db.from("biographies").select("id,name,category,is_published").order("created_at",{ascending:false}).limit(100);
-  if(error){message("bioListMessage","सूची लोड नहीं हुई: "+error.message);return;}
+  if(error){message("bioListMessage","सूची लोड नहीं हुई: "+safeAdminError("Admin action",error));return;}
   const rows=data||[];message("bioListMessage",rows.length+" परिचय मिले।");
   $("bioList").innerHTML=rows.length?rows.map(x=>"<div style='border:1px solid #46536b;border-radius:8px;padding:12px;margin:10px 0'><b>"+safeHTML(x.name)+"</b><p><small>"+safeHTML(x.category||"सामान्य")+" | "+(x.is_published?"Published":"Draft")+"</small></p><button type='button' data-bio-toggle='"+safeHTML(x.id)+"' data-current='"+(x.is_published?"true":"false")+"'>"+(x.is_published?"Unpublish करें":"Publish करें")+"</button></div>").join(""):"<p>अभी कोई जीवन परिचय नहीं है।</p>";
   $("bioList").querySelectorAll("[data-bio-toggle]").forEach(btn=>btn.addEventListener("click",()=>toggleBiography(btn.dataset.bioToggle,btn.dataset.current==="true",btn)));
@@ -625,7 +626,7 @@ async function loadBiographies(){
 async function toggleBiography(id,published,button){
   button.disabled=true;
   try{await verifyAdminAction();const {data,error}=await db.from("biographies").update({is_published:!published}).eq("id",id).select("id").single();if(error)throw error;if(!data)throw new Error("जीवन परिचय अपडेट नहीं हुआ।");message("bioMessage",!published?"जीवन परिचय प्रकाशित हो गया।":"जीवन परिचय Unpublish हो गया।");await loadBiographies();}
-  catch(e){message("bioMessage","अपडेट नहीं हुआ: "+e.message);button.disabled=false;}
+  catch(e){message("bioMessage","अपडेट नहीं हुआ: "+safeAdminError("Admin action",e));button.disabled=false;}
 }
 
 const subjectMaterialCatalog=[
@@ -695,7 +696,7 @@ async function publishSubjectMaterial(){
   if(materialError)throw materialError;
   message("smMessage","सफलता! अध्याय और सामग्री प्रकाशित हो गई। अब विद्यार्थियों के विषय टैब में दिखाई देगी।");
   ["smChapter","smTitle","smContent","smPdfUrl","smYoutubeUrl"].forEach(id=>$(id).value="");$("smType").value="notes";$("smPdfWrap").classList.add("hidden");
- }catch(error){message("smMessage","प्रकाशित नहीं हुआ: "+error.message);}
+ }catch(error){message("smMessage","प्रकाशित नहीं हुआ: "+safeAdminError("Admin action",error));}
  finally{button.disabled=false;}
 }
 
@@ -765,7 +766,7 @@ async function uploadMaterial(){
     $("chapter").disabled=true;
     $("file").value="";
   }catch(error){
-    message("uploadMessage","Error: "+error.message);
+    message("uploadMessage","Error: "+safeAdminError("Admin action",error));
   }finally{
     $("uploadBtn").disabled = false;
   }
