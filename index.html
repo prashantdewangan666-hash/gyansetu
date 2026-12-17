@@ -1008,4 +1008,5 @@ function addMinutes(n){if(state.day!==today()){state.day=today();state.dailyDone
 $("gsAdd15").addEventListener("click",()=>addMinutes(15));$("gsAdd30").addEventListener("click",()=>addMinutes(30));$("gsDailyReset").addEventListener("click",()=>{state.day=today();state.dailyDone=0;persist();renderDaily();$("gsGoalMessage").textContent="आज का पढ़ाई काउंटर रीसेट हो गया।"});
 renderDaily();renderCountdown();persist();setInterval(renderCountdown,1000)})();
 </script><script id="gs-note-print-handler">document.getElementById("printNote")?.addEventListener("click",()=>{if(!document.getElementById("noteContent")?.textContent?.trim()){alert("प्रिंट करने के लिए पहले नोट्स खोलें।");return}window.print()});</script></body>
+<!-- GYANSETU feature release: video classes, A4 notes, exam tracker, PYQ shifts -->
 </html>
