@@ -38,6 +38,10 @@ function saveLocalContent(type,payload,id,localOnly=true){
     return row;
   } catch(error){ console.error("GYANSETU local backup failed:",error); return null; }
 }
+function removeLocalContent(type,id){
+  try{const store=readLocalContent();store[type]=store[type].filter(row=>String(row.id)!==String(id));localStorage.setItem(LOCAL_CONTENT_KEY,JSON.stringify(store));}
+  catch(error){console.warn("GYANSETU local content cleanup failed:",error);}
+}
 function combineRemoteAndLocal(type,remoteRows,offline=false){
   const local=readLocalContent()[type].filter(row=>offline||row._localOnly), localIds=new Set(local.map(row=>String(row.id)));
   return [...local,...(remoteRows||[]).filter(row=>!localIds.has(String(row.id)))];
@@ -354,7 +358,7 @@ if ($("#alertForm")) $("#alertForm").addEventListener("submit",async e => {
     last_date:$("#alertLast").value || null,exam_date:$("#alertExam").value || null,
     link,status:$("#alertStatus").value,is_published:$("#alertPublished").checked
   };
-  const query = id ? sb.from("exam_notifications").update(payload).eq("id",id) : sb.from("exam_notifications").insert(payload);
+  const query = id ? sb.from("exam_notifications").update(payload).eq("id",id).select("id").single() : sb.from("exam_notifications").insert(payload).select("id").single();
   const {data,error} = await query;
   if (error) { console.error("Exam alert Supabase save failed:",error); const localRow=saveLocalContent("alerts",payload,id||undefined); alert(localRow?"सर्वर पर सेव नहीं हुआ। यह अलर्ट इस ब्राउज़र में स्थानीय बैकअप के रूप में सेव है।":"सेव नहीं हुआ। ब्राउज़र का स्थानीय स्टोरेज उपलब्ध नहीं है।"); }
   else saveLocalContent("alerts",payload,id||data?.id,false);
@@ -373,7 +377,7 @@ if ($("#affairForm")) $("#affairForm").addEventListener("submit",async e => {
     category:$("#affairCategory").value,article_date:$("#affairDate").value,
     monthly_pdf_url:$("#affairPdf").value.trim() || null,source_url:$("#affairSource").value.trim() || null,quiz,is_published:$("#affairPublished").checked
   };
-  const query = id ? sb.from("current_affairs").update(payload).eq("id",id) : sb.from("current_affairs").insert(payload);
+  const query = id ? sb.from("current_affairs").update(payload).eq("id",id).select("id").single() : sb.from("current_affairs").insert(payload).select("id").single();
   const {data,error} = await query;
   if (error) { console.error("Current Affairs Supabase save failed:",error); const localRow=saveLocalContent("affairs",payload,id||undefined); alert(localRow?"सर्वर पर सेव नहीं हुआ। Current Affairs इस ब्राउज़र में स्थानीय बैकअप के रूप में सेव है।":"सेव नहीं हुआ। स्थानीय स्टोरेज उपलब्ध नहीं है।"); }
   else saveLocalContent("affairs",payload,id||data?.id,false);
@@ -410,7 +414,7 @@ if ($("#pdfForm")) $("#pdfForm").addEventListener("submit",async e => {
     title:$("#pdfTitle").value.trim(),subject:$("#pdfSubject").value,
     storage_path:storagePath || (old ? old.storage_path : "external"),public_url:publicUrl
   };
-  const query = id ? sb.from("study_pdfs").update(payload).eq("id",id) : sb.from("study_pdfs").insert(payload);
+  const query = id ? sb.from("study_pdfs").update(payload).eq("id",id).select("id").single() : sb.from("study_pdfs").insert(payload).select("id").single();
   const {data,error} = await query;
   if (error) { console.error("PDF metadata Supabase save failed:",error); const localRow=saveLocalContent("pdfs",payload,id||undefined); alert(localRow?"PDF लिंक इस ब्राउज़र में स्थानीय बैकअप के रूप में सेव है; सर्वर पर रिकॉर्ड सेव नहीं हुआ।":"PDF रिकॉर्ड सेव नहीं हुआ।"); }
   else saveLocalContent("pdfs",payload,id||data?.id,false);
@@ -432,7 +436,7 @@ if ($("#testForm")) $("#testForm").addEventListener("submit",async e => {
     duration_minutes:Number($("#testDuration").value),questions,is_published:$("#testPublished").checked,
     updated_at:new Date().toISOString()
   };
-  const query = id ? sb.from("mock_tests").update(payload).eq("id",id) : sb.from("mock_tests").insert(payload);
+  const query = id ? sb.from("mock_tests").update(payload).eq("id",id).select("id").single() : sb.from("mock_tests").insert(payload).select("id").single();
   const {data,error} = await query;
   if (error) { console.error("CBT test Supabase save failed:",error); const localRow=saveLocalContent("tests",payload,id||undefined); alert(localRow?"CBT टेस्ट इस ब्राउज़र में स्थानीय बैकअप के रूप में सेव है; सर्वर पर सेव नहीं हुआ।":"टेस्ट सेव नहीं हुआ।"); }
   else saveLocalContent("tests",payload,id||data?.id,false);
@@ -494,7 +498,8 @@ document.addEventListener("click",async e => {
     if (!row || !confirm('"'+row.title+'" हटाना चाहते हैं?')) return;
     const table = {alerts:"exam_notifications",affairs:"current_affairs",pdfs:"study_pdfs",tests:"mock_tests"}[type];
     const {error} = await sb.from(table).delete().eq("id",row.id);
-    if (error) { alert("डिलीट नहीं हुआ: "+error.message); return; }
+    if (error) { console.error("GYANSETU content delete failed:",error); alert("डिलीट नहीं हुआ। सर्वर कनेक्शन जाँचें।"); return; }
+    removeLocalContent(type,row.id);
     await refreshAdminLists(); await loadPortalContent();
   }
   const run = e.target.closest("[data-run-dynamic]");
