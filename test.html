@@ -29,17 +29,78 @@ const demoQuestions=[
 {question:"एक घंटे में कितने मिनट होते हैं?",options:["30","45","60","100"],answer:2,explanation:"एक घंटे में 60 मिनट होते हैं।"}
 ];
 let tests=[],activeTest=null,qs=[],answers=[],seen=[],review=[],idx=0,left=600,clock=null,done=false;
-function normalizeQuestions(raw){if(!Array.isArray(raw))return[];return raw.map(q=>{const rawAnswer=q.answer??q.correct_answer??q.correctAnswer;const letter=String(rawAnswer??"").trim().toUpperCase().replace(/^OPTION[\s_-]*/,"");const answer=Number.isInteger(Number(rawAnswer))&&String(rawAnswer).trim()!==""?Number(rawAnswer):"ABCD".indexOf(letter);return{question:q.question??q.question_text??"",options:Array.isArray(q.options)?q.options:[q.option_a,q.option_b,q.option_c,q.option_d],answer,explanation:q.explanation??""}}).filter(q=>q.question&&q.options.length===4&&q.options.every(x=>x!==null&&x!==undefined)&&Number.isInteger(q.answer)&&q.answer>=0&&q.answer<=3)}
+function normalizeQuestions(raw){
+ if(!Array.isArray(raw))return[];
+ return raw.map(q=>{
+  const rawAnswer=q.answer??q.correct_answer??q.correctAnswer;
+  const letter=String(rawAnswer??"").trim().toUpperCase().replace(/^OPTION[\s_-]*/,"");
+  const parsed=Number.isInteger(Number(rawAnswer))&&String(rawAnswer).trim()!==""?Number(rawAnswer):"ABCD".indexOf(letter);
+  const answer=Number.isInteger(parsed)&&parsed>=0&&parsed<=3?parsed:null;
+  return{id:q.id??q.question_id??null,question:q.question??q.question_text??"",options:Array.isArray(q.options)?q.options:[q.option_a,q.option_b,q.option_c,q.option_d],answer,explanation:q.explanation??""};
+ }).filter(q=>q.question&&q.options.length===4&&q.options.every(x=>x!==null&&x!==undefined)&&((Number.isInteger(q.answer)&&q.answer>=0&&q.answer<=3)||Boolean(q.id)));
+}
 function addDemo(){tests.push({id:"demo-gyansetu-10",title:"GYANSETU Demo CBT Test",subject:"Mixed Subjects",exam_type:"Demo",duration_minutes:10,questions:demoQuestions,is_demo:true})}
-async function loadTests(){let status="";tests=[];addDemo();$("loadStatus").textContent="डेमो टेस्ट तुरंत उपलब्ध है; प्रकाशित टेस्ट भी लोड हो रहे हैं…";buildFilters();renderTests();try{if(!db)throw new Error("Supabase SDK उपलब्ध नहीं");const {data,error}=await db.from("tests").select("id,title,description,duration_minutes,total_marks,is_published,created_at,test_questions(question_order,questions(question_text,option_a,option_b,option_c,option_d,correct_answer,explanation,is_published))").eq("is_published",true).order("created_at",{ascending:false});if(error)throw error;tests=(data||[]).map(t=>{const linked=(t.test_questions||[]).slice().sort((a,b)=>Number(a.question_order||0)-Number(b.question_order||0)).map(x=>x.questions).filter(q=>q&&q.is_published!==false);return{...t,subject:"Mixed Subjects",exam_type:"CBT",questions:normalizeQuestions(linked)}}).filter(t=>t.questions.length);status=tests.length?tests.length+" प्रकाशित CBT टेस्ट और उनके प्रश्न लोड हुए।":"CBT में अभी प्रकाशित टेस्ट नहीं मिले।";}catch(primaryError){try{const {data,error}=await db.from("mock_tests").select("id,title,subject,exam_type,duration_minutes,questions,is_published,created_at").eq("is_published",true).order("created_at",{ascending:false});if(error)throw error;tests=(data||[]).map(t=>({...t,questions:normalizeQuestions(t.questions)})).filter(t=>t.questions.length);status=tests.length?"वैकल्पिक Mock Test सूची से टेस्ट लोड हुए।":"प्रकाशित टेस्ट नहीं मिले।";}catch(fallbackError){status="लाइव टेस्ट लोड नहीं हो सके। Demo CBT उपलब्ध है।";}}if(!tests.length){addDemo();status+=" Demo Test अभ्यास के लिए उपलब्ध है।";} $("loadStatus").textContent=status;buildFilters();renderTests()}
+async function loadTests(){let status="";tests=[];addDemo();$("loadStatus").textContent="डेमो टेस्ट तुरंत उपलब्ध है; प्रकाशित टेस्ट भी लोड हो रहे हैं…";buildFilters();renderTests();try{if(!db)throw new Error("Supabase SDK उपलब्ध नहीं");const {data,error}=await db.from("tests").select("id,title,description,duration_minutes,total_marks,negative_marks,is_published,created_at,test_questions(question_order,questions(id,question_text,option_a,option_b,option_c,option_d,explanation,is_published))").eq("is_published",true).order("created_at",{ascending:false});if(error)throw error;tests=(data||[]).map(t=>{const linked=(t.test_questions||[]).slice().sort((a,b)=>Number(a.question_order||0)-Number(b.question_order||0)).map(x=>x.questions).filter(q=>q&&q.is_published!==false);return{...t,is_published_test:true,subject:"Mixed Subjects",exam_type:"CBT",questions:normalizeQuestions(linked)}}).filter(t=>t.questions.length);status=tests.length?tests.length+" प्रकाशित CBT टेस्ट और उनके प्रश्न लोड हुए।":"CBT में अभी प्रकाशित टेस्ट नहीं मिले।";}catch(primaryError){try{const {data,error}=await db.from("mock_tests").select("id,title,subject,exam_type,duration_minutes,questions,is_published,created_at").eq("is_published",true).order("created_at",{ascending:false});if(error)throw error;tests=(data||[]).map(t=>({...t,questions:normalizeQuestions(t.questions)})).filter(t=>t.questions.length);status=tests.length?"वैकल्पिक Mock Test सूची से टेस्ट लोड हुए।":"प्रकाशित टेस्ट नहीं मिले।";}catch(fallbackError){status="लाइव टेस्ट लोड नहीं हो सके। Demo CBT उपलब्ध है।";}}if(!tests.length){addDemo();status+=" Demo Test अभ्यास के लिए उपलब्ध है।";} $("loadStatus").textContent=status;buildFilters();renderTests()}
 function buildFilters(){const exams=[...new Set(tests.map(t=>t.exam_type).filter(Boolean))],subjects=[...new Set(tests.map(t=>t.subject).filter(Boolean))];$("examFilter").innerHTML='<option value="">सभी परीक्षाएँ</option>'+exams.map(x=>'<option>'+esc(x)+'</option>').join('');$("subjectFilter").innerHTML='<option value="">सभी विषय</option>'+subjects.map(x=>'<option>'+esc(x)+'</option>').join('')}
 function renderTests(){const exam=$("examFilter").value,subject=$("subjectFilter").value;const rows=tests.filter(t=>(!exam||t.exam_type===exam)&&(!subject||t.subject===subject));$("testList").innerHTML=rows.map(t=>'<article class="test-card"><h3>'+esc(t.title)+'</h3><div class="meta"><span>'+esc(t.subject||"सामान्य")+'</span><span>'+esc(t.exam_type||"सभी परीक्षा")+'</span><span>'+t.questions.length+' प्रश्न</span><span>'+Number(t.duration_minutes||10)+' मिनट</span></div><button type="button" class="btn start" data-id="'+esc(t.id)+'">Start Test</button></article>').join('')||'<p>इस फ़िल्टर में टेस्ट नहीं मिला।</p>'}
-function startTest(id){activeTest=tests.find(t=>String(t.id)===String(id));if(!activeTest)return;qs=activeTest.questions;answers=Array(qs.length).fill(-1);seen=Array(qs.length).fill(false);review=Array(qs.length).fill(false);idx=0;left=Math.max(1,Number(activeTest.duration_minutes)||10)*60;done=false;$("runnerTitle").textContent="GYANSETU CBT Mock Test — "+activeTest.title;$("testRunner").classList.add("open");document.body.style.overflow="hidden";renderQuestion();clearInterval(clock);clock=setInterval(()=>{left--;updateTimer();if(left<=0)finish(true)},1000);updateTimer()}
+async function startTest(id){
+ activeTest=tests.find(t=>String(t.id)===String(id));if(!activeTest)return;
+ if(activeTest.is_published_test){
+  try{const {data,error}=await db.auth.getSession();if(error)throw error;if(!data?.session){$("loadStatus").textContent="इस प्रकाशित टेस्ट का परिणाम सेव करने के लिए पहले Student Login करें।";return;}}
+  catch(e){$("loadStatus").textContent="Login जाँच नहीं हो सकी: "+e.message;return;}
+ }
+ qs=activeTest.questions;answers=Array(qs.length).fill(-1);seen=Array(qs.length).fill(false);review=Array(qs.length).fill(false);idx=0;left=Math.max(1,Number(activeTest.duration_minutes)||10)*60;done=false;
+ $("runnerTitle").textContent="GYANSETU CBT Mock Test — "+activeTest.title;$("testRunner").classList.add("open");document.body.style.overflow="hidden";renderQuestion();clearInterval(clock);clock=setInterval(()=>{left--;updateTimer();if(left<=0)finish(true)},1000);updateTimer();
+}
 function updateTimer(){$("timer").textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0");$("timer").style.color=left<=60?"#f87171":"#fbbf24"}
 function renderQuestion(){const q=qs[idx];seen[idx]=true;$("questionCount").textContent="प्रश्न "+(idx+1)+" / "+qs.length;$("questionArea").innerHTML='<h2>'+esc(q.question)+'</h2>'+q.options.map((o,j)=>'<label class="option"><input type="radio" name="answer" value="'+j+'" '+(answers[idx]===j?'checked':'')+'> <span><b>'+String.fromCharCode(65+j)+'.</b> '+esc(o)+'</span></label>').join('');$("previous").disabled=idx===0;document.querySelectorAll('input[name="answer"]').forEach(el=>el.addEventListener("change",()=>{answers[idx]=Number(el.value);renderPalette()}));$("progress").textContent="उत्तर दिए: "+answers.filter(x=>x!==-1).length+" / "+qs.length;renderPalette()}
 function renderPalette(){$("palette").innerHTML=qs.map((q,i)=>{const state=review[i]?(answers[i]!==-1?"both":"review"):answers[i]!==-1?"answered":seen[i]?"seen":"";return '<button type="button" class="'+state+(i===idx?" current":"")+'" data-i="'+i+'">'+(i+1)+'</button>'}).join('')}
 function closeRunner() {clearInterval(clock);$("testRunner").classList.remove("open");document.body.style.overflow=""}
-function finish(auto=false){if(done)return;if(!auto&&!confirm("क्या आप टेस्ट सबमिट करना चाहते हैं?"))return;done=true;clearInterval(clock);let correct=0,wrong=0,skip=0;qs.forEach((q,i)=>{if(answers[i]===-1)skip++;else if(answers[i]===q.answer)correct++;else wrong++});const score=correct*2-wrong*.5;const key="gyansetu-test-best-"+activeTest.id;try{localStorage.setItem(key,String(Math.max(score,Number(localStorage.getItem(key)||-Infinity))))}catch(_){}const best=Number(localStorage.getItem(key)||score);$("questionArea").innerHTML='<h2>टेस्ट परिणाम</h2><div class="result-stats"><div class="stat"><b>'+score.toFixed(2)+'</b><small>कुल स्कोर</small></div><div class="stat"><b>'+correct+'</b><small>सही उत्तर</small></div><div class="stat"><b>'+wrong+'</b><small>गलत उत्तर</small></div><div class="stat"><b>'+skip+'</b><small>छोड़े गए</small></div><div class="stat"><b>'+best.toFixed(2)+'</b><small>आपका हाई-स्कोर</small></div></div><h3>प्रश्नों की व्याख्या</h3>'+qs.map((q,i)=>'<div class="solution '+(answers[i]===q.answer?"good":answers[i]===-1?"":"bad")+'"><b>'+(i+1)+'. '+esc(q.question)+'</b><p>आपका उत्तर: '+(answers[i]===-1?"छोड़ा":esc(q.options[answers[i]]))+'<br>सही उत्तर: <b>'+esc(q.options[q.answer])+'</b></p><p><b>व्याख्या:</b> '+esc(q.explanation||"व्याख्या उपलब्ध नहीं है।")+'</p></div>').join('')+'<button class="btn" id="finishClose">टेस्ट बंद करें</button>';$("palette").innerHTML="";$("previous").disabled=true;$("clear").disabled=true;$("mark").disabled=true;$("saveNext").disabled=true;$("submit").disabled=true;$("finishClose").addEventListener("click",closeRunner)}
+async function finish(auto=false){
+ if(done)return;
+ if(!auto&&!confirm("क्या आप टेस्ट सबमिट करना चाहते हैं?"))return;
+ const submitButton=$("submit");submitButton.disabled=true;submitButton.textContent="परिणाम सेव हो रहा है…";
+ let correct=0,wrong=0,skip=0,score=0,maxScore=0,reviewRows=[];
+ try{
+  if(activeTest.is_published_test){
+   const {data:sessionData,error:sessionError}=await db.auth.getSession();if(sessionError)throw sessionError;
+   if(!sessionData?.session)throw new Error("परिणाम सेव करने के लिए Student Login करें।");
+   const payload=qs.map((q,i)=>answers[i]===-1?null:{question_id:q.id,selected_answer:"ABCD"[answers[i]]}).filter(Boolean);
+   const {data:summaryData,error:submitError}=await db.rpc("submit_test_attempt",{p_test_id:activeTest.id,p_answers:payload});
+   if(submitError)throw submitError;
+   const summary=Array.isArray(summaryData)?summaryData[0]:summaryData;
+   if(!summary?.attempt_id)throw new Error("सर्वर से टेस्ट परिणाम की पुष्टि नहीं मिली।");
+   const {data:reviewData,error:reviewError}=await db.rpc("get_test_attempt_review",{p_attempt_id:summary.attempt_id});
+   if(reviewError)throw reviewError;
+   reviewRows=Array.isArray(reviewData)?reviewData:[];
+   correct=Number(summary.correct_count||0);wrong=Number(summary.wrong_count||0);skip=Math.max(0,Number(summary.question_count||qs.length)-Number(summary.answered_count||0));
+   score=Number(summary.score||0);maxScore=Number(summary.total_marks||activeTest.total_marks||0);
+  }else{
+   if(!qs.every(q=>Number.isInteger(q.answer)&&q.answer>=0&&q.answer<=3))throw new Error("इस टेस्ट की उत्तर-कुंजी उपलब्ध नहीं है; परिणाम सुरक्षित रूप से नहीं निकाला जा सकता।");
+   qs.forEach((q,i)=>{if(answers[i]===-1)skip++;else if(answers[i]===q.answer)correct++;else wrong++;});
+   score=correct*2-wrong*.5;maxScore=qs.length*2;
+  }
+  done=true;clearInterval(clock);
+  const accuracy=correct+wrong?((correct/(correct+wrong))*100):0;
+  const key="gyansetu-test-best-"+activeTest.id;
+  try{localStorage.setItem(key,String(Math.max(score,Number(localStorage.getItem(key)||-Infinity))))}catch(_){}
+  const best=Number(localStorage.getItem(key)||score);
+  const reviewById=new Map(reviewRows.map(x=>[x.question_id,x]));
+  $("questionArea").innerHTML='<h2>टेस्ट परिणाम</h2><div class="result-stats"><div class="stat"><b>'+score.toFixed(2)+(maxScore?' / '+maxScore:'')+'</b><small>कुल स्कोर</small></div><div class="stat"><b>'+correct+'</b><small>सही उत्तर</small></div><div class="stat"><b>'+wrong+'</b><small>गलत उत्तर</small></div><div class="stat"><b>'+skip+'</b><small>छोड़े गए</small></div><div class="stat"><b>'+accuracy.toFixed(1)+'%</b><small>Accuracy</small></div><div class="stat"><b>'+best.toFixed(2)+'</b><small>आपका हाई-स्कोर</small></div></div><h3>प्रश्नों की व्याख्या</h3>'+qs.map((q,i)=>{
+   const row=q.id?reviewById.get(q.id):null;
+   const correctIndex=row?"ABCD".indexOf(String(row.correct_answer||"").trim().toUpperCase()):q.answer;
+   const isCorrect=row?row.is_correct===true:answers[i]===q.answer;
+   const correctText=correctIndex>=0&&correctIndex<4?esc(q.options[correctIndex]):"सर्वर से उपलब्ध नहीं";
+   const explanation=row?.explanation||q.explanation||"व्याख्या उपलब्ध नहीं है।";
+   return '<div class="solution '+(isCorrect?"good":answers[i]===-1?"":"bad")+'"><b>'+(i+1)+'. '+esc(q.question)+'</b><p>आपका उत्तर: '+(answers[i]===-1?"छोड़ा":esc(q.options[answers[i]]))+'<br>सही उत्तर: <b>'+correctText+'</b></p><p><b>व्याख्या:</b> '+esc(explanation)+'</p></div>';
+  }).join('')+'<button class="btn" id="finishClose">टेस्ट बंद करें</button>';
+  $("palette").innerHTML="";$("previous").disabled=true;$("clear").disabled=true;$("mark").disabled=true;$("saveNext").disabled=true;$("submit").disabled=true;$("finishClose").addEventListener("click",closeRunner);
+ }catch(e){
+  clearInterval(clock);submitButton.disabled=false;submitButton.textContent="फिर से सबमिट करें";
+  let errorBox=$("finishError");if(!errorBox){errorBox=document.createElement("p");errorBox.id="finishError";errorBox.className="status";$("questionArea").prepend(errorBox);}
+  errorBox.textContent="परिणाम सेव नहीं हुआ: "+(e.message||"कृपया फिर कोशिश करें।");
+ }
+}
 $("instantGenerate").addEventListener("click", async () => {
  const topic=$("instantTopic").value.trim(), count=Number($("instantCount").value), btn=$("instantGenerate");
  if(topic.length<2){$("instantStatus").textContent="पहले विषय / अध्याय लिखें।";return;}
