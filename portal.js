@@ -145,7 +145,7 @@ const demoPortalData = {
  tests:[]
 };
 function useDemoPortalData(){
- portalAlerts=demoPortalData.alerts;portalAffairs=demoPortalData.affairs;portalPdfs=demoPortalData.pdfs;portalTests=demoPortalData.tests;
+ portalAlerts=[];portalAffairs=demoPortalData.affairs;portalPdfs=demoPortalData.pdfs;portalTests=demoPortalData.tests;
  renderPortalAlerts();renderPortalAffairs();renderPortalPdfs();renderPortalTests();
  if($("#alertsUpdated"))$("#alertsUpdated").textContent="डेमो/सैंपल सामग्री — आधिकारिक लिंक से पुष्टि करें";
 }
@@ -160,14 +160,14 @@ async function loadPortalContent() {
   const [alerts,affairs,pdfs,tests]=await Promise.race([queryBatch,new Promise((_,reject)=>setTimeout(()=>reject(new Error("Content request timed out")),9000))]);
   const failed=[alerts,affairs,pdfs,tests].some(x=>x.error);
   if(failed){console.warn("GYANSETU sample fallback used because a content query failed");useDemoPortalData();return;}
-  portalAlerts=alerts.data?.length?alerts.data:demoPortalData.alerts;
+  portalAlerts=alerts.data||[];
   portalAffairs=affairs.data?.length?affairs.data:demoPortalData.affairs;
   portalPdfs=pdfs.data?.length?pdfs.data:demoPortalData.pdfs;
   portalTests=tests.data||[];
   renderPortalAlerts();renderPortalAffairs();renderPortalPdfs();renderPortalTests();
-  if($("#alertsUpdated"))$("#alertsUpdated").textContent="अंतिम अपडेट: "+new Date().toLocaleString("hi-IN")+(alerts.data?.length?"":" · सैंपल अलर्ट");
+  if($("#alertsUpdated"))$("#alertsUpdated").textContent="अंतिम अपडेट: "+new Date().toLocaleString("hi-IN")+(alerts.data?.length?"":" · कोई नया अलर्ट नहीं");
  } catch(error) {
-  console.error("GYANSETU live content load:",error);useDemoPortalData();
+  console.error("GYANSETU live content load:",error);useDemoPortalData();if($("#alertsUpdated"))$("#alertsUpdated").textContent="अभी कोई नया अलर्ट नहीं है · सर्वर से अपडेट नहीं मिल पाया";
  }
 }
 if ($("#refreshAlerts")) $("#refreshAlerts").addEventListener("click",loadPortalContent);
