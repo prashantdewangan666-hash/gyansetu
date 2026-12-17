@@ -1,7 +1,7 @@
 "use strict";
 /* GYANSETU live SSC/RRB portal — Supabase public client + RLS-protected admin */
 const SUPABASE_URL = "https://wxbwqjvhosjjdigyhmxa.supabase.co";
-const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind4YndxanZob3NqamRpZ3lobXhhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1MzAzNjksImV4cCI6MjExMjEwNjM2OX0.tJVJEukyqS44jPU5x-MiHVDQFPhPvXNEGCKYsyj5Dtw";
+const SUPABASE_KEY = "sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk";
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const isAdminRoute = location.pathname.replace(/\/+$/, "").endsWith("/admin");
 const escPortal = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -22,6 +22,38 @@ let portalUser = null;
 let portalAlerts = [], portalAffairs = [], portalPdfs = [], portalTests = [];
 let dailyQuizQuestions = [], dailyQuizSubmitted = false;
 let adminRecords = {alerts:[],affairs:[],pdfs:[],tests:[]};
+
+const LOCAL_CONTENT_KEY = "gyansetu-admin-local-content-v1";
+function readLocalContent(){
+  try { const value=JSON.parse(localStorage.getItem(LOCAL_CONTENT_KEY)||"{}"); return {alerts:Array.isArray(value.alerts)?value.alerts:[],affairs:Array.isArray(value.affairs)?value.affairs:[],pdfs:Array.isArray(value.pdfs)?value.pdfs:[],tests:Array.isArray(value.tests)?value.tests:[]}; }
+  catch(error){ console.warn("GYANSETU local content could not be read:",error); return {alerts:[],affairs:[],pdfs:[],tests:[]}; }
+}
+function saveLocalContent(type,payload,id){
+  try {
+    const store=readLocalContent(), key=id||("local-"+Date.now()+"-"+Math.random().toString(36).slice(2,8));
+    const row={...payload,id:key,_localOnly:true,created_at:new Date().toISOString()};
+    const index=store[type].findIndex(item=>String(item.id)===String(key));
+    if(index>=0)store[type][index]=row;else store[type].unshift(row);
+    localStorage.setItem(LOCAL_CONTENT_KEY,JSON.stringify(store));
+    return row;
+  } catch(error){ console.error("GYANSETU local backup failed:",error); return null; }
+}
+function combineRemoteAndLocal(type,remoteRows){
+  const local=readLocalContent()[type];
+  const remoteIds=new Set((remoteRows||[]).map(row=>String(row.id)));
+  return [...local.filter(row=>!remoteIds.has(String(row.id))),...(remoteRows||[])];
+}
+function renderAdminRecordLists(){
+  $("#adminAlertList").innerHTML=adminRowsMarkup(adminRecords.alerts,"alerts");
+  $("#adminAffairList").innerHTML=adminRowsMarkup(adminRecords.affairs,"affairs");
+  $("#adminPdfList").innerHTML=adminRowsMarkup(adminRecords.pdfs,"pdfs");
+  $("#adminTestList").innerHTML=adminRowsMarkup(adminRecords.tests,"tests");
+  $("#statAlerts").textContent=adminRecords.alerts.length;
+  $("#statAffairs").textContent=adminRecords.affairs.length;
+  $("#statPdfs").textContent=adminRecords.pdfs.length;
+  $("#statTests").textContent=adminRecords.tests.length;
+}
+
 
 function renderPortalAlerts() {
   const targets = {recruitment:$("#recruitmentFeed"),admit_card:$("#admitFeed"),result:$("#resultFeed")};
@@ -142,18 +174,18 @@ async function loadPortalContent() {
       sb.from("mock_tests").select("*").eq("is_published",true).order("created_at",{ascending:false}).limit(60)
     ]);
     for (const result of [alerts,affairs,pdfs,tests]) if (result.error) throw result.error;
-    portalAlerts = alerts.data || [];
-    portalAffairs = affairs.data || [];
-    portalPdfs = pdfs.data || [];
-    portalTests = tests.data || [];
+    portalAlerts = combineRemoteAndLocal("alerts",alerts.data || []);
+    portalAffairs = combineRemoteAndLocal("affairs",affairs.data || []).filter(row=>row.is_published!==false);
+    portalPdfs = combineRemoteAndLocal("pdfs",pdfs.data || []);
+    portalTests = combineRemoteAndLocal("tests",tests.data || []).filter(row=>row.is_published!==false);
     renderPortalAlerts(); renderPortalAffairs(); renderPortalPdfs(); renderPortalTests();
   } catch (error) {
-    console.error("GYANSETU live content load:",error);
-    if ($("#alertsUpdated")) $("#alertsUpdated").textContent = "डेटा लोड नहीं हो पाया — रीफ्रेश करें";
-    ["recruitmentFeed","admitFeed","resultFeed","affairsFeed","dailyQuiz","pdfLibrary","dynamicTests"].forEach(id => {
-      const el = $("#"+id);
-      if (el) el.innerHTML = '<div class="live-empty">डेटाबेस से डेटा नहीं मिल पाया। कृपया थोड़ी देर बाद रीफ्रेश करें।</div>';
-    });
+    console.error("GYANSETU live content load failed; showing browser backup:",error);
+    const local=readLocalContent();
+    portalAlerts=local.alerts; portalAffairs=local.affairs.filter(row=>row.is_published!==false);
+    portalPdfs=local.pdfs; portalTests=local.tests.filter(row=>row.is_published!==false);
+    renderPortalAlerts(); renderPortalAffairs(); renderPortalPdfs(); renderPortalTests();
+    if ($("#alertsUpdated")) $("#alertsUpdated").textContent = "स्थानीय बैकअप दिखाया जा रहा है — सर्वर सिंक उपलब्ध नहीं";
   }
 }
 if ($("#refreshAlerts")) $("#refreshAlerts").addEventListener("click",loadPortalContent);
@@ -211,16 +243,17 @@ async function refreshAdminLists() {
     sb.from("study_pdfs").select("*").order("created_at",{ascending:false}),
     sb.from("mock_tests").select("*").order("created_at",{ascending:false})
   ]);
-  for (const result of [alerts,affairs,pdfs,tests]) if (result.error) throw result.error;
-  adminRecords = {alerts:alerts.data || [],affairs:affairs.data || [],pdfs:pdfs.data || [],tests:tests.data || []};
-  $("#adminAlertList").innerHTML = adminRowsMarkup(adminRecords.alerts,"alerts");
-  $("#adminAffairList").innerHTML = adminRowsMarkup(adminRecords.affairs,"affairs");
-  $("#adminPdfList").innerHTML = adminRowsMarkup(adminRecords.pdfs,"pdfs");
-  $("#adminTestList").innerHTML = adminRowsMarkup(adminRecords.tests,"tests");
-  $("#statAlerts").textContent = adminRecords.alerts.length;
-  $("#statAffairs").textContent = adminRecords.affairs.length;
-  $("#statPdfs").textContent = adminRecords.pdfs.length;
-  $("#statTests").textContent = adminRecords.tests.length;
+  const results={alerts,affairs,pdfs,tests};
+  for(const [type,result] of Object.entries(results)) if(result.error) console.warn("GYANSETU "+type+" sync failed:",result.error);
+  const local=readLocalContent();
+  adminRecords={
+    alerts:combineRemoteAndLocal("alerts",alerts.error?[]:alerts.data||[]),
+    affairs:combineRemoteAndLocal("affairs",affairs.error?[]:affairs.data||[]),
+    pdfs:combineRemoteAndLocal("pdfs",pdfs.error?[]:pdfs.data||[]),
+    tests:combineRemoteAndLocal("tests",tests.error?[]:tests.data||[])
+  };
+  renderAdminRecordLists();
+  if(Object.values(results).some(result=>result.error)) adminStatus("कुछ डेटा स्थानीय बैकअप से दिखाया जा रहा है। सर्वर सिंक उपलब्ध नहीं है।");
 }
 let mathsSubjectId=null, mathsAdminChapters=[], chapterMaterials=[];
 async function refreshChapterMaterialManager(){
@@ -293,7 +326,7 @@ if ($("#adminLoginForm")) $("#adminLoginForm").addEventListener("submit",async e
     email:$("#adminEmail").value.trim(),
     password:$("#adminPassword").value
   });
-  if (error) { adminStatus("लॉगिन नहीं हुआ: "+error.message); return; }
+  if (error) { console.error("GYANSETU admin login failed:",error); adminStatus("लॉगिन नहीं हुआ। कृपया ईमेल, पासवर्ड और Supabase कनेक्शन जाँचें।"); return; }
   await verifyAdminSession();
 });
 if ($("#adminLogout")) $("#adminLogout").addEventListener("click",async () => {
@@ -323,8 +356,10 @@ if ($("#alertForm")) $("#alertForm").addEventListener("submit",async e => {
     link,status:$("#alertStatus").value,is_published:$("#alertPublished").checked
   };
   const query = id ? sb.from("exam_notifications").update(payload).eq("id",id) : sb.from("exam_notifications").insert(payload);
+  const localRow=saveLocalContent("alerts",payload,id||undefined);
   const {error} = await query;
-  if (error) { alert("सेव नहीं हुआ: "+error.message); return; }
+  if (error) { console.error("Exam alert Supabase save failed:",error); alert(localRow?"सर्वर पर सेव नहीं हुआ। यह अलर्ट इस ब्राउज़र में स्थानीय बैकअप के रूप में सेव है।":"सेव नहीं हुआ। ब्राउज़र का स्थानीय स्टोरेज उपलब्ध नहीं है।"); }
+  else if(localRow && id) saveLocalContent("alerts",payload,id);
   resetAdminForm("alertForm"); await refreshAdminLists(); await loadPortalContent();
 });
 if ($("#affairForm")) $("#affairForm").addEventListener("submit",async e => {
@@ -341,8 +376,10 @@ if ($("#affairForm")) $("#affairForm").addEventListener("submit",async e => {
     monthly_pdf_url:$("#affairPdf").value.trim() || null,source_url:$("#affairSource").value.trim() || null,quiz,is_published:$("#affairPublished").checked
   };
   const query = id ? sb.from("current_affairs").update(payload).eq("id",id) : sb.from("current_affairs").insert(payload);
+  const localRow=saveLocalContent("affairs",payload,id||undefined);
   const {error} = await query;
-  if (error) { alert("सेव नहीं हुआ: "+error.message); return; }
+  if (error) { console.error("Current Affairs Supabase save failed:",error); alert(localRow?"सर्वर पर सेव नहीं हुआ। Current Affairs इस ब्राउज़र में स्थानीय बैकअप के रूप में सेव है।":"सेव नहीं हुआ। स्थानीय स्टोरेज उपलब्ध नहीं है।"); }
+  else if(localRow && id) saveLocalContent("affairs",payload,id);
   resetAdminForm("affairForm"); await refreshAdminLists(); await loadPortalContent();
 });
 if ($("#pdfForm")) $("#pdfForm").addEventListener("submit",async e => {
@@ -365,8 +402,10 @@ if ($("#pdfForm")) $("#pdfForm").addEventListener("submit",async e => {
     storage_path:storagePath || (old ? old.storage_path : "external"),public_url:publicUrl
   };
   const query = id ? sb.from("study_pdfs").update(payload).eq("id",id) : sb.from("study_pdfs").insert(payload);
+  const localRow=saveLocalContent("pdfs",payload,id||undefined);
   const {error} = await query;
-  if (error) { alert("PDF रिकॉर्ड सेव नहीं हुआ: "+error.message); return; }
+  if (error) { console.error("PDF metadata Supabase save failed:",error); alert(localRow?"PDF लिंक इस ब्राउज़र में स्थानीय बैकअप के रूप में सेव है; सर्वर पर रिकॉर्ड सेव नहीं हुआ।":"PDF रिकॉर्ड सेव नहीं हुआ।"); }
+  else if(localRow && id) saveLocalContent("pdfs",payload,id);
   resetAdminForm("pdfForm"); await refreshAdminLists(); await loadPortalContent();
 });
 if ($("#testForm")) $("#testForm").addEventListener("submit",async e => {
@@ -386,8 +425,10 @@ if ($("#testForm")) $("#testForm").addEventListener("submit",async e => {
     updated_at:new Date().toISOString()
   };
   const query = id ? sb.from("mock_tests").update(payload).eq("id",id) : sb.from("mock_tests").insert(payload);
+  const localRow=saveLocalContent("tests",payload,id||undefined);
   const {error} = await query;
-  if (error) { alert("टेस्ट सेव नहीं हुआ: "+error.message); return; }
+  if (error) { console.error("CBT test Supabase save failed:",error); alert(localRow?"CBT टेस्ट इस ब्राउज़र में स्थानीय बैकअप के रूप में सेव है; सर्वर पर सेव नहीं हुआ।":"टेस्ट सेव नहीं हुआ।"); }
+  else if(localRow && id) saveLocalContent("tests",payload,id);
   resetAdminForm("testForm"); await refreshAdminLists(); await loadPortalContent();
 });
 
