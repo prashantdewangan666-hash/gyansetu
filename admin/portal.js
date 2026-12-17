@@ -28,18 +28,18 @@ function readLocalContent(){
   try { const value=JSON.parse(localStorage.getItem(LOCAL_CONTENT_KEY)||"{}"); return {alerts:Array.isArray(value.alerts)?value.alerts:[],affairs:Array.isArray(value.affairs)?value.affairs:[],pdfs:Array.isArray(value.pdfs)?value.pdfs:[],tests:Array.isArray(value.tests)?value.tests:[]}; }
   catch(error){ console.warn("GYANSETU local content could not be read:",error); return {alerts:[],affairs:[],pdfs:[],tests:[]}; }
 }
-function saveLocalContent(type,payload,id){
+function saveLocalContent(type,payload,id,localOnly=true){
   try {
     const store=readLocalContent(), key=id||("local-"+Date.now()+"-"+Math.random().toString(36).slice(2,8));
-    const row={...payload,id:key,_localOnly:true,created_at:new Date().toISOString()};
+    const row={...payload,id:key,_localOnly:localOnly,created_at:new Date().toISOString()};
     const index=store[type].findIndex(item=>String(item.id)===String(key));
     if(index>=0)store[type][index]=row;else store[type].unshift(row);
     localStorage.setItem(LOCAL_CONTENT_KEY,JSON.stringify(store));
     return row;
   } catch(error){ console.error("GYANSETU local backup failed:",error); return null; }
 }
-function combineRemoteAndLocal(type,remoteRows){
-  const local=readLocalContent()[type], localIds=new Set(local.map(row=>String(row.id)));
+function combineRemoteAndLocal(type,remoteRows,offline=false){
+  const local=readLocalContent()[type].filter(row=>offline||row._localOnly), localIds=new Set(local.map(row=>String(row.id)));
   return [...local,...(remoteRows||[]).filter(row=>!localIds.has(String(row.id)))];
 }
 function renderAdminRecordLists(){
@@ -246,10 +246,10 @@ async function refreshAdminLists() {
   for(const [type,result] of Object.entries(results)) if(result.error) console.warn("GYANSETU "+type+" sync failed:",result.error);
   const local=readLocalContent();
   adminRecords={
-    alerts:combineRemoteAndLocal("alerts",alerts.error?[]:alerts.data||[]),
-    affairs:combineRemoteAndLocal("affairs",affairs.error?[]:affairs.data||[]),
-    pdfs:combineRemoteAndLocal("pdfs",pdfs.error?[]:pdfs.data||[]),
-    tests:combineRemoteAndLocal("tests",tests.error?[]:tests.data||[])
+    alerts:combineRemoteAndLocal("alerts",alerts.error?[]:alerts.data||[],!!alerts.error),
+    affairs:combineRemoteAndLocal("affairs",affairs.error?[]:affairs.data||[],!!affairs.error),
+    pdfs:combineRemoteAndLocal("pdfs",pdfs.error?[]:pdfs.data||[],!!pdfs.error),
+    tests:combineRemoteAndLocal("tests",tests.error?[]:tests.data||[],!!tests.error)
   };
   renderAdminRecordLists();
   if(Object.values(results).some(result=>result.error)) adminStatus("कुछ डेटा स्थानीय बैकअप से दिखाया जा रहा है। सर्वर सिंक उपलब्ध नहीं है।");
@@ -355,8 +355,9 @@ if ($("#alertForm")) $("#alertForm").addEventListener("submit",async e => {
     link,status:$("#alertStatus").value,is_published:$("#alertPublished").checked
   };
   const query = id ? sb.from("exam_notifications").update(payload).eq("id",id) : sb.from("exam_notifications").insert(payload);
-  const {error} = await query;
+  const {data,error} = await query;
   if (error) { console.error("Exam alert Supabase save failed:",error); const localRow=saveLocalContent("alerts",payload,id||undefined); alert(localRow?"सर्वर पर सेव नहीं हुआ। यह अलर्ट इस ब्राउज़र में स्थानीय बैकअप के रूप में सेव है।":"सेव नहीं हुआ। ब्राउज़र का स्थानीय स्टोरेज उपलब्ध नहीं है।"); }
+  else saveLocalContent("alerts",payload,id||data?.id,false);
   resetAdminForm("alertForm"); await refreshAdminLists(); await loadPortalContent();
 });
 if ($("#affairForm")) $("#affairForm").addEventListener("submit",async e => {
@@ -373,8 +374,9 @@ if ($("#affairForm")) $("#affairForm").addEventListener("submit",async e => {
     monthly_pdf_url:$("#affairPdf").value.trim() || null,source_url:$("#affairSource").value.trim() || null,quiz,is_published:$("#affairPublished").checked
   };
   const query = id ? sb.from("current_affairs").update(payload).eq("id",id) : sb.from("current_affairs").insert(payload);
-  const {error} = await query;
+  const {data,error} = await query;
   if (error) { console.error("Current Affairs Supabase save failed:",error); const localRow=saveLocalContent("affairs",payload,id||undefined); alert(localRow?"सर्वर पर सेव नहीं हुआ। Current Affairs इस ब्राउज़र में स्थानीय बैकअप के रूप में सेव है।":"सेव नहीं हुआ। स्थानीय स्टोरेज उपलब्ध नहीं है।"); }
+  else saveLocalContent("affairs",payload,id||data?.id,false);
   resetAdminForm("affairForm"); await refreshAdminLists(); await loadPortalContent();
 });
 if ($("#pdfForm")) $("#pdfForm").addEventListener("submit",async e => {
@@ -409,8 +411,9 @@ if ($("#pdfForm")) $("#pdfForm").addEventListener("submit",async e => {
     storage_path:storagePath || (old ? old.storage_path : "external"),public_url:publicUrl
   };
   const query = id ? sb.from("study_pdfs").update(payload).eq("id",id) : sb.from("study_pdfs").insert(payload);
-  const {error} = await query;
+  const {data,error} = await query;
   if (error) { console.error("PDF metadata Supabase save failed:",error); const localRow=saveLocalContent("pdfs",payload,id||undefined); alert(localRow?"PDF लिंक इस ब्राउज़र में स्थानीय बैकअप के रूप में सेव है; सर्वर पर रिकॉर्ड सेव नहीं हुआ।":"PDF रिकॉर्ड सेव नहीं हुआ।"); }
+  else saveLocalContent("pdfs",payload,id||data?.id,false);
   resetAdminForm("pdfForm"); await refreshAdminLists(); await loadPortalContent();
 });
 if ($("#testForm")) $("#testForm").addEventListener("submit",async e => {
@@ -430,8 +433,9 @@ if ($("#testForm")) $("#testForm").addEventListener("submit",async e => {
     updated_at:new Date().toISOString()
   };
   const query = id ? sb.from("mock_tests").update(payload).eq("id",id) : sb.from("mock_tests").insert(payload);
-  const {error} = await query;
+  const {data,error} = await query;
   if (error) { console.error("CBT test Supabase save failed:",error); const localRow=saveLocalContent("tests",payload,id||undefined); alert(localRow?"CBT टेस्ट इस ब्राउज़र में स्थानीय बैकअप के रूप में सेव है; सर्वर पर सेव नहीं हुआ।":"टेस्ट सेव नहीं हुआ।"); }
+  else saveLocalContent("tests",payload,id||data?.id,false);
   resetAdminForm("testForm"); await refreshAdminLists(); await loadPortalContent();
 });
 
