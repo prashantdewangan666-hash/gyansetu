@@ -24,7 +24,7 @@ function openChapter(s,ch){$("chapterTitle").textContent=ch.title;$("chapterDeta
 async function load(){try{const [s,c,m]=await Promise.all([db.from("subjects").select("id,name"),db.from("chapters").select("id,title,subject_id,chapter_order,is_published").eq("is_published",true).order("chapter_order"),db.from("study_materials").select("id,title,description,content,material_type,file_url,chapter_id,subject_id,is_published").eq("is_published",true)]);if(s.error)throw s.error;if(c.error)throw c.error;if(m.error)throw m.error;subjects=s.data||[];chapterMap={};(c.data||[]).forEach(x=>(chapterMap[x.subject_id]??=[]).push(x));materialMap={};(m.data||[]).forEach(x=>{if(x.chapter_id)(materialMap[x.chapter_id]??=[]).push(x)});render($("search").value);$("status").textContent="Supabase से प्रकाशित अध्याय और सामग्री अपडेट हो गई।"}catch(e){$("status").textContent="स्थानीय पाठ्यक्रम दिख रहा है; डेटाबेस सामग्री लोड नहीं हुई: "+e.message}}
 $("search").addEventListener("input",()=>render($("search").value));render();load();
 })();
-</script><script src="./app-shell.js?v=subjects4"></script><script>
+</script><script src="./app-shell.js?v=subjects5"></script><script>
 /* Subjects page: permanently suppress duplicate/broken bottom-nav entries. */
 (function(){
  function cleanBottomNav(){
