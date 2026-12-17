@@ -82,7 +82,7 @@ function renderExamPicker(){
  const mappedCount=questions.filter(q=>q.exams?.name).length;
  document.getElementById('totalCount').textContent=mappedCount;
  document.getElementById('examCount').textContent=active.length;
- document.getElementById('examCards').innerHTML=active.map(g=>'<button class="exam-tile" onclick="selectExam(\\''+g.id+'\\')"><span class="arrow">›</span><span class="exam-icon">'+g.icon+'</span><strong>'+g.name+'</strong><small>'+(counts[g.id]||0)+' प्रश्न उपलब्ध · '+(counts[g.id]?safe(g.desc):'अभी इस श्रेणी के प्रश्न जोड़े जाने बाकी हैं।')+'</small></button>').join('');
+ document.getElementById('examCards').innerHTML=active.map(g=>'<button class="exam-tile" onclick="selectExam(\''+g.id+'\')"><span class="arrow">›</span><span class="exam-icon">'+g.icon+'</span><strong>'+g.name+'</strong><small>'+(counts[g.id]||0)+' प्रश्न उपलब्ध · '+(counts[g.id]?safe(g.desc):'अभी इस श्रेणी के प्रश्न जोड़े जाने बाकी हैं।')+'</small></button>').join('');
 }
 function selectExam(groupId){selectedExamGroup=groupId;const group=examGroups.find(g=>g.id===groupId);document.getElementById('exam').value='';document.getElementById('selectedExamTitle').textContent=group.name+' PYQ';document.getElementById('questionArea').hidden=false;document.getElementById('examPicker').hidden=true;render();window.scrollTo({top:0,behavior:'smooth'});}
 function backToExams(){selectedExamGroup=null;document.getElementById('exam').value='';document.getElementById('questionArea').hidden=true;document.getElementById('examPicker').hidden=false;renderExamPicker();window.scrollTo({top:0,behavior:'smooth'});}
