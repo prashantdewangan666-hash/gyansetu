@@ -482,6 +482,7 @@ refreshBookmarkButtons();
 window.gyansetuNotes=notes;window.gyansetuCurrentNoteId=null;
 })();
 </script><script id="gyansetu-bottom-nav-actions">document.getElementById("gsProfileBtn")?.addEventListener("click",()=>{const m=document.getElementById("loginModal");if(m){m.classList.add("show");document.body.style.overflow="hidden";}else location.href="student.html";});</script><section id="gsSubjectModal" aria-hidden="true"><div class="gs-subject-dialog" role="dialog" aria-modal="true" aria-labelledby="gsSubjectTitle"><header class="gs-subject-dialog-head"><div><h3 id="gsSubjectTitle">विषय</h3><p>अध्यायवार नोट्स • फॉर्मूला शीट • अभ्यास</p></div><button type="button" class="gs-subject-dialog-close" aria-label="बंद करें">×</button></header><div class="gs-subject-dialog-body" id="gsSubjectDialogBody"></div></div></section>
+<script src="./data/maths-syllabus.js"></script>
 <script id="gyansetu-subject-system">
 (()=>{"use strict";
 const data={
@@ -512,6 +513,8 @@ async function showChapter(chapter){
  if(error){body.innerHTML='<p>सामग्री लोड नहीं हो पाई। कृपया दोबारा कोशिश करें।</p>';return;}
  const rows=data||[];
  const labels={notes:"📖 नोट्स",formulas:"🧮 सूत्र",examples:"✍️ उदाहरण",practice:"🎯 अभ्यास / PYQ",video:"🎬 वीडियो"};
+ const topicList=(window.GYANS_MATHS_SYLLABUS&&window.GYANS_MATHS_SYLLABUS[chapter.title])||[];
+ const roadmap=topicList.length?'<section style="border:1px solid #bfdbfe;background:#eff6ff;border-radius:13px;padding:14px;margin-top:12px"><h4 style="margin:0 0 8px">🧭 इस अध्याय का पूरा टॉपिक रोडमैप</h4><p style="font-size:12px;color:#475569;margin:0 0 8px">बेसिक से एडवांस तक क्रमवार पढ़ें। हर उप-विषय के लिए नोट्स, उदाहरण और अभ्यास सामग्री चरणबद्ध तरीके से जोड़ी जाएगी।</p><ol style="padding-left:22px;margin:0;line-height:1.9">'+topicList.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol></section>':'';
  body.innerHTML='<button type="button" class="btn outline" id="gsBackToChapters">← सभी अध्याय</button>'+
  (rows.length?rows.map(m=>'<article style="border:1px solid #e2e8f0;border-radius:13px;padding:15px;margin-top:12px"><div style="font-size:12px;color:#2457c5;font-weight:800">'+(labels[m.material_type]||"📚 अध्ययन सामग्री")+'</div><h4 style="margin:5px 0 8px">'+esc(m.title)+'</h4>'+(m.description?'<p style="color:#64748b;font-size:12px">'+esc(m.description)+'</p>':'')+(m.content?'<div style="white-space:pre-wrap;line-height:1.8;font-size:14px">'+esc(m.content)+'</div>':'')+(m.file_url?'<p><a href="'+esc(m.file_url)+'" target="_blank" rel="noopener">📄 सामग्री / PDF खोलें ↗</a></p>':'')+'</article>').join(""):'<div style="padding:22px 8px;text-align:center"><div style="font-size:34px">📘</div><h4>इस अध्याय की सामग्री अभी तैयार की जा रही है</h4><p style="font-size:13px;color:#64748b">Admin Panel → Chapter Content से नोट्स, सूत्र, उदाहरण और PDF जोड़े जा सकते हैं।</p></div>');
  document.getElementById("gsBackToChapters")?.addEventListener("click",()=>renderChapterList());
