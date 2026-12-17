@@ -351,6 +351,30 @@ if ($("#testForm")) $("#testForm").addEventListener("submit",async e => {
   resetAdminForm("testForm"); await refreshAdminLists(); await loadPortalContent();
 });
 
+const aiTestGenerateButton = document.getElementById("aiTestGenerate");
+if (aiTestGenerateButton) aiTestGenerateButton.addEventListener("click", async () => {
+  const topic = document.getElementById("aiTestTopic").value.trim();
+  const count = Number(document.getElementById("aiTestCount").value);
+  const status = document.getElementById("aiTestStatus");
+  if (topic.length < 2) { status.textContent = "पहले टॉपिक / अध्याय लिखें।"; return; }
+  aiTestGenerateButton.disabled = true; status.textContent = "Gemini AI प्रश्न तैयार कर रहा है…";
+  try {
+    const { data: sessionData } = await sb.auth.getSession();
+    if (!sessionData?.session) throw new Error("पहले Admin Login करें।");
+    const { data, error } = await sb.functions.invoke("gyansetu-ai", { body: { action: "generate_test", admin: true, topic, count } });
+    if (error) throw error;
+    if (data?.error) throw new Error(data.error);
+    if (!Array.isArray(data?.questions) || data.questions.length !== count) throw new Error("AI से प्रश्नों की पूरी सूची नहीं मिली।");
+    document.getElementById("testQuestions").value = JSON.stringify(data.questions, null, 2);
+    const title = document.getElementById("testTitle");
+    if (!title.value.trim()) title.value = topic + " — AI Practice Test";
+    document.getElementById("testPublished").checked = false;
+    status.textContent = data.questions.length + " प्रश्न तैयार हैं। JSON जाँचें, फिर विषय/परीक्षा/समय भरकर Publish करें।";
+    document.getElementById("testQuestions").scrollIntoView({behavior:"smooth",block:"center"});
+  } catch (err) { status.textContent = "प्रश्न नहीं बन पाए: " + (err.message || "अज्ञात त्रुटि"); }
+  finally { aiTestGenerateButton.disabled = false; }
+});
+
 document.addEventListener("click",async e => {
   const edit = e.target.closest("[data-edit]");
   if (edit) {
