@@ -14,7 +14,7 @@ const officialPortalUrl = value => {
   try {
     const u = new URL(value);
     const host = u.hostname.toLowerCase();
-    const allowed = ["ssc.gov.in","rrbcdg.gov.in","rrbapply.gov.in","ibps.in","upsc.gov.in","psc.cg.gov.in","vyapamcg.cgstate.gov.in","cgpolice.gov.in"].some(domain => host === domain || host.endsWith("."+domain)) || host.endsWith(".indianrailways.gov.in");
+    const allowed = ["ssc.gov.in","rrbcdg.gov.in","rrbapply.gov.in","ibps.in","upsc.gov.in","nta.ac.in","joinindianarmy.nic.in","agnipathvayu.cdac.in","joinindiannavy.gov.in","ctet.nic.in","psc.cg.gov.in","vyapamcg.cgstate.gov.in","cgpolice.gov.in","forest.cg.gov.in","highcourt.cg.gov.in","erojgar.cg.gov.in"].some(domain => host === domain || host.endsWith("."+domain)) || host.endsWith(".indianrailways.gov.in");
     return u.protocol === "https:" && allowed ? u.href : "";
   } catch { return ""; }
 };
@@ -169,6 +169,31 @@ async function loadPortalContent() {
  } catch(error) {
   console.error("GYANSETU live content load:",error);useDemoPortalData();if($("#alertsUpdated"))$("#alertsUpdated").textContent="अभी कोई नया अलर्ट नहीं है · सर्वर से अपडेट नहीं मिल पाया";
  }
+}
+/* Quick Access Job Alert modal */
+const jobLinksModal = $("#jobLinksModal");
+const jobLinksOpener = $("[data-open-job-links]");
+function openJobLinksModal() {
+ if (!jobLinksModal) return;
+ jobLinksModal.classList.add("show");
+ jobLinksModal.setAttribute("aria-hidden","false");
+ document.body.style.overflow="hidden";
+ const closeButton=jobLinksModal.querySelector("[data-close-job-links]");
+ if(closeButton) closeButton.focus();
+}
+function closeJobLinksModal() {
+ if (!jobLinksModal) return;
+ jobLinksModal.classList.remove("show");
+ jobLinksModal.setAttribute("aria-hidden","true");
+ document.body.style.overflow="";
+ if(jobLinksOpener) jobLinksOpener.focus();
+}
+if(jobLinksOpener) jobLinksOpener.addEventListener("click",e=>{e.preventDefault();openJobLinksModal();});
+if(jobLinksModal){
+ const closeButton=jobLinksModal.querySelector("[data-close-job-links]");
+ if(closeButton) closeButton.addEventListener("click",closeJobLinksModal);
+ jobLinksModal.addEventListener("click",e=>{if(e.target===jobLinksModal)closeJobLinksModal();});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&jobLinksModal.classList.contains("show"))closeJobLinksModal();});
 }
 if ($("#refreshAlerts")) $("#refreshAlerts").addEventListener("click",loadPortalContent);
 if ($("#siteSearch")) $("#siteSearch").addEventListener("input",e => {
