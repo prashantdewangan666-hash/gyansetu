@@ -619,13 +619,18 @@ function loadSubjectMaterialOptions(rows){
  subjectMaterialRows=rows;
  const select=$("smSubject");if(!select)return;
  select.innerHTML='<option value="">विषय चुनें</option>';
+ const matchedIds=new Set();
  subjectMaterialCatalog.forEach(item=>{
   const match=rows.find(row=>item.aliases.some(alias=>subjectNameKey(alias)===subjectNameKey(row.name)));
+  if(match)matchedIds.add(match.id);
   const option=document.createElement("option");option.value=match?.id||"";option.textContent=item.label;
   option.disabled=!match;option.dataset.subjectKey=item.key;select.appendChild(option);
  });
+ rows.filter(row=>!matchedIds.has(row.id)).sort((a,b)=>String(a.name).localeCompare(String(b.name),"hi")).forEach(row=>{
+  const option=document.createElement("option");option.value=row.id;option.textContent=row.name+" (अतिरिक्त विषय)";select.appendChild(option);
+ });
  const missing=subjectMaterialCatalog.filter(item=>!rows.some(row=>item.aliases.some(alias=>subjectNameKey(alias)===subjectNameKey(row.name))));
- if(missing.length)message("smMessage","Database की subjects सूची में ये विषय नहीं मिले: "+missing.map(x=>x.label).join(", ")+". पहले Subjects तालिका में इन्हें जोड़ें।");
+ if(missing.length)message("smMessage","सूची में "+rows.length+" डेटाबेस विषय उपलब्ध हैं। मुख्य विषय न मिलने पर अतिरिक्त विषय सूची से सही विषय चुनें।");
 }
 $("smType")?.addEventListener("change",()=>{
  const pdf=$("smType").value==="pdf";$("smPdfWrap").classList.toggle("hidden",!pdf);
