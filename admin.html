@@ -106,6 +106,7 @@ small{color:#b9c5d8}
 <label>विकल्प D</label><input id="qD" placeholder="विकल्प D">
 <label>सही उत्तर</label><select id="qAnswer"><option value="">उत्तर चुनें</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select>
 <label>समाधान</label><textarea id="qExplanation" placeholder="समाधान / Explanation"></textarea>
+<label>Exam Board / परीक्षा बोर्ड</label><select id="qExamBoard"><option value="">सभी परीक्षा बोर्ड</option><option value="SSC">SSC</option><option value="RRB">RRB</option><option value="State PSC">CGPSC</option><option value="Vyapam">CG Vyapam</option><option value="CG Police">CG Police</option></select>
 <label>परीक्षा</label><select id="qExam"><option value="">परीक्षा चुनें</option></select>
 <label>विषय</label><select id="qSubject"><option value="">विषय चुनें</option></select>
 <label>वर्ष</label><input id="qYear" type="number" min="1950" max="2100" placeholder="जैसे 2025">
@@ -331,18 +332,29 @@ async function loadChapters(){
 }
 
 
+let pyqExamRows=[];
+function renderPYQExamOptions(){
+  const board=$("qExamBoard")?.value||"";
+  const aliases={"SSC":["SSC"],"RRB":["RRB","Railway"],"State PSC":["State PSC"],"Vyapam":["Vyapam"],"CG Police":["CG Police"]};
+  const categories=aliases[board]||[];
+  const rows=board?pyqExamRows.filter(x=>categories.includes(x.category)):pyqExamRows;
+  $("qExam").innerHTML='<option value="">परीक्षा चुनें</option>';
+  rows.forEach(x=>{const o=document.createElement("option");o.value=x.id;o.textContent=x.name;$("qExam").appendChild(o);});
+  if(board&&!rows.length)message("pyqMessage","इस बोर्ड के लिए Exam रिकॉर्ड उपलब्ध नहीं है।");
+}
 async function loadPYQOptions(){
   const [exams,subjects]=await Promise.all([
-    db.from("exams").select("id,name").order("name"),
+    db.from("exams").select("id,name,category").eq("is_published",true).order("name"),
     db.from("subjects").select("id,name").order("name")
   ]);
   if(exams.error || subjects.error){
     message("pyqMessage","परीक्षा/विषय सूची लोड नहीं हुई: "+(exams.error||subjects.error).message);
     return;
   }
-  $("qExam").innerHTML='<option value="">परीक्षा चुनें</option>';
+  pyqExamRows=exams.data||[];
+  renderPYQExamOptions();
+  $("qExamBoard").onchange=renderPYQExamOptions;
   $("qSubject").innerHTML='<option value="">विषय चुनें</option>';
-  (exams.data||[]).forEach(x=>{const o=document.createElement("option");o.value=x.id;o.textContent=x.name;$("qExam").appendChild(o);});
   (subjects.data||[]).forEach(x=>{const o=document.createElement("option");o.value=x.id;o.textContent=x.name;$("qSubject").appendChild(o);});
 }
 
