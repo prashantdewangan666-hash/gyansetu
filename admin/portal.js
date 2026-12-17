@@ -39,9 +39,8 @@ function saveLocalContent(type,payload,id){
   } catch(error){ console.error("GYANSETU local backup failed:",error); return null; }
 }
 function combineRemoteAndLocal(type,remoteRows){
-  const local=readLocalContent()[type];
-  const remoteIds=new Set((remoteRows||[]).map(row=>String(row.id)));
-  return [...local.filter(row=>!remoteIds.has(String(row.id))),...(remoteRows||[])];
+  const local=readLocalContent()[type], localIds=new Set(local.map(row=>String(row.id)));
+  return [...local,...(remoteRows||[]).filter(row=>!localIds.has(String(row.id)))];
 }
 function renderAdminRecordLists(){
   $("#adminAlertList").innerHTML=adminRowsMarkup(adminRecords.alerts,"alerts");
@@ -317,7 +316,7 @@ async function verifyAdminSession() {
   $("#adminLogout").style.display = "inline-flex";
   $("#adminWelcome").textContent = (profile.full_name || session.user.email)+" — आप कंटेंट मैनेज कर सकते हैं।";
   try { await refreshAdminLists(); await refreshChapterMaterialManager(); }
-  catch (error) { adminStatus("डेटा लोड त्रुटि: "+error.message); }
+  catch (error) { console.error("GYANSETU admin data load failed:",error); adminStatus("डेटा लोड नहीं हो पाया। स्थानीय बैकअप उपलब्ध हो तो वही दिखाया जाएगा।"); }
 }
 if ($("#adminLoginForm")) $("#adminLoginForm").addEventListener("submit",async e => {
   e.preventDefault();
