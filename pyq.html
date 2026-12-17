@@ -81,7 +81,7 @@ function renderExamPicker(){
  const active=examGroups.filter(g=>counts[g.id]);
  document.getElementById('totalCount').textContent=questions.length;
  document.getElementById('examCount').textContent=active.length;
- document.getElementById('examCards').innerHTML=active.length?active.map(g=>'<button class="exam-tile" onclick="selectExam(\\''+g.id+'\\')"><span class="arrow">›</span><span class="exam-icon">'+g.icon+'</span><strong>'+g.name+'</strong><small>'+counts[g.id]+' प्रश्न उपलब्ध · '+safe(g.desc)+'</small></button>').join(''):'<div class="card">अभी परीक्षा-वार प्रश्न उपलब्ध नहीं हैं।</div>';
+ document.getElementById('examCards').innerHTML=active.length?active.map(g=>'<button class="exam-tile" onclick="selectExam(\''+g.id+'\')"><span class="arrow">›</span><span class="exam-icon">'+g.icon+'</span><strong>'+g.name+'</strong><small>'+counts[g.id]+' प्रश्न उपलब्ध · '+safe(g.desc)+'</small></button>').join(''):'<div class="card">अभी परीक्षा-वार प्रश्न उपलब्ध नहीं हैं।</div>';
 }
 function selectExam(groupId){selectedExamGroup=groupId;const group=examGroups.find(g=>g.id===groupId);document.getElementById('exam').value='';document.getElementById('selectedExamTitle').textContent=group.name+' PYQ';document.getElementById('questionArea').hidden=false;document.getElementById('examPicker').hidden=true;render();window.scrollTo({top:0,behavior:'smooth'});}
 function backToExams(){selectedExamGroup=null;document.getElementById('exam').value='';document.getElementById('questionArea').hidden=true;document.getElementById('examPicker').hidden=false;renderExamPicker();window.scrollTo({top:0,behavior:'smooth'});}
