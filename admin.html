@@ -89,10 +89,10 @@ small{color:#b9c5d8}
 <h2>अध्याय और स्टडी मटेरियल जोड़ें (Add Subject Material)</h2>
 <p><small>यह सामग्री Supabase Database में तुरंत प्रकाशित होगी और विद्यार्थियों के विषय टैब में दिखाई देगी।</small></p>
 <label>विषय चुनें</label><select id="smSubject" required><option value="">विषय लोड हो रहा है…</option></select>
-<label>अध्याय का नाम</label><input id="smChapter" maxlength="180" placeholder="जैसे: प्रतिशत, सिंधु घाटी सभ्यता" required>
+<label>नया अध्याय / Chapter का नाम</label><input id="smChapter" maxlength="180" placeholder="जैसे: प्रतिशत, सिंधु घाटी सभ्यता" required>
 <label>सामग्री का प्रकार</label><select id="smType"><option value="notes">Notes</option><option value="formulas">Formula Sheet</option><option value="pdf">PDF Link</option><option value="practice">Practice Quiz</option></select>
-<label>सामग्री का शीर्षक</label><input id="smTitle" maxlength="180" placeholder="जैसे: प्रतिशत के महत्वपूर्ण नोट्स">
-<label id="smContentLabel">नोट्स का विवरण / सामग्री</label><textarea id="smContent" rows="7" placeholder="यहाँ नोट्स, सूत्र या अभ्यास प्रश्न लिखें"></textarea>
+<label>नोट्स का शीर्षक</label><input id="smTitle" maxlength="180" placeholder="जैसे: प्रतिशत — बेसिक टू एडवांस नोट्स" required>
+<label id="smContentLabel">अध्याय के टेक्स्ट नोट्स</label><textarea id="smContent" rows="9" required placeholder="यहाँ पूरा अध्याय नोट्स, परिभाषाएँ, महत्वपूर्ण तथ्य, सूत्र और उदाहरण लिखें"></textarea>
 <div id="smPdfWrap" class="hidden"><label>PDF का HTTPS लिंक</label><input id="smPdfUrl" type="url" placeholder="https://..."></div>
 <button type="button" id="publishSubjectMaterialBtn" onclick="publishSubjectMaterial()">वेबसाइट पर प्रकाशित करें</button>
 <p id="smMessage" role="status" aria-live="polite"></p>
@@ -179,7 +179,7 @@ small{color:#b9c5d8}
 <label>हर गलत उत्तर पर Negative Marks</label>
 <input id="testNegativeInput" type="number" min="0" max="100" step="0.01" value="0.25">
 <label style="display:flex;align-items:center;gap:10px"><input id="publishTestNow" type="checkbox" style="width:auto;margin:0"> बनते ही विद्यार्थियों के लिए Publish करें</label>
-<p><b>प्रश्न चुनें और हर प्रश्न के अंक तय करें:</b></p>
+<p><b>विषय के अनुसार प्रश्न छाँटें:</b></p><select id="testSubjectFilter" aria-label="विषय के अनुसार प्रश्न छाँटें" style="width:100%;max-width:420px;padding:11px;border-radius:9px;margin:8px 0 14px"><option value="">सभी विषय</option><option>Maths</option><option>Reasoning</option><option>General Science</option><option>English</option><option>History (इतिहास)</option><option>Geography (भूगोल)</option><option>Polity (राजव्यवस्था)</option><option>Economy (अर्थव्यवस्था)</option><option>Static GK</option><option>छत्तीसगढ़ GK (CG GK)</option><option>Current Affairs</option></select><p><b>प्रश्न चुनें और हर प्रश्न के अंक तय करें:</b></p>
 <p id="testQuestionMessage">प्रश्न लोड हो रहे हैं...</p>
 <div id="testQuestionPicker"></div>
 <button type="button" id="createTestBtn" onclick="createOnlineTest()">Online Test बनाएँ</button>
@@ -417,15 +417,14 @@ async function savePYQ(){
   finally{$("savePyqBtn").disabled=false;}
 }
 
-async function loadTestBuilderQuestions(){
-  message("testQuestionMessage","प्रश्न लोड हो रहे हैं...");
-  const {data,error}=await db.from("questions")
-    .select("id,question_text,exams(name),subjects(name)")
-    .eq("is_published",true).order("id",{ascending:false}).limit(100);
-  if(error){message("testQuestionMessage","प्रश्न लोड नहीं हुए: "+error.message);return;}
-  const rows=data||[];
-  message("testQuestionMessage",rows.length+" प्रकाशित प्रश्न उपलब्ध हैं।");
-  $("testQuestionPicker").innerHTML=rows.length?rows.map(q=>`
+let testBuilderQuestionRows=[];
+const testSubjectAliases={"Maths":["maths","mathematics","गणित"],"Reasoning":["reasoning","रीजनिंग","तर्कशक्ति"],"General Science":["general science","science","सामान्य विज्ञान"],"English":["english","अंग्रेजी","अंग्रेज़ी"],"History (इतिहास)":["history","इतिहास"],"Geography (भूगोल)":["geography","भूगोल"],"Polity (राजव्यवस्था)":["polity","indian polity","राजव्यवस्था","भारतीय राजव्यवस्था"],"Economy (अर्थव्यवस्था)":["economy","indian economy","अर्थव्यवस्था","भारतीय अर्थव्यवस्था"],"Static GK":["static gk","स्टैटिक जीके"],"छत्तीसगढ़ GK (CG GK)":["chhattisgarh gk","cg gk","छत्तीसगढ़ gk","छत्तीसगढ़ सामान्य ज्ञान"],"Current Affairs":["current affairs","करंट अफेयर्स"]};
+function renderTestBuilderQuestions(){
+ const selected=$("testSubjectFilter")?.value||"";
+ const aliases=(testSubjectAliases[selected]||[]).map(x=>x.toLowerCase());
+ const rows=selected?testBuilderQuestionRows.filter(q=>aliases.includes(String(q.subjects?.name||"").toLowerCase())):testBuilderQuestionRows;
+ message("testQuestionMessage",rows.length+" प्रश्न उपलब्ध हैं"+(selected?" — "+selected:" (सभी विषय)")+"।");
+ $("testQuestionPicker").innerHTML=rows.length?rows.map(q=>`
     <div data-test-row style="border:1px solid #46536b;border-radius:8px;padding:10px;margin:8px 0">
       <label style="display:flex;align-items:flex-start;gap:8px">
         <input type="checkbox" data-test-question value="${safeHTML(q.id)}" style="width:auto;margin:3px 0 0">
@@ -433,7 +432,15 @@ async function loadTestBuilderQuestions(){
       </label>
       <label>इस प्रश्न के अंक</label>
       <input type="number" data-test-marks min="0.25" max="100" step="0.25" value="1" style="margin:4px 0 0">
-    </div>`).join(""):'<p>अभी कोई प्रकाशित प्रश्न उपलब्ध नहीं है।</p>';
+    </div>`).join(""):'<p>इस विषय में अभी कोई प्रकाशित प्रश्न उपलब्ध नहीं है।</p>';
+}
+async function loadTestBuilderQuestions(){
+  message("testQuestionMessage","प्रश्न लोड हो रहे हैं...");
+  const {data,error}=await db.from("questions").select("id,question_text,exams(name),subjects(name)").eq("is_published",true).order("id",{ascending:false}).limit(100);
+  if(error){message("testQuestionMessage","प्रश्न लोड नहीं हुए: "+error.message);return;}
+  testBuilderQuestionRows=data||[];
+  renderTestBuilderQuestions();
+  $("testSubjectFilter")?.addEventListener("change",renderTestBuilderQuestions);
 }
 async function loadExistingTests(){
   message("existingTestsMessage","Tests लोड हो रहे हैं...");
