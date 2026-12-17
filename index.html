@@ -379,7 +379,33 @@ $("#clearAnswer").addEventListener("click",()=>{answers[current]=null;renderQues
 $("#markReview").addEventListener("click",()=>{marked[current]=true;if(current<questions.length-1)current++;renderQuestion()});
 $("#submitTest").addEventListener("click",()=>{if(confirm("क्या आप टेस्ट सबमिट करना चाहते हैं?"))finishTest()});
 const speed={score:0,left:60,answer:null,timer:null,active:false};function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a}function nextSpeedQuestion(){const k=rand(1,4);let a,b,q,ans;if(k===1){a=rand(12,99);b=rand(3,19);q=a+" × "+b;ans=a*b}else if(k===2){a=rand(1,30);q=a+" का वर्ग";ans=a*a}else if(k===3){a=rand(1,20);q=a+" का घन";ans=a*a*a}else{a=rand(2,19)*5;b=[10,20,25,30,40,50,75][rand(0,6)];q=a+" का "+b+"%";ans=a*b/100}speed.answer=ans;$("#speedQuestion").textContent=q+" = ?";$("#speedAnswer").value=""}function finishSpeed(){clearInterval(speed.timer);speed.active=false;$("#speedAnswer").disabled=true;const best=Math.max(speed.score,Number(localStorage.getItem("gyansetu-speed-best")||0));localStorage.setItem("gyansetu-speed-best",best);$("#speedBest").textContent=best;$("#speedQuestion").textContent="चैलेंज पूरा!";$("#speedResult").textContent="कुल स्कोर: "+speed.score+" | स्पीड: "+speed.score+" Questions/Min | बेस्ट: "+best;$("#speedStart").disabled=false;$("#speedStart").textContent="फिर से खेलें"}$("#speedBest").textContent=localStorage.getItem("gyansetu-speed-best")||0;$("#speedStart").addEventListener("click",()=>{clearInterval(speed.timer);speed.score=0;speed.left=60;speed.active=true;$("#speedScore").textContent=0;$("#speedTimer").textContent=60;$("#speedResult").textContent="";$("#speedAnswer").disabled=false;$("#speedStart").disabled=true;nextSpeedQuestion();speed.timer=setInterval(()=>{speed.left--;$("#speedTimer").textContent=speed.left;if(speed.left<=0)finishSpeed()},1000)});$("#speedAnswer").addEventListener("input",()=>{if(speed.active&&$("#speedAnswer").value!==""&&Number($("#speedAnswer").value)===speed.answer){speed.score++;$("#speedScore").textContent=speed.score;nextSpeedQuestion()}});const backTop=$("#backTop");window.addEventListener("scroll",()=>backTop.classList.toggle("visible",window.scrollY>350),{passive:true});backTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));</script>}
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="portal.js"></script><script src="app-shell.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="portal.js"></script><script src="app-shell.js"></script><style id="gs-header-menu-fallback-style">
+.header .container.nav{position:relative!important;overflow:visible!important}
+.header .container.nav>.gs-header-menu-fallback{display:flex!important;align-items:center!important;flex:0 0 36px!important;margin-left:8px!important;position:relative!important;z-index:100100!important}
+.gs-header-menu-fallback>button{display:grid!important;place-items:center!important;width:36px!important;height:38px!important;min-width:36px!important;padding:0!important;border:1px solid #cbd5e1!important;border-radius:10px!important;background:#fff!important;color:#1e3a8a!important;font-size:27px!important;font-weight:900!important;line-height:1!important}
+.gs-header-menu-fallback>div{position:absolute!important;left:0!important;top:calc(100% + 8px)!important;width:220px!important;padding:9px!important;border:1px solid #e2e8f0!important;border-radius:14px!important;background:#fff!important;box-shadow:0 14px 36px #0f172a30!important;z-index:100110!important}
+.gs-header-menu-fallback>div[hidden]{display:none!important}
+.gs-header-menu-fallback a,.gs-header-menu-fallback div>button{display:block!important;width:100%!important;padding:11px!important;border:0!important;border-radius:9px!important;background:transparent!important;color:#172554!important;text-align:left!important;text-decoration:none!important;font:700 13px "Noto Sans Devanagari",Arial,sans-serif!important}
+.gs-header-menu-fallback a:active,.gs-header-menu-fallback div>button:active{background:#eff6ff!important}
+@media(max-width:768px){.header .container.nav{gap:6px!important;padding-left:10px!important;padding-right:10px!important}.header .container.nav>.brand{flex:0 1 auto!important;min-width:0!important}.header .container.nav>.gs-header-menu-fallback{margin-left:5px!important;flex-basis:34px!important}.gs-header-menu-fallback>button{width:34px!important;height:36px!important;min-width:34px!important}.header .container.nav>.ai-badge{display:none!important}}
+</style>
+<script id="gs-header-menu-fallback">
+(()=>{const header=document.querySelector('.header .container.nav');if(!header||header.querySelector('.gs-menu-wrap,.gs-header-menu-fallback'))return;
+const wrap=document.createElement('div');wrap.className='gs-header-menu-fallback';
+const toggle=document.createElement('button');toggle.type='button';toggle.textContent='⋮';toggle.setAttribute('aria-label','मेन्यू खोलें');toggle.setAttribute('aria-expanded','false');
+const panel=document.createElement('div');panel.hidden=true;
+const add=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',e=>{e.stopPropagation();panel.hidden=true;toggle.setAttribute('aria-expanded','false');fn()});panel.appendChild(b)};
+add('🌙  Dark Mode',()=>{const dark=document.documentElement.getAttribute('data-theme')!=='dark';document.documentElement.setAttribute('data-theme',dark?'dark':'light');try{localStorage.setItem('gyansetu-theme',dark?'dark':'light')}catch(_){}});
+add('✉️  Contact Us',()=>{const contact=document.querySelector('#contact, a[href="#contact"]');if(contact)contact.click();else location.hash='#contact'});
+const wa=document.createElement('a');wa.href='https://wa.me/';wa.target='_blank';wa.rel='noopener';wa.textContent='◉  WhatsApp';panel.appendChild(wa);
+const tg=document.createElement('a');tg.href='https://t.me/';tg.target='_blank';tg.rel='noopener';tg.textContent='✈  Telegram';panel.appendChild(tg);
+add('⚙️  Admin Panel',()=>location.href='./admin/');
+wrap.append(toggle,panel);const brand=header.querySelector('.brand');if(brand)brand.insertAdjacentElement('afterend',wrap);else header.insertBefore(wrap,header.firstChild);
+toggle.addEventListener('click',e=>{e.stopPropagation();panel.hidden=!panel.hidden;toggle.setAttribute('aria-expanded',String(!panel.hidden))});
+document.addEventListener('click',e=>{if(!wrap.contains(e.target)){panel.hidden=true;toggle.setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){panel.hidden=true;toggle.setAttribute('aria-expanded','false')}});
+})();
+</script>
 <script>
 if ("serviceWorker" in navigator && location.protocol === "https:") {
  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(error => console.warn("GYANSETU offline mode unavailable:", error)));
