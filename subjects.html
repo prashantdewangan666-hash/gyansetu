@@ -24,4 +24,21 @@ function openChapter(s,ch){$("chapterTitle").textContent=ch.title;$("chapterDeta
 async function load(){try{const [s,c,m]=await Promise.all([db.from("subjects").select("id,name"),db.from("chapters").select("id,title,subject_id,chapter_order,is_published").eq("is_published",true).order("chapter_order"),db.from("study_materials").select("id,title,description,content,material_type,file_url,chapter_id,subject_id,is_published").eq("is_published",true)]);if(s.error)throw s.error;if(c.error)throw c.error;if(m.error)throw m.error;subjects=s.data||[];chapterMap={};(c.data||[]).forEach(x=>(chapterMap[x.subject_id]??=[]).push(x));materialMap={};(m.data||[]).forEach(x=>{if(x.chapter_id)(materialMap[x.chapter_id]??=[]).push(x)});render($("search").value);$("status").textContent="Supabase से प्रकाशित अध्याय और सामग्री अपडेट हो गई।"}catch(e){$("status").textContent="स्थानीय पाठ्यक्रम दिख रहा है; डेटाबेस सामग्री लोड नहीं हुई: "+e.message}}
 $("search").addEventListener("input",()=>render($("search").value));render();load();
 })();
-</script><script src="./app-shell.js?v=subjects4"></script></body></html>
+</script><script src="./app-shell.js?v=subjects4"></script><script>
+/* Subjects page: permanently suppress duplicate/broken bottom-nav entries. */
+(function(){
+ function cleanBottomNav(){
+  document.querySelectorAll('.gs-bottom,.mobile-bottom-nav,.app-bottom-nav').forEach(function(nav){
+   nav.querySelectorAll('a,button').forEach(function(item){
+    var label=(item.innerText||item.textContent||'').replace(/\\s+/g,' ').trim();
+    if(label.includes('विषय')||label.includes('मॉक टेस्ट')||label.includes('Mock Test')) item.remove();
+   });
+   var remaining=nav.querySelectorAll('a,button').length;
+   if(nav.classList.contains('gs-bottom')) nav.style.setProperty('grid-template-columns','repeat('+Math.max(1,remaining)+',minmax(0,1fr))','important');
+   if(nav.classList.contains('mobile-bottom-nav')) nav.style.setProperty('grid-template-columns','repeat('+Math.max(1,remaining)+',minmax(0,1fr))','important');
+  });
+ }
+ cleanBottomNav();
+ new MutationObserver(cleanBottomNav).observe(document.body,{childList:true,subtree:true});
+})();
+</script></body></html>
