@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0F172A">
-<link rel="manifest" href="./manifest.webmanifest">
+<link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icons/gyansetu.svg" type="image/svg+xml">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -251,11 +251,11 @@ body.dark .gs-quick-access{background:#0b1424}body.dark .gs-quick-head h2{color:
 <section class="section" id="alerts" aria-label="एग्जाम और भर्ती अपडेट">
  <div class="container">
   <div class="section-head"><span class="kicker">JOB ALERT</span><h2>एग्जाम और भर्ती अपडेट</h2><p>भर्ती, एडमिट कार्ड, रिज़ल्ट और Answer Key के अपडेट</p></div>
-  <div class="live-toolbar"><small id="alertsUpdated">अपडेट लोड हो रहे हैं…</small><button class="btn outline" id="refreshAlerts" type="button">↻ रीफ्रेश</button></div>
+  <div class="live-toolbar"><small id="alertsUpdated">अभी कोई नया अलर्ट नहीं है</small><button class="btn outline" id="refreshAlerts" type="button">↻ रीफ्रेश</button></div>
   <div class="live-grid">
-   <div class="live-column"><h3>📢 भर्ती / आवेदन</h3><div id="recruitmentFeed" class="alert-list"></div></div>
-   <div class="live-column"><h3>🎫 एडमिट कार्ड</h3><div id="admitFeed" class="alert-list"></div></div>
-   <div class="live-column"><h3>🏆 रिज़ल्ट / Answer Key</h3><div id="resultFeed" class="alert-list"></div></div>
+   <div class="live-column"><h3>📢 भर्ती / आवेदन</h3><div id="recruitmentFeed" class="alert-list"><div class="live-empty">अभी कोई नया अलर्ट नहीं है।</div></div></div>
+   <div class="live-column"><h3>🎫 एडमिट कार्ड</h3><div id="admitFeed" class="alert-list"><div class="live-empty">अभी कोई नया एडमिट कार्ड अपडेट नहीं है।</div></div></div>
+   <div class="live-column"><h3>🏆 रिज़ल्ट / Answer Key</h3><div id="resultFeed" class="alert-list"><div class="live-empty">अभी कोई नया रिज़ल्ट या Answer Key अपडेट नहीं है।</div></div></div>
   </div>
   <div class="official-portals">
    <h3>🌐 Official Exam Portals</h3><p>परीक्षा और भर्ती की जानकारी के लिए केवल आधिकारिक सरकारी वेबसाइट देखें।</p>
