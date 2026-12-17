@@ -390,19 +390,22 @@ const speed={score:0,left:60,answer:null,timer:null,active:false};function rand(
 @media(max-width:768px){.header .container.nav{gap:6px!important;padding-left:10px!important;padding-right:10px!important}.header .container.nav>.brand{flex:0 1 auto!important;min-width:0!important}.header .container.nav>.gs-header-menu-fallback{margin-left:5px!important;flex-basis:34px!important}.gs-header-menu-fallback>button{width:34px!important;height:36px!important;min-width:34px!important}.header .container.nav>.ai-badge{display:none!important}}
 </style>
 <style id="gs-header-centered-layout">
+/* Header layout: original left brand, login button, then three-dot menu on the far right */
 @media(max-width:768px){
- .header .container.nav{position:relative!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;min-height:68px!important;padding:8px 10px!important;gap:0!important;overflow:visible!important}
- .header .container.nav>.brand{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;width:max-content!important;max-width:calc(100% - 150px)!important;min-width:0!important;margin:0!important;z-index:2!important}
- .header .container.nav>.brand .brand-icon{width:38px!important;height:38px!important;flex:0 0 38px!important;border-radius:11px!important}
- .header .container.nav>.brand>span:last-child{font-size:16px!important;line-height:1.2!important}
+ .header .container.nav{position:relative!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;flex-wrap:nowrap!important;min-height:64px!important;padding:8px 10px!important;gap:7px!important;overflow:visible!important}
+ .header .container.nav>.brand{position:static!important;left:auto!important;top:auto!important;transform:none!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;width:auto!important;max-width:none!important;min-width:0!important;flex:0 1 auto!important;margin:0!important;z-index:2!important}
+ .header .container.nav>.brand .brand-icon{width:36px!important;height:36px!important;flex:0 0 36px!important;border-radius:11px!important}
+ .header .container.nav>.brand>span:last-child{font-size:15px!important;line-height:1.2!important}
  .header .container.nav>.brand small{font-size:9px!important;line-height:1.2!important}
- .header .container.nav>.gs-menu-wrap,.header .container.nav>.gs-header-menu-fallback{position:absolute!important;left:10px!important;top:50%!important;transform:translateY(-50%)!important;display:flex!important;align-items:center!important;justify-content:center!important;margin:0!important;z-index:10!important}
- .header .container.nav>.gs-menu-wrap>.gs-menu-toggle,.gs-header-menu-fallback>button{width:36px!important;height:38px!important;min-width:36px!important;font-size:27px!important}
- .header .container.nav>.gs-menu-wrap>.gs-menu-panel,.gs-header-menu-fallback>div{left:0!important;right:auto!important;top:calc(100% + 8px)!important}
- .header .container.nav>.navtools{position:relative!important;z-index:3!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;margin-left:auto!important;gap:0!important}
+ .header .container.nav>.ai-badge,.header .container.nav>.menu-btn,.header .container.nav>.navlinks{display:none!important}
+ .header .container.nav>.navtools{position:relative!important;z-index:3!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;margin-left:auto!important;gap:0!important;flex:0 0 auto!important}
  .header .container.nav>.navtools .login-btn{font-size:10px!important;padding:8px 9px!important;white-space:nowrap!important}
  .header .container.nav>.navtools #themeBtn,.header .container.nav>.navtools .lang-btn{display:none!important}
- .header .container.nav>.ai-badge,.header .container.nav>.menu-btn,.header .container.nav>.navlinks{display:none!important}
+ .header .container.nav>.gs-menu-wrap{position:relative!important;left:auto!important;right:auto!important;top:auto!important;transform:none!important;display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 34px!important;margin:0 0 0 2px!important;z-index:10!important}
+ .header .container.nav>.gs-menu-wrap>.gs-menu-toggle{width:34px!important;height:36px!important;min-width:34px!important;font-size:26px!important}
+ .header .container.nav>.gs-menu-wrap>.gs-menu-panel{left:auto!important;right:0!important;top:calc(100% + 8px)!important}
+ .header .container.nav>.gs-header-menu-fallback{position:relative!important;left:auto!important;right:auto!important;top:auto!important;transform:none!important;display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 34px!important;margin:0 0 0 2px!important;z-index:10!important}
+ .header .container.nav>.gs-header-menu-fallback>div{left:auto!important;right:0!important;top:calc(100% + 8px)!important}
 }
 </style>
 <script id="gs-header-menu-fallback">
