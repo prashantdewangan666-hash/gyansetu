@@ -15,12 +15,12 @@ const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'
 const norm=v=>String(v||'').trim().toLocaleLowerCase('hi');
 document.getElementById('topicTitle').textContent=query;
 document.getElementById('askAI').href='ai-assistant.html?topic='+encodeURIComponent(query);
-document.getElementById('topicPracticeLink').href='topic-practice.html?topic='+encodeURIComponent(query)+'&subject='+encodeURIComponent(subject?.name||'');
+document.getElementById('topicPracticeLink').href='topic-practice.html?topic='+encodeURIComponent(query);
 function renderHistoryTopic(item){
  document.getElementById('topicTitle').textContent=item.title;
  document.getElementById('topicDescription').textContent=item.period+' | GYANSETU प्राचीन इतिहास अध्ययन';
  document.getElementById('askAI').href='ai-assistant.html?topic='+encodeURIComponent(item.title);
- document.getElementById('topicPracticeLink').href='topic-practice.html?topic='+encodeURIComponent(item.title);
+ document.getElementById('topicPracticeLink').href='topic-practice.html?topic='+encodeURIComponent(item.title)+'&subject='+encodeURIComponent('इतिहास');
  const intro=item.intro?'<section class="history-section"><h3>परिचय</h3><p>'+safe(item.intro)+'</p></section>':'';
  const images=(item.images||[]).map(im=>'<figure class="history-section" style="margin:12px 0"><img src="'+safe(im.src)+'" alt="'+safe(im.alt)+'" loading="lazy" style="display:block;width:100%;max-height:280px;object-fit:contain;border-radius:10px;background:#f1f5f9"><figcaption class="muted" style="padding-top:8px">'+safe(im.caption)+'</figcaption></figure>').join('');
  document.getElementById('chapterStatus').textContent='विस्तृत अध्ययन सामग्री · '+(item.sections||[]).length+' खंड · '+(item.practice||[]).length+' अभ्यास प्रश्न';
