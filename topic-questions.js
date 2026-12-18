@@ -136,7 +136,7 @@ function reasoning(topic){
 }
 function science(subject,topic){
  const s=norm(subject),t=norm(topic),out=[];
- const physics=/भौतिक|physics/.test(s),chem=/रसायन|chemistry/.test(s),bio=/जीव|biology/.test(s);
+ const physics=/भौतिक|physics/.test(s)||/भौतिक|physics/.test(t),chem=/रसायन|chemistry/.test(s)||/रसायन|chemistry/.test(t),bio=/जीव|biology/.test(s)||/जीव|biology/.test(t);
  const facts=physics?[
  ["बल का SI मात्रक क्या है?","न्यूटन","जूल","वाट","पास्कल","बल का SI मात्रक न्यूटन है।"],
  ["कार्य का SI मात्रक क्या है?","जूल","न्यूटन","एम्पियर","केल्विन","कार्य का SI मात्रक जूल है।"],
@@ -174,5 +174,5 @@ function science(subject,topic){
  for(let i=0;i<50;i++){const f=facts[i%facts.length],n=Math.floor(i/facts.length);let q=f[0];if(n)q=q.replace("क्या है?","क्या है? (प्रश्न क्रम "+(n+1)+")");const answer=f[1],d=[f[2],f[3],f[4]];out.push(make(q,[d[0],answer,d[1],d[2]],1,f[5]));}
  return out;
 }
-window.GYANSETU_TOPIC_QUESTIONS={generate(subject,topic){const s=norm(subject);if(/गणित|math/.test(s))return math(topic);if(/रीज़निंग|reasoning/.test(s))return reasoning(topic);if(/भौतिक|physics|रसायन|chemistry|जीव|biology/.test(s))return science(subject,topic);return [];},version:"1.1.1"};
+window.GYANSETU_TOPIC_QUESTIONS={generate(subject,topic){const s=norm(subject);if(/गणित|math/.test(s))return math(topic);if(/रीज़निंग|reasoning/.test(s))return reasoning(topic);if(/भौतिक|physics|रसायन|chemistry|जीव|biology/.test(s))return science(subject,topic);return [];},version:"1.1.2"};
 })();
