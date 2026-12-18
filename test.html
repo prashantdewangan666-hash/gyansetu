@@ -40,7 +40,8 @@ main .status{border:1px solid #dbeafe!important;border-radius:13px!important;bac
 <label style="min-width:125px;font-weight:700;font-size:13px"><span style="display:block;font-size:15px;font-weight:900;color:#4c1d95">③ कितने प्रश्न?</span><select id="instantCount" style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#172554"><option value="10">10 प्रश्न</option><option value="25" selected>25 प्रश्न</option><option value="50">50 प्रश्न</option></select></label>
 <button class="btn purple" id="instantGenerate" type="button" style="align-self:end;min-height:46px">AI से टेस्ट बनाएँ</button>
 </div><p id="instantStatus" class="status" aria-live="polite">AI Live Test के लिए Student Login आवश्यक है। विषय और अध्याय चुनकर टेस्ट बनाएँ।</p><p style="margin:8px 0 0;font-size:13px;color:#475569">लॉगिन नहीं है? <a href="student.html" style="color:#1d4ed8;font-weight:800">Student Login करें →</a></p>
-</section><p id="loadStatus" class="status">विषय और अध्याय चुनकर AI टेस्ट बनाएँ। टेस्ट बनते ही शुरू हो जाएगा।</p><section class="test-section"><div class="section-heading"><h3>आपका AI टेस्ट</h3><span class="type-badge" style="background:#ede9fe;color:#5b21b6">AI GENERATED</span></div><div id="aiGeneratedTestList" class="test-grid"></div><p id="aiGeneratedEmpty" class="muted">ऊपर विषय और अध्याय चुनकर AI टेस्ट बनाएँ। तैयार टेस्ट यहीं दिखाई देगा।</p></section></section><p><a href="index.html">← GYANSETU Home</a></p></main>
+</section><p id="loadStatus" class="status">विषय और अध्याय चुनकर AI टेस्ट बनाएँ। टेस्ट बनते ही शुरू हो जाएगा।</p><section class="test-section"><div class="section-heading"><h3>आपका AI टेस्ट</h3><span class="type-badge" style="background:#ede9fe;color:#5b21b6">AI GENERATED</span></div><div id="aiGeneratedTestList" class="test-grid"></div><p id="aiGeneratedEmpty" class="muted">ऊपर विषय और अध्याय चुनकर AI टेस्ट बनाएँ। तैयार टेस्ट यहीं दिखाई देगा।</p></section></section><section class="card" id="attemptHistory"><h2 style="margin:0 0 8px">📊 मेरी Mock Test History</h2><p class="muted">इस डिवाइस पर आपके हाल के टेस्ट परिणाम सेव रहेंगे।</p><div id="attemptHistoryList" class="grid"></div></section>
+<p><a href="index.html">← GYANSETU Home</a></p></main>
 <div id="testRunner" aria-modal="true" role="dialog"><div class="runner-head"><strong id="runnerTitle">GYANSETU CBT Test</strong><div style="display:flex;align-items:center;gap:8px"><button class="btn gray" id="togglePalette" type="button" aria-expanded="false" aria-controls="palettePanel">☰ प्रश्न सूची</button><button class="btn green" id="savePracticeTest" type="button">⬆ Practice Zone में अपलोड करें</button><span class="timer" id="timer">10:00</span><button class="btn gray" id="exitTest">बंद करें</button></div></div><div class="runner-wrap"><div class="runner-grid"><section class="card question"><div class="toolbar"><b id="questionCount">प्रश्न 1 / 10</b><span class="muted" id="progress">उत्तर दिए: 0</span></div><div id="questionArea"></div><div class="actions"><button class="btn gray" id="previous">Previous</button><button class="btn gray" id="clear">Clear Response</button><button class="btn purple" id="mark">Mark for Review &amp; Next</button><button class="btn green" id="saveNext">Save &amp; Next</button></div></section><aside class="card palette-card" id="palettePanel" aria-label="प्रश्न सूची"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">सभी प्रश्न</h3><button class="btn gray" id="closePalette" type="button">✕</button></div><div id="palette" class="palette"></div><p class="legend"><span class="dot" style="background:#059669"></span>उत्तर दिया<br><span class="dot" style="background:#ef4444"></span>देखा / छोड़ा<br><span class="dot" style="background:#7c3aed"></span>Review के लिए मार्क<br><span class="dot" style="background:#e2e8f0"></span>नहीं देखा</p><button class="btn orange" style="width:100%" id="submit">टेस्ट सबमिट करें</button></aside></div></div></div>
 <div id="practiceSaveDialog" class="hidden" role="dialog" aria-modal="true" aria-labelledby="practiceSaveTitle" style="position:fixed;inset:0;z-index:100010;background:#0f172acc;display:flex;align-items:center;justify-content:center;padding:18px"><div style="background:#fff;color:#172554;width:min(420px,100%);border-radius:18px;padding:20px;box-shadow:0 20px 60px #0005"><div style="display:flex;justify-content:space-between;align-items:center"><h3 id="practiceSaveTitle" style="margin:0">प्रैक्टिस सेक्शन में जोड़ें</h3><button type="button" class="btn gray" id="closePracticeSave">✕</button></div><p class="muted">यह टेस्ट अपने चुने हुए विषय और अध्याय के Practice Zone सेक्शन में स्थायी रूप से प्रकाशित होगा।</p><p id="practiceSaveTarget" class="status"></p><button class="btn green" id="confirmPracticeUpload" type="button" style="width:100%">✓ अभी अपलोड करें</button><p id="practiceSaveStatus" class="status" aria-live="polite"></p></div></div>
 <script src="data/syllabus.js?v=20261218-subject-chapter-fix"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
@@ -59,6 +60,14 @@ const demoQuestions=[
 {question:"एक घंटे में कितने मिनट होते हैं?",options:["30","45","60","100"],answer:2,explanation:"एक घंटे में 60 मिनट होते हैं।"}
 ];
 let tests=[],activeTest=null,qs=[],answers=[],seen=[],review=[],idx=0,left=600,clock=null,done=false;
+
+function renderAttemptHistory(){
+ const box=$("attemptHistoryList");if(!box)return;
+ let rows=[];try{rows=JSON.parse(localStorage.getItem("gyansetu_test_history_v1")||"[]")}catch(_){}
+ if(!rows.length){box.innerHTML='<p class="muted">अभी कोई टेस्ट हिस्ट्री नहीं है। पहला टेस्ट देकर अपना रिकॉर्ड यहाँ देखें।</p>';return;}
+ box.innerHTML=rows.slice(0,8).map(x=>'<article class="test-card"><h3>'+esc(x.title)+'</h3><div class="meta"><span>'+esc(x.subject)+'</span><span>'+new Date(x.date).toLocaleDateString("hi-IN")+'</span><span>'+x.total+' प्रश्न</span></div><p><b>स्कोर:</b> '+Number(x.score).toFixed(2)+' / '+x.maxScore+'　|　<b>Accuracy:</b> '+Number(x.accuracy).toFixed(1)+'%</p><p class="muted">सही '+x.correct+' · गलत '+x.wrong+' · छोड़े '+x.skip+'</p></article>').join("");
+}
+
 function normalizeQuestions(raw){
  if(!Array.isArray(raw))return[];
  return raw.map(q=>{
@@ -130,6 +139,25 @@ async function finish(auto=false){
   }
   done=true;clearInterval(clock);
   const accuracy=correct+wrong?((correct/(correct+wrong))*100):0;
+  try{
+   const historyKey="gyansetu_test_history_v1";
+   const history=JSON.parse(localStorage.getItem(historyKey)||"[]");
+   history.unshift({id:String(activeTest.id),title:String(activeTest.title||"Mock Test"),subject:String(activeTest.subject||"सामान्य"),date:new Date().toISOString(),total:qs.length,correct,wrong,skip,score:Number(score.toFixed(2)),maxScore,accuracy:Number(accuracy.toFixed(1))});
+   localStorage.setItem(historyKey,JSON.stringify(history.slice(0,30)));
+   const mistakeKey="gyansetu_mistake_notebook_v1";
+   const mistakes=JSON.parse(localStorage.getItem(mistakeKey)||"[]");
+   qs.forEach((q,i)=>{
+    const row=q.id?(reviewRows.find(x=>String(x.question_id)===String(q.id))||null):null;
+    const rightIndex=row?"ABCD".indexOf(String(row.correct_answer||"").trim().toUpperCase()):q.answer;
+    const isWrong=row?row.is_correct===false:(answers[i]!==-1&&answers[i]!==q.answer);
+    if(!isWrong||rightIndex<0||rightIndex>3)return;
+    const item={key:q.id?String(q.id):String(activeTest.id)+"-"+i,question:String(q.question||""),options:q.options.map(String),selected:answers[i]>=0?String(q.options[answers[i]]):"उत्तर नहीं दिया",correct:String(q.options[rightIndex]),explanation:String(row?.explanation||q.explanation||""),subject:String(activeTest.subject||"सामान्य"),testTitle:String(activeTest.title||"Mock Test"),date:new Date().toISOString()};
+    const at=mistakes.findIndex(x=>x.key===item.key&&x.question===item.question);
+    if(at>=0)mistakes[at]={...mistakes[at],...item};else mistakes.unshift(item);
+   });
+   localStorage.setItem(mistakeKey,JSON.stringify(mistakes.slice(0,300)));
+  }catch(storageError){console.warn("Local test history/mistake save skipped:",storageError);}
+
   const key="gyansetu-test-best-"+activeTest.id;
   try{localStorage.setItem(key,String(Math.max(score,Number(localStorage.getItem(key)||-Infinity))))}catch(_){}
   const best=Number(localStorage.getItem(key)||score);
@@ -196,5 +224,5 @@ $("palette").addEventListener("click",e=>{const b=e.target.closest("[data-i]");i
 initInstantSelectors();
 const savedTestId=new URLSearchParams(location.search).get("savedTest");
 const requestedTopic=new URLSearchParams(location.search).get('topic');if(requestedTopic){const catalog=window.GYANSETU_SYLLABUS||[];const found=catalog.find(x=>x.name===requestedTopic||x.en===requestedTopic||x.chapters?.some(c=>(Array.isArray(c)?c.join(" "):c)===requestedTopic));if(found){$("instantSubject").value=found.id;$("instantSubject").dispatchEvent(new Event("change"));if(found.chapters?.some(c=>(Array.isArray(c)?c.join(" "):c)===requestedTopic))$("instantChapter").value=requestedTopic;}}
-loadTests();if(savedTestId){const restored=tests.find(x=>String(x.id)===String(savedTestId));if(restored)startTest(restored.id);else $("loadStatus").textContent="यह सेव किया हुआ टेस्ट इस ब्राउज़र में नहीं मिला।";}
+loadTests();renderAttemptHistory();if(savedTestId){const restored=tests.find(x=>String(x.id)===String(savedTestId));if(restored)startTest(restored.id);else $("loadStatus").textContent="यह सेव किया हुआ टेस्ट इस ब्राउज़र में नहीं मिला।";}
 </script><script src="app-shell.js?v=20261218-menu-removed"></script></body></html>
