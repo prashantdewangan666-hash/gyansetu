@@ -85,4 +85,4 @@ function renderCard(){const d=decks[$('deck').value]||decks.gk;const c=d[cardInd
 $('deck').onchange=()=>{cardIndex=0;renderCard();};$('flash').onclick=()=> $('flash').classList.toggle('flipped');$('flipCard').onclick=()=> $('flash').classList.toggle('flipped');$('nextCard').onclick=()=>{cardIndex++;renderCard();};$('prevCard').onclick=()=>{cardIndex--;if(cardIndex<0)cardIndex=decks[$('deck').value].length-1;renderCard();};renderCard();
 function countdown(){const now=new Date(),target=new Date(now);let days=(7-now.getDay())%7;if(days===0&&(now.getHours()>11||(now.getHours()===11&&now.getMinutes()>0)))days=7;target.setDate(now.getDate()+days);target.setHours(11,0,0,0);const ms=target-now;const d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000),m=Math.floor(ms%3600000/60000),s=Math.floor(ms%60000/1000);$('sundayCountdown').textContent=d+' दिन '+h+' घंटे '+m+' मिनट '+s+' सेकंड';}countdown();setInterval(countdown,1000);
 init();db.auth.onAuthStateChange(()=>{location.reload();});
-</script><script src="app-shell.js?v=darkfix1"></script></body></html>
+</script><script src="app-shell.js?v=20261218-language-working2"></script></body></html>
