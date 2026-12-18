@@ -90,6 +90,36 @@ main .portal:after{background:#ffe7a0!important;color:#805508!important}
 <style id="portal-official-logo-images">
 .official-mark.image-mark{padding:4px;border-radius:50%;background:#fff!important;border:1px solid #e5d39b!important;overflow:hidden}
 .official-mark.image-mark img{display:block;width:100%;height:100%;object-fit:contain;border-radius:50%}
+</style><style id="recent-compact-job-ui">
+/* Compact recent alerts + portal tabs */
+#live-job-alerts{padding:12px!important;border-radius:16px!important}
+#live-job-alerts .alert-tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+#live-job-alerts .alert-tabs button{flex:0 0 auto;border:1px solid #e2c978;background:#fffaf0;color:#674b12;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:800}
+#live-job-alerts .alert-tabs button.active{background:#173f78;color:white;border-color:#173f78}
+#live-job-alerts .alert-list{display:grid;grid-template-columns:1fr;gap:7px}
+#live-job-alerts .alert-item{min-width:0;padding:9px 10px!important;border:1px solid #ead69d!important;border-radius:11px;background:#fffdf7;display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 8px!important}
+#live-job-alerts .alert-item strong{font-size:12px;line-height:1.35;color:#27364e;display:block}
+#live-job-alerts .alert-item small{font-size:10px;line-height:1.3}
+#live-job-alerts .alert-item a{grid-column:2;grid-row:1/3;white-space:nowrap;font-size:10px!important;padding:6px 8px;border-radius:8px;background:#fff0c2}
+#live-job-alerts .recent-note{font-size:11px;color:#78643a;margin:0 0 9px}
+#live-job-alerts .feed-time{display:block;margin-top:9px;color:#806b3c;font-size:10px}
+main .grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+main .portal{min-height:0!important;height:auto!important;padding:9px 7px!important;border-radius:12px!important;align-items:center!important;justify-content:center!important;gap:5px!important;text-align:center!important}
+main .portal:before{width:55px;height:55px;right:-23px;top:-27px}
+main .portal:after{display:none!important}
+main .portal .portal-icon,main .portal .official-mark{width:32px!important;height:32px!important;min-width:32px!important;flex-basis:32px!important;font-size:17px!important;border-radius:10px!important}
+main .portal .official-mark.image-mark{padding:2px!important}
+main .portal .ssc-mark{font-size:13px!important}
+main .portal .rail-mark span{font-size:15px!important}
+main .portal .rail-mark small{font-size:4px!important}
+main .portal strong{font-size:11px!important;line-height:1.2!important;text-align:center}
+main .portal small{display:none!important}
+main .portal span{font-size:9px!important;margin:0!important;padding:0!important}
+main .section{padding:12px!important;border-radius:17px!important}
+main .section h2{font-size:16px!important}
+main .group-title{font-size:12px!important;margin:14px 0 8px!important}
+@media(min-width:560px){main .grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:360px){main .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style></head><body>
 <header><div class="wrap"><a class="back" href="./index.html">← GYANSETU होम पर वापस जाएँ</a><h1>🏛️ Job Alert & Official Links</h1><p>सरकारी भर्ती, परीक्षा नोटिस, एडमिट कार्ड और रिज़ल्ट के आधिकारिक पोर्टल</p></div></header>
 <main class="wrap"><section class="section"><h2>🔴 Live Job Alerts</h2><p class="sub">भर्ती और परीक्षा अपडेट</p><div class="alertbox" id="live-job-alerts" aria-live="polite">🔄 सरकारी भर्ती अपडेट खोजे जा रहे हैं… पहली बार फीड बनने में थोड़ा समय लग सकता है।</div></section>
@@ -119,19 +149,38 @@ main .portal:after{background:#ffe7a0!important;color:#805508!important}
   const response=await fetch('./job-alerts.json?v='+Date.now(),{cache:'no-store'});
   if(!response.ok)throw new Error('feed not ready');
   const data=await response.json();
+  const cutoff=Date.now()-30*24*60*60*1000;
+  const recent=(data.items||[]).filter(item=>{
+    const d=Date.parse(item.published||'');
+    return Number.isFinite(d)&&d>=cutoff&&d<=Date.now()+24*60*60*1000;
+  }).sort((a,b)=>Date.parse(b.published)-Date.parse(a.published)).slice(0,12);
   box.textContent='';
-  const note=document.createElement('p');note.textContent=data.notice||'आवेदन से पहले आधिकारिक नोटिफिकेशन जाँचें।';note.style.margin='0 0 12px';box.appendChild(note);
-  if(!data.items||!data.items.length){const empty=document.createElement('div');empty.textContent='अभी कोई नया संभावित अपडेट नहीं मिला। अगली स्वचालित जाँच में फिर प्रयास होगा।';box.appendChild(empty);}
-  (data.items||[]).slice(0,30).forEach(item=>{
-   const card=document.createElement('div');card.style.cssText='padding:12px 0;border-top:1px solid #ead69d;display:flex;flex-direction:column;gap:5px';
-   const heading=document.createElement('strong');heading.textContent=(item.region==='छत्तीसगढ़'?'🏞️ ':'🇮🇳 ')+item.board+' · '+item.title;card.appendChild(heading);
-   const meta=document.createElement('small');meta.textContent='स्रोत: '+(item.source||item.board)+(item.published?' · '+item.published:'');meta.style.color='#78643a';card.appendChild(meta);
-   const link=document.createElement('a');link.href=item.link;link.target='_blank';link.rel='noopener noreferrer';link.textContent='अपडेट / स्रोत खोलें ↗';link.style.cssText='font-weight:800;color:#1d4ed8;text-decoration:none';card.appendChild(link);
-   box.appendChild(card);
-  });
-  const updated=document.createElement('small');updated.textContent='फीड अपडेट: '+(data.updatedAt?new Date(data.updatedAt).toLocaleString('hi-IN',{dateStyle:'medium',timeStyle:'short'}):'समय उपलब्ध नहीं');updated.style.cssText='display:block;margin-top:12px;color:#806b3c';box.appendChild(updated);
- }catch(e){box.textContent='ऑटोमैटिक फीड अभी पहली बार तैयार हो रही है। कृपया थोड़ी देर बाद फिर खोलें। नीचे दिए गए आधिकारिक पोर्टल से भर्ती की पुष्टि करें।';}
+  const note=document.createElement('p');note.className='recent-note';
+  note.textContent='पिछले 30 दिनों के ताज़ा अपडेट · पुराने नोटिस अपने-आप छाँट दिए गए हैं।';
+  box.appendChild(note);
+  const tabs=document.createElement('div');tabs.className='alert-tabs';
+  const list=document.createElement('div');list.className='alert-list';
+  const filters=[['all','सभी'],['केंद्र','केंद्रीय'],['छत्तीसगढ़','छत्तीसगढ़']];
+  let active='all';
+  function render(){
+    tabs.querySelectorAll('button').forEach(b=>{b.classList.toggle('active',b.dataset.filter===active);b.setAttribute('aria-pressed',String(b.dataset.filter===active));});
+    list.textContent='';
+    const shown=recent.filter(x=>active==='all'||x.region===active);
+    if(!shown.length){const empty=document.createElement('div');empty.className='alert-item';empty.textContent='इस श्रेणी में पिछले 30 दिनों का कोई नया अपडेट नहीं मिला।';list.appendChild(empty);return;}
+    shown.forEach(item=>{
+      const card=document.createElement('div');card.className='alert-item';
+      const heading=document.createElement('strong');heading.textContent=(item.region==='छत्तीसगढ़'?'🏞️ ':'🇮🇳 ')+item.board+' · '+item.title;card.appendChild(heading);
+      const meta=document.createElement('small');meta.textContent=new Date(item.published).toLocaleDateString('hi-IN',{day:'numeric',month:'short',year:'numeric'});meta.style.color='#78643a';card.appendChild(meta);
+      const link=document.createElement('a');link.href=item.link;link.target='_blank';link.rel='noopener noreferrer';link.textContent='खोलें ↗';card.appendChild(link);
+      list.appendChild(card);
+    });
+  }
+  filters.forEach(([value,label])=>{const b=document.createElement('button');b.type='button';b.dataset.filter=value;b.textContent=label;b.addEventListener('click',()=>{active=value;render();});tabs.appendChild(b);});
+  box.appendChild(tabs);box.appendChild(list);render();
+  const updated=document.createElement('small');updated.className='feed-time';
+  updated.textContent='फीड जाँच: '+(data.updatedAt?new Date(data.updatedAt).toLocaleString('hi-IN',{dateStyle:'medium',timeStyle:'short'}):'समय उपलब्ध नहीं');box.appendChild(updated);
+ }catch(e){box.textContent='ऑटोमैटिक फीड अभी उपलब्ध नहीं है। नीचे दिए गए आधिकारिक पोर्टल से भर्ती की पुष्टि करें।';}
 })();
-</script>
+</script>>
 <script src="./app-shell.js?v=20261218-language-working2"></script>
 </body></html>
