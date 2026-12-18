@@ -36,6 +36,17 @@ st.textContent += "\n/* One consistent premium page masthead across every GYANSE
  .gs-home-header>.navtools .login-btn{display:inline-flex!important;min-height:30px!important;height:30px!important;padding:5px 8px!important;font-size:10px!important;white-space:nowrap!important}
  .gs-home-header>.gs-menu-wrap{right:8px!important}
 }
+/* HARD FIX: secondary-page three-dot belongs at the far-right of the blue header */
+body>header.top{position:relative!important;display:block!important;width:100%!important;box-sizing:border-box!important;overflow:visible!important}
+body>header.top>.gs-menu-wrap{position:absolute!important;left:auto!important;right:10px!important;top:12px!important;bottom:auto!important;transform:none!important;margin:0!important;z-index:100100!important;display:flex!important;visibility:visible!important;opacity:1!important}
+body>header.top>.gs-menu-wrap>.gs-menu-toggle{width:40px!important;height:40px!important;min-width:40px!important}
+body>header.top>.wrap{position:relative!important;box-sizing:border-box!important;padding-right:52px!important}
+body>header.top>.wrap h1,body>header.top>.wrap p{max-width:100%!important}
+@media(max-width:768px){
+ body>header.top{padding:13px 12px!important}
+ body>header.top>.gs-menu-wrap{right:10px!important;top:72px!important}
+ body>header.top>.wrap{padding-right:50px!important}
+}
 document.head.appendChild(st);
 /* Permanently remove the old exam selector, even if another script recreates it. */
 (()=>{const removeExamSelector=()=>{document.querySelectorAll('.site-header .target-pill,#target-exam,.gs-menu-exam,[aria-label="लक्ष्य परीक्षा चुनें"]').forEach(el=>el.remove())};removeExamSelector();new MutationObserver(removeExamSelector).observe(document.documentElement,{childList:true,subtree:true})})();
