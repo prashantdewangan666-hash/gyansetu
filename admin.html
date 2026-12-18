@@ -128,7 +128,6 @@ small{color:#b9c5d8}
 <section id="aiPyqImportBox" style="border:1px solid #0f766e;border-radius:12px;padding:14px;margin:0 0 16px;background:rgba(13,148,136,.10)">
 <h3 style="margin-top:0">🤖 AI Test से Practice प्रश्न Import करें</h3>
 <p id="aiPyqQueueInfo">Test पेज से भेजा गया AI टेस्ट यहाँ Draft के रूप में आएगा।</p>
-<label>परीक्षा चुनें</label><select id="aiPyqExam"><option value="">परीक्षा चुनें</option></select>
 <label>विषय चुनें</label><select id="aiPyqSubject"><option value="">विषय चुनें</option></select>
 <p style="font-size:13px;color:#a7f3d0">सभी प्रश्न AI Practice Draft के रूप में सेव होंगे। जाँच के बाद ही विद्यार्थियों के लिए प्रकाशित करें। इन्हें वास्तविक PYQ नहीं माना जाएगा।</p>
 <button type="button" id="importAItoPYQBtn" onclick="importAIQueueToPYQ()">AI टेस्ट के प्रश्न Practice Draft में जोड़ें</button>
@@ -142,8 +141,6 @@ small{color:#b9c5d8}
 <label>विकल्प D</label><input id="qD" placeholder="विकल्प D">
 <label>सही उत्तर</label><select id="qAnswer"><option value="">उत्तर चुनें</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select>
 <label>समाधान</label><textarea id="qExplanation" placeholder="समाधान / Explanation"></textarea>
-<label>Exam Board / परीक्षा बोर्ड</label><select id="qExamBoard"><option value="">सभी परीक्षा बोर्ड</option><option value="SSC">SSC</option><option value="RRB">RRB</option><option value="State PSC">CGPSC</option><option value="Vyapam">CG Vyapam</option><option value="CG Police">CG Police</option></select>
-<label>परीक्षा</label><select id="qExam"><option value="">परीक्षा चुनें</option></select>
 <label>विषय</label><select id="qSubject"><option value="">विषय चुनें</option></select>
 <label>वर्ष</label><input id="qYear" type="number" min="1950" max="2100" placeholder="जैसे 2025">
 <label>परीक्षा तिथि (वैकल्पिक)</label><input id="qDate" type="date">
@@ -404,30 +401,11 @@ async function loadChapters(){
 }
 
 
-let pyqExamRows=[];
-function renderPYQExamOptions(){
-  const board=$("qExamBoard")?.value||"";
-  const aliases={"SSC":["SSC"],"RRB":["RRB","Railway"],"State PSC":["State PSC"],"Vyapam":["Vyapam"],"CG Police":["CG Police"]};
-  const categories=aliases[board]||[];
-  const rows=board?pyqExamRows.filter(x=>categories.includes(x.category)):pyqExamRows;
-  $("qExam").innerHTML='<option value="">परीक्षा चुनें</option>';
-  rows.forEach(x=>{const o=document.createElement("option");o.value=x.id;o.textContent=x.name;$("qExam").appendChild(o);});
-  if(board&&!rows.length)message("pyqMessage","इस बोर्ड के लिए Exam रिकॉर्ड उपलब्ध नहीं है।");
-}
 async function loadPYQOptions(){
-  const [exams,subjects]=await Promise.all([
-    db.from("exams").select("id,name,category").eq("is_published",true).order("name"),
-    db.from("subjects").select("id,name").order("name")
-  ]);
-  if(exams.error || subjects.error){
-    message("pyqMessage","परीक्षा/विषय सूची लोड नहीं हुई: "+(exams.error||subjects.error).message);
-    return;
-  }
-  pyqExamRows=exams.data||[];
-  renderPYQExamOptions();
-  $("qExamBoard").onchange=renderPYQExamOptions;
+  const {data:subjects,error}=await db.from("subjects").select("id,name").order("name");
+  if(error){message("pyqMessage","विषय सूची लोड नहीं हुई: "+error.message);return;}
   $("qSubject").innerHTML='<option value="">विषय चुनें</option>';
-  (subjects.data||[]).forEach(x=>{const o=document.createElement("option");o.value=x.id;o.textContent=x.name;$("qSubject").appendChild(o);});
+  (subjects||[]).forEach(x=>{const o=document.createElement("option");o.value=x.id;o.textContent=x.name;$("qSubject").appendChild(o);});
 }
 
 function safeHTML(value){
@@ -477,17 +455,17 @@ async function verifyAdminAction(){
 }
 async function savePYQ(){
   const question=$("qText").value.trim(), a=$("qA").value.trim(), b=$("qB").value.trim(), c1=$("qC").value.trim(), d=$("qD").value.trim();
-  const answer=$("qAnswer").value, examId=$("qExam").value, subjectId=$("qSubject").value;
+  const answer=$("qAnswer").value, subjectId=$("qSubject").value;
   const year=$("qYear").value, date=$("qDate").value, shift=$("qShift").value.trim(), source=$("qSource").value.trim();
-  if(!question||!a||!b||!c1||!d||!answer||!examId||!subjectId){
-    message("pyqMessage","प्रश्न, चारों विकल्प, सही उत्तर, परीक्षा और विषय भरना जरूरी है।");return;
+  if(!question||!a||!b||!c1||!d||!answer||!subjectId){
+     message("pyqMessage","प्रश्न, चारों विकल्प, सही उत्तर और विषय भरना जरूरी है।");return;
   }
   if(source){try{if(new URL(source).protocol!=="https:")throw new Error();}catch(e){message("pyqMessage","स्रोत लिंक HTTPS होना चाहिए।");return;}}
   if(year && (!Number.isInteger(Number(year))||Number(year)<1950||Number(year)>2100)){message("pyqMessage","कृपया सही वर्ष भरें।");return;}
   $("savePyqBtn").disabled=true;message("pyqMessage","प्रश्न सेव हो रहा है...");
   try{
     await verifyAdminAction();
-    const payload={question_text:question,option_a:a,option_b:b,option_c:c1,option_d:d,correct_answer:answer,explanation:$("qExplanation").value.trim(),exam_id:examId,subject_id:subjectId,question_type:$("qType").value,is_published:false};
+    const payload={question_text:question,option_a:a,option_b:b,option_c:c1,option_d:d,correct_answer:answer,explanation:$("qExplanation").value.trim(),subject_id:subjectId,question_type:$("qType").value,is_published:false};
     if(year)payload.exam_year=Number(year);
     if(date)payload.exam_date=date;
     if(shift)payload.exam_shift=shift;
@@ -497,7 +475,7 @@ async function savePYQ(){
     message("pyqMessage","PYQ Draft सफलतापूर्वक सेव हो गया। नीचे Draft सूची में इसकी जाँच करें।");
     await loadDrafts();
     ["qText","qA","qB","qC","qD","qExplanation","qYear","qDate","qShift","qSource"].forEach(id=>$(id).value="");
-    $("qAnswer").value="";$("qExam").value="";$("qSubject").value="";
+    $("qAnswer").value="";$("qSubject").value="";
   }catch(e){message("pyqMessage","सेव नहीं हुआ: "+safeAdminError("Admin action",e));}
   finally{$("savePyqBtn").disabled=false;}
 }
@@ -505,19 +483,18 @@ async function savePYQ(){
 
 function loadAIQueueInfo(){
  const raw=localStorage.getItem("gyansetu_ai_pyq_queue"),info=$("aiPyqQueueInfo"),button=$("importAItoPYQBtn");
- const exam=$("aiPyqExam"),subject=$("aiPyqSubject");
- if(exam&&$("qExam"))exam.innerHTML=$("qExam").innerHTML;
- if(subject&&$("qSubject"))subject.innerHTML=$("qSubject").innerHTML;
+ const subject=$("aiPyqSubject");
+  if(subject&&$("qSubject"))subject.innerHTML=$("qSubject").innerHTML;
  if(!raw){info.textContent="अभी कोई AI टेस्ट प्राप्त नहीं हुआ। टेस्ट पेज पर AI Live Test बनाकर “Practice सेक्शन में भेजें” दबाएँ।";button.disabled=true;return;}
- try{const q=JSON.parse(raw),count=Array.isArray(q.questions)?q.questions.length:0;info.textContent=(q.title||"AI Generated Test")+" — "+count+" प्रश्न प्राप्त हुए। परीक्षा और विषय चुनकर Draft में जोड़ें।";button.disabled=!count;}catch(e){info.textContent="AI टेस्ट डेटा पढ़ा नहीं जा सका। टेस्ट दोबारा भेजें।";button.disabled=true;}
+ try{const q=JSON.parse(raw),count=Array.isArray(q.questions)?q.questions.length:0;info.textContent=(q.title||"AI Generated Test")+" — "+count+" प्रश्न प्राप्त हुए। विषय चुनकर Draft में जोड़ें।";button.disabled=!count;}catch(e){info.textContent="AI टेस्ट डेटा पढ़ा नहीं जा सका। टेस्ट दोबारा भेजें।";button.disabled=true;}
 }
 async function importAIQueueToPYQ(){
- const button=$("importAItoPYQBtn"),examId=$("aiPyqExam").value,subjectId=$("aiPyqSubject").value;
- if(!examId||!subjectId){message("aiPyqImportMessage","परीक्षा और विषय दोनों चुनें।");return;}
+ const button=$("importAItoPYQBtn"),subjectId=$("aiPyqSubject").value;
+  if(!subjectId){message("aiPyqImportMessage","पहले विषय चुनें।");return;}
  let queued;try{queued=JSON.parse(localStorage.getItem("gyansetu_ai_pyq_queue")||"null");}catch(e){queued=null;}
  if(!queued||!Array.isArray(queued.questions)||!queued.questions.length){message("aiPyqImportMessage","कोई AI टेस्ट डेटा नहीं मिला। टेस्ट पेज से दोबारा भेजें।");return;}
  const letters=["A","B","C","D"];
- const rows=queued.questions.map(q=>({question_text:String(q.question||""),option_a:String(q.options?.[0]??""),option_b:String(q.options?.[1]??""),option_c:String(q.options?.[2]??""),option_d:String(q.options?.[3]??""),correct_answer:letters[Number(q.answer)]||"",explanation:String(q.explanation||""),exam_id:examId,subject_id:subjectId,question_type:"AI Practice",is_published:false}));
+ const rows=queued.questions.map(q=>({question_text:String(q.question||""),option_a:String(q.options?.[0]??""),option_b:String(q.options?.[1]??""),option_c:String(q.options?.[2]??""),option_d:String(q.options?.[3]??""),correct_answer:letters[Number(q.answer)]||"",explanation:String(q.explanation||""),subject_id:subjectId,question_type:"AI Practice",is_published:false}));
  if(rows.some(q=>!q.question_text||!q.option_a||!q.option_b||!q.option_c||!q.option_d||!q.correct_answer)){message("aiPyqImportMessage","कुछ प्रश्नों का प्रारूप अधूरा है। उन्हें जाँचकर फिर भेजें।");return;}
  button.disabled=true;message("aiPyqImportMessage",""+rows.length+" प्रश्न Practice Draft में सेव हो रहे हैं...");
  try{await verifyAdminAction();const {data,error}=await db.from("questions").insert(rows).select("id");if(error)throw error;if(!data||data.length!==rows.length)throw new Error("सभी प्रश्न सेव होने की पुष्टि नहीं मिली।");localStorage.removeItem("gyansetu_ai_pyq_queue");message("aiPyqImportMessage","सफलता! "+data.length+" प्रश्न Practice Draft में जुड़ गए। अब नीचे Draft जाँचें और Publish करें।");loadAIQueueInfo();await loadDrafts();}catch(e){message("aiPyqImportMessage","Import नहीं हुआ: "+(e?.message||safeAdminError("AI Practice import",e)));}finally{button.disabled=false;}
