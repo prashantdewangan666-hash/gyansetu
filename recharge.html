@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101b3d">
+<title>Recharge Sandbox | GYANSETU QA</title>
+<style>
+:root{--navy:#101b3d;--blue:#315be8;--ink:#17213b;--muted:#71809b;--line:#e5eaf3;--bg:#f4f7fc;--green:#13864b;--red:#c73535}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+.sandbox{background:#fff1cf;color:#744b00;text-align:center;padding:12px;font-size:12px;font-weight:900;letter-spacing:1px}
+header{background:linear-gradient(135deg,#101b3d,#2447a5);color:white;padding:25px 20px 58px;border-radius:0 0 28px 28px}
+.head,.wrap{width:min(100% - 32px,520px);margin:auto}.brand{font-size:12px;opacity:.8;font-weight:900;letter-spacing:1.5px}h1{font-size:28px;margin:8px 0}.sub{font-size:13px;color:#d5defe;margin:0}
+.wrap{margin-top:-35px;padding-bottom:40px}.card{background:white;border:1px solid #edf0f6;border-radius:20px;padding:20px;margin-bottom:15px;box-shadow:0 10px 30px #172b5710}
+h2{font-size:17px;margin:0 0 16px}.field{margin-bottom:16px}label{display:block;font-size:12px;font-weight:800;color:#5d6a83;margin-bottom:8px}
+input,select{width:100%;height:49px;border:1px solid var(--line);border-radius:12px;padding:0 13px;font:inherit;font-size:14px;color:var(--ink);background:white;outline:none}
+input:focus,select:focus{border-color:#7894ff;box-shadow:0 0 0 3px #315be81a}.hint{font-size:11px;color:var(--muted);margin-top:7px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:11px}.plan{border:1.5px solid var(--line);border-radius:14px;padding:14px;text-align:left;background:white;cursor:pointer;color:var(--ink)}.plan[aria-pressed=true]{border-color:var(--blue);background:#f2f5ff}.plan strong{font-size:20px;display:block}.plan span{font-size:11px;color:var(--muted)}
+.promo{display:flex;gap:9px}.promo input{min-width:0;flex:1}button{border:0;border-radius:12px;background:var(--blue);color:white;padding:0 18px;min-height:48px;font:inherit;font-weight:800;cursor:pointer}.primary{width:100%;margin-top:3px}
+.notice{display:none;padding:12px 14px;border-radius:12px;font-size:13px;margin-top:12px}.error{display:block;background:#fff0f0;color:var(--red);border:1px solid #ffd3d3}
+.success{display:none;background:#edfff4;border:1px solid #bce9ce;color:#12683b;border-radius:16px;padding:16px;margin-top:15px}.success.show{display:block}.success strong{display:block;font-size:14px;margin-bottom:7px}.success p{font-size:13px;line-height:1.55;margin:0 0 13px}.success button{background:#147a45;width:100%}
+.foot{text-align:center;color:#8b96aa;font-size:11px;padding:4px 12px 20px}
+.modal{position:fixed;inset:0;background:#0b1535aa;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.modal.open{display:flex}.sheet{background:white;width:min(100%,480px);border-radius:22px;padding:22px;box-shadow:0 20px 70px #0004}.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.sheet-head h2{margin:0}.close{background:#eef1f7;color:#39445b;width:38px;min-height:38px;padding:0;border-radius:50%;font-size:20px}.status{display:inline-block;background:#e9f9ef;color:#147a45;padding:7px 11px;border-radius:30px;font-size:11px;font-weight:900;margin-bottom:12px}.detail{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}.detail span{color:var(--muted)}.detail strong{text-align:right;overflow-wrap:anywhere}.done{width:100%;margin-top:18px}
+@media(max-width:420px){.card{padding:17px}h1{font-size:25px}.sheet{padding:18px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head>
+<body>
+<div class="sandbox">SANDBOX / TEST ENVIRONMENT ONLY</div>
+<header><div class="head"><div class="brand">GYANSETU · QA DEMO</div><h1>Mobile Recharge</h1><p class="sub">Recharge & redeem flow testing · No real payment</p></div></header>
+<main class="wrap"><section class="card">
+<h2>Recharge details</h2>
+<div class="field"><label for="mobile">Mock mobile number</label><input id="mobile" type="tel" inputmode="numeric" maxlength="10" value="8959267091" autocomplete="off"><div class="hint">यह नंबर टेस्ट डेमो के लिए पहले से भरा है।</div></div>
+<div class="field"><label for="operator">Dummy operator</label><select id="operator"><option>Operator A</option><option>Operator B</option><option>Operator C</option></select></div>
+<div class="field"><label>Mock plan चुनें</label><div class="plans"><button type="button" class="plan" data-amount="199" aria-pressed="true"><strong>₹199</strong><span>28 days · Test plan A</span></button><button type="button" class="plan" data-amount="299" aria-pressed="false"><strong>₹299</strong><span>56 days · Test plan B</span></button></div></div>
+<div class="field"><label for="promo">Test promo code</label><div class="promo"><input id="promo" type="text" placeholder="TEST100" autocomplete="off"><button id="apply" type="button">Apply</button></div><div id="error" class="notice" role="alert"></div></div>
+<button id="activate" class="primary" type="button">Validate &amp; activate test</button>
+<div id="success" class="success" role="status"><strong>[TEST MODE] आपका रिचार्ज सक्सेसफुली एक्टिवेट हो गया है।</strong><p>कृपया रिडीम सेक्शन में जाकर जांच करें।</p><button id="view" type="button">View Redeem Section</button></div>
+</section><div class="foot">Demo only · ₹0 Mock Credit · कोई असली रिचार्ज या भुगतान नहीं होता।</div></main>
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="redeem-title"><section class="sheet"><div class="sheet-head"><h2 id="redeem-title">Redeem Section</h2><button class="close" id="close" aria-label="Close">×</button></div><div class="status">✓ REDEEM SUCCESSFUL</div><div class="detail"><span>Transaction ID</span><strong>TEST-TXN-001</strong></div><div class="detail"><span>Redeem Status</span><strong>Redeem Successful</strong></div><div class="detail"><span>Amount</span><strong>₹0 / Mock Credit</strong></div><div class="detail"><span>Mobile Number</span><strong id="r-mobile">8959267091</strong></div><div class="detail"><span>Operator</span><strong id="r-operator">Operator A</strong></div><div class="detail"><span>Selected Plan</span><strong id="r-plan">₹199</strong></div><button class="done" id="done">Done</button></section></div>
+<script>
+(()=>{const mobile=document.querySelector('#mobile'),promo=document.querySelector('#promo'),error=document.querySelector('#error'),success=document.querySelector('#success'),modal=document.querySelector('#modal');let amount='199',active=false;
+mobile.addEventListener('input',()=>mobile.value=mobile.value.replace(/\\D/g,'').slice(0,10));
+promo.addEventListener('input',()=>{promo.value=promo.value.toUpperCase().replace(/\\s/g,'');error.className='notice';error.textContent='';});
+document.querySelectorAll('.plan').forEach(b=>b.addEventListener('click',()=>{amount=b.dataset.amount;document.querySelectorAll('.plan').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));}));
+function apply(){success.classList.remove('show');error.className='notice';error.textContent='';if(!/^\\d{10}$/.test(mobile.value)){error.textContent='कृपया 10 अंकों का वैध टेस्ट मोबाइल नंबर डालें।';error.className='notice error';return;}if(promo.value.trim()!=='TEST100'){error.textContent='Invalid Test Promo Code';error.className='notice error';return;}active=true;document.querySelector('#r-mobile').textContent=mobile.value;document.querySelector('#r-operator').textContent=document.querySelector('#operator').value;document.querySelector('#r-plan').textContent='₹'+amount;success.classList.add('show');}
+document.querySelector('#apply').addEventListener('click',apply);document.querySelector('#activate').addEventListener('click',apply);
+document.querySelector('#view').addEventListener('click',()=>{if(active)modal.classList.add('open');});function close(){modal.classList.remove('open');}document.querySelector('#close').addEventListener('click',close);document.querySelector('#done').addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close();});document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+})();
+</script></body></html>
