@@ -505,13 +505,23 @@ body.dark .gs-quick-head h2{color:#fff0c5!important}
    <a href="current-affairs.html"><i aria-hidden="true">📰</i><b>CA</b></a>
    <a class="quick-tile" href="./job-alerts.html"><i aria-hidden="true">🏛️</i><b>ऑफिशियल पोर्टल</b></a>
   </div>
-  <div class="gs-quick-head" style="margin-top:30px"><div><span>पढ़ाई और परीक्षा के उपयोगी फीचर्स</span><h2>🧰 TOOLS</h2></div><small>सभी जरूरी टूल्स एक जगह</small></div>
-  <div class="gs-quick-grid gs-quick-premium" aria-label="GYANSETU Tools">
-   <a href="./pyq.html"><i>📚</i><b>टेस्ट ज़ोन</b></a>
-   <a href="./exam-photo-studio.html"><i>📸</i><b>फोटो एवं हस्ताक्षर स्टूडियो</b></a>
-   <a href="./typing-speed-studio.html"><i>⌨️</i><b>टाइपिंग अभ्यास</b></a>
-   <a class="quick-tile" href="./calculation-booster.html"><i>🧮</i><b>गणना अभ्यास</b></a>
-   
+  <div class="gs-tools-heading">
+   <div><span>SMART STUDY UTILITIES</span><h2>🧰 टूल्स स्टूडियो</h2><p>परीक्षा की तैयारी के लिए आपके चार स्मार्ट टूल्स — एक टैप में शुरू करें।</p></div>
+   <div class="gs-tools-count"><b>04</b><small>TOOLS</small></div>
+  </div>
+  <div class="gs-tools-grid" aria-label="GYANSETU Tools">
+   <a class="gs-tool-card gs-tool-test" href="./pyq.html">
+    <span class="gs-tool-icon">📚</span><span class="gs-tool-copy"><small>QUESTION PRACTICE</small><b>टेस्ट ज़ोन</b><em>PYQ और प्रश्नों का अभ्यास करें</em></span><span class="gs-tool-arrow">↗</span>
+   </a>
+   <a class="gs-tool-card gs-tool-photo" href="./exam-photo-studio.html">
+    <span class="gs-tool-icon">📸</span><span class="gs-tool-copy"><small>PHOTO & SIGNATURE</small><b>फोटो एवं हस्ताक्षर स्टूडियो</b><em>फॉर्म के लिए फोटो-सिग्नेचर तैयार करें</em></span><span class="gs-tool-arrow">↗</span>
+   </a>
+   <a class="gs-tool-card gs-tool-typing" href="./typing-speed-studio.html">
+    <span class="gs-tool-icon">⌨️</span><span class="gs-tool-copy"><small>SKILL BUILDER</small><b>टाइपिंग अभ्यास</b><em>स्पीड और एक्यूरेसी बेहतर बनाएं</em></span><span class="gs-tool-arrow">↗</span>
+   </a>
+   <a class="gs-tool-card gs-tool-math" href="./calculation-booster.html">
+    <span class="gs-tool-icon">🧮</span><span class="gs-tool-copy"><small>MATHS SPEED LAB</small><b>गणना अभ्यास</b><em>तेज कैलकुलेशन और शॉर्ट ट्रिक्स</em></span><span class="gs-tool-arrow">↗</span>
+   </a>
   </div>
   </div>
 </section>
@@ -1405,6 +1415,32 @@ gsLoadPublishedTests();
 })();
 </script>
 <script src="practice-view-fix.js?v=20261217-fullscreen2"></script>
+
+<style id="gs-premium-tools-studio-v1">
+.gs-tools-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:34px 0 15px;padding-top:23px;border-top:1px solid #dbe3ef}
+.gs-tools-heading>div:first-child>span{font:800 10px Inter,sans-serif;letter-spacing:1.5px;color:#64748b}
+.gs-tools-heading h2{margin:4px 0 4px;font-size:23px;line-height:1.3;color:#0f172a}
+.gs-tools-heading p{margin:0;color:#64748b;font-size:12px}
+.gs-tools-count{width:54px;height:54px;flex:0 0 54px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#172554,#2563eb);color:#fff;box-shadow:0 8px 20px #1d4ed833}
+.gs-tools-count b{font:800 20px Inter,sans-serif;line-height:1}.gs-tools-count small{font:700 8px Inter,sans-serif;letter-spacing:1px;margin-top:3px;color:#bfdbfe}
+.gs-tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.gs-tool-card{--tool-accent:#2563eb;position:relative;isolation:isolate;min-width:0;min-height:116px;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:13px!important;padding:16px!important;border:1px solid #dbe4f2!important;border-radius:18px!important;background:linear-gradient(135deg,#fff 0%,#f8faff 100%)!important;color:#0f172a!important;text-decoration:none!important;box-shadow:0 7px 22px #0f172a0a, inset 0 1px 0 #fff!important;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.gs-tool-card:before{content:"";position:absolute;z-index:-1;width:112px;height:112px;border-radius:50%;right:-43px;top:-50px;background:var(--tool-accent);opacity:.07}
+.gs-tool-card:after{content:"";position:absolute;left:0;top:16px;bottom:16px;width:3px;border-radius:0 4px 4px 0;background:var(--tool-accent)}
+.gs-tool-card:hover{transform:translateY(-3px);border-color:var(--tool-accent)!important;box-shadow:0 12px 28px #0f172a14!important}
+.gs-tool-icon{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;border-radius:16px;background:color-mix(in srgb,var(--tool-accent) 11%,white);font-size:27px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tool-accent) 12%,transparent)}
+.gs-tool-copy{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.gs-tool-copy small{font:800 8px Inter,sans-serif;letter-spacing:1px;color:var(--tool-accent)}
+.gs-tool-copy b{font-size:14px;font-weight:800;line-height:1.35}
+.gs-tool-copy em{font-style:normal;font-size:10px;line-height:1.45;color:#64748b}
+.gs-tool-arrow{width:27px;height:27px;flex:0 0 27px;display:grid;place-items:center;border-radius:9px;background:#eef2ff;color:var(--tool-accent);font:800 17px Inter,sans-serif}
+.gs-tool-test{--tool-accent:#2563eb}.gs-tool-photo{--tool-accent:#db2777}.gs-tool-typing{--tool-accent:#0891b2}.gs-tool-math{--tool-accent:#059669}
+body.dark .gs-tools-heading{border-color:#263449}body.dark .gs-tools-heading h2{color:#e2e8f0}body.dark .gs-tools-heading p,body.dark .gs-tools-heading>div:first-child>span{color:#9aabc2}
+body.dark .gs-tool-card{background:linear-gradient(135deg,#142137,#101a2b)!important;border-color:#2a3b55!important;color:#e2e8f0!important;box-shadow:0 8px 22px #0002!important}
+body.dark .gs-tool-copy em{color:#9aabc2}body.dark .gs-tool-icon{background:color-mix(in srgb,var(--tool-accent) 18%,#142137)}body.dark .gs-tool-arrow{background:#1e2c45}
+@media(max-width:600px){.gs-tools-heading{margin-top:27px;padding-top:19px}.gs-tools-heading h2{font-size:20px}.gs-tools-heading p{font-size:10px;max-width:255px}.gs-tools-count{width:46px;height:46px;flex-basis:46px;border-radius:14px}.gs-tools-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.gs-tool-card{min-height:142px;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:9px!important;padding:12px!important;border-radius:15px!important}.gs-tool-card:after{top:12px;bottom:12px}.gs-tool-icon{width:43px;height:43px;flex-basis:43px;border-radius:13px;font-size:23px}.gs-tool-copy small{font-size:7px}.gs-tool-copy b{font-size:12px}.gs-tool-copy em{font-size:9px}.gs-tool-arrow{position:absolute;right:10px;top:10px;width:23px;height:23px;font-size:14px}}
+@media(max-width:360px){.gs-tools-grid{gap:7px}.gs-tool-card{padding:10px!important;min-height:146px}.gs-tool-copy b{font-size:11px}.gs-tool-copy em{font-size:8px}}
+</style>
 </body>
 <style id="gs-header-final-mobile-fix">
 @media(max-width:768px){
