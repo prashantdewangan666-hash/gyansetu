@@ -21,12 +21,25 @@ VERIFIED = [
         "link": "https://cgssb.cgstate.gov.in/",
         "verifiedOn": "2026-12-18",
     },
+    {
+        "board": "CGPSC",
+        "region": "छत्तीसगढ़",
+        "title": "सूबेदार / उप निरीक्षक / प्लाटून कमांडर मुख्य परीक्षा 2024 — केवल पहले से चयनित छूटे अभ्यर्थियों के लिए",
+        "status": "open",
+        "vacancies": "341 (केवल प्रीलिम्स में चयनित अभ्यर्थी)",
+        "lastDate": "26 दिसंबर 2026, रात 11:59 बजे",
+        "startsAt": "2026-12-21",
+        "deadline": "2026-12-26",
+        "link": "https://psc.cg.gov.in/PDFs/Notifications/SUBEDAR,_SUB_INSPECTOR_CADRE_&_PLATOON_COMMANDER_RECRUITMENT-2024_MAINS_ONLINE_APPLICATION_DATE_EXTEND_NOTIFICATION%20%20(16-12-2026).pdf",
+        "verifiedOn": "2026-12-18",
+    },
 ]
 items = []
 for job in VERIFIED:
     deadline = date.fromisoformat(job["deadline"])
-    if TODAY <= deadline:
-        items.append({k: v for k, v in job.items() if k != "deadline"})
+    start = date.fromisoformat(job.get("startsAt", "2000-01-01"))
+    if start <= TODAY <= deadline:
+        items.append({k: v for k, v in job.items() if k not in ("deadline", "startsAt")})
 
 payload = {
     "updatedAt": datetime.now(timezone.utc).isoformat(),
