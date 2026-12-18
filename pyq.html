@@ -9,6 +9,7 @@
 :root{--blue:#1d4ed8;--ink:#172554;--muted:#64748b;--line:#e2e8f0}body{margin:0;font-family:Inter,'Noto Sans Devanagari',system-ui,Arial,sans-serif;background:#f1f5f9;color:var(--ink)}header{background:linear-gradient(125deg,#0f172a,#1e40af);color:#fff;text-align:left;padding:16px max(18px,calc((100% - 1080px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}header h2{font-size:18px;margin:0}header p{font-size:12px;margin:3px 0 0;color:#cbd5e1}main{max-width:1080px;margin:auto;padding:20px 16px 48px}.hero{background:linear-gradient(120deg,#111c39,#1d4ed8);color:white;padding:26px;border-radius:22px;box-shadow:0 12px 30px #1e3a8a20}.hero h2{font-size:clamp(25px,5vw,36px);margin:8px 0}.hero p{color:#dbeafe;margin:0;line-height:1.6}.filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;background:white;border:1px solid var(--line);border-radius:18px;padding:16px;margin:18px 0}select,input{width:100%;min-width:0;padding:13px;border:1px solid #d7dfeb;border-radius:12px;background:#f8fafc;color:#172554;font:inherit;font-size:14px}#search{background:white;margin-bottom:8px}#status{color:var(--muted);font-size:13px}.card{background:white;padding:18px;border:1px solid var(--line);border-radius:17px;margin:13px 0;box-shadow:0 5px 18px #0f172a08}.type{display:inline-block;padding:5px 10px;border-radius:30px;font-size:11px;font-weight:800;background:#eff6ff;color:#1d4ed8}.real{background:#dcfce7;color:#166534}.small{font-size:12px;color:var(--muted)}.card h3{font-size:17px;line-height:1.6;color:#0f172a}.option{display:block;padding:12px;border:1px solid #e2e8f0;border-radius:11px;margin:8px 0;background:#fbfdff;font-size:14px;line-height:1.5}button{background:var(--blue);color:white;border:0;padding:12px 16px;border-radius:11px;font-weight:800;cursor:pointer;font:inherit;font-size:13px}.answer{display:none;background:#f0fdf4;border:1px solid #bbf7d0;color:#14532d;padding:14px;border-radius:12px;margin-top:13px;line-height:1.7}a{color:var(--blue)}.eyebrow,.section-heading small,.question-top small{font-size:10px;letter-spacing:2px;font-weight:900;color:#bfdbfe}.hero-stats{display:flex;gap:26px;margin-top:22px}.hero-stats span{display:grid;gap:3px}.hero-stats b{font-size:19px}.hero-stats small{font-size:11px;color:#cbd5e1}.exam-picker{margin:25px 0}.section-heading{margin-bottom:16px}.section-heading small,.question-top small{color:#64748b}.section-heading h2,.question-top h2{font-size:22px;margin:5px 0;color:#0f172a}.section-heading p{margin:0;color:#64748b;font-size:13px}.subject-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.subject-tile{position:relative;text-align:left;background:white;color:#0f172a;border:1px solid #e2e8f0;border-radius:19px;padding:18px;min-height:120px;box-shadow:0 8px 22px #0f172a08;transition:.2s}.subject-tile:active{transform:scale(.98)}.subject-icon{display:grid;place-items:center;width:43px;height:43px;border-radius:14px;background:#eff6ff;font-size:22px;margin-bottom:13px}.subject-tile strong{display:block;font-size:16px}.subject-tile small{display:block;color:#64748b;margin-top:5px;font-size:12px}.subject-tile .arrow{position:absolute;right:16px;top:18px;color:#2563eb;font-size:20px}.question-top{display:flex;align-items:center;gap:15px;margin:24px 0 14px}.back-btn{background:#eaf0ff;color:#1d4ed8;white-space:nowrap}.filters{margin:0 0 14px}.home-link{margin-top:30px}.card h3{margin:13px 0}@media(max-width:680px){.subject-grid{gap:10px}.subject-tile{padding:15px;min-height:116px}.hero-stats{gap:18px}.question-top{align-items:flex-start;flex-direction:column}}@media(max-width:680px){main{padding:14px 12px 35px}.hero{padding:21px 18px}.filters{grid-template-columns:repeat(2,minmax(0,1fr));padding:13px}.card{padding:14px}.card h3{font-size:16px}}@media(max-width:360px){.filters{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="global-mobile.css?v=20261217-global1">
+<script src="data/syllabus.js?v=20261218-practice-subjects1"></script>
 </head>
 <body>
 <header>
@@ -42,6 +43,10 @@ const db=supabase.createClient(
 let questions=[];
 
 let selectedSubjectName=null;
+let selectedSubjectAliases=[];
+const practiceCatalog=(window.GYANSETU_SYLLABUS||[]).map(s=>({id:s.id,name:s.name,en:s.en||s.name,icon:s.icon||"📘"}));
+const practiceAliases={maths:["maths","mathematics","गणित"],reasoning:["reasoning","रीज़निंग","तर्कशक्ति"],history:["history","इतिहास","प्राचीन इतिहास","प्राचीन भारत का इतिहास","मध्यकालीन इतिहास","मध्यकालीन भारत का इतिहास","आधुनिक इतिहास","आधुनिक भारत का इतिहास","विश्व इतिहास"],geography:["geography","भूगोल","भारत का भूगोल","विश्व भूगोल","विश्व का भूगोल","भौतिक भूगोल"],polity:["polity","indian polity","राजव्यवस्था","भारतीय राजव्यवस्था","भारतीय संविधान","भारतीय संविधान एवं राजव्यवस्था","पंचायती राज"],economy:["economy","indian economy","अर्थव्यवस्था","भारतीय अर्थव्यवस्था","बैंकिंग एवं वित्त"],"static-gk":["static gk","general studies","general knowledge","सामान्य अध्ययन","सामान्य ज्ञान","स्टैटिक जीके","विविध एवं स्टैटिक जीके","देश राजधानी एवं मुद्रा","पुरस्कार एवं सम्मान","पुस्तकें एवं लेखक","महत्वपूर्ण दिवस","खेलकूद","कला एवं संस्कृति","पर्यावरण एवं पारिस्थितिकी","विज्ञान एवं प्रौद्योगिकी"],cggk:["cggk","chhattisgarh gk","छत्तीसगढ़ सामान्य ज्ञान","छत्तीसगढ़ इतिहास","छत्तीसगढ़ भूगोल","छत्तीसगढ़ कला संस्कृति एवं जनजातियाँ","छत्तीसगढ़ राजव्यवस्था","छत्तीसगढ़ अर्थव्यवस्था","छत्तीसगढ़ विविध सामान्य ज्ञान"],"general-science":["general science","science","सामान्य विज्ञान","भौतिक विज्ञान","रसायन विज्ञान","जीव विज्ञान"],hindi:["hindi","हिंदी"],english:["english","अंग्रेजी","अंग्रेज़ी"],computer:["computer","कंप्यूटर","कंप्यूटर ज्ञान"],"current-affairs":["current affairs","करंट अफेयर्स","राष्ट्रीय करेंट अफेयर्स","अंतरराष्ट्रीय करेंट अफेयर्स","मासिक करेंट अफेयर्स"]};
+function normSubject(v){return String(v||"").toLocaleLowerCase("hi").replace(/[^a-z0-9\u0900-\u097f]/g,"");}
 const subjectIcons={'maths':'🧮','math':'🧮','गणित':'🧮','quantitative aptitude':'🧮','reasoning':'🧠','तर्कशक्ति':'🧠','रीजनिंग':'🧠','english':'📖','अंग्रेज़ी':'📖','अंग्रेजी':'📖','hindi':'📚','हिंदी':'📚','gk':'🇮🇳','gs':'🏛️','general knowledge':'🇮🇳','general studies':'🏛️','सामान्य ज्ञान':'🇮🇳','computer':'💻','कंप्यूटर':'💻','current affairs':'📰','करंट अफेयर्स':'📰','cg gk':'🏞️','छत्तीसगढ़ सामान्य ज्ञान':'🏞️'};
 function iconForSubject(name){const k=String(name||'').toLowerCase().trim();return subjectIcons[k]||(k.includes('computer')?'💻':k.includes('current')?'📰':k.includes('reason')?'🧠':k.includes('math')?'🧮':'📘');}
 function renderSavedHome(){
@@ -51,14 +56,21 @@ function renderSavedHome(){
  list.innerHTML=saved.map(x=>'<article style="border:1px solid #dbeafe;border-radius:13px;padding:13px;margin:10px 0;background:#f8fbff"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><span class="type">AI GENERATED · '+safe(x.exam_type||'AI Practice')+'</span><span class="small">'+safe(x.questions?.length||0)+' प्रश्न · '+safe(x.duration_minutes||10)+' मिनट</span></div><h3 style="margin:9px 0 5px">'+safe(x.title||'AI Practice Test')+'</h3><p class="small">'+safe(x.subject||'')+'</p><a href="test.html?savedTest='+encodeURIComponent(x.id)+'" style="display:inline-block;text-decoration:none;background:#1d4ed8;color:#fff;padding:10px 14px;border-radius:9px;font-weight:800">टेस्ट शुरू करें →</a></article>').join('');
 }
 function renderSubjectPicker(){
- const names=[...new Set(questions.map(q=>q.subjects?.name).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'hi'));
- const counts={};questions.forEach(q=>{const n=q.subjects?.name;if(n)counts[n]=(counts[n]||0)+1;});
- 
- document.getElementById('subjectCount').textContent=names.length;
- document.getElementById('subjectCards').innerHTML=names.length?names.map(n=>'<button class="subject-tile" onclick="selectSubject(decodeURIComponent(\''+encodeURIComponent(n)+'\'))"><span class="arrow">›</span><span class="subject-icon">'+iconForSubject(n)+'</span><strong>'+safe(n)+'</strong><small>अभ्यास शुरू करें →</small></button>').join(''):'<div class="card">अभी विषयवार प्रश्न उपलब्ध नहीं हैं। प्रश्न प्रकाशित होने पर विषय यहाँ दिखाई देंगे।</div>';
+ const subjects=practiceCatalog;
+ document.getElementById("subjectCount").textContent=subjects.length;
+ document.getElementById("subjectCards").innerHTML=subjects.map(s=>'<button class="subject-tile" onclick="selectSubject(\''+s.id+'\')"><span class="arrow">›</span><span class="subject-icon">'+safe(s.icon)+'</span><strong>'+safe(s.name)+'</strong><small>AI टेस्ट और अभ्यास शुरू करें →</small></button>').join("");
  renderSavedHome();
 }
-function selectSubject(name){selectedSubjectName=name;document.getElementById('selectedSubjectTitle').textContent=name+' अभ्यास';document.getElementById('search').value='';document.getElementById('questionArea').hidden=false;document.getElementById('examPicker').hidden=true;document.getElementById('savedHome').style.display='none';render();window.scrollTo({top:0,behavior:'smooth'});}
+function selectSubject(id){
+ const subject=practiceCatalog.find(s=>s.id===id);if(!subject)return;
+ selectedSubjectName=subject.name;selectedSubjectAliases=practiceAliases[id]||[subject.name,subject.en];
+ document.getElementById("selectedSubjectTitle").textContent=subject.name+" अभ्यास";
+ document.getElementById("search").value="";
+ document.getElementById("questionArea").hidden=false;
+ document.getElementById("examPicker").hidden=true;
+ document.getElementById("savedHome").style.display="none";
+ render();window.scrollTo({top:0,behavior:"smooth"});
+}
 function backToSubjects(){selectedSubjectName=null;document.getElementById('questionArea').hidden=true;document.getElementById('examPicker').hidden=false;renderSubjectPicker();window.scrollTo({top:0,behavior:'smooth'});}
 async function loadQuestions(){
 const {data,error}=await db.from('questions')
@@ -100,7 +112,7 @@ const questionYear=q.exam_date
 ?String(q.exam_date).slice(0,4)
 :String(q.exam_year||'');
 
-return subjectName===selectedSubjectName&&(q.question_text+' '+examName+' '+subjectName+' '+questionYear).toLocaleLowerCase().includes(term);
+return selectedSubjectAliases.some(alias=>normSubject(alias)===normSubject(subjectName))&&(q.question_text+" "+examName+" "+subjectName+" "+questionYear).toLocaleLowerCase().includes(term);
 });
 
 document.getElementById('status').textContent='';
