@@ -1,10 +1,10 @@
 /* GYANSETU offline app shell. Dynamic/API responses are never cached. */
-const CACHE_NAME = "gyansetu-shell-v151";
+const CACHE_NAME = "gyansetu-shell-v152";
 const APP_SHELL = [
  "./","./index.html","./manifest.json","./manifest.webmanifest","./icons/gyansetu.svg","./icons/gyansetu-192.png","./icons/gyansetu-512.png","./student.html","./admin/","./admin/index.html","./admin/portal.js","./admin.html",
  "./dashboard.html","./offline.html","./subjects.html","./gk-gs.html","./curriculum.html","./maths-chapter.html",
  "./topic.html","./practice-hub.html","./materials.html","./pyq.html",
- "./test.html","./exam-photo-studio.html","./resources.html","./portal.js","./app-shell.js","./auth.js","./tab-app.js",
+ "./test.html","./exam-photo-studio.html","./resources.html","./current-affairs.html","./portal.js","./app-shell.js","./auth.js","./tab-app.js",
  "./data/syllabus.js","./pyq.html","./data/mathsData.js","./data/gkgsData.js","./notes/ssc-railway-indian-polity-basics.html","./notes/ssc-railway-polity-articles-schedules.html"
 ];
 self.addEventListener("install", event => event.waitUntil((async () => {
