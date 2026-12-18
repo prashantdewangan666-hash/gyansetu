@@ -326,6 +326,7 @@ body:after{content:"GYANSETU • ज्ञान से सफलता तक";
   <div class="gs-quick-head"><div><span>एक ही जगह सब कुछ</span><h2>क्विक एक्सेस</h2></div><small>अपनी पढ़ाई जल्दी शुरू करें</small></div>
   <div class="gs-quick-grid">
    <a href="./subjects.html"><i>📚</i><b>विषयवार पढ़ाई</b><small>सभी विषय और अध्याय</small></a>
+   <a href="#gyansetu-tests" class="quick-tile"><i>🧪</i><b>Test</b><small>Test 1, Test 2 और सभी Online Tests</small></a>
    <a href="ai-assistant.html"><i>🤖</i><b>AI गुरु</b><small>सवाल पूछें</small></a>
    <a href="resources.html#affairs"><i>📰</i><b>Daily Current Affairs</b><small>रोज़ाना खबरें और क्विज़</small></a>
    <a class="quick-tile" href="./job-alerts.html"><i>🏛️</i><b>Job Alert & Official Links</b><small>Live भर्ती अपडेट और Official पोर्टल</small></a>
@@ -339,6 +340,31 @@ body:after{content:"GYANSETU • ज्ञान से सफलता तक";
    
   </div> </div>
 </section>
+<section class="section" id="gyansetu-tests" style="background:var(--bg)">
+ <div class="container">
+  <div class="section-head"><span class="kicker">ONLINE TEST SERIES</span><h2>🧪 टेस्ट</h2><p>Admin द्वारा प्रकाशित टेस्ट यहाँ अपने-आप जुड़ेंगे। Test 1, Test 2 और आगे के सभी टेस्ट खोलकर दे सकते हैं।</p></div>
+  <div id="gyansetuPublishedTests" class="grid two" style="max-width:900px;margin:auto">
+   <div class="card"><p>टेस्ट लोड हो रहे हैं…</p></div>
+  </div>
+  <p id="gyansetuTestsMessage" class="notice" style="text-align:center" aria-live="polite"></p>
+ </div>
+</section>
+<div class="modal" id="gyansetuOnlineTestModal" role="dialog" aria-modal="true" aria-labelledby="gyansetuOnlineTestTitle">
+ <div class="modal-box test-modal">
+  <div class="test-top"><div><h2 id="gyansetuOnlineTestTitle" style="margin:0;font-size:19px">Online Test</h2><small id="gyansetuOnlineTestMeta" style="color:var(--muted)"></small></div><div class="timer" id="gyansetuOnlineTimer">00:00</div></div>
+  <div id="gyansetuOnlineTestBody"></div>
+ </div>
+</div>
+<style id="gyansetu-database-tests-style">
+#gyansetuPublishedTests .card{display:flex;flex-direction:column;gap:10px}
+#gyansetuPublishedTests .card h3{margin:0}
+#gyansetuPublishedTests .card .btn{align-self:flex-start;margin-top:auto}
+#gyansetuOnlineTestModal .modal-box{max-height:92vh}
+#gyansetuOnlineTestModal .go-question{padding:14px;border:1px solid var(--line);border-radius:12px;margin:12px 0}
+#gyansetuOnlineTestModal .go-options{display:grid;gap:8px}
+#gyansetuOnlineTestModal .go-options label{display:flex;gap:9px;padding:10px;border:1px solid var(--line);border-radius:9px;cursor:pointer}
+#gyansetuOnlineTestModal .go-options input{width:auto}
+</style>
 <style id="gyansetu-job-alert-button-fix">.gs-quick-grid .job-alert-trigger{width:100%;text-align:left;appearance:none;-webkit-appearance:none;color:inherit;cursor:pointer;touch-action:manipulation}.gs-quick-grid .job-alert-trigger i{font-style:normal}.gs-quick-grid .job-alert-trigger b{font-weight:800}.gs-quick-grid .job-alert-trigger small{display:block}.job-links-modal{position:relative;z-index:100501}#jobLinksModal.show{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}</style>
 <div class="modal" id="jobLinksModal" role="dialog" aria-modal="true" aria-labelledby="jobLinksTitle" aria-hidden="true">
  <div class="modal-box job-links-modal">
@@ -1140,6 +1166,67 @@ document.addEventListener("click",e=>{
  const chapter=e.target.closest("[data-gs-run-chapter]");if(chapter){e.preventDefault();e.stopImmediatePropagation();practice.style.display="none";const selected=chapter.dataset.gsRunChapter;const item=(window.GYANSETU_TOPIC_QUESTION_BANK||[]).find(x=>norm(x.title)===norm(selected)||(x.aliases||[]).some(a=>norm(a)===norm(selected)));if(item?.questions?.length){window.openChapterTest(activeSubject,selected)}else{window.openStudyNote(activeSubject,selected)}return}
  const noteChapter=e.target.closest("#gsSubjectDialogBody [data-gs-chapter],#gsSubjectDialogBody [data-gs-reasoning-chapter],#gsSubjectDialogBody [data-gs-economy-chapter],#gsSubjectDialogBody [data-gs-science-chapter]");if(noteChapter){e.preventDefault();e.stopImmediatePropagation();const heading=document.getElementById("gsSubjectTitle")?.textContent||"विषय";const chapter=noteChapter.textContent.replace(/^\s*\d+\.\s*/,"").replace(/खोलें\s*→?/,"").trim();window.openStudyNote(heading,chapter)}
 },true);
+})();
+</script>
+<script id="gyansetu-database-test-engine">
+(()=> {
+"use strict";
+const GS_TEST_URL="https://wxbwqjvhosjjdigyhmxa.supabase.co";
+const GS_TEST_KEY="sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk";
+const gsTestDB=window.supabase?.createClient(GS_TEST_URL,GS_TEST_KEY);
+const gsEsc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let gsCurrentTest=null,gsTestAnswers=[],gsTestIndex=0,gsTestTimer=null,gsTestSeconds=0,gsTestSubmitted=false;
+const gsMsg=(t)=>{const el=document.getElementById("gyansetuTestsMessage");if(el)el.textContent=t;};
+async function gsLoadPublishedTests(){
+ const host=document.getElementById("gyansetuPublishedTests");if(!host)return;
+ if(!gsTestDB){host.innerHTML='<div class="card"><p>टेस्ट सेवा अभी उपलब्ध नहीं है।</p></div>';return;}
+ gsMsg("प्रकाशित टेस्ट लोड हो रहे हैं…");
+ const {data,error}=await gsTestDB.from("tests").select("id,title,description,duration_minutes,total_marks,negative_marks,created_at,test_questions(id,question_id,question_order,marks)").eq("is_published",true).order("created_at",{ascending:true});
+ if(error){host.innerHTML='<div class="card"><p>टेस्ट लोड नहीं हो पाए। कृपया बाद में रीफ्रेश करें।</p></div>';gsMsg("टेस्ट सूची लोड नहीं हुई।");return;}
+ const rows=(data||[]).filter(t=>(t.test_questions||[]).length>0);
+ if(!rows.length){host.innerHTML='<div class="card"><div class="card-icon">🧪</div><h3>अभी कोई टेस्ट प्रकाशित नहीं है</h3><p>Admin Panel में टेस्ट बनाकर Publish करते ही वे यहाँ दिखाई देंगे।</p></div>';gsMsg("");return;}
+ host.innerHTML=rows.map((t,i)=>'<article class="card"><div class="card-icon">🧪</div><h3>'+gsEsc(/^test\s*\d+/i.test(t.title)?t.title:"Test "+(i+1)+" — "+t.title)+'</h3><p>'+gsEsc(t.description||"विषयवार Online Practice Test")+'</p><div class="chips"><span class="chip">'+(t.test_questions||[]).length+' प्रश्न</span><span class="chip">'+Number(t.duration_minutes||15)+' मिनट</span><span class="chip">'+gsEsc(t.total_marks||"—")+' अंक</span></div><button class="btn primary" type="button" data-gs-open-test="'+gsEsc(t.id)+'">टेस्ट ओपन करें →</button></article>').join("");
+ host.querySelectorAll("[data-gs-open-test]").forEach(b=>b.addEventListener("click",()=>gsOpenTest(b.dataset.gsOpenTest)));
+ gsMsg(rows.length+" प्रकाशित टेस्ट उपलब्ध हैं।");
+}
+async function gsOpenTest(id){
+ gsMsg("टेस्ट प्रश्न लोड हो रहे हैं…");
+ const {data,error}=await gsTestDB.from("tests").select("id,title,description,duration_minutes,total_marks,negative_marks,test_questions(question_id,question_order,marks,questions(id,question_text,option_a,option_b,option_c,option_d,correct_answer,explanation,question_type))").eq("id",id).eq("is_published",true).single();
+ if(error||!data){gsMsg("यह टेस्ट अभी नहीं खुल पाया।");return;}
+ const qs=(data.test_questions||[]).filter(x=>x.questions&&x.questions.question_text).sort((a,b)=>(a.question_order||0)-(b.question_order||0));
+ if(!qs.length){gsMsg("इस टेस्ट में अभी प्रश्न उपलब्ध नहीं हैं।");return;}
+ gsCurrentTest={...data,items:qs};gsTestAnswers=Array(qs.length).fill(null);gsTestIndex=0;gsTestSubmitted=false;
+ gsTestSeconds=Math.max(1,Number(data.duration_minutes||15))*60;
+ document.getElementById("gyansetuOnlineTestTitle").textContent=data.title;
+ document.getElementById("gyansetuOnlineTestMeta").textContent=qs.length+" प्रश्न · सही अंक टेस्ट के अनुसार · गलत पर "+Number(data.negative_marks||0)+" नकारात्मक अंक";
+ document.getElementById("gyansetuOnlineTestModal").classList.add("show");
+ document.body.style.overflow="hidden";gsRenderQuestion();gsUpdateTimer();clearInterval(gsTestTimer);
+ gsTestTimer=setInterval(()=>{gsTestSeconds--;gsUpdateTimer();if(gsTestSeconds<=0)gsFinishTest();},1000);
+}
+function gsUpdateTimer(){const el=document.getElementById("gyansetuOnlineTimer");if(el)el.textContent=String(Math.floor(gsTestSeconds/60)).padStart(2,"0")+":"+String(gsTestSeconds%60).padStart(2,"0");}
+function gsRenderQuestion(){
+ const q=gsCurrentTest.items[gsTestIndex].questions,body=document.getElementById("gyansetuOnlineTestBody");
+ const opts=[q.option_a,q.option_b,q.option_c,q.option_d];
+ body.innerHTML='<div class="go-question"><small>प्रश्न '+(gsTestIndex+1)+' / '+gsCurrentTest.items.length+' · '+gsEsc(q.question_type||"Practice")+'</small><h3 style="font-size:17px;margin:12px 0">'+gsEsc(q.question_text)+'</h3><div class="go-options">'+opts.map((o,i)=>'<label><input type="radio" name="gsOnlineAnswer" value="'+i+'" '+(gsTestAnswers[gsTestIndex]===i?"checked":"")+'><span><b>'+String.fromCharCode(65+i)+'.</b> '+gsEsc(o)+'</span></label>').join("")+'</div></div><div class="q-actions"><button class="btn outline" id="gsOnlinePrev" '+(gsTestIndex===0?"disabled":"")+' type="button">← पिछला</button><span style="font-size:12px;color:var(--muted)">हल किए: '+gsTestAnswers.filter(x=>x!==null).length+' / '+gsTestAnswers.length+'</span><button class="btn primary" id="gsOnlineNext" type="button">'+(gsTestIndex===gsTestAnswers.length-1?"टेस्ट सबमिट करें":"अगला →")+'</button></div>';
+ body.querySelectorAll('input[name="gsOnlineAnswer"]').forEach(x=>x.addEventListener("change",()=>{gsTestAnswers[gsTestIndex]=Number(x.value);}));
+ document.getElementById("gsOnlinePrev").onclick=()=>{if(gsTestIndex>0){gsTestIndex--;gsRenderQuestion();}};
+ document.getElementById("gsOnlineNext").onclick=()=>{if(gsTestIndex<gsTestAnswers.length-1){gsTestIndex++;gsRenderQuestion();}else if(confirm("क्या आप टेस्ट सबमिट करना चाहते हैं?"))gsFinishTest();};
+}
+function gsFinishTest(){
+ if(gsTestSubmitted||!gsCurrentTest)return;gsTestSubmitted=true;clearInterval(gsTestTimer);
+ const rows=gsCurrentTest.items;let correct=0,wrong=0,skip=0,score=0;
+ const neg=Number(gsCurrentTest.negative_marks||0);
+ rows.forEach((row,i)=>{const q=row.questions,opts=[q.option_a,q.option_b,q.option_c,q.option_d],key=String(q.correct_answer||"").trim().toUpperCase(),picked=gsTestAnswers[i],isCorrect=picked!==null&&String.fromCharCode(65+picked)===key,marks=Number(row.marks||1);if(picked===null)skip++;else if(isCorrect){correct++;score+=marks;}else{wrong++;score-=neg;}});
+ const body=document.getElementById("gyansetuOnlineTestBody");
+ body.innerHTML='<h3>आपका टेस्ट पूरा हुआ!</h3><div class="score-grid"><div class="score"><b>'+score.toFixed(2)+'</b><small>कुल अंक</small></div><div class="score"><b>'+correct+'</b><small>सही</small></div><div class="score"><b>'+wrong+'</b><small>गलत</small></div><div class="score"><b>'+skip+'</b><small>छोड़े</small></div></div><h3>उत्तर और समाधान</h3>'+rows.map((row,i)=>{const q=row.questions,opts=[q.option_a,q.option_b,q.option_c,q.option_d],key=String(q.correct_answer||"").trim().toUpperCase();return '<article class="review"><b>'+(i+1)+'. '+gsEsc(q.question_text)+'</b><p>आपका उत्तर: '+(gsTestAnswers[i]===null?"छोड़ा":gsEsc(opts[gsTestAnswers[i]]))+' · सही उत्तर: <b>'+gsEsc(opts["ABCD".indexOf(key)]||"जाँचें")+'</b></p><p>'+gsEsc(q.explanation||"")+'</p></article>';}).join("")+'<div class="modal-actions"><button class="btn outline" type="button" id="gsOnlineClose">बंद करें</button></div>';
+ document.getElementById("gyansetuOnlineTestMeta").textContent="परिणाम · "+correct+" सही · "+wrong+" गलत · "+skip+" छोड़े";
+ document.getElementById("gsOnlineClose").onclick=gsCloseTest;
+}
+function gsCloseTest(){clearInterval(gsTestTimer);const m=document.getElementById("gyansetuOnlineTestModal");m.classList.remove("show");document.body.style.overflow="";}
+document.getElementById("gyansetuOnlineTestModal")?.addEventListener("click",e=>{if(e.target.id==="gyansetuOnlineTestModal")gsCloseTest();});
+document.querySelector("#gyansetuOnlineTestModal [aria-label='बंद करें']")?.addEventListener("click",gsCloseTest);
+document.addEventListener("DOMContentLoaded",gsLoadPublishedTests);
+gsLoadPublishedTests();
 })();
 </script>
 <script src="practice-view-fix.js?v=20261217-fullscreen2"></script>
