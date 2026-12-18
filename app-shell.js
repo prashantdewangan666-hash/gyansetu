@@ -118,7 +118,7 @@ if(header){
  // Keep only the four requested menu features: theme, Contact Us, WhatsApp and Telegram.
  const themeMenuButton=addButton('🌙  Dark Mode',()=>{const dark=!document.body.classList.contains('dark');document.body.classList.toggle('dark',dark);try{localStorage.setItem('gyansetu-theme',dark?'dark':'light')}catch(_){}const headerTheme=document.getElementById('theme-toggle');if(headerTheme)headerTheme.textContent=dark?'☀️  लाइट मोड':'🌙  डार्क मोड';themeMenuButton.textContent=dark?'☀️  Light Mode':'🌙  Dark Mode';});
  try{themeMenuButton.textContent=localStorage.getItem('gyansetu-theme')==='dark'?'☀️  Light Mode':'🌙  Dark Mode'}catch(_){}
-  const languageMenuButton=addButton(lang==='en'?'🌐  Language: English':'🌐  भाषा: हिंदी',()=>window.gyansetuToggleLanguage?.());languageMenuButton.classList.add('gs-language-label');
+  const languageMenuButton=addButton(window.gyansetuGetLanguage?.()==='en'?'🌐  Language: English':'🌐  भाषा: हिंदी',()=>window.gyansetuToggleLanguage?.());languageMenuButton.classList.add('gs-language-label');
  addButton('📞  Contact Us',()=>openInfo('contact'));
  addButton('💬  Feedback',()=>openInfo('feedback'));
  addButton('◉  WhatsApp',()=>window.open('https://www.whatsapp.com/','_blank','noopener,noreferrer'));
