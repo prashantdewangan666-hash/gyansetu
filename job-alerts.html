@@ -144,43 +144,37 @@ main .group-title{font-size:12px!important;margin:14px 0 8px!important}
 <a class="portal" href="https://highcourt.cg.gov.in/" target="_blank" rel="noopener noreferrer"><div class="portal-icon" aria-hidden="true">⚖️</div><strong>CG High Court</strong><small>बिलासपुर उच्च न्यायालय · भर्ती और नोटिस</small><span>Official Site ↗</span></a>
 <a class="portal" href="https://erojgar.cg.gov.in/" target="_blank" rel="noopener noreferrer"><div class="portal-icon" aria-hidden="true">💼</div><strong>CG State Rojgar Portal</strong><small>रोजगार पंजीयन और रोजगार सेवाएँ</small><span>Official Site ↗</span></a></div></section></main><footer class="wrap">GYANSETU — ज्ञान से सफलता तक</footer><script>
 (async function(){
- const box=document.getElementById('live-job-alerts'); if(!box)return;
+ const box=document.getElementById('live-job-alerts');if(!box)return;
  try{
-  const response=await fetch('./job-alerts.json?v='+Date.now(),{cache:'no-store'});
-  if(!response.ok)throw new Error('feed not ready');
-  const data=await response.json();
-  const cutoff=Date.now()-30*24*60*60*1000;
-  const recent=(data.items||[]).filter(item=>{
-    const d=Date.parse(item.published||'');
-    return Number.isFinite(d)&&d>=cutoff&&d<=Date.now()+24*60*60*1000;
-  }).sort((a,b)=>Date.parse(b.published)-Date.parse(a.published)).slice(0,12);
+  const res=await fetch('./job-alerts.json?v='+Date.now(),{cache:'no-store'});
+  if(!res.ok)throw new Error('feed');
+  const data=await res.json();
+  const jobs=(data.items||[]).filter(x=>x.status==='open');
   box.textContent='';
   const note=document.createElement('p');note.className='recent-note';
-  note.textContent='पिछले 30 दिनों के ताज़ा अपडेट · पुराने नोटिस अपने-आप छाँट दिए गए हैं।';
-  box.appendChild(note);
+  note.textContent='सिर्फ अभी आवेदन चालू रहने वाली भर्तियाँ · नवंबर–दिसंबर 2026';box.appendChild(note);
   const tabs=document.createElement('div');tabs.className='alert-tabs';
   const list=document.createElement('div');list.className='alert-list';
-  const filters=[['all','सभी'],['केंद्र','केंद्रीय'],['छत्तीसगढ़','छत्तीसगढ़']];
+  const filters=[['all','सभी'],['SSC','SSC'],['Railway','रेलवे'],['छत्तीसगढ़','छत्तीसगढ़']];
   let active='all';
   function render(){
-    tabs.querySelectorAll('button').forEach(b=>{b.classList.toggle('active',b.dataset.filter===active);b.setAttribute('aria-pressed',String(b.dataset.filter===active));});
-    list.textContent='';
-    const shown=recent.filter(x=>active==='all'||x.region===active);
-    if(!shown.length){const empty=document.createElement('div');empty.className='alert-item';empty.textContent='इस श्रेणी में पिछले 30 दिनों का कोई नया अपडेट नहीं मिला।';list.appendChild(empty);return;}
-    shown.forEach(item=>{
-      const card=document.createElement('div');card.className='alert-item';
-      const heading=document.createElement('strong');heading.textContent=(item.region==='छत्तीसगढ़'?'🏞️ ':'🇮🇳 ')+item.board+' · '+item.title;card.appendChild(heading);
-      const meta=document.createElement('small');meta.textContent=new Date(item.published).toLocaleDateString('hi-IN',{day:'numeric',month:'short',year:'numeric'});meta.style.color='#78643a';card.appendChild(meta);
-      const link=document.createElement('a');link.href=item.link;link.target='_blank';link.rel='noopener noreferrer';link.textContent='खोलें ↗';card.appendChild(link);
-      list.appendChild(card);
-    });
+   tabs.querySelectorAll('button').forEach(b=>{b.classList.toggle('active',b.dataset.filter===active);});
+   list.textContent='';
+   const rows=jobs.filter(x=>active==='all'||(active==='छत्तीसगढ़'?x.region==='छत्तीसगढ़':x.board===active));
+   if(!rows.length){const empty=document.createElement('div');empty.className='alert-item';empty.textContent=active==='all'?'इस समय सूची में कोई सत्यापित खुला आवेदन नहीं है।':'इस श्रेणी में अभी कोई सत्यापित खुला आवेदन नहीं है।';list.appendChild(empty);return;}
+   rows.forEach(x=>{
+    const card=document.createElement('div');card.className='alert-item';
+    const title=document.createElement('strong');title.textContent=(x.region==='छत्तीसगढ़'?'🏞️ ':'🇮🇳 ')+x.board+' · '+x.title;card.appendChild(title);
+    const meta=document.createElement('small');meta.textContent=(x.vacancies?x.vacancies+' पद · ':'')+'अंतिम तिथि: '+x.lastDate;card.appendChild(meta);
+    const a=document.createElement('a');a.href=x.link;a.target='_blank';a.rel='noopener noreferrer';a.textContent='आवेदन / नोटिस ↗';card.appendChild(a);
+    list.appendChild(card);
+   });
   }
-  filters.forEach(([value,label])=>{const b=document.createElement('button');b.type='button';b.dataset.filter=value;b.textContent=label;b.addEventListener('click',()=>{active=value;render();});tabs.appendChild(b);});
+  filters.forEach(([v,label])=>{const b=document.createElement('button');b.type='button';b.dataset.filter=v;b.textContent=label;b.addEventListener('click',()=>{active=v;render();});tabs.appendChild(b);});
   box.appendChild(tabs);box.appendChild(list);render();
-  const updated=document.createElement('small');updated.className='feed-time';
-  updated.textContent='फीड जाँच: '+(data.updatedAt?new Date(data.updatedAt).toLocaleString('hi-IN',{dateStyle:'medium',timeStyle:'short'}):'समय उपलब्ध नहीं');box.appendChild(updated);
- }catch(e){box.textContent='ऑटोमैटिक फीड अभी उपलब्ध नहीं है। नीचे दिए गए आधिकारिक पोर्टल से भर्ती की पुष्टि करें।';}
+  const updated=document.createElement('small');updated.className='feed-time';updated.textContent='आखिरी जाँच: '+new Date(data.updatedAt).toLocaleString('hi-IN',{dateStyle:'medium',timeStyle:'short'});box.appendChild(updated);
+ }catch(e){box.textContent='भर्ती सूची अभी लोड नहीं हो सकी।';}
 })();
-</script>>
+</script>
 <script src="./app-shell.js?v=20261218-language-working2"></script>
 </body></html>
