@@ -22,6 +22,17 @@ button:disabled{opacity:.5}
 #status{padding:12px;line-height:1.5;overflow-wrap:anywhere}
 small{color:#b9c5d8}
 </style>
+<style>
+/* Simple PDF-only admin screen */
+#dashboard > .card:not(#pdfUploadCard){display:none!important}
+#pdfUploadCard{max-width:650px;margin:24px auto;padding:22px}
+#pdfUploadCard h2{font-size:22px;line-height:1.4}
+#pdfUploadCard label{display:block;margin-top:18px;font-weight:700;color:#f2c66d}
+#pdfUploadCard input,#pdfUploadCard select,#pdfUploadCard textarea{margin-top:7px}
+#pdfUploadCard #uploadBtn{margin-top:18px}
+#pdfUploadCard #uploadMessage{font-size:14px;line-height:1.6}
+#pdfUploadCard small{line-height:1.6}
+</style>
 <link rel="stylesheet" href="global-mobile.css?v=20261217-global1">
 </head>
 <body>
@@ -46,42 +57,33 @@ small{color:#b9c5d8}
 </div>
 
 <div id="dashboard" class="hidden">
-<div class="card">
-<h2>Admin Dashboard</h2>
-<p>स्वागत है! GYANSETU में आपका स्वागत है।</p>
-<button onclick="logout()">Logout</button>
+<div class="card" id="pdfUploadCard">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+<h2 style="margin:0">📚 विषय के टॉपिक में PDF जोड़ें</h2>
+<button type="button" onclick="logout()" style="width:auto;padding:9px 14px">Logout</button>
 </div>
+<p><small>पहले विषय चुनें, फिर उसका टॉपिक चुनें और PDF अपलोड करें।</small></p>
 
-<div class="card">
-<h2>नया Study Material जोड़ें</h2>
+<label>PDF का नाम</label>
+<input id="title" placeholder="जैसे: प्रतिशत के महत्वपूर्ण प्रश्न">
 
-<label>Material का नाम</label>
-<input id="title" placeholder="जैसे: भारतीय संविधान के नोट्स">
+<label>छोटा विवरण (वैकल्पिक)</label>
+<textarea id="description" placeholder="इस PDF में क्या दिया गया है?"></textarea>
 
-<label>विवरण</label>
-<textarea id="description" placeholder="नोट्स के बारे में लिखें"></textarea>
-
-<label>Subject चुनें</label>
+<label>1. विषय चुनें</label>
 <select id="subject" aria-label="Study Material का Subject चुनें">
 <option value="">Subject चुनें</option>
 </select>
 
-<label>अध्याय चुनें</label>
+<label>2. टॉपिक चुनें</label>
 <select id="chapter" aria-label="अध्याय चुनें" disabled>
-<option value="">पहले Subject चुनें</option>
+<option value="">पहले विषय चुनें</option>
 </select>
-<small>GK/GS की PDF संबंधित अध्याय के अंदर दिखाई देगी।</small>
+<small>चुना हुआ टॉपिक ही PDF की सही जगह होगा।</small>
 
-<label>Material Type</label>
-<select id="type">
-<option value="pdf">PDF Notes</option>
-<option value="notes">Written Notes</option>
-<option value="ebook">eBook</option>
-<option value="other">Other</option>
-</select>
-
-<label>PDF / File चुनें</label>
-<input id="file" type="file" accept=".pdf,.jpg,.jpeg,.png">
+<input id="type" type="hidden" value="pdf">
+<label>3. PDF फाइल चुनें</label>
+<input id="file" type="file" accept="application/pdf,.pdf">
 
 <button id="uploadBtn" onclick="uploadMaterial()">Upload और Publish करें</button>
 <p id="uploadMessage"></p>
@@ -327,8 +329,8 @@ async function loadSubjects(){
 
 async function loadChapters(){
   const subjectId=$("subject").value;
-  $("chapter").innerHTML='<option value="">अध्याय चुनें (वैकल्पिक)</option>';
-  if(!subjectId){$("chapter").disabled=true;$("chapter").innerHTML='<option value="">पहले Subject चुनें</option>';return;}
+  $("chapter").innerHTML='<option value="">टॉपिक चुनें</option>';
+  if(!subjectId){$("chapter").disabled=true;$("chapter").innerHTML='<option value="">पहले विषय चुनें</option>';return;}
   $("chapter").disabled=false;
   const {data,error}=await db.from("chapters").select("id,title").eq("subject_id",subjectId).eq("is_published",true).order("chapter_order").order("title");
   if(error){$("chapter").innerHTML='<option value="">अध्याय लोड नहीं हुए</option>';message("uploadMessage","अध्याय सूची लोड नहीं हुई: "+safeAdminError("Admin action",error));return;}
@@ -713,13 +715,13 @@ async function uploadMaterial(){
   }
 
   if(file.size > 50 * 1024 * 1024){
-    message("uploadMessage","फाइल 50 MB से छोटी होनी चाहिए।");
+    message("uploadMessage","PDF फाइल 50 MB से छोटी होनी चाहिए।");
     return;
   }
 
-  const allowed = ["application/pdf","image/jpeg","image/png"];
+  const allowed = ["application/pdf"];
   if(!allowed.includes(file.type)){
-    message("uploadMessage","केवल PDF, JPG और PNG फाइल चुनें।");
+    message("uploadMessage","कृपया केवल PDF फाइल चुनें।");
     return;
   }
 
