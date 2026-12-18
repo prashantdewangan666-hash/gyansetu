@@ -92,7 +92,7 @@ main .portal:after{background:#ffe7a0!important;color:#805508!important}
 .official-mark.image-mark img{display:block;width:100%;height:100%;object-fit:contain;border-radius:50%}
 </style></head><body>
 <header><div class="wrap"><a class="back" href="./index.html">← GYANSETU होम पर वापस जाएँ</a><h1>🏛️ Job Alert & Official Links</h1><p>सरकारी भर्ती, परीक्षा नोटिस, एडमिट कार्ड और रिज़ल्ट के आधिकारिक पोर्टल</p></div></header>
-<main class="wrap"><section class="section"><h2>🔴 Live Job Alerts</h2><p class="sub">भर्ती और परीक्षा अपडेट</p><div class="alertbox">अभी लाइव भर्ती फीड उपलब्ध नहीं है। नवीनतम सूचना के लिए नीचे दिए गए आधिकारिक सरकारी पोर्टल खोलें। आवेदन की अंतिम तारीख और पात्रता आधिकारिक नोटिस से जाँचें।</div></section>
+<main class="wrap"><section class="section"><h2>🔴 Live Job Alerts</h2><p class="sub">भर्ती और परीक्षा अपडेट</p><div class="alertbox" id="live-job-alerts" aria-live="polite">🔄 सरकारी भर्ती अपडेट खोजे जा रहे हैं… पहली बार फीड बनने में थोड़ा समय लग सकता है।</div></section>
 <section class="section"><h2>🌐 Official Exam Portals</h2><p class="sub">हर कार्ड सीधे संबंधित सरकारी वेबसाइट खोलेगा।</p>
 <h3 class="group-title">🇮🇳 केंद्रीय परीक्षाएँ (Central Exams)</h3><div class="grid">
 <a class="portal" href="https://ssc.gov.in/" target="_blank" rel="noopener noreferrer"><div class="official-mark image-mark"><img src="https://cf-images.assettype.com/edexlive/2025-07-04/70pxu587/SSCLogo.webp?ar=40%3A21&auto=format%2Ccompress&enlarge=true&mode=crop&ogImage=true&overlay=false&overlay_position=bottom&overlay_width=100&w=1200" alt="Staff Selection Commission official emblem"></div><strong>SSC</strong><small>Staff Selection Commission · आवेदन, नोटिस और रिज़ल्ट</small><span>Official Site ↗</span></a>
@@ -112,5 +112,26 @@ main .portal:after{background:#ffe7a0!important;color:#805508!important}
 <a class="portal" href="https://cgpolice.gov.in/" target="_blank" rel="noopener noreferrer"><div class="portal-icon" aria-hidden="true">👮</div><strong>CG Police</strong><small>छत्तीसगढ़ पुलिस · भर्ती और चयन अपडेट</small><span>Official Site ↗</span></a>
 <a class="portal" href="https://forest.cg.gov.in/" target="_blank" rel="noopener noreferrer"><div class="portal-icon" aria-hidden="true">🌳</div><strong>CG Forest Department</strong><small>वन विभाग · भर्ती और विभागीय सूचना</small><span>Official Site ↗</span></a>
 <a class="portal" href="https://highcourt.cg.gov.in/" target="_blank" rel="noopener noreferrer"><div class="portal-icon" aria-hidden="true">⚖️</div><strong>CG High Court</strong><small>बिलासपुर उच्च न्यायालय · भर्ती और नोटिस</small><span>Official Site ↗</span></a>
-<a class="portal" href="https://erojgar.cg.gov.in/" target="_blank" rel="noopener noreferrer"><div class="portal-icon" aria-hidden="true">💼</div><strong>CG State Rojgar Portal</strong><small>रोजगार पंजीयन और रोजगार सेवाएँ</small><span>Official Site ↗</span></a></div></section></main><footer class="wrap">GYANSETU — ज्ञान से सफलता तक</footer><script src="./app-shell.js?v=20261218-language-working2"></script>
+<a class="portal" href="https://erojgar.cg.gov.in/" target="_blank" rel="noopener noreferrer"><div class="portal-icon" aria-hidden="true">💼</div><strong>CG State Rojgar Portal</strong><small>रोजगार पंजीयन और रोजगार सेवाएँ</small><span>Official Site ↗</span></a></div></section></main><footer class="wrap">GYANSETU — ज्ञान से सफलता तक</footer><script>
+(async function(){
+ const box=document.getElementById('live-job-alerts'); if(!box)return;
+ try{
+  const response=await fetch('./job-alerts.json?v='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw new Error('feed not ready');
+  const data=await response.json();
+  box.textContent='';
+  const note=document.createElement('p');note.textContent=data.notice||'आवेदन से पहले आधिकारिक नोटिफिकेशन जाँचें।';note.style.margin='0 0 12px';box.appendChild(note);
+  if(!data.items||!data.items.length){const empty=document.createElement('div');empty.textContent='अभी कोई नया संभावित अपडेट नहीं मिला। अगली स्वचालित जाँच में फिर प्रयास होगा।';box.appendChild(empty);}
+  (data.items||[]).slice(0,30).forEach(item=>{
+   const card=document.createElement('div');card.style.cssText='padding:12px 0;border-top:1px solid #ead69d;display:flex;flex-direction:column;gap:5px';
+   const heading=document.createElement('strong');heading.textContent=(item.region==='छत्तीसगढ़'?'🏞️ ':'🇮🇳 ')+item.board+' · '+item.title;card.appendChild(heading);
+   const meta=document.createElement('small');meta.textContent='स्रोत: '+(item.source||item.board)+(item.published?' · '+item.published:'');meta.style.color='#78643a';card.appendChild(meta);
+   const link=document.createElement('a');link.href=item.link;link.target='_blank';link.rel='noopener noreferrer';link.textContent='अपडेट / स्रोत खोलें ↗';link.style.cssText='font-weight:800;color:#1d4ed8;text-decoration:none';card.appendChild(link);
+   box.appendChild(card);
+  });
+  const updated=document.createElement('small');updated.textContent='फीड अपडेट: '+(data.updatedAt?new Date(data.updatedAt).toLocaleString('hi-IN',{dateStyle:'medium',timeStyle:'short'}):'समय उपलब्ध नहीं');updated.style.cssText='display:block;margin-top:12px;color:#806b3c';box.appendChild(updated);
+ }catch(e){box.textContent='ऑटोमैटिक फीड अभी पहली बार तैयार हो रही है। कृपया थोड़ी देर बाद फिर खोलें। नीचे दिए गए आधिकारिक पोर्टल से भर्ती की पुष्टि करें।';}
+})();
+</script>
+<script src="./app-shell.js?v=20261218-language-working2"></script>
 </body></html>
