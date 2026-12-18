@@ -803,7 +803,7 @@ function showEconomyChapter(index){
  document.getElementById("gsBackToEconomy")?.addEventListener("click",renderEconomyChapters);
 }
 async function openSubject(key){
-if(key==="current"){location.href="resources.html#affairs";return;}
+if(key==="current"){location.href="current-affairs.html";return;}
 if(key==="economy"){renderEconomyChapters();modal.classList.add("open");modal.style.setProperty("display","flex","important");modal.style.setProperty("pointer-events","auto","important");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";return;}
 if(key==="science"){renderScienceCategories();modal.classList.add("open");modal.style.setProperty("display","flex","important");modal.style.setProperty("pointer-events","auto","important");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";return;}
 const subject=data[key];if(!subject)return;title.textContent=subject.title;
