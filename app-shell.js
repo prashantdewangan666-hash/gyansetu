@@ -66,6 +66,18 @@ body>header:not(.header):not(.gs-info-head):not(.runner-head)>.gs-menu-wrap{posi
 body>header:not(.header):not(.gs-info-head):not(.runner-head)>.gs-menu-wrap>.gs-menu-toggle{width:40px!important;height:40px!important;min-width:40px!important}
 body>header.top>.wrap{padding-right:52px!important;position:relative!important}
 @media(max-width:768px){body>header.top{padding:13px 12px!important}body>header.top>.gs-menu-wrap{right:10px!important;top:12px!important}body>header.top>.wrap{padding-right:52px!important}}
+
+/* Keep the three-dot control slightly inward and its popup fully inside the phone viewport. */
+@media(max-width:768px){
+ body>header:not(.header):not(.gs-info-head):not(.runner-head)>.gs-menu-wrap{right:18px!important}
+ body>header:not(.header):not(.gs-info-head):not(.runner-head)>.gs-menu-wrap>.gs-menu-panel{left:auto!important;right:0!important;width:min(260px,calc(100vw - 28px))!important;max-width:calc(100vw - 28px)!important}
+ .header .container.nav>.gs-menu-wrap{margin-right:8px!important}
+ .header .container.nav>.gs-menu-wrap>.gs-menu-panel{left:auto!important;right:0!important;width:min(260px,calc(100vw - 28px))!important;max-width:calc(100vw - 28px)!important}
+ .site-header .gs-menu-wrap{margin-right:6px!important}
+ .site-header .gs-menu-panel{left:auto!important;right:0!important;width:min(260px,calc(100vw - 28px))!important;max-width:calc(100vw - 28px)!important}
+ body>header.top>.gs-menu-wrap{right:18px!important}
+}
+
 document.head.appendChild(st);
 /* Permanently remove the old exam selector, even if another script recreates it. */
 (()=>{const removeExamSelector=()=>{document.querySelectorAll('.site-header .target-pill,#target-exam,.gs-menu-exam,[aria-label="लक्ष्य परीक्षा चुनें"]').forEach(el=>el.remove())};removeExamSelector();new MutationObserver(removeExamSelector).observe(document.documentElement,{childList:true,subtree:true})})();
