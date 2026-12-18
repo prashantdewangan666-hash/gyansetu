@@ -1,7 +1,7 @@
 /* GYANSETU topic-wise deterministic CBT question generator. */
 (function(){
 "use strict";
-const norm=s=>String(s||"").toLocaleLowerCase("hi").replace(/[\\s।:—–-]+/g,"");
+const norm=s=>String(s||"").toLocaleLowerCase("hi").replace(/[।:—–-]+/g," ").replace(/\\s+/g," ").trim();
 const make=(q,o,a,e)=>({q,o,a,e});
 function opts(answer,unit=""){const v=Number(answer),vals=[v+2,v-1,v,v+1];return vals.map(x=>String(x)+unit);}
 function math(topic){
