@@ -55,7 +55,7 @@ function renderSubjectPicker(){
  const counts={};questions.forEach(q=>{const n=q.subjects?.name;if(n)counts[n]=(counts[n]||0)+1;});
  
  document.getElementById('subjectCount').textContent=names.length;
- document.getElementById('subjectCards').innerHTML=names.length?names.map(n=>'<button class="subject-tile" onclick="selectSubject(decodeURIComponent(\''+encodeURIComponent(n)+'\'))"><span class="arrow">›</span><span class="subject-icon">'+iconForSubject(n)+'</span><strong>'+safe(n)+'</strong><small>'+(counts[n]||0)+' प्रश्न · सभी परीक्षाओं से</small></button>').join(''):'<div class="card">अभी विषयवार प्रश्न उपलब्ध नहीं हैं। प्रश्न प्रकाशित होने पर विषय यहाँ दिखाई देंगे।</div>';
+ document.getElementById('subjectCards').innerHTML=names.length?names.map(n=>'<button class="subject-tile" onclick="selectSubject(decodeURIComponent(\''+encodeURIComponent(n)+'\'))"><span class="arrow">›</span><span class="subject-icon">'+iconForSubject(n)+'</span><strong>'+safe(n)+'</strong><small>अभ्यास शुरू करें →</small></button>').join(''):'<div class="card">अभी विषयवार प्रश्न उपलब्ध नहीं हैं। प्रश्न प्रकाशित होने पर विषय यहाँ दिखाई देंगे।</div>';
  renderSavedHome();
 }
 function selectSubject(name){selectedSubjectName=name;document.getElementById('selectedSubjectTitle').textContent=name+' अभ्यास';document.getElementById('search').value='';document.getElementById('questionArea').hidden=false;document.getElementById('examPicker').hidden=true;document.getElementById('savedHome').style.display='none';render();window.scrollTo({top:0,behavior:'smooth'});}
