@@ -175,5 +175,5 @@ function science(subject,topic){
  for(let i=0;i<50;i++){const f=facts[i%facts.length],n=Math.floor(i/facts.length);let q=f[0];if(n)q=q.replace("क्या है?","क्या है? (प्रश्न क्रम "+(n+1)+")");const answer=f[1],d=[f[2],f[3],f[4]];out.push(make(q,[d[0],answer,d[1],d[2]],1,f[5]));}
  return out;
 }
-window.GYANSETU_TOPIC_QUESTIONS={generate(subject,topic){const s=norm(subject);if(/गणित|math/.test(s))return math(topic);if(/रीज़निंग|reasoning/.test(s))return reasoning(topic);if(/भौतिक|physics|रसायन|chemistry|जीव|biology/.test(s))return science(subject,topic);return [];},version:"1.1.2"};
+window.GYANSETU_TOPIC_QUESTIONS={generate(subject,topic){const s=norm(subject),t=norm(topic);if(/गणित|math/.test(s))return math(topic);if(/रीज़निंग|रीजनिंग|reasoning/.test(s))return reasoning(topic);if(/सामान्य विज्ञान|भौतिक|physics|रसायन|chemistry|जीव|biology/.test(s)||/भौतिक विज्ञान|रसायन विज्ञान|जीव विज्ञान/.test(t))return science(subject,topic);return [];},version:"1.1.3"};
 })();
