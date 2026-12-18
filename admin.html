@@ -144,6 +144,15 @@ small{color:#b9c5d8}
 <button id="savePyqBtn" onclick="savePYQ()">PYQ सेव करें</button>
 <p id="pyqMessage"></p>
 <small>प्रश्न पहले Draft के रूप में सेव होगा। जाँच के बाद ही प्रकाशित करें।</small>
+<div class="card" id="aiQuestionGenerator" style="border:1px solid #64748b;border-radius:12px;padding:14px;margin:12px 0;background:rgba(59,130,246,.08)">
+<h3 style="margin-top:0">🤖 AI से 50 नए प्रश्न बनवाएँ</h3>
+<p>इसी PYQ / Practice सेक्शन में विषय और टॉपिक चुनकर AI प्रश्न बनाएँ। ये अलग AI Practice Draft होंगे; असली PYQ नहीं। जाँच के बाद ही Publish करें।</p>
+<label>विषय चुनें</label><select id="aiGenSubject"><option value="">विषय चुनें</option></select>
+<label>टॉपिक / अध्याय चुनें</label><select id="aiGenChapter" disabled><option value="">पहले विषय चुनें</option></select>
+<label>प्रश्नों की संख्या</label><input id="aiGenCount" type="number" min="1" max="50" value="50">
+<button type="button" id="aiGenerateBtn" onclick="generateAIQuestionDrafts()">🤖 प्रश्न Generate करके Draft में जोड़ें</button>
+<p id="aiGenerateMessage" role="status" aria-live="polite"></p>
+</div>
 </div>
 
 <div class="card" id="pyqDraftCard">
@@ -198,15 +207,7 @@ small{color:#b9c5d8}
 
 <div class="card" id="testBuilderCard">
 <h2>Online Test बनाएँ और Manage करें</h2>
-<div class="card" id="aiQuestionGenerator" style="border:1px solid #64748b;border-radius:12px;padding:14px;margin:12px 0;background:rgba(59,130,246,.08)">
-<h3 style="margin-top:0">🤖 AI से 50 नए प्रश्न बनवाएँ</h3>
-<p>विषय और टॉपिक चुनें। AI नए MCQ बनाएगा और Draft में सेव करेगा। जाँच के बाद ही Publish करें।</p>
-<label>विषय चुनें</label><select id="aiGenSubject"><option value="">विषय चुनें</option></select>
-<label>टॉपिक / अध्याय चुनें</label><select id="aiGenChapter" disabled><option value="">पहले विषय चुनें</option></select>
-<label>प्रश्नों की संख्या</label><input id="aiGenCount" type="number" min="1" max="50" value="50">
-<button type="button" id="aiGenerateBtn" onclick="generateAIQuestionDrafts()">🤖 50 नए प्रश्न Generate करें</button>
-<p id="aiGenerateMessage" role="status" aria-live="polite"></p>
-</div>
+
 <label>टेस्ट का नाम</label>
 <input id="testTitleInput" maxlength="160" placeholder="जैसे: CGPSC सामान्य अध्ययन टेस्ट 1">
 <label>विवरण (वैकल्पिक)</label>
