@@ -425,7 +425,7 @@ function safeHTML(value){
 async function loadDrafts(){
   message("draftMessage","Draft प्रश्न लोड हो रहे हैं...");
   const {data,error}=await db.from("questions")
-    .select("id,question_text,exam_year,question_type,exams(name),subjects(name)")
+    .select("id,question_text,exam_year,question_type,exams(name),subjects(name),chapters(title)")
     .eq("is_published",false).order("id",{ascending:false}).limit(100);
   if(error){message("draftMessage","Draft लोड नहीं हुए: "+safeAdminError("Admin action",error));$("draftList").innerHTML="";return;}
   const drafts=data||[];
@@ -433,7 +433,7 @@ async function loadDrafts(){
   $("draftList").innerHTML=drafts.length?drafts.map(item=>`
     <div style="border:1px solid #46536b;border-radius:8px;padding:12px;margin:10px 0">
       <b>${safeHTML(item.exams?.name||"परीक्षा नहीं")}</b> |
-      ${safeHTML(item.subjects?.name||"विषय नहीं")} |
+      ${safeHTML(item.subjects?.name||"विषय नहीं")} | ${safeHTML(item.chapters?.title||"टॉपिक नहीं")} |
       ${safeHTML(item.exam_year||"वर्ष नहीं")}
       <p>${safeHTML(item.question_text)}</p>
       <small>${safeHTML(item.question_type||"Practice")}</small>
@@ -454,6 +454,7 @@ async function publishPYQ(id,button){
     if(!data)throw new Error("प्रश्न अपडेट नहीं हुआ।");
     message("draftMessage","प्रश्न प्रकाशित हो गया है।");
     await loadDrafts();
+    await loadTestBuilderQuestions();
   }catch(e){message("draftMessage","Publish नहीं हुआ: "+safeAdminError("Admin action",e));button.disabled=false;}
 }
 async function verifyAdminAction(){
@@ -568,6 +569,7 @@ async function loadExistingTests(){
     .order("created_at",{ascending:false}).limit(50);
   if(error){message("existingTestsMessage","Tests लोड नहीं हुए: "+safeAdminError("Admin action",error));return;}
   const rows=data||[];
+  if(!$("testTitleInput").value.trim()) $("testTitleInput").value="Test "+(rows.length+1);
   message("existingTestsMessage",rows.length+" Tests मिले।");
   $("existingTestsList").innerHTML=rows.length?rows.map(t=>`
     <div style="border:1px solid #46536b;border-radius:8px;padding:12px;margin:10px 0">
