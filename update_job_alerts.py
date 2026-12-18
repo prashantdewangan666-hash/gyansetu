@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Build a clean feed of currently open, manually verified GYANSETU vacancies.
+"""Build the public feed from vacancies whose official application windows are verified.
 
-Do not treat search-engine RSS headlines as proof that an application is still open.
-Add a vacancy here only after checking its official notice and closing date.
-The scheduled workflow refreshes the feed timestamp and automatically expires entries.
+The separate monitor_official_notices.py script discovers new notice links for review.
+Discovery is deliberately not treated as proof that an application is open.
 """
 import json
 from datetime import datetime, timezone, date
+from zoneinfo import ZoneInfo
 
-TODAY = date.today()
+TODAY = datetime.now(ZoneInfo("Asia/Kolkata")).date()
 VERIFIED = [
     {
         "board": "CGSSB",
@@ -26,7 +26,7 @@ VERIFIED = [
         "region": "छत्तीसगढ़",
         "title": "सूबेदार / उप निरीक्षक / प्लाटून कमांडर मुख्य परीक्षा 2024 — केवल पहले से चयनित छूटे अभ्यर्थियों के लिए",
         "status": "open",
-        "vacancies": "341 (केवल प्रीलिम्स में चयनित अभ्यर्थी)",
+        "vacancies": "341 पद (केवल प्रीलिम्स में चयनित अभ्यर्थी)",
         "lastDate": "26 दिसंबर 2026, रात 11:59 बजे",
         "startsAt": "2026-12-21",
         "deadline": "2026-12-26",
@@ -49,4 +49,4 @@ payload = {
 }
 with open("job-alerts.json", "w", encoding="utf-8") as f:
     json.dump(payload, f, ensure_ascii=False, indent=2)
-print(f"Wrote {len(items)} verified open vacancies")
+print(f"Wrote {len(items)} verified open vacancies for India date {TODAY.isoformat()}")
