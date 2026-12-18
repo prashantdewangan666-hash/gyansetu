@@ -1,6 +1,343 @@
 {
-  "updatedAt": null,
-  "count": 0,
-  "items": [],
-  "notice": "यह स्वचालित खोज से मिले संभावित अपडेट हैं। आवेदन करने से पहले संबंधित सरकारी वेबसाइट पर मूल नोटिफिकेशन अवश्य सत्यापित करें। पहली स्वचालित जाँच अभी चलनी बाकी है।"
+  "updatedAt": "2026-12-18T12:47:23.870048+00:00",
+  "count": 42,
+  "items": [
+    {
+      "board": "SSC",
+      "region": "केंद्र",
+      "title": "Constable (Driver) Male in Delhi Police Examination, 2025 – Declaration of result of Compute - SSC",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxORXdsdlFNVmFsOVJ3eG1rMHJTQ0FRNE1CR0RBN0hvdUF1Z2tuZUU5blBHbi1fUEJGR1duOXg1czQ2N0hIbEc0M3hGdkdlanhVUnBPUkM4Qm5HZktwQWtsXzJjek5fOTZBbkxzRXdyQmcxNG1nNGlfOUttQzFWWFNiTm04Zjh4bmhu?oc=5",
+      "published": "Wed, 29 Apr 2026 07:00:00 GMT",
+      "source": "SSC"
+    },
+    {
+      "board": "Railway RRB",
+      "region": "केंद्र",
+      "title": "भारत सरकार, रेल मंत्रालय रेलवे भर्ती बोर्ड, कोलकाता - Ministry of Railways",
+      "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBCRWVCUHY4NGs5WjJ0bHJCV1JZQnZfODNVNXJrZUdSLXVHZzBqTGtMRzdoUDVJNGZyZ3l3bzdpRDVvN3d3dlZJWXdqSG9WQml4b29F?oc=5",
+      "published": "Wed, 27 Aug 2025 07:00:00 GMT",
+      "source": "Ministry of Railways"
+    },
+    {
+      "board": "Railway RRB",
+      "region": "केंद्र",
+      "title": "भारत सरकार, रेल मंत्रालय रेलवे भर्ती बोर्ड, भोपाल - Ministry of Railways",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9HQUJaMEtxcVNaQlVhaE9zaTBHYVRNTS1XdF9hV2ViaFhyYkVrTUpXZTBXX2tiRnE2Wlc5NlYyWDRYZ1IxNTFpX3RrX0pfOGJ2cnc?oc=5",
+      "published": "Wed, 27 Aug 2025 07:00:00 GMT",
+      "source": "Ministry of Railways"
+    },
+    {
+      "board": "Railway RRB",
+      "region": "केंद्र",
+      "title": "भारत सरकार, रेल मंत्रालय रेलवे भर्ती बोर्ड, मालदा - Ministry of Railways",
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1Wck5QTlhjZ2hsaExXQmphRUZtUzZGRThiclJrWFpqRzNMV01RRkdHc01ZWjExUzFDZFJSU3YyckVsbzVOR2lCSHh0dG9FMGZj?oc=5",
+      "published": "Wed, 27 Aug 2025 07:00:00 GMT",
+      "source": "Ministry of Railways"
+    },
+    {
+      "board": "Railway RRB",
+      "region": "केंद्र",
+      "title": "भारत सरकार, रेल मंत्रालय रेलवे भर्ती बोर्ड, सिलीगुड़ी - Ministry of Railways",
+      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE15WXJrQzI3Tk42TzBrQzJIYVJfNlY5WXJpQTcwTGZTS0RPX0hEZmJXSWhjYnlQU2hHcjk5T2pMeVd1NXl0OUR5Q016MEZtSU1WUjdjYw?oc=5",
+      "published": "Wed, 27 Aug 2025 07:00:00 GMT",
+      "source": "Ministry of Railways"
+    },
+    {
+      "board": "Railway RRB",
+      "region": "केंद्र",
+      "title": "भारत सरकार, रेल मंत्रालय रेलवे भर्ती बोर्ड, तिरुवनंतपुरम - Ministry of Railways",
+      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1Cak5rOFpYdkV4NmN0ZTFSTVhjNnVkbkFmWVZONGpRR3lINWJZTlFXM2VxSHdnLU9hVmZFQklvT3ZUTVluUHJ6aDFtdGFFXzRPbTIyR2VKcXN6TmFwY19LaHVn?oc=5",
+      "published": "Wed, 27 Aug 2025 07:00:00 GMT",
+      "source": "Ministry of Railways"
+    },
+    {
+      "board": "Railway RRB",
+      "region": "केंद्र",
+      "title": "भारत सरकार, रेल मंत्रालय रेलवे भर्ती बोर्ड, बिलासपुर - Ministry of Railways",
+      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5id3pZOVV0bm5mUUNUUm5GTDgwaTcwNUk0WFlRRk52SnhlY09EWlc2ZFFEMDRtNmxLRXN6QzBqZXdMV0FaVXQ3UmJkOTZuR1B4dE5tUQ?oc=5",
+      "published": "Wed, 27 Aug 2025 07:00:00 GMT",
+      "source": "Ministry of Railways"
+    },
+    {
+      "board": "Railway RRB",
+      "region": "केंद्र",
+      "title": "भारत सरकार, रेल मंत्रालय रेलवे भर्ती बोर्ड, मुंबई - Ministry of Railways",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE0wdWlUS0Jia3h0cE5BTThsTnZHY2pON3Q5dDRuc2RTdkZQcFh4WGpWdjg1RWNYcUlSM1BiZkVnU2YwZFFJSEUwSnl6RGRVeHR4M3c?oc=5",
+      "published": "Wed, 27 Aug 2025 07:00:00 GMT",
+      "source": "Ministry of Railways"
+    },
+    {
+      "board": "Railway RRB",
+      "region": "केंद्र",
+      "title": "भारत सरकार, रेल मंत्रालय रेलवे भर्ती बोर्ड, मुजफ्फरपुर - Ministry of Railways",
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5PaExNRTRYSWt6emN1Z01hdjV2bTVWN1RJUFZ2emt6dVdoQkQ3cWFsaWRJaHZFM0RUUnZsQkZTS2VXaE5VWWVCY3pvNzQ3TlJvZWp1RU9CSDc?oc=5",
+      "published": "Wed, 27 Aug 2025 07:00:00 GMT",
+      "source": "Ministry of Railways"
+    },
+    {
+      "board": "SSC",
+      "region": "केंद्र",
+      "title": "No. HQ-C-3007/10/2025-C-3 Dated: 25.11.2026 IMPORTANT NOTICE Subject: Constable (GD) in Central Armed Police Forces (CAPFs) - SSC",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQZVhONHF2Y1BJWXVMbjY3SWszUU4xYndMTFZMZ3dld0wyLWVEWDM1Y3ZoaWFNYXI0WnBSS2lOTGJQUDY1UUNmQUYxMC1ZZ1V3SW1uWXUwWEVzSWg1bnB0cThib1E2bS1tazk1elF0LU0xMF9Ba0ttWHpra3N0SjZMR3BHQy1hUC1JbzZoZGZXenpHbUY3ZzVyNG5tLTdwbEx3bDg0Q0NTOHpYYmkyN1ZjS1pXSXNlMXNXUDZDSnFR?oc=5",
+      "published": "Wed, 25 Nov 2026 08:00:00 GMT",
+      "source": "SSC"
+    },
+    {
+      "board": "CGSSB",
+      "region": "छत्तीसगढ़",
+      "title": "कार्यालय छत्तीसगढ़ व्यावसायिक परीक्षा मण्डल, रायपुर - CG Vyapam",
+      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxObUJlNHhYajlkejBFWWF3c21kT1k4TzlPcXJjMkdBbk91U2NSdHFMMXN3NlhSNEhrcmhFY3FrUWlEZkxmdDBRejhXRmZDdWZyNXpwdUs3TTZRSHFYNHNYQ0UyaXZHNnBpVGhjS3NKTDZ6UXJQdVhCaXF4MUwxcFZIdVlzakh0YkhGLXhRMGtJRXZyOFo5cUdRSlZ2ZnVSSnU0cUp6Yjg5ZjdkaUNEc09VWDJfZlROR201Z3JoQkNYckJydzdm?oc=5",
+      "published": "Wed, 13 Aug 2025 07:00:00 GMT",
+      "source": "CG Vyapam"
+    },
+    {
+      "board": "UPSC",
+      "region": "केंद्र",
+      "title": "1 सम्मिम्ित रक्षा सेवा परीक्षा-I, 2027 परीक्षा नोटिस - UPSC",
+      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8wWkN4SjFEUGd5Wi1HaTA1eTgydkV0b3EzWGFEXzc5U0FqT0h4MjhGTEw2aVBnT1JrSS0wbWhCSTU2eFdaQ1ZMVFNudVVOT0lJRE9lVkc4SnYtN29vVHlUejJjMkZuN1NGMkNGS2NmakVodVI3NEtRUzhONTRIanc?oc=5",
+      "published": "Wed, 02 Dec 2026 08:00:00 GMT",
+      "source": "UPSC"
+    },
+    {
+      "board": "Railway RRB",
+      "region": "केंद्र",
+      "title": "भारत सरकार, रेल मंत्रालय रेलवे भर्ती बोर्ड, बेंगलुरु - Ministry of Railways",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1ab0Q4RlQ3MWhQMHBuOExMMWJUb2pnWjVTVGZpNEwtUldDSXBUdWVkci1oVzE1WUxaWWFoWGhGSVVCVnlYVzJhMU45bWtEcThuZnpteVBB?oc=5",
+      "published": "Tue, 29 Jul 2025 07:00:00 GMT",
+      "source": "Ministry of Railways"
+    },
+    {
+      "board": "UPSC",
+      "region": "केंद्र",
+      "title": "Recruitment - UPSC",
+      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBaOVVEa1R6WWctaXNZUVhtY242UWhKV0NaZDJUaGJmMnY3Tm1XUE5aQWYtOUg0S2ZDYWgyNTdYZUwyS0Y0R1VYY01CZVl2dDJKemotT2d2bnVHUnItOHJBbHpWMUpIVHJOZVhDTTlQdlF0M0VjVm1sNw?oc=5",
+      "published": "Tue, 21 May 2013 16:36:59 GMT",
+      "source": "UPSC"
+    },
+    {
+      "board": "CG Forest",
+      "region": "छत्तीसगढ़",
+      "title": "भारी वाहन चालक ( ट्रक चालक / ट्रेक्टर चालक ) भर्ती हेतु ऑनलाइन आवेदन - 2023 - Chhattisgarh Forest and Climate Change Department",
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1vSVN2QWU5VmxWdWQyWm1Yd1Bza2h0SUtrRVVMRm9QajRYTlpQdkNwVVpXV2M4RWJmMm1xMlBCbmhfdFNOckxia1IyMElKTzQ?oc=5",
+      "published": "Tue, 11 Jun 2024 16:03:13 GMT",
+      "source": "Chhattisgarh Forest and Climate Change Department"
+    },
+    {
+      "board": "SSC",
+      "region": "केंद्र",
+      "title": "JOIN INDIAN COAST GUARD (MINISTRY OF DEFENCE) 1. Eligibility Conditions. Online applications are invited from MALE and FEMALE IN - SSC",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNamFaVWNoTEh6dnJESzg0OFdITzVEeUh0bUNyLTZSbGVxcXZEOHlaQTZyaEFxTWU4U2JLeWtHRUNFalY0MkhvT0lvelBYUFJ5cWdxS3FOdVoyYzRhZUtkNTV2VnZUVHhrSVJ3MkxBSkZOSi1GMmt5VjJ5eDZSaENXcFozajl1alJZem5aanJHOURNN3Q3Tnpj?oc=5",
+      "published": "Tue, 06 Oct 2026 07:00:00 GMT",
+      "source": "SSC"
+    },
+    {
+      "board": "CG Forest",
+      "region": "छत्तीसगढ़",
+      "title": "वनरक्षक भर्ती हेतु ऑनलाइन आवेदन (FOREST GUARD) - Chhattisgarh Forest and Climate Change Department",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE0wOHBzbFNvVm15YXhka3VUYV9LODUxeW1GVDN5MlpyMm5YaVZyVFhWNkM3Z3d1YlNybEdJTElQZnZfOTVZbUV3eUt0VlREVUpvUFpnMC1mQU9oU3J5bHZVaUt6SnBMN3RURVpqNFQwaw?oc=5",
+      "published": "Thu, 28 Mar 2024 14:31:49 GMT",
+      "source": "Chhattisgarh Forest and Climate Change Department"
+    },
+    {
+      "board": "Railway RRB",
+      "region": "केंद्र",
+      "title": "भारत सरकार, रेल मंत्रालय रेलवे भर्ती बोर्ड, भुवनेश्वर - Ministry of Railways",
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFA3cl9JUEp4T0E4ejJzTlJ2UXpZamhicU5pUGFUZnVpWDlMcTBtOHFaalc5NUZWV0RhVEc4U0lhRlJMSldFSXFjcFVXNzJfSGlrMHNoUC1sOHE?oc=5",
+      "published": "Thu, 28 Aug 2025 07:00:00 GMT",
+      "source": "Ministry of Railways"
+    },
+    {
+      "board": "SSC",
+      "region": "केंद्र",
+      "title": "Constable (Driver) Male in Delhi Police Examination, 2025 – Shortlisting of one - SSC",
+      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQMnFBaWt5dXRpNFBNWmlrZEMyZjFiZFR0QnZBTElKblNXNlE3V19yV3lVVV9hZHZIZlRHekM2ek8yNHg2UjdhVURNOVJ1ZHJRLXppcXRhY3ZrcExkcW1RYkpxMzZxd1BjbGZGVmllYkR2ODVYZnNlTTcySDNCdVVqVVdQY0dVSTRybjN5QnpBaw?oc=5",
+      "published": "Thu, 25 Jun 2026 07:00:00 GMT",
+      "source": "SSC"
+    },
+    {
+      "board": "CG Vyapam",
+      "region": "छत्तीसगढ़",
+      "title": "C.G. VYAPAM, RAIPUR PAGE : 1 Laboratory Attendant(Prayogshala Paricharak) Recruitment Exam under Chhattisgarh Environment - CG Vyapam",
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPY3dCWG5tZUtfem9ISnZuc0hUcEl1bWsxOHNhcW9qaXlIRlRUYmhsZ29VSE9zUllqVDVqZ2RNTmFyTldBWW5uRjA0cE9TZExRZXNiN0RPZ2thUnpPS0gxWnJkbVZfaGQ5Z2o4QmY1bWpaWlgxT3E2OWd4RDlCeVlzZFNMS2todWdkYWJkc2tB?oc=5",
+      "published": "Thu, 24 Sep 2026 00:27:40 GMT",
+      "source": "CG Vyapam"
+    },
+    {
+      "board": "UPSC",
+      "region": "केंद्र",
+      "title": "COMBINED MEDICAL SERVICES EXAMINATION-2025 LIST OF RECOMMENDED CANDIDATES (CATEGORY - UPSC",
+      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQVkZoODBaUlpQaTd4dWk1amt3S1RITVRlV1hSTlhteFMwYk9VTndhM004SkhnVWUtN0E4MXVYejVRZDBZZWlGbkRyd0NITUYtNmlObFFSMWpmbklpV2pEVm4xTUxWWktMT2ZfV2JLTXcyZ3hJS1hFYXlhekhTdFV1RXIySDYwZw?oc=5",
+      "published": "Thu, 19 Nov 2026 16:14:09 GMT",
+      "source": "UPSC"
+    },
+    {
+      "board": "UPSC",
+      "region": "केंद्र",
+      "title": "INDIAN ECONOMIC SERVICE EXAMINATION,2025 SERVICE : IES RESULT OF FINALLY QUALIFIED CANDIDATES - UPSC",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPTk9xN3VwOHh1UjdoTUNCZVo0TFIyRnMzanp1MWdKUldQdXE4aUYzWkdvVEMtSFBia3ZNWkNWbHhpYVd5UmkyUWh3eVRVNUV6UlRNY2hsaFM3Vjg2dnNraDA1NGFfaDdpalNXSmpwNHlnSlpZM0Z6MlpXVGNBZ2t1UndOT1c?oc=5",
+      "published": "Thu, 19 Nov 2026 16:12:25 GMT",
+      "source": "UPSC"
+    },
+    {
+      "board": "UPSC",
+      "region": "केंद्र",
+      "title": "INDIAN STATISTICAL SERVICES EXAMINATION,2025 SERVICE : ISS RESULT OF FINALLY QUALIFIED CANDIDATES _____________________________ - UPSC",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNcEVNeDJhcDlfX1Blc3FHVEJoRC13azhVdmx6bVRESEpER0JiaGRscXcxWmRLYnUzNTByLW9NcE5yMVZGY05IdVJCeFdNNzVJUzJUbG14cFc0RE1ZMzJ5RjY5VjY2SjZYRDJXTlpwbEZCYldLcUpaUWVDRGRDVzRHeHhQTjU?oc=5",
+      "published": "Thu, 19 Nov 2026 16:11:56 GMT",
+      "source": "UPSC"
+    },
+    {
+      "board": "UPSC",
+      "region": "केंद्र",
+      "title": "ENGINEERING SERVICES EXAMINATION,2025 SERVICE : CIVIL ENGG. RECOMMENDED CANDIDATES RESULT - UPSC",
+      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPNXVhbUU4ZmtITHB5N04wRFFwTGpLUjYycHNuVjE2ODZCWU9kLUd0c2ZMX1NoVXBieWtDMTFaN2UxR3Z4UWkxNW4waFZkaU5TcjVFZkFtVjlSZGdtb19uMExIVkQzMV9HVzQ0WDdZOHJkQVl6QUtVX3dac0dWNU81ZEhBUExMdw?oc=5",
+      "published": "Thu, 19 Nov 2026 16:07:06 GMT",
+      "source": "UPSC"
+    },
+    {
+      "board": "SSC",
+      "region": "केंद्र",
+      "title": "Subject: Verification of Compensatory Time / Scribe Entitlement and Document Examination for PwBD Candidates with Locomotor Disa - SSC",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPUVJ4SEdITWx3UUxySjBkLVlWZU5nekJkRU9iMTh0UzBGU3ZNZU1ZQmZKb3JUUGdrYVFaOWJBbS05V1RRVXFwdy1DM20yNU5qLWlLMUxfOExsMDdIRTdicDRFX2dacUptam05YW9wWXNYWDJENHA0T053YWp4WEtLeDNnTC1DajZzYWZXUl9heVJoUQ?oc=5",
+      "published": "Thu, 08 Aug 2024 12:15:44 GMT",
+      "source": "SSC"
+    },
+    {
+      "board": "IBPS",
+      "region": "केंद्र",
+      "title": "Recruitment of Various Post Class -4 (Group D) / वर्ग -4 (गट ड) विविध पदांची भरती - IBPS",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFAtb2NaWUlOMUxvQk8xWndBeUJOVks3OEpETll1TXhlNm8tOEh6YzM1a2RKcGIwRVE5alM5Z1FqVTF2azJyNndoSFZ6NmdRTDQ4Yno5UnNCMG5pNFJTbXZ5NlJDR0k4eWUzYUQtbjRNaw?oc=5",
+      "published": "Thu, 01 Jan 2026 00:45:20 GMT",
+      "source": "IBPS"
+    },
+    {
+      "board": "CGPSC",
+      "region": "छत्तीसगढ़",
+      "title": "MERIT LIST ‐ STATE SERVICE EXAM 2015 - CGPSC",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBnV0xfeWVOZEh0V2pZRkdTZnZodlp4NUlMQ18tNm1xRXhwQVlOaFVXOFhmcXNMT295YUtjYUE4eGRXaFlzeUJ6Z09OX1A3UGMwV3NOenpnelBYNm5wRmp3dWhBdk9odk0?oc=5",
+      "published": "Sun, 24 Oct 2021 07:15:16 GMT",
+      "source": "CGPSC"
+    },
+    {
+      "board": "IBPS",
+      "region": "केंद्र",
+      "title": "Recruitment of Land Surveyor (भूकरमापक) - ibps",
+      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9CdzNnQVd4Zjl6X0ljQTY2SEMtSmlXQjlRVk0tcDRmUVZ3Nmh4a1Y1SkYxdXdidk44V2dFZ3M2WlNpRU5McWRnR04tMmYybVo5OWZRS25KQ3lGM0laWllyOHNWMzBnTlJ5eE4xMW9QS3VpMF9uV0N3?oc=5",
+      "published": "Sun, 09 Nov 2025 17:40:46 GMT",
+      "source": "ibps"
+    },
+    {
+      "board": "UPSC",
+      "region": "केंद्र",
+      "title": "Recruitment - UPSC",
+      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPTGQwU25BOV9BemlzcDdSc0o1bkI4YXVBRFBEMTBCdXMzVG1Ea3lGZjYtbDBDOURzNnRGM1R2czFZWF9CSG9vY3lLSzNJTVV0UGpJT3BrREk0UjdVOUxoQ1VZSDZPbk9WV1gtVk5QcHc3VHFjZm1Ja2J1VVJVY3hUOA?oc=5",
+      "published": "Sun, 06 Oct 2019 12:10:23 GMT",
+      "source": "UPSC"
+    },
+    {
+      "board": "IBPS",
+      "region": "केंद्र",
+      "title": "Recruitment of Land Surveyor (भूकरमापक) - ibps",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE51S0UwZUhBdl84aVp0aDBQTnB6SWxSbnA2ck1ESmZ5cklHbkFnak85ckd1cUlmY2ZESDVHVlFmWHJ5OXpHN0VDb0k2Rko5TmI0T1lnbGlleGZyMFhldktLV0RDVDJxSzNOenNjOXNIUQ?oc=5",
+      "published": "Sat, 15 Nov 2025 12:58:54 GMT",
+      "source": "ibps"
+    },
+    {
+      "board": "Railway RRB",
+      "region": "केंद्र",
+      "title": "भारत सरकार, रेल मंत्रालय रेलवे भर्ती बोर्ड, अजमेर - Ministry of Railways",
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE00TmZRWjJqbDB0cmNnNmI4XzlPRTBsSUF1b0VYeXVFNEI1aGpHcDRpVVVFUWZORXJITFIwckZPaGhVYnBELU5ZVjJDTjdxRmht?oc=5",
+      "published": "Mon, 30 Jun 2025 07:00:00 GMT",
+      "source": "Ministry of Railways"
+    },
+    {
+      "board": "IBPS",
+      "region": "केंद्र",
+      "title": "Recruitment of Community Health Officer (On Contract)/समुदाय आरोग्य अधिकारी (कंत्राटी) - IBPS",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9SaVlhNnpFVXhUd0hSaTNhdnBDVUlORHpjVEx6QndEM0twYklrcWZhS0hMSzBKeUpReWRMU3g1bVBaeENMMUZ0aVAzNGVhYmpZRmpsRklUWk5RRk9KRFJNMXo4NTI?oc=5",
+      "published": "Mon, 24 Aug 2026 15:45:25 GMT",
+      "source": "IBPS"
+    },
+    {
+      "board": "IBPS",
+      "region": "केंद्र",
+      "title": "Recruitment of Community Health Officer (On Contract)/समुदाय आरोग्य अधिकारी (कंत्राटी) - IBPS",
+      "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5ZYzdxcGRfX3FRVHBaNFNmSVpmYTRHT28yT3NuMFBBNVJxV3dBaEVvWnRVV1dGUGlqUmxldFh4WEVCeVFjY2R0Tg?oc=5",
+      "published": "Mon, 17 Nov 2025 18:45:31 GMT",
+      "source": "IBPS"
+    },
+    {
+      "board": "UPSC",
+      "region": "केंद्र",
+      "title": "CENTRAL ARMED POLICE FORCES EXAMINATION(ACs) 2023 PAGE NO. 1 LIST OF RECOMMENDED CANDIDATES (RESERVE LIST) ____________________ - UPSC",
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPRnBIWURPYXBVOFBPSG5fdHBGRFhKZnNiMDRySUllQ1lCVkpFM1BISWVrdTVVNWRrUW91eThhblFFdU9KREhEdndxSml0RC02ZFIzd2lHdk1rOHpyODFUZG9Ta3VLUUVJQ0V3SFdWYjZEQ3pFVkZLbkQyZ2JJSjh2eG55SEdJS1MxaHc?oc=5",
+      "published": "Mon, 14 Dec 2026 23:10:44 GMT",
+      "source": "UPSC"
+    },
+    {
+      "board": "UPSC",
+      "region": "केंद्र",
+      "title": "INDIAN STATISTICAL SERVICES EXAMINATION - 2026 RESULT OF FINALLY QUALIFIED CANDIDATES - UPSC",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOOGptMi0xMXVJY2NHRG0xUk1HbEQwZ0pVdWc3eVFYb1lhUFVvemM1RWQ2RV81SXFBVzZRQmtITHVJNEpudGczRmVwT25RT2daNS1JeUpQY3RwY19GVXRxQ2drcHp4N2VRT1dTVG9rSzVnVWlMRlJqaHpxWHk5X25MTG82bE43MXRj?oc=5",
+      "published": "Mon, 14 Dec 2026 12:44:08 GMT",
+      "source": "UPSC"
+    },
+    {
+      "board": "CGSSB",
+      "region": "छत्तीसगढ़",
+      "title": "व्यापम द्वारा आयोजित परीक्षाओं हेतु प्रोफाइल पंजीकरण तथा पुराने प्रोफाइल को अद्यतन (update) किया - CG Vyapam",
+      "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPRGkteWkzRzU0ZEVadWJ5TzNESUkxc0FrdnM1SUphS3FPSlZwX1M5bGQtY0x0M1VST2I4cThHTm13NE1wdERqLUtCbzJxa05CSmpsSDU2ZkJBXzFWNzVhczA0V0wzaEd3OWx4UXRPNWFnSDhsLVliSUVYRWFMc1NiVzMyWGNHdUFxOUd6ZFl4WWN1NHU3YS1SYzQ0azlCVjlCZHB2VUVzYUNZak0tSjJPcXFfd1RnSFE2TnJHOWJWRUNpQTNvbXVOV3gxbENWUkZJQ0VYS3VOMDVNakhSUFZmcDRuNWVUUm9tR3Yyem05dFJxV0w5WERv?oc=5",
+      "published": "Mon, 10 Mar 2025 07:00:00 GMT",
+      "source": "CG Vyapam"
+    },
+    {
+      "board": "CG Forest",
+      "region": "छत्तीसगढ़",
+      "title": "Forest Guard Recruitment 2023 - Physical Exam Nodal wise Schedule -2025 - Chhattisgarh Forest and Climate Change Department",
+      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPSFBwSFNYN2k5UWJSR3c0RW5yT2JOU3lQYVlmR3pBekttMm1XUTRyR0JoeVN5OGlYYkRtTVlhMWxmV1R6SGlNMk1kSXV5V3ZVU29mVUl2MF9wdHBFdU9ERmp4WnFZbkVCTDk5ZVN2RjdSeHZkVzdmT0dMNVk0bnRVd1ROaXI5U3gwUXJRcWxySENZVXE3ekZPOHlZbjVuLThsbGRwNFJmcjJaRWtjOXl2QjZ6WXZKN1R2Tjl3?oc=5",
+      "published": "Mon, 06 Oct 2025 14:39:19 GMT",
+      "source": "Chhattisgarh Forest and Climate Change Department"
+    },
+    {
+      "board": "CG Forest",
+      "region": "छत्तीसगढ़",
+      "title": "वनरक्षक भर्ती हेतु ऑनलाइन आवेदन (FOREST GUARD) - Chhattisgarh Forest and Climate Change Department",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBDN1Rqb1ppSkk1MjdmSnlJSEl0VjF6bHk0Vjl5LUhoUmRKVmZRUjZ6dkdrTXZIMUJfaGR3U01WQmtULTg5QVNPN1A5aXExNHdDRFk1ZjdjZEEydjhVcmF0dkJsNGVUSVFuMFdZ?oc=5",
+      "published": "Fri, 31 May 2024 02:11:56 GMT",
+      "source": "Chhattisgarh Forest and Climate Change Department"
+    },
+    {
+      "board": "CG Forest",
+      "region": "छत्तीसगढ़",
+      "title": "वन रक्षक भर्ती 2021 - शारीररक दक्षर्ता परीक्षण के उ - Chhattisgarh Forest and Climate Change Department",
+      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQUnZmVkQ0ZHJjeVZ5SnpYaDhvS0xOTUxXWTdoUURLZnNuZ2tnaURvT3VVUGNvSDFfY1BFQVVPOTJpMFBqc1ZNWHRMb05YaTNyOS05a2RGMzN5NmhKSWJnanNEcmtzcy1HdjVCTUNucUFLTTJ5ZEFWUmgyUHlXWnRKbmloVV9ZaVZIMmJsRlgwYUpfY2VQalBjeGZ2eUs0STZnTEExd3Nqbzdlc0FNMmpfZXhFZTRzcGc0X2c?oc=5",
+      "published": "Fri, 23 Aug 2024 19:48:01 GMT",
+      "source": "Chhattisgarh Forest and Climate Change Department"
+    },
+    {
+      "board": "CG Forest",
+      "region": "छत्तीसगढ़",
+      "title": "हल्का वाहन चालक भर्ती हेतु ऑनलाइन आवेदन - 2023 - Chhattisgarh Forest and Climate Change Department",
+      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPNVN2Tklndi1xSXFJYWxXTGhwcUpjUFJwUXdueko5SjhkZFBDZzI5VjRiVW94LXdjV0c2OEhLblFyVm9vem0xczUxSDNnMUF1QkR3dnpJelJpazlabHhhbXY4RGw2ZlY5czhYRi1wdnpzZklxVWlaNXN0ZzA4eWYwOXRB?oc=5",
+      "published": "Fri, 23 Aug 2024 19:36:30 GMT",
+      "source": "Chhattisgarh Forest and Climate Change Department"
+    },
+    {
+      "board": "UPSC",
+      "region": "केंद्र",
+      "title": "Annexure-I Subject: - Combined Defence Services Examination (I) – 2018 - Publication of cut-off marks. Academy Written Exam F - UPSC",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPd0h2VUdLOFprN0tJOURqY1hxcTVmTVJBa3ZfejZDWHpYTUZZUGQzRXRXM2RtUEVyYXFlM0RSb3FrOE5RT1Z6amVjcERudDNmb0NKZGJNN2tzQU5aQ1pRZ2phTU9iMFFSTGliVkJNc3l0b1BLMHBCVVl5dVZON2dFaURDTVh3cmJLM0FSeW1zaWV1bDNF?oc=5",
+      "published": "Fri, 20 Nov 2026 18:36:26 GMT",
+      "source": "UPSC"
+    },
+    {
+      "board": "CGPSC",
+      "region": "छत्तीसगढ़",
+      "title": "विज्ञापन क्रमांक 04/2020/परीक्षा/ दिनांक 12/02/2020 - CHHATTISGARH PUBLIC SERVICE COMMISSION",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9kME9kQ3FiRlJfZlBwbWdUQjFPRjlVWGdSalgyeTBna1o2VGNOOE43azF3TGVwa3VualZIYUFwWkhEWENtUWlvalNmVVRvTmpCNmFvWWk5cC0tRkxCRTdmOGRuOFVjSzkyaEp0SA?oc=5",
+      "published": "Fri, 11 Mar 2022 10:18:14 GMT",
+      "source": "CHHATTISGARH PUBLIC SERVICE COMMISSION"
+    }
+  ],
+  "notice": "यह स्वचालित खोज से मिले संभावित अपडेट हैं। आवेदन करने से पहले संबंधित सरकारी वेबसाइट पर मूल नोटिफिकेशन अवश्य सत्यापित करें।"
 }
