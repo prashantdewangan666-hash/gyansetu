@@ -1,0 +1,31 @@
+{
+  "updatedAt": "2026-12-18T15:47:46.210135+00:00",
+  "description": "स्वचालित रूप से मिले आधिकारिक नोटिस के संभावित लिंक। ये खुले आवेदन की पुष्टि नहीं हैं।",
+  "sources": [
+    {
+      "board": "SSC",
+      "url": "https://ssc.gov.in/home/notice-board",
+      "status": "error",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "board": "Railway",
+      "url": "https://rrbapply.gov.in/",
+      "status": "error",
+      "error": "<urlopen error [Errno -5] No address associated with hostname>"
+    },
+    {
+      "board": "CGPSC",
+      "url": "https://psc.cg.gov.in/",
+      "status": "error",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "board": "CGSSB",
+      "url": "https://cgssb.cgstate.gov.in/",
+      "status": "error",
+      "error": "<urlopen error timed out>"
+    }
+  ],
+  "candidates": []
+}
