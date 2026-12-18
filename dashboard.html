@@ -197,7 +197,7 @@ location.href='student.html';
 }
 loadDashboard();
 </script>
-<script src="app-shell.js?v=20261218-visible-language-switch"></script>
+<script src="app-shell.js?v=20261218-menu-language-switch"></script>
 <script id="gs-goal-tracker-script">
 (()=>{const $=id=>document.getElementById(id);if(!$("gsGoalTracker"))return;const KEY="gyansetu-goal-tracker-v1",today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 let state={exam:"SSC",date:"",dailyTarget:120,dailyDone:0,day:today()};try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved&&typeof saved==="object")state={...state,...saved}}catch(e){}if(state.day!==today()){state.day=today();state.dailyDone=0}
