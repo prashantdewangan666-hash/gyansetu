@@ -82,11 +82,13 @@ let selectedExamGroup=null;
 function groupForExam(name){if(!name)return null;return examGroups.find(g=>g.id!=='central'&&g.test(name))||examGroups[4];}
 function renderExamPicker(){
  const counts={}; questions.forEach(q=>{const group=groupForExam(q.exams?.name);if(group)counts[group.id]=(counts[group.id]||0)+1;});
+ let saved=[];try{saved=JSON.parse(localStorage.getItem("gyansetu_saved_ai_tests_v1")||"[]");}catch(e){}
+ const savedCounts={};saved.forEach(x=>{savedCounts[x.category]=(savedCounts[x.category]||0)+1;});
  const active=examGroups;
  const mappedCount=questions.filter(q=>q.exams?.name).length;
- document.getElementById('totalCount').textContent=mappedCount;
+ document.getElementById('totalCount').textContent=mappedCount+saved.length;
  document.getElementById('examCount').textContent=active.length;
- document.getElementById('examCards').innerHTML=active.map(g=>'<button class="exam-tile" onclick="selectExam(\''+g.id+'\')"><span class="arrow">›</span><span class="exam-icon">'+g.icon+'</span><strong>'+g.name+'</strong><small>'+(counts[g.id]||0)+' प्रश्न उपलब्ध · '+(counts[g.id]?safe(g.desc):'अभी इस श्रेणी के प्रश्न जोड़े जाने बाकी हैं।')+'</small></button>').join('');
+ document.getElementById('examCards').innerHTML=active.map(g=>'<button class="exam-tile" onclick="selectExam(\''+g.id+'\')"><span class="arrow">›</span><span class="exam-icon">'+g.icon+'</span><strong>'+g.name+'</strong><small>'+(counts[g.id]||0)+' प्रश्न · '+(savedCounts[g.id]||0)+' AI टेस्ट · '+safe(g.desc)+'</small></button>').join('');
 }
 function selectExam(groupId){selectedExamGroup=groupId;const group=examGroups.find(g=>g.id===groupId);document.getElementById('exam').value='';document.getElementById('selectedExamTitle').textContent=group.name+' Practice';document.getElementById('questionArea').hidden=false;document.getElementById('examPicker').hidden=true;renderSavedPracticeTests();render();window.scrollTo({top:0,behavior:'smooth'});}
 function renderSavedPracticeTests(){
