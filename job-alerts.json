@@ -1,25 +1,16 @@
 {
-  "updatedAt": "2026-12-18T13:00:00+00:00",
-  "count": 2,
+  "updatedAt": "2026-12-18T13:05:00+00:00",
+  "count": 1,
   "items": [
-    {
-      "board": "CGPSC",
-      "region": "छत्तीसगढ़",
-      "title": "सूबेदार / उप निरीक्षक संवर्ग / प्लाटून कमांडर मुख्य परीक्षा 2024 — छूटे अभ्यर्थियों के लिए अंतिम आवेदन अवसर",
-      "status": "open",
-      "vacancies": "341 (केवल प्रीलिम्स में चयनित व पहले आवेदन न कर सके अभ्यर्थी)",
-      "lastDate": "26 दिसंबर 2026",
-      "link": "https://psc.cg.gov.in/PDFs/Notifications/SUBEDAR,_SUB_INSPECTOR_CADRE_&_PLATOON_COMMANDER_RECRUITMENT-2024_MAINS_ONLINE_APPLICATION_DATE_EXTEND_NOTIFICATION%20%20(16-12-2026).pdf"
-    },
     {
       "board": "CGSSB",
       "region": "छत्तीसगढ़",
-      "title": "उप अभियंता (Civil / Electrical / Electrical-Mechanical) भर्ती 2026",
+      "title": "उप अभियंता भर्ती 2026 — Civil / Electrical / Electrical-Mechanical",
       "status": "open",
-      "vacancies": "215",
-      "lastDate": "8 जनवरी 2027",
+      "vacancies": "215 पद",
+      "lastDate": "8 जनवरी 2027, शाम 5 बजे",
       "link": "https://cgssb.cgstate.gov.in/"
     }
   ],
-  "notice": "यह सूची केवल उन आवेदनों की है जिनकी आवेदन अवधि 18 दिसंबर 2026 को खुली है। आवेदन से पहले आधिकारिक नोटिस में पात्रता और समय जाँचें।"
+  "notice": "केवल 18 दिसंबर 2026 को खुली आवेदन अवधि वाली भर्ती। आवेदन से पहले आधिकारिक विज्ञापन में पात्रता और तिथि जाँचें।"
 }
