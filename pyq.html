@@ -41,6 +41,8 @@ const db=supabase.createClient(
 );
 
 let questions=[];
+let practiceAdmin=false;
+async function checkPracticeAdmin(){try{const {data:{user}}=await db.auth.getUser();if(!user){practiceAdmin=false;return;}const {data:profile,error}=await db.from('profiles').select('role').eq('id',user.id).single();practiceAdmin=!error&&profile?.role==='admin';}catch(e){practiceAdmin=false;}}
 
 let selectedSubjectName=null;
 let selectedSubjectAliases=[];
@@ -142,6 +144,7 @@ orderedBatches.forEach(([key,items],batchIndex)=>{
  <h2 style="margin:0;color:#1d4ed8">टेस्ट नंबर ${batchIndex+1}</h2>
  <span class="type">${items.length} प्रश्न</span></div>
  <p class="small">${safe(items[0].question_type==='AI Practice'?'AI Practice Test':'Practice Test')}</p>
+ ${practiceAdmin?`<button type="button" onclick="deletePracticeBatch('${items.map(q=>q.id).join(',')}',${batchIndex+1},this)" style="width:100%;padding:10px;border:1px solid #dc2626;border-radius:9px;background:#fff;color:#b91c1c;font-weight:800;margin:8px 0">🗑️ यह टेस्ट हटाएँ (Admin)</button>`:''}
  <button type="button" onclick="togglePracticeBatch('practiceBatch${batchIndex}',this)" style="width:100%;padding:12px;border:0;border-radius:9px;background:#1d4ed8;color:#fff;font-weight:800">टेस्ट शुरू करें</button>
  <div id="practiceBatch${batchIndex}" hidden>
  ${items.map((q,i)=>renderQuestion(q,i)).join('')}
@@ -160,6 +163,22 @@ function togglePracticeBatch(id,button){
  if(!panel)return;
  panel.hidden=!panel.hidden;
  button.textContent=panel.hidden?'टेस्ट शुरू करें':'टेस्ट बंद करें';
+}
+
+
+async function deletePracticeBatch(idCsv,testNo,button){
+ if(!practiceAdmin){alert('यह सुविधा केवल Admin के लिए है।');return;}
+ const ids=String(idCsv||'').split(',').filter(Boolean);
+ if(!ids.length)return;
+ if(!confirm('क्या आप टेस्ट नंबर '+testNo+' और उसके '+ids.length+' प्रश्न स्थायी रूप से हटाना चाहते हैं?'))return;
+ button.disabled=true;button.textContent='हटाया जा रहा है...';
+ try{
+  const {data,error}=await db.functions.invoke('gyansetu-ai',{body:{action:'delete_practice_test',question_ids:ids}});
+  if(error)throw error;
+  if(!data?.success)throw new Error(data?.error||'टेस्ट हटाया नहीं जा सका।');
+  alert('टेस्ट सफलतापूर्वक हटा दिया गया।');
+  await loadQuestions();if(selectedSubjectName)render();
+ }catch(e){button.disabled=false;button.textContent='🗑️ यह टेस्ट हटाएँ (Admin)';alert('टेस्ट नहीं हटा: '+(e.message||'त्रुटि'));}
 }
 
 async function showAnswer(i){
@@ -183,7 +202,7 @@ try{
 
 document.getElementById('search').addEventListener('input',render);
 
-loadQuestions();
+(async()=>{await checkPracticeAdmin();await loadQuestions();})();
 </script>
 <script src="app-shell.js?v=darkfix1"></script>
 </body>
