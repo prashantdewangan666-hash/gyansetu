@@ -35,7 +35,7 @@ class Links(HTMLParser):
             self.parts.append(data.strip())
     def handle_endtag(self, tag):
         if tag.lower() == "a" and self.href is not None:
-            title = re.sub(r"\\s+", " ", " ".join(x for x in self.parts if x)).strip()
+            title = re.sub(r"\s+", " ", " ".join(x for x in self.parts if x)).strip()
             if title:
                 self.items.append((title, self.href))
             self.href, self.parts = None, []
