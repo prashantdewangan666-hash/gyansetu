@@ -49,7 +49,7 @@ body{background:#f5f7fb;color:#18243a;font-family:'Noto Sans Devanagari',Arial,s
 <h2>इस विषय के अध्याय</h2><p id="chapterStatus" class="muted">अध्याय लोड हो रहे हैं...</p><div id="chapters"></div>
 <h2>नोट्स और PDF</h2><p id="materialStatus" class="muted">सामग्री लोड हो रही है...</p><div id="materials"></div>
 <p><a href="gk-gs.html">← GK & GS पर वापस जाएँ</a></p></main>
-<script src="data/syllabus.js?v=20261218-history-complete-map1"></script><script src="data/ancientHistoryData.js?v=20261218-reader-ui"></script><script src="data/modernHistoryData.js?v=20261218-modern2"></script><script>
+<script src="data/syllabus.js?v=20261218-history-complete-map1"></script><script src="data/ancientHistoryData.js?v=20261218-reader-ui"></script><script src="data/modernHistoryData.js?v=20261218-illustrated3"></script><script>
 const params=new URLSearchParams(location.search),query=params.get('q')||'सामान्य अध्ययन';
 const all=window.GYANSETU_SYLLABUS||[];
 const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -70,7 +70,7 @@ function renderHistoryTopic(item){
   const image=sec.image?'<figure><img src="'+safe(sec.image.src)+'" alt="'+safe(sec.image.alt)+'" loading="lazy"><figcaption>'+safe(sec.image.caption)+'</figcaption></figure>':'';
   return '<article class="history-section"><h3>'+safe(sec.heading)+'</h3>'+paragraphs+image+points+'</article>';
  }).join('');
- const facts='<section class="history-section"><h3>त्वरित तथ्य-संग्रह</h3><div class="history-facts">'+(item.facts||[]).map(x=>'<div class="history-fact">• '+safe(x)+'</div>').join('')+'</div></section>';
+ const story=item.storySummary?'<section class="history-section story-summary"><h3>📖 कहानी के रूप में पूरा सारांश</h3><p>'+safe(item.storySummary)+'</p></section>':'';\n const facts='<section class="history-section"><h3>त्वरित तथ्य-संग्रह</h3><div class="history-facts">'+(item.facts||[]).map(x=>'<div class="history-fact">• '+safe(x)+'</div>').join('')+'</div></section>';
  const refs=(item.references||[]).length?'<section class="history-section"><h3>अध्ययन संदर्भ</h3><ul class="reference-list">'+item.references.map(x=>'<li>'+safe(x)+'</li>').join('')+'</ul></section>':'';
  document.getElementById('chapters').innerHTML=intro+images+sections+facts+refs;
  document.getElementById('materialStatus').textContent='CGPSC पाठ्यक्रम-केंद्रित विस्तृत नोट्स। SSC और Railway के तथ्य भी संदर्भ के रूप में शामिल हैं।';
