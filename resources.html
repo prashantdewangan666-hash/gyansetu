@@ -30,6 +30,16 @@ a.action{display:inline-flex;margin-top:9px;color:#1d4ed8;font-weight:800;text-d
 #resourceSearch{width:100%;padding:14px 15px;border:1px solid #cbd5e1;border-radius:12px;font-size:16px;margin:8px 0 10px;background:#fff;color:#0f172a}
 #resourceSearch:focus{outline:3px solid #bfdbfe;border-color:#2563eb}
 .item[hidden]{display:none!important}
+.date-table-wrap{overflow-x:auto;border:1px solid #dbe4f0;border-radius:14px;margin-top:14px}
+.date-table{width:100%;border-collapse:collapse;min-width:420px;background:#fff}
+.date-table th{background:#eff6ff;color:#1e3a8a;text-align:left;font-size:12px;padding:12px}
+.date-table td{padding:12px;border-top:1px solid #e2e8f0;font-size:13px;vertical-align:middle}
+.date-open{border:0;background:#1d4ed8;color:#fff;border-radius:9px;padding:9px 12px;font:inherit;font-size:12px;font-weight:800;white-space:nowrap}
+.date-badge{display:inline-block;background:#dcfce7;color:#166534;border-radius:20px;padding:4px 8px;font-size:10px;font-weight:800}
+.date-back{border:1px solid #cbd5e1;background:#f8fafc;color:#1e3a8a;border-radius:9px;padding:9px 12px;font:inherit;font-size:12px;font-weight:800;margin:4px 0 14px}
+.affair-detail-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid #e2e8f0;padding-bottom:12px;margin-bottom:6px}
+.affair-detail-head h3{margin:0;color:#1e3a8a}
+
 @media(max-width:600px){header{padding:18px 16px}header h1{font-size:22px}main{padding:14px 12px 32px}.section{padding:16px;border-radius:15px}.section h2{font-size:18px}nav a{font-size:12px;padding:8px 11px}}
 </style>
 <link rel="stylesheet" href="global-mobile.css?v=20261217-global1">
@@ -55,7 +65,8 @@ a.action{display:inline-flex;margin-top:9px;color:#1d4ed8;font-weight:800;text-d
 <section class="section">
 <h2>📰 करेंट अफेयर्स</h2>
 <p>परीक्षा की तैयारी के लिए महत्वपूर्ण घटनाएँ और उनके तथ्य।</p>
-<div id="affairs">लोड हो रहा है...</div>
+<div id="affairsDateList">लोड हो रहा है...</div>
+<div id="affairsDateDetail" hidden></div>
 </section>
 <section class="section">
 <h2>▶️ शैक्षणिक वीडियो</h2>
@@ -73,23 +84,59 @@ a.action{display:inline-flex;margin-top:9px;color:#1d4ed8;font-weight:800;text-d
 const db=supabase.createClient("https://wxbwqjvhosjjdigyhmxa.supabase.co","sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk");
 function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function safeURL(value){try{const u=new URL(value);return u.protocol==="https:"?u.href:"#";}catch(e){return "#";}}
-function filterResources(){const term=document.getElementById("resourceSearch").value.trim().toLocaleLowerCase();const items=[...document.querySelectorAll(".item")];let shown=0;items.forEach(item=>{const match=item.textContent.toLocaleLowerCase().includes(term);item.hidden=!match;if(match)shown++;});document.getElementById("resourceSearchCount").textContent=term?shown+" परिणाम मिले।":items.length+" सामग्री उपलब्ध है।";}
+let currentAffairRows=[];
+function formatAffairDate(dateValue){
+ const d=new Date(String(dateValue||"")+"T00:00:00");
+ if(Number.isNaN(d.getTime()))return String(dateValue||"तारीख उपलब्ध नहीं");
+ return new Intl.DateTimeFormat("hi-IN",{day:"numeric",month:"long",year:"numeric"}).format(d);
+}
+function renderAffairDates(rows){
+ const host=document.getElementById("affairsDateList");
+ const detail=document.getElementById("affairsDateDetail");
+ detail.hidden=true;host.hidden=false;
+ if(!rows.length){host.innerHTML='<div class="live-empty">अभी कोई करेंट अफेयर्स प्रकाशित नहीं हुआ है।</div>';return;}
+ const groups=new Map();
+ rows.forEach(x=>{const key=String(x.article_date||"तारीख उपलब्ध नहीं").slice(0,10);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(x);});
+ const today=new Date().toLocaleDateString("en-CA");
+ const sorted=[...groups.entries()].sort((a,b)=>b[0].localeCompare(a[0]));
+ host.innerHTML='<div class="date-table-wrap"><table class="date-table"><thead><tr><th>तारीख</th><th>विषय / अपडेट</th><th>प्रश्न / खबरें</th><th>खोलें</th></tr></thead><tbody>'+sorted.map(([date,items])=>{
+  const cats=[...new Set(items.map(x=>x.category||"सामान्य"))].slice(0,3).join(", ");
+  return '<tr class="item date-row" data-date="'+escapeHTML(date)+'"><td><b>'+escapeHTML(formatAffairDate(date))+'</b>'+(date===today?' <span class="date-badge">आज</span>':'')+'</td><td>'+escapeHTML(cats||"करंट अफेयर्स")+'</td><td><b>'+items.length+'</b> अपडेट</td><td><button class="date-open" type="button" data-open-affair-date="'+escapeHTML(date)+'">देखें →</button></td></tr>';
+ }).join("")+'</tbody></table></div>';
+ host.querySelectorAll("[data-open-affair-date]").forEach(btn=>btn.addEventListener("click",()=>openAffairDate(btn.dataset.openAffairDate)));
+}
+function openAffairDate(date){
+ const rows=currentAffairRows.filter(x=>String(x.article_date||"तारीख उपलब्ध नहीं").slice(0,10)===date);
+ const host=document.getElementById("affairsDateList"),detail=document.getElementById("affairsDateDetail");
+ host.hidden=true;detail.hidden=false;
+ detail.innerHTML='<div class="affair-detail-head"><div><h3>'+escapeHTML(formatAffairDate(date))+' के करेंट अफेयर्स</h3><p class="meta">'+rows.length+' अपडेट · केवल इसी तारीख की खबरें</p></div><button class="date-back" type="button" id="backAffairDates">← सभी तारीखें</button></div>'+rows.map(x=>{
+  const image=x.image_url&&safeURL(x.image_url)!=="#"?'<img class="thumb" loading="lazy" src="'+safeURL(x.image_url)+'" alt="'+escapeHTML(x.title)+'">':"";
+  return '<article class="item">'+image+'<h3>'+escapeHTML(x.title)+'</h3><p class="meta">'+escapeHTML(x.category||"सामान्य")+' · '+escapeHTML(formatAffairDate(date))+'</p><div class="content">'+escapeHTML(x.content)+'</div></article>';
+ }).join("");
+ document.getElementById("backAffairDates").addEventListener("click",()=>{detail.hidden=true;host.hidden=false;filterResources();});
+ detail.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function filterResources(){
+ const term=document.getElementById("resourceSearch").value.trim().toLocaleLowerCase();
+ const items=[...document.querySelectorAll(".item")];let shown=0;
+ items.forEach(item=>{const match=item.textContent.toLocaleLowerCase().includes(term);item.hidden=!match;if(match)shown++;});
+ document.getElementById("resourceSearchCount").textContent=term?shown+" परिणाम मिले।":currentAffairRows.length+" करेंट अफेयर्स · "+items.filter(x=>!x.classList.contains("date-row")).length+" अन्य सामग्री";
+}
+
 async function loadResources(){
  const status=document.getElementById("status");
  status.textContent="";
  try{
   const [affairs,videos,biographies]=await Promise.all([
-   db.from("current_affairs").select("id,title,content,category,article_date,image_url").eq("is_published",true).order("article_date",{ascending:false}).limit(30),
+   db.from("current_affairs").select("id,title,content,category,article_date,image_url").eq("is_published",true).order("article_date",{ascending:false}).limit(500),
    db.from("videos").select("id,title,description,video_url,thumbnail_url,subjects(name)").eq("is_published",true).order("created_at",{ascending:false}).limit(30),
    db.from("biographies").select("id,name,category,biography,birth_date,contribution,image_url").eq("is_published",true).order("created_at",{ascending:false}).limit(30)
   ]);
   if(affairs.error)throw affairs.error;
   if(videos.error)throw videos.error;
   if(biographies.error)throw biographies.error;
-  document.getElementById("affairs").innerHTML=(affairs.data||[]).length?(affairs.data||[]).map(x=>{
-   const image=x.image_url&&safeURL(x.image_url)!=="#"?'<img class="thumb" loading="lazy" src="'+safeURL(x.image_url)+'" alt="'+escapeHTML(x.title)+'">':"";
-   return '<article class="item">'+image+'<h3>'+escapeHTML(x.title)+'</h3><p class="meta">'+escapeHTML(x.category||"सामान्य")+' · '+escapeHTML(x.article_date||"")+'</p><div class="content">'+escapeHTML(x.content)+'</div></article>';
-  }).join(""):"अभी कोई करेंट अफेयर्स प्रकाशित नहीं हुआ है।";
+  currentAffairRows=affairs.data||[];
+  renderAffairDates(currentAffairRows);
   document.getElementById("videos").innerHTML=(videos.data||[]).length?(videos.data||[]).map(x=>{
    const image=x.thumbnail_url&&safeURL(x.thumbnail_url)!=="#"?'<img class="thumb" loading="lazy" src="'+safeURL(x.thumbnail_url)+'" alt="'+escapeHTML(x.title)+'">':"";
    return '<article class="item">'+image+'<h3>'+escapeHTML(x.title)+'</h3><p class="meta">'+escapeHTML(x.subjects?.name||"सामान्य विषय")+'</p><p>'+escapeHTML(x.description||"")+'</p><a class="action" href="'+safeURL(x.video_url)+'" target="_blank" rel="noopener noreferrer">वीडियो देखें ↗</a></article>';
