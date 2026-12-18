@@ -7,10 +7,11 @@ function opts(answer,unit=""){const v=Number(answer),vals=[v+2,v-1,v,v+1];return
 function math(topic){
  const t=norm(topic),out=[],pick=(a,i)=>a[i%a.length],g=(a,b,i)=>a+(i*7%(b-a+1));
  const put=(q,ans,exp,unit="")=>{
-  const v=Number(ans),step=Math.max(1,Math.ceil(Math.abs(v)*0.08)),raw=[v-step*2,v-step,v,v+step],seen=new Set(),o=[];
-  raw.forEach(x=>{let z=Number.isInteger(v)?Math.round(x):Number(x.toFixed(2));if(!seen.has(z)){seen.add(z);o.push(String(z)+unit);}});
-  let k=1;while(o.length<4){let z=Number.isInteger(v)?v+step*(++k):Number((v+step*(++k)).toFixed(2));if(!seen.has(z)){seen.add(z);o.push(String(z)+unit);}}
-  const correct=String(v)+unit,at=o.indexOf(correct);out.push(make(q,o,at,exp+" सही उत्तर: "+correct));
+  const v=Number(ans),step=Math.max(1,Math.ceil(Math.abs(v)*0.08)),correct=String(ans)+unit,raw=[v-step*2,v-step,v+step,v+step*2],seen=new Set(),o=[];
+  raw.forEach(x=>{let z=Number.isInteger(v)?Math.round(x):Number(x.toFixed(2)),s=String(z)+unit;if(!seen.has(s)&&s!==correct){seen.add(s);o.push(s);}});
+  o.splice(2,0,correct);
+  while(o.length>4)o.pop();
+  out.push(make(q,o,2,exp+" सही उत्तर: "+correct));
  };
  for(let i=1;i<=50;i++){
   let a,b,c,ans,q,exp,unit="";
