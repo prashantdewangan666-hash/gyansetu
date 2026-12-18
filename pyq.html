@@ -74,7 +74,7 @@ function selectSubject(id){
 function backToSubjects(){selectedSubjectName=null;document.getElementById('questionArea').hidden=true;document.getElementById('examPicker').hidden=false;renderSubjectPicker();window.scrollTo({top:0,behavior:'smooth'});}
 async function loadQuestions(){
 const {data,error}=await db.from('questions')
-.select('id,question_text,option_a,option_b,option_c,option_d,exam_year,exam_date,exam_shift,source_url,question_type,exams(name),subjects(name)')
+.select('id,question_text,option_a,option_b,option_c,option_d,exam_year,exam_date,exam_shift,source_url,question_type,created_at,exams(name),subjects(name)')
 .eq('is_published',true)
 .order('exam_year',{ascending:false});
 
@@ -102,54 +102,56 @@ return url.protocol==='https:'?url.href:'';
 
 function render(){
 if(!selectedSubjectName)return;
-const term=document.getElementById('search').value.toLowerCase();
-
+const term=document.getElementById('search').value.toLocaleLowerCase();
 const filtered=questions.filter(q=>{
-const examName=q.exams?.name||'';
-const subjectName=q.subjects?.name||'';
-const questionType=q.question_type||'Practice';
-const questionYear=q.exam_date
-?String(q.exam_date).slice(0,4)
-:String(q.exam_year||'');
-
-return selectedSubjectAliases.some(alias=>normSubject(alias)===normSubject(subjectName))&&(q.question_text+" "+examName+" "+subjectName+" "+questionYear).toLocaleLowerCase().includes(term);
+ const examName=q.exams?.name||'';
+ const subjectName=q.subjects?.name||'';
+ const questionYear=q.exam_date?String(q.exam_date).slice(0,4):String(q.exam_year||'');
+ return selectedSubjectAliases.some(alias=>normSubject(alias)===normSubject(subjectName))&&
+ (q.question_text+" "+examName+" "+subjectName+" "+questionYear).toLocaleLowerCase().includes(term);
 });
-
 document.getElementById('status').textContent='';
-
-document.getElementById('questionList').innerHTML=
-filtered.length?filtered.map((q,i)=>`
-<div class="card">
-<span class="type ${q.question_type==='Real PYQ'?'real':''}">
-${q.question_type==='Real PYQ'?'Verified PYQ':''}
-</span>
-
-<p><b>${safe(q.exams?.name||'सामान्य')}</b> |
-${safe(q.subjects?.name||'')}</p>
-
-<p class="small">
-वर्ष: ${safe(q.exam_date?String(q.exam_date).slice(0,4):(q.exam_year||'उपलब्ध नहीं'))}
-${q.exam_shift?' | शिफ्ट: '+safe(q.exam_shift):''}
-</p>
-
-<h3>प्रश्न ${i+1}. ${safe(q.question_text)}</h3>
-
-${[q.option_a,q.option_b,q.option_c,q.option_d].map((op,j)=>
-`<label class="option">${'ABCD'[j]}. ${safe(op)}</label>`).join('')}
-
-<button onclick="showAnswer(${i})">उत्तर और समाधान देखें</button>
-
-<div class="answer" id="answer${i}">
-<b>सही उत्तर: ${safe(q.correct_answer)}</b>
+const practice=filtered.filter(q=>q.question_type!=='Real PYQ');
+const pyqs=filtered.filter(q=>q.question_type==='Real PYQ');
+const batches=new Map();
+practice.forEach(q=>{
+ const key=q.created_at?String(q.created_at):'legacy-'+q.id;
+ if(!batches.has(key))batches.set(key,[]);
+ batches.get(key).push(q);
+});
+const orderedBatches=[...batches.entries()].sort((a,b)=>{
+ const ta=a[1][0].created_at?new Date(a[1][0].created_at).getTime():0;
+ const tb=b[1][0].created_at?new Date(b[1][0].created_at).getTime():0;
+ return ta-tb;
+});
+const allVisible=[];
+const renderQuestion=(q,index)=>{allVisible.push(q);return `
+<div class="card" style="margin:10px 0;background:#f8fafc;color:#172554">
+<h3>प्रश्न ${index+1}. ${safe(q.question_text)}</h3>
+${[q.option_a,q.option_b,q.option_c,q.option_d].map((op,j)=>`<label class="option">${'ABCD'[j]}. ${safe(op)}</label>`).join('')}
+<button onclick="showAnswer(${allVisible.length-1})">उत्तर और समाधान देखें</button>
+<div class="answer" id="answer${allVisible.length-1}">
+<b>सही उत्तर: ${safe(q.correct_answer||'')}</b>
 <p>${safe(q.explanation||'समाधान उपलब्ध नहीं है।')}</p>
 ${safeSourceURL(q.source_url)?`<p><a href="${safeSourceURL(q.source_url)}" target="_blank" rel="noopener noreferrer">प्रश्न का स्रोत देखें</a></p>`:''}
-</div>
-</div>`).join(''):
-'<div class="card">इस विषय में अभी प्रश्न उपलब्ध नहीं हैं। प्रश्न प्रकाशित होते ही यहाँ दिखाई देंगे।</div>';
-
-window.filteredQuestions=filtered;
+</div></div>`;};
+let html='';
+orderedBatches.forEach(([key,items],batchIndex)=>{
+ html+=`<section class="card" style="border:2px solid #2563eb;margin:16px 0">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+ <h2 style="margin:0;color:#1d4ed8">टेस्ट नंबर ${batchIndex+1}</h2>
+ <span class="type">${items.length} प्रश्न</span></div>
+ <p class="small">${safe(items[0].question_type==='AI Practice'?'AI Practice Test':'Practice Test')}</p>
+ ${items.map((q,i)=>renderQuestion(q,i)).join('')}
+ </section>`;
+});
+if(pyqs.length){
+ html+='<section class="card" style="border:2px solid #0f766e;margin:16px 0"><h2 style="color:#0f766e">महत्वपूर्ण PYQ</h2>';
+ html+=pyqs.map((q,i)=>renderQuestion(q,i)).join('')+'</section>';
 }
-
+document.getElementById('questionList').innerHTML=html||'<div class="card">इस विषय में अभी प्रश्न उपलब्ध नहीं हैं। प्रश्न प्रकाशित होते ही यहाँ दिखाई देंगे।</div>';
+window.filteredQuestions=allVisible;
+}
 async function showAnswer(i){
 const el=document.getElementById('answer'+i);
 if(el.style.display==='block'){el.style.display='none';return;}
