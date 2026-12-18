@@ -12,4 +12,4 @@ const list=document.getElementById('chapters'),all=window.GYANSETU_GEOGRAPHY||[]
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function render(q=''){const term=q.trim().toLocaleLowerCase('hi');list.innerHTML=all.filter(x=>(x.title+' '+x.en).toLocaleLowerCase('hi').includes(term)).map(x=>'<li><a class="chapter" href="geography-chapter.html?id='+encodeURIComponent(x.id)+'">'+esc(x.title)+'<span>खोलें →</span></a></li>').join('')||'<li class="empty">कोई अध्याय नहीं मिला।</li>'}
 document.getElementById('search').addEventListener('input',e=>render(e.target.value));render();
-</script><script src="app-shell.js?v=20261218-language-working2"></script></body></html>
+</script><script src="app-shell.js?v=20261218-language-direct-choice"></script></body></html>
