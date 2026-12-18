@@ -14,6 +14,29 @@ main{max-width:900px;margin:-12px auto 0;padding:0 12px}.panel{background:#fff;b
 .result{display:none;text-align:center}.result.show{display:block}.result h2{margin:0 0 8px}.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:15px 0}.result-item{background:#f8fafc;border:1px solid var(--line);border-radius:13px;padding:13px 6px}.result-item b{display:block;font-size:25px}.result-item small{color:var(--muted);font-size:10px;font-weight:800}
 .formula-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.formula-head h2{margin:0;font-size:18px}.formula-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.formula{padding:12px;border:1px solid var(--line);border-radius:12px;background:#f8fafc}.formula b{display:block;font-size:13px;margin-bottom:4px}.formula span{font-size:12px;color:#334155}
 @media(max-width:560px){.controls{grid-template-columns:1fr 1fr}.field:last-child{grid-column:1/-1}.panel{padding:12px}.stats{gap:6px}.stat strong{font-size:20px}.key{min-height:58px}.result-grid{gap:6px}.result-item b{font-size:21px}.formula-grid{grid-template-columns:1fr 1fr}}
+
+/* GYANSETU premium calculation studio UI — visual layer only */
+body{background:radial-gradient(ellipse at 90% 0%,#dbeafe 0,transparent 34%),linear-gradient(180deg,#f8fafc,#eef3fa)}
+.top{position:relative;overflow:hidden;background:linear-gradient(120deg,#09142d 0%,#142e68 58%,#1d4ed8 100%);padding:22px 16px 31px;box-shadow:0 16px 38px #10275b30}
+.top:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #ffffff20;border-radius:50%;right:5%;top:-190px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff06;pointer-events:none}
+.top-inner{position:relative;z-index:1}.top h1{font-weight:900;letter-spacing:-.5px}.top p{max-width:690px}
+.back{padding:7px 11px;border:1px solid #ffffff35;border-radius:999px;background:#ffffff12;margin-bottom:15px}
+main{max-width:960px;margin:-15px auto 0;padding:0 13px}
+.panel{border:1px solid #dbe5f2;border-radius:21px;padding:19px;box-shadow:0 14px 38px #102b5c0b;margin-bottom:15px}
+.controls{gap:11px}.field label{font-size:12px;color:#263b61}.field select{border:1px solid #d5e0ee;border-radius:12px;min-height:46px;padding:9px 11px;box-shadow:0 2px 7px #0f172a06}
+.stats{gap:10px;margin:16px 0}.stat{background:linear-gradient(145deg,#f9fbff,#eef4fc);border:1px solid #e0e9f5;border-radius:15px;padding:12px}.stat strong{font-size:25px;color:#1d4ed8;font-weight:900}
+.game{position:relative;overflow:hidden;border:1px solid #263d70;border-radius:21px;padding:22px 16px;background:radial-gradient(circle at 85% 0%,#274b91 0,transparent 38%),linear-gradient(145deg,#09142d,#172c5b 72%,#1d4ed8);box-shadow:0 12px 28px #0f274d2b}
+.game:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff16;border-radius:50%;right:-85px;bottom:-135px;pointer-events:none}
+.game-label{letter-spacing:1.4px;color:#bfdbfe}.question{position:relative;z-index:1;font-weight:900;text-shadow:0 4px 20px #0003}
+.answer{border:2px solid #bfdbfe;border-radius:15px;box-shadow:0 7px 18px #02061735;font-size:29px}.answer:focus{border-color:#60a5fa;box-shadow:0 0 0 5px #60a5fa40}
+.actions{gap:10px}.btn{border-radius:13px;box-shadow:0 5px 13px #0f172a16;transition:transform .15s}.btn:active{transform:translateY(1px)}.primary{background:linear-gradient(135deg,#f97316,#ea580c)}.secondary{background:#e8eef7;border:1px solid #d7e1ef}
+.pad{gap:9px;margin-top:17px}.key{border:1px solid #dce6f3;border-radius:14px;background:linear-gradient(180deg,#fff,#f3f7fc);box-shadow:0 4px 0 #d5dfec;transition:transform .12s,box-shadow .12s}.key:active{background:#eaf2ff}
+.key.clear{background:#fff7ed;border-color:#fed7aa;color:#c2410c}
+.result{border:1px solid #cfe0f7;border-radius:19px;background:linear-gradient(145deg,#f8fbff,#eef5ff);padding:20px}
+.result-grid{gap:10px}.result-item{background:white;border:1px solid #e0e9f5;border-radius:14px;box-shadow:0 4px 12px #0f172a06}.result-item b{font-weight:900;color:#1d4ed8}
+.formula-head h2{font-weight:900;color:#14264b}.formula{border:1px solid #e0e9f5;border-radius:14px;background:linear-gradient(145deg,#fbfdff,#f2f6fc);padding:14px;transition:transform .16s,border-color .16s}.formula:hover{transform:translateY(-2px);border-color:#9bb9e8}.formula b{color:#17366e}.formula span{line-height:1.7}
+@media(max-width:560px){.top{padding:18px 15px 27px}.top h1{font-size:25px}.panel{padding:14px;border-radius:17px}.controls{gap:8px}.stats{gap:6px}.stat{padding:9px 5px}.stat strong{font-size:21px}.game{padding:18px 12px}.question{font-size:37px}.key{min-height:58px;border-radius:12px}.formula-grid{gap:8px}.formula{padding:11px}}
+
 </style>
 <link rel="stylesheet" href="global-mobile.css?v=20261217-global1">
 </head>
