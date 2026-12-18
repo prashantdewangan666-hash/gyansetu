@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="GYANSETU Daily Current Affairs — तारीख के अनुसार पढ़ें।">
+<title>Daily Current Affairs | GYANSETU</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#0f172a;font-family:system-ui,-apple-system,"Noto Sans Devanagari",Arial,sans-serif}
+header{background:linear-gradient(120deg,#0f172a,#1d4ed8);color:white;padding:22px max(18px,calc((100% - 980px)/2));box-shadow:0 8px 24px #0f172a22}
+header h1{margin:0;font-size:24px}header p{margin:5px 0 0;color:#dbeafe;font-size:13px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}nav a{color:white;text-decoration:none;background:#ffffff1c;border:1px solid #ffffff30;padding:9px 13px;border-radius:999px;font-size:13px;font-weight:700}
+main{max-width:980px;margin:auto;padding:18px 14px 40px}.panel{background:white;border:1px solid #e2e8f0;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 8px 26px #0f172a0b}
+h2{font-size:20px;margin:0 0 7px;color:#0f172a}.muted{color:#64748b;font-size:13px;line-height:1.6}
+.table-wrap{overflow-x:auto;border:1px solid #dbe4f0;border-radius:14px;margin-top:15px}
+table{width:100%;min-width:460px;border-collapse:collapse}th{background:#eff6ff;color:#1e3a8a;text-align:left;font-size:12px;padding:13px}td{padding:13px;border-top:1px solid #e2e8f0;font-size:13px;vertical-align:middle}
+.open{border:0;background:#1d4ed8;color:white;border-radius:9px;padding:10px 13px;font:inherit;font-size:12px;font-weight:800;white-space:nowrap}
+.count{display:inline-block;background:#dbeafe;color:#1e40af;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:800}
+#dateDetail[hidden],#dateList[hidden]{display:none!important}.back{border:1px solid #cbd5e1;background:#f8fafc;color:#1e3a8a;border-radius:9px;padding:9px 12px;font:inherit;font-weight:800;margin:4px 0 14px}
+.story{padding:17px 0;border-bottom:1px solid #e2e8f0}.story:last-child{border:0}.story h3{font-size:17px;color:#1e3a8a;margin:0 0 8px;line-height:1.5}.story p{white-space:pre-wrap;line-height:1.8;font-size:14px;color:#334155;margin:8px 0}
+#status{color:#b45309;font-size:13px;line-height:1.6}
+@media(max-width:600px){header{padding:18px 15px}header h1{font-size:22px}main{padding:12px}.panel{padding:15px;border-radius:15px}h2{font-size:18px}}
+</style>
+<link rel="stylesheet" href="global-mobile.css?v=20261217-global1">
+</head>
+<body>
+<header><h1>📰 Daily Current Affairs</h1><p>तारीख चुनें और उसी दिन की खबरें पढ़ें</p><nav><a href="index.html">← होम</a><a href="resources.html">सभी संसाधन</a></nav></header>
+<main>
+<section class="panel"><h2>दिनांक के अनुसार करेंट अफेयर्स</h2><p class="muted">नीचे दी गई तारीख पर टैप करें। केवल उसी तारीख की खबरें खुलेंगी। नई तारीख सबसे ऊपर दिखाई देगी।</p><div id="dateList">करेंट अफेयर्स लोड हो रहे हैं…</div><div id="dateDetail" hidden></div></section>
+<p id="status" role="status"></p>
+</main>
+<script>
+const db=supabase.createClient("https://wxbwqjvhosjjdigyhmxa.supabase.co","sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk");
+let allAffairs=[];
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function dateLabel(v){const d=new Date(String(v)+"T00:00:00");return Number.isNaN(d.getTime())?String(v):new Intl.DateTimeFormat("hi-IN",{day:"numeric",month:"long",year:"numeric"}).format(d);}
+function renderDates(){
+ const host=document.getElementById("dateList"),groups=new Map();
+ allAffairs.forEach(x=>{const d=String(x.article_date||"").slice(0,10);if(!d)return;if(!groups.has(d))groups.set(d,[]);groups.get(d).push(x);});
+ const dates=[...groups.keys()].sort((a,b)=>b.localeCompare(a));
+ if(!dates.length){host.innerHTML='<p class="muted">अभी कोई करेंट अफेयर्स प्रकाशित नहीं हुआ है। Admin Panel में तारीख डालकर पोस्ट प्रकाशित करें।</p>';return;}
+ host.innerHTML='<div class="table-wrap"><table><thead><tr><th>तारीख</th><th>खबरें</th><th>कार्रवाई</th></tr></thead><tbody>'+dates.map(d=>'<tr><td><b>'+esc(dateLabel(d))+'</b></td><td><span class="count">'+groups.get(d).length+' अपडेट</span></td><td><button class="open" type="button" data-date="'+esc(d)+'">इस दिन को खोलें →</button></td></tr>').join("")+'</tbody></table></div>';
+ host.querySelectorAll("[data-date]").forEach(b=>b.addEventListener("click",()=>showDate(b.dataset.date)));
+}
+function showDate(date){
+ const rows=allAffairs.filter(x=>String(x.article_date||"").slice(0,10)===date);
+ const host=document.getElementById("dateList"),detail=document.getElementById("dateDetail");
+ host.hidden=true;detail.hidden=false;
+ detail.innerHTML='<button class="back" id="backDates" type="button">← सभी तारीखें</button><h2>'+esc(dateLabel(date))+' के करेंट अफेयर्स</h2><p class="muted">इस तारीख की कुल '+rows.length+' खबरें</p>'+rows.map(x=>'<article class="story"><h3>'+esc(x.title)+'</h3><div class="muted">'+esc(x.category||"सामान्य")+'</div><p>'+esc(x.content)+'</p>'+(x.source_url?'<a href="'+esc(x.source_url)+'" target="_blank" rel="noopener">स्रोत देखें ↗</a>':"")+'</article>').join("");
+ document.getElementById("backDates").addEventListener("click",()=>{detail.hidden=true;host.hidden=false;});
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+async function init(){
+ try{const {data,error}=await db.from("current_affairs").select("id,title,content,category,article_date,source_url").eq("is_published",true).order("article_date",{ascending:false}).limit(1000);if(error)throw error;allAffairs=data||[];renderDates();}
+ catch(e){document.getElementById("dateList").textContent="करेंट अफेयर्स लोड नहीं हो पाए। कृपया थोड़ी देर बाद फिर कोशिश करें।";document.getElementById("status").textContent=e.message||"";console.error(e);}
+}
+init();
+</script><script src="app-shell.js?v=darkfix1"></script>
+</body></html>
