@@ -430,11 +430,14 @@ body.dark .gs-quick-head h2{color:#fff0c5!important}
 </style><style id="gs-wordmark-colors-final">
 .header .brand .gs-brand-name,
 [data-theme=dark] .header .brand .gs-brand-name{
+ display:block!important;
+ font-size:28px!important;
+ line-height:1.16!important;
  background:none!important;
  background-image:none!important;
  color:#ff0000!important;
  -webkit-text-fill-color:#ff0000!important;
- -webkit-text-stroke:0!important;
+ -webkit-text-stroke:.65px #111111!important;
  text-shadow:none!important;
  filter:none!important;
 }
@@ -445,6 +448,10 @@ body.dark .gs-quick-head h2{color:#fff0c5!important}
  -webkit-text-stroke:0!important;
  text-shadow:none!important;
  font-weight:800!important;
+}
+@media(max-width:520px){
+ .header .brand .gs-brand-name,
+ [data-theme=dark] .header .brand .gs-brand-name{font-size:23px!important}
 }
 </style></head>
 <body>
