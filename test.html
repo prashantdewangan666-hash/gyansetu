@@ -197,4 +197,4 @@ initInstantSelectors();
 const savedTestId=new URLSearchParams(location.search).get("savedTest");
 const requestedTopic=new URLSearchParams(location.search).get('topic');if(requestedTopic){const catalog=window.GYANSETU_SYLLABUS||[];const found=catalog.find(x=>x.name===requestedTopic||x.en===requestedTopic||x.chapters?.some(c=>(Array.isArray(c)?c.join(" "):c)===requestedTopic));if(found){$("instantSubject").value=found.id;$("instantSubject").dispatchEvent(new Event("change"));if(found.chapters?.some(c=>(Array.isArray(c)?c.join(" "):c)===requestedTopic))$("instantChapter").value=requestedTopic;}}
 loadTests();if(savedTestId){const restored=tests.find(x=>String(x.id)===String(savedTestId));if(restored)startTest(restored.id);else $("loadStatus").textContent="यह सेव किया हुआ टेस्ट इस ब्राउज़र में नहीं मिला।";}
-</script><script src="app-shell.js?v=20261218-menu-language-top"></script></body></html>
+</script><script src="app-shell.js?v=20261218-menu-removed"></script></body></html>
