@@ -38,7 +38,7 @@ button{background:var(--orange);color:white;border:0;padding:10px 15px;border-ra
 <style id="gs-goal-tracker-style">
 .gs-goal-tracker{padding:20px 15px;background:#f1f5f9}.gs-goal-inner{max-width:1100px;margin:auto;padding:19px;background:#fff;border:1px solid #dbe5f3;border-radius:18px;box-shadow:0 8px 25px #0f172a0b}.gs-goal-heading{display:flex;align-items:center;gap:12px;margin-bottom:15px}.gs-goal-heading>span{font-size:30px}.gs-goal-heading h2{margin:0;color:#0f172a;font-size:19px}.gs-goal-heading p,.gs-goal-note{margin:3px 0 0;color:#64748b;font-size:12px}.gs-goal-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:10px;align-items:end}.gs-goal-fields label{display:grid;gap:6px;color:#334155;font-size:12px;font-weight:700}.gs-goal-fields select,.gs-goal-fields input{width:100%;min-height:43px;border:1px solid #cbd5e1;border-radius:10px;padding:9px;background:#fff;color:#0f172a;font:inherit}.gs-goal-fields>button,.gs-daily-actions button{border:0;border-radius:10px;background:#1d4ed8;color:#fff;padding:11px 13px;font-weight:800;min-height:43px}.gs-goal-summary{display:grid;grid-template-columns:1fr 1.2fr;gap:12px;margin-top:14px}.gs-countdown,.gs-daily{padding:14px;border-radius:13px;background:#eff6ff;border:1px solid #dbeafe}.gs-countdown small{display:block;color:#64748b;font-size:11px}.gs-countdown strong{display:block;margin-top:5px;color:#1d4ed8;font-size:20px}.gs-daily{background:#f8fafc;border-color:#e2e8f0}.gs-daily-head{display:flex;justify-content:space-between;gap:10px;color:#334155;font-size:12px}.gs-progress{height:10px;background:#e2e8f0;border-radius:20px;overflow:hidden;margin:12px 0}.gs-progress span{display:block;height:100%;width:0;background:#10b981;border-radius:20px;transition:width .2s}.gs-daily-actions{display:flex;gap:8px;flex-wrap:wrap}.gs-daily-actions button{min-height:34px;padding:7px 11px;font-size:11px}.gs-daily-actions button:last-child{background:#64748b}.gs-goal-note{margin-top:12px}
 @media(max-width:760px){.gs-goal-fields{grid-template-columns:1fr 1fr}.gs-goal-fields>button{grid-column:1/-1}.gs-goal-summary{grid-template-columns:1fr}.gs-goal-inner{padding:15px}.gs-countdown strong{font-size:18px}}@media(max-width:380px){.gs-goal-fields{grid-template-columns:1fr}}
-</style><link rel="stylesheet" href="global-mobile.css?v=20261217-global1">
+</style><link rel="stylesheet" href="global-mobile.css?v=20261218-premium2">
 </head>
 <body>
 
@@ -197,7 +197,7 @@ location.href='student.html';
 }
 loadDashboard();
 </script>
-<script src="app-shell.js?v=darkfix1"></script>
+<script src="app-shell.js?v=20261218-premium2"></script>
 <script id="gs-goal-tracker-script">
 (()=>{const $=id=>document.getElementById(id);if(!$("gsGoalTracker"))return;const KEY="gyansetu-goal-tracker-v1",today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 let state={exam:"SSC",date:"",dailyTarget:120,dailyDone:0,day:today()};try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved&&typeof saved==="object")state={...state,...saved}}catch(e){}if(state.day!==today()){state.day=today();state.dailyDone=0}
