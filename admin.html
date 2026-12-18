@@ -709,8 +709,8 @@ async function uploadMaterial(){
   const type = $("type").value;
   const file = $("file").files[0];
 
-  if(!title || !subjectId || !file){
-    message("uploadMessage","नाम, Subject और File चुनना जरूरी है।");
+  if(!title || !subjectId || !$("chapter").value || !file){
+    message("uploadMessage","PDF का नाम, विषय, टॉपिक और PDF फाइल चुनना जरूरी है।");
     return;
   }
 
