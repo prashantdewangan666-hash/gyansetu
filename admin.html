@@ -198,6 +198,15 @@ small{color:#b9c5d8}
 
 <div class="card" id="testBuilderCard">
 <h2>Online Test बनाएँ और Manage करें</h2>
+<div class="card" id="aiQuestionGenerator" style="border:1px solid #64748b;border-radius:12px;padding:14px;margin:12px 0;background:rgba(59,130,246,.08)">
+<h3 style="margin-top:0">🤖 AI से 50 नए प्रश्न बनवाएँ</h3>
+<p>विषय और टॉपिक चुनें। AI नए MCQ बनाएगा और Draft में सेव करेगा। जाँच के बाद ही Publish करें।</p>
+<label>विषय चुनें</label><select id="aiGenSubject"><option value="">विषय चुनें</option></select>
+<label>टॉपिक / अध्याय चुनें</label><select id="aiGenChapter" disabled><option value="">पहले विषय चुनें</option></select>
+<label>प्रश्नों की संख्या</label><input id="aiGenCount" type="number" min="1" max="50" value="50">
+<button type="button" id="aiGenerateBtn" onclick="generateAIQuestionDrafts()">🤖 50 नए प्रश्न Generate करें</button>
+<p id="aiGenerateMessage" role="status" aria-live="polite"></p>
+</div>
 <label>टेस्ट का नाम</label>
 <input id="testTitleInput" maxlength="160" placeholder="जैसे: CGPSC सामान्य अध्ययन टेस्ट 1">
 <label>विवरण (वैकल्पिक)</label>
@@ -343,6 +352,7 @@ async function loadSubjects(){
   }
 
   $("subject").innerHTML = '<option value="">Subject चुनें</option>';
+  $("aiGenSubject").innerHTML = '<option value="">विषय चुनें</option>';
   $("videoSubject").innerHTML = '<option value="">सामान्य / कोई विषय नहीं</option>';
   if(!data?.length){
     $("subject").innerHTML = '<option value="">कोई Subject उपलब्ध नहीं</option>';
@@ -356,6 +366,9 @@ async function loadSubjects(){
     option.value = item.id;
     option.textContent = item.name;
     $("subject").appendChild(option);
+    const aiSubjectOption=document.createElement("option");
+    aiSubjectOption.value=item.id;aiSubjectOption.textContent=item.name;
+    $("aiGenSubject").appendChild(aiSubjectOption);
     const videoOption=document.createElement("option");
     videoOption.value=item.id;
     videoOption.textContent=item.name;
@@ -364,6 +377,7 @@ async function loadSubjects(){
   loadSubjectMaterialOptions(data || []);
   $("chapter").disabled=false;
   $("subject").onchange=loadChapters;
+  $("aiGenSubject").onchange=loadAIGenChapters;
   await loadChapters();
 }
 
@@ -473,6 +487,52 @@ async function savePYQ(){
     $("qAnswer").value="";$("qExam").value="";$("qSubject").value="";
   }catch(e){message("pyqMessage","सेव नहीं हुआ: "+safeAdminError("Admin action",e));}
   finally{$("savePyqBtn").disabled=false;}
+}
+
+
+async function loadAIGenChapters(){
+  const subjectId=$("aiGenSubject").value;
+  const picker=$("aiGenChapter");
+  picker.innerHTML='<option value="">टॉपिक चुनें</option>';
+  picker.disabled=!subjectId;
+  if(!subjectId)return;
+  const {data,error}=await db.from("chapters").select("id,title").eq("subject_id",subjectId).eq("is_published",true).order("chapter_order").order("title");
+  if(error){message("aiGenerateMessage","टॉपिक लोड नहीं हुए: "+safeAdminError("AI question setup",error));return;}
+  (data||[]).forEach(ch=>{const o=document.createElement("option");o.value=ch.id;o.textContent=ch.title;picker.appendChild(o);});
+  if(!data?.length)message("aiGenerateMessage","इस विषय में अभी प्रकाशित टॉपिक नहीं हैं। पहले विषय में टॉपिक जोड़ें।");
+}
+async function generateAIQuestionDrafts(){
+  const subjectId=$("aiGenSubject").value,chapterId=$("aiGenChapter").value;
+  const count=Number($("aiGenCount").value);
+  const subjectName=$("aiGenSubject").selectedOptions[0]?.textContent||"";
+  const chapterName=$("aiGenChapter").selectedOptions[0]?.textContent||"";
+  if(!subjectId||!chapterId){message("aiGenerateMessage","पहले विषय और टॉपिक दोनों चुनें।");return;}
+  if(!Number.isInteger(count)||count<1||count>50){message("aiGenerateMessage","प्रश्नों की संख्या 1 से 50 के बीच रखें।");return;}
+  const button=$("aiGenerateBtn");button.disabled=true;
+  message("aiGenerateMessage",count+" नए प्रश्न AI से बनवाए जा रहे हैं। कृपया पेज बंद न करें...");
+  try{
+    await verifyAdminAction();
+    const {data:sessionData,error:sessionError}=await db.auth.getSession();
+    if(sessionError||!sessionData?.session?.access_token)throw new Error("Admin Login सत्र नहीं मिला। दोबारा Login करें।");
+    const response=await fetch(SUPABASE_URL+"/functions/v1/gyansetu-ai",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY,"Authorization":"Bearer "+sessionData.session.access_token},
+      body:JSON.stringify({action:"generate_test",admin:true,topic:subjectName+" → "+chapterName,count})
+    });
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(result.error||"AI सेवा से प्रश्न नहीं बन पाए।");
+    if(!Array.isArray(result.questions)||result.questions.length!==count)throw new Error("AI से पूरे "+count+" प्रश्न नहीं मिले। दोबारा प्रयास करें।");
+    const letters=["A","B","C","D"];
+    const rows=result.questions.map(q=>{
+      if(typeof q.question!=="string"||!Array.isArray(q.options)||q.options.length!==4||!Number.isInteger(q.answer)||q.answer<0||q.answer>3)throw new Error("AI ने कुछ प्रश्न गलत प्रारूप में भेजे। कोई प्रश्न सेव नहीं किया गया।");
+      return {question_text:q.question,option_a:String(q.options[0]),option_b:String(q.options[1]),option_c:String(q.options[2]),option_d:String(q.options[3]),correct_answer:letters[q.answer],explanation:String(q.explanation||""),subject_id:subjectId,chapter_id:chapterId,question_type:"AI Practice",is_published:false};
+    });
+    const {data,error}=await db.from("questions").insert(rows).select("id");
+    if(error)throw error;
+    message("aiGenerateMessage","सफलता! "+(data?.length||rows.length)+" नए AI Practice प्रश्न Draft में सेव हुए। अब 'PYQ जाँचें' में जाकर जाँचें और फिर Publish करें। इन्हें असली PYQ नहीं, AI Practice के रूप में रखा गया है।");
+    await loadDrafts();
+  }catch(e){message("aiGenerateMessage","प्रश्न सेव नहीं हुए: "+(e?.message||safeAdminError("AI question generation",e)));}
+  finally{button.disabled=false;}
 }
 
 let testBuilderQuestionRows=[];
