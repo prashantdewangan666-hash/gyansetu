@@ -76,8 +76,8 @@ small{color:#b9c5d8}
 <div id="adminHome">
 <div class="admin-home-head"><h2>Admin काम चुनें</h2><button type="button" onclick="logout()">Logout</button></div>
 <button type="button" class="admin-tile" onclick="showAdminSection('pdfUploadCard')"><strong>📚 पढ़ाई की सामग्री जोड़ें</strong><span>विषय → टॉपिक → PDF अपलोड करें</span></button>
-<button type="button" class="admin-tile" onclick="showAdminSection('pyqCard')"><strong>📝 PYQ जोड़ें</strong><span>नया प्रश्न, विकल्प और सही उत्तर सेव करें</span></button>
-<button type="button" class="admin-tile" onclick="showAdminSection('pyqDraftCard')"><strong>🔍 PYQ जाँचें</strong><span>Draft प्रश्न जाँचकर प्रकाशित करें</span></button>
+<button type="button" class="admin-tile" onclick="showAdminSection('pyqCard')"><strong>🎯 Practice प्रश्न जोड़ें</strong><span>नए अभ्यास प्रश्न, विकल्प और सही उत्तर सेव करें</span></button>
+<button type="button" class="admin-tile" onclick="showAdminSection('pyqDraftCard')"><strong>🔍 Practice प्रश्न जाँचें</strong><span>AI और मैन्युअल Draft जाँचकर प्रकाशित करें</span></button>
 <button type="button" class="admin-tile" onclick="showAdminSection('testBuilderCard')"><strong>🧪 टेस्ट बनाएँ</strong><span>प्रश्न चुनकर Online Test तैयार करें</span></button>
 <button type="button" class="admin-tile" onclick="showAdminSection('currentAffairsCard')"><strong>📰 करेंट अफेयर्स</strong><span>समाचार जोड़ें और प्रकाशित करें</span></button>
 </div>
@@ -125,7 +125,7 @@ small{color:#b9c5d8}
 <p id="smMessage" role="status" aria-live="polite"></p>
 </div>
 <div class="card" id="pyqCard">
-<h2>नया PYQ / Practice प्रश्न जोड़ें</h2>
+<h2>🎯 नया Practice प्रश्न जोड़ें</h2>
 <label>प्रश्न</label><textarea id="qText" placeholder="पूरा प्रश्न लिखें"></textarea>
 <label>विकल्प A</label><input id="qA" placeholder="विकल्प A">
 <label>विकल्प B</label><input id="qB" placeholder="विकल्प B">
@@ -141,7 +141,7 @@ small{color:#b9c5d8}
 <label>शिफ्ट (वैकल्पिक)</label><input id="qShift" placeholder="जैसे Shift 1">
 <label>स्रोत HTTPS लिंक (वैकल्पिक)</label><input id="qSource" type="url" placeholder="https://...">
 <label>प्रश्न का प्रकार</label><select id="qType"><option value="Practice">Practice</option><option value="Real PYQ">Real PYQ</option></select>
-<button id="savePyqBtn" onclick="savePYQ()">PYQ सेव करें</button>
+<button id="savePyqBtn" onclick="savePYQ()">Practice Draft सेव करें</button>
 <p id="pyqMessage"></p>
 <small>प्रश्न पहले Draft के रूप में सेव होगा। जाँच के बाद ही प्रकाशित करें।</small>
 <div class="card" id="aiQuestionGenerator" style="border:1px solid #64748b;border-radius:12px;padding:14px;margin:12px 0;background:rgba(59,130,246,.08)">
@@ -156,7 +156,7 @@ small{color:#b9c5d8}
 </div>
 
 <div class="card" id="pyqDraftCard">
-<h2>PYQ Draft जाँचें और प्रकाशित करें</h2>
+<h2>Practice Draft जाँचें और प्रकाशित करें</h2>
 <p id="draftMessage">Draft प्रश्न लोड हो रहे हैं...</p>
 <div id="draftList"></div>
 <button type="button" id="refreshDraftsBtn" onclick="loadDrafts()">Draft सूची Refresh करें</button>
@@ -531,7 +531,7 @@ async function generateAIQuestionDrafts(){
     });
     const {data,error}=await db.from("questions").insert(rows).select("id");
     if(error)throw error;
-    message("aiGenerateMessage","सफलता! "+(data?.length||rows.length)+" नए AI Practice प्रश्न Draft में सेव हुए। अब 'PYQ जाँचें' में जाकर जाँचें और फिर Publish करें। इन्हें असली PYQ नहीं, AI Practice के रूप में रखा गया है।");
+    message("aiGenerateMessage","सफलता! "+(data?.length||rows.length)+" नए AI Practice प्रश्न Draft में सेव हुए। अब 'Practice प्रश्न जाँचें' में जाकर जाँचें और फिर Publish करें। इन्हें असली PYQ नहीं, AI Practice के रूप में रखा गया है।");
     await loadDrafts();
   }catch(e){message("aiGenerateMessage","प्रश्न सेव नहीं हुए: "+(e?.message||safeAdminError("AI question generation",e)));}
   finally{button.disabled=false;}
