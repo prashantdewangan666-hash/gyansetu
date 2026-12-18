@@ -142,7 +142,10 @@ orderedBatches.forEach(([key,items],batchIndex)=>{
  <h2 style="margin:0;color:#1d4ed8">टेस्ट नंबर ${batchIndex+1}</h2>
  <span class="type">${items.length} प्रश्न</span></div>
  <p class="small">${safe(items[0].question_type==='AI Practice'?'AI Practice Test':'Practice Test')}</p>
+ <button type="button" onclick="togglePracticeBatch('practiceBatch${batchIndex}',this)" style="width:100%;padding:12px;border:0;border-radius:9px;background:#1d4ed8;color:#fff;font-weight:800">टेस्ट शुरू करें</button>
+ <div id="practiceBatch${batchIndex}" hidden>
  ${items.map((q,i)=>renderQuestion(q,i)).join('')}
+ </div>
  </section>`;
 });
 if(pyqs.length){
@@ -152,6 +155,13 @@ if(pyqs.length){
 document.getElementById('questionList').innerHTML=html||'<div class="card">इस विषय में अभी प्रश्न उपलब्ध नहीं हैं। प्रश्न प्रकाशित होते ही यहाँ दिखाई देंगे।</div>';
 window.filteredQuestions=allVisible;
 }
+function togglePracticeBatch(id,button){
+ const panel=document.getElementById(id);
+ if(!panel)return;
+ panel.hidden=!panel.hidden;
+ button.textContent=panel.hidden?'टेस्ट शुरू करें':'टेस्ट बंद करें';
+}
+
 async function showAnswer(i){
 const el=document.getElementById('answer'+i);
 if(el.style.display==='block'){el.style.display='none';return;}
