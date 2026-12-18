@@ -118,12 +118,13 @@ if(header){
  try{themeMenuButton.textContent=localStorage.getItem('gyansetu-theme')==='dark'?'☀️  Light Mode':'🌙  Dark Mode'}catch(_){}
  const languageMenuButton=addButton('🌐  भाषा: हिंदी',()=>window.gyansetuToggleLanguage?.());languageMenuButton.classList.add('gs-language-label');
  addButton('📞  Contact Us',()=>openInfo('contact'));
+ addButton('💬  Feedback',()=>openInfo('feedback'));
  addButton('◉  WhatsApp',()=>window.open('https://www.whatsapp.com/','_blank','noopener,noreferrer'));
  addButton('✈  Telegram',()=>window.open('https://t.me/','_blank','noopener,noreferrer'));
  addButton('🛡️  Admin Panel',()=>{location.href='admin.html';});
  const infoModal=document.createElement('div');infoModal.className='gs-info-modal';infoModal.hidden=true;infoModal.setAttribute('role','dialog');infoModal.setAttribute('aria-modal','true');infoModal.setAttribute('aria-labelledby','gs-info-title');
  infoModal.innerHTML='<section class="gs-info-card"><header class="gs-info-head"><h2 id="gs-info-title">Contact Us</h2><button type="button" class="gs-info-close" aria-label="बंद करें">×</button></header><div class="gs-info-body" id="gs-info-body"></div><footer class="gs-info-foot">GYANSETU • ज्ञान से सफलता तक</footer></section>';document.body.appendChild(infoModal);
- const infoContent={contact:['📞 Contact Us',['वेबसाइट, अध्ययन सामग्री या तकनीकी समस्या के लिए हमें संदेश भेजें।']]};
+ const infoContent={contact:['📞 Contact Us',['वेबसाइट, अध्ययन सामग्री या तकनीकी समस्या के लिए हमें संदेश भेजें।']],feedback:['💬 Feedback',['GYANSETU को बेहतर बनाने के लिए अपना सुझाव या समस्या हमें भेजें।']]};
  let gsFeedbackClient=null;
  async function gsGetFeedbackClient(){
   if(!window.supabase?.createClient){
