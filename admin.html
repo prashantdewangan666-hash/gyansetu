@@ -33,6 +33,21 @@ small{color:#b9c5d8}
 #pdfUploadCard #uploadMessage{font-size:14px;line-height:1.6}
 #pdfUploadCard small{line-height:1.6}
 </style>
+<style>
+/* Five simple admin work areas */
+#dashboard > .card{display:none!important}
+#adminHome{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:650px;margin:24px auto}
+#adminHome .admin-tile{display:flex;flex-direction:column;justify-content:center;min-height:112px;padding:18px;text-align:left;background:#172f50;border:1px solid #385477;border-radius:14px;color:#fff;cursor:pointer}
+#adminHome .admin-tile strong{color:#f2c66d;font-size:17px;margin-bottom:7px}
+#adminHome .admin-tile span{font-size:13px;line-height:1.5;color:#d5deeb}
+#adminHome .admin-home-head{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#adminHome .admin-home-head h2{margin:0}
+#adminHome .admin-home-head button{width:auto;padding:9px 14px}
+#dashboard.admin-menu-open #adminHome{display:grid}
+#dashboard.admin-section-open > .card.admin-active{display:block!important;max-width:650px;margin:24px auto}
+.admin-back{width:auto!important;padding:9px 14px!important;margin:0 0 16px!important;background:#334968!important;color:#fff!important}
+@media(max-width:480px){#adminHome{grid-template-columns:1fr}}
+</style>
 <link rel="stylesheet" href="global-mobile.css?v=20261217-global1">
 </head>
 <body>
@@ -57,6 +72,14 @@ small{color:#b9c5d8}
 </div>
 
 <div id="dashboard" class="hidden">
+<div id="adminHome">
+<div class="admin-home-head"><h2>Admin काम चुनें</h2><button type="button" onclick="logout()">Logout</button></div>
+<button type="button" class="admin-tile" onclick="showAdminSection('pdfUploadCard')"><strong>📚 पढ़ाई की सामग्री जोड़ें</strong><span>विषय → टॉपिक → PDF अपलोड करें</span></button>
+<button type="button" class="admin-tile" onclick="showAdminSection('pyqCard')"><strong>📝 PYQ जोड़ें</strong><span>नया प्रश्न, विकल्प और सही उत्तर सेव करें</span></button>
+<button type="button" class="admin-tile" onclick="showAdminSection('pyqDraftCard')"><strong>🔍 PYQ जाँचें</strong><span>Draft प्रश्न जाँचकर प्रकाशित करें</span></button>
+<button type="button" class="admin-tile" onclick="showAdminSection('testBuilderCard')"><strong>🧪 टेस्ट बनाएँ</strong><span>प्रश्न चुनकर Online Test तैयार करें</span></button>
+<button type="button" class="admin-tile" onclick="showAdminSection('currentAffairsCard')"><strong>📰 करेंट अफेयर्स</strong><span>समाचार जोड़ें और प्रकाशित करें</span></button>
+</div>
 <div class="card" id="pdfUploadCard">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
 <h2 style="margin:0">📚 विषय के टॉपिक में PDF जोड़ें</h2>
@@ -207,6 +230,21 @@ const SUPABASE_KEY = "sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk";
 
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+function showAdminHome(){
+ const dash=$("dashboard");dash.classList.remove("admin-section-open");dash.classList.add("admin-menu-open");
+ document.querySelectorAll("#dashboard > .card").forEach(card=>{card.classList.remove("admin-active");card.querySelector(".admin-back")?.remove();});
+ $("adminHome").style.display="grid";
+}
+function showAdminSection(id){
+ const card=$(id);if(!card)return;
+ const dash=$("dashboard");dash.classList.remove("admin-menu-open");dash.classList.add("admin-section-open");
+ $("adminHome").style.display="none";
+ document.querySelectorAll("#dashboard > .card").forEach(item=>{item.classList.remove("admin-active");item.querySelector(".admin-back")?.remove();});
+ card.classList.add("admin-active");
+ const back=document.createElement("button");back.type="button";back.className="admin-back";back.textContent="← सभी सेक्शन पर वापस जाएँ";back.onclick=showAdminHome;
+ card.insertBefore(back,card.firstChild);
+ window.scrollTo({top:0,behavior:"smooth"});
+}
 const $ = id => document.getElementById(id);
 function message(id, text){ $(id).textContent = text; }
 function safeAdminError(context,error){console.error("GYANSETU "+context+" failed:",error);return "सेवा से कनेक्शन नहीं हो पाया। कृपया थोड़ी देर बाद प्रयास करें।";}
@@ -288,6 +326,7 @@ async function checkAdmin(){
 
   $("loginBox").classList.add("hidden");
   $("dashboard").classList.remove("hidden");
+    showAdminHome();
   await Promise.all([loadSubjects(),loadPYQOptions(),loadDrafts(),loadTestBuilderQuestions(),loadExistingTests(),loadCurrentAffairs(),loadVideos(),loadBiographies()]);
 }
 
