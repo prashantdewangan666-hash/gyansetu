@@ -7,7 +7,7 @@
 <header><div class="wrap"><a href="index.html">← GYANSETU Home</a><h1>🎯 Practice & Performance Hub</h1><div>अपनी गलतियाँ पहचानें, दोबारा अभ्यास करें और स्मार्ट रिवीज़न करें।</div></div></header>
 <main>
 <div class="tabs" role="tablist"><button class="active" data-tab="mistakes">मेरी गलतियाँ</button><button data-tab="custom">अपना टेस्ट बनाएँ</button><button data-tab="cards">Flashcards</button><button data-tab="states">CGPSC / CG Vyapam Hub</button></div>
-<section id="mistakes" class="panel"><h2>📕 मेरी गलतियाँ (Weak Questions)</h2><p class="muted">आपके पूरे किए गए मॉक टेस्ट में गलत हुए प्रश्न यहाँ अपने-आप दिखेंगे। Daily Quiz की गलतियाँ तभी आएँगी जब वह भी लॉगिन के साथ attempt history में सेव हो।</p><div id="mistakeStatus" class="status">Login जाँचा जा रहा है...</div><div id="mistakeList"></div></section>
+<section id="mistakes" class="panel"><h2>📕 मेरी गलतियाँ (Weak Questions)</h2><p class="muted">आपके पूरे किए गए मॉक टेस्ट में गलत हुए प्रश्न यहाँ अपने-आप दिखेंगे। Daily Quiz की गलतियाँ तभी आएँगी जब वह भी लॉगिन के साथ attempt history में सेव हो।</p><div id="mistakeStatus" class="status">आपकी गलतियाँ लोड हो रही हैं...</div><button class="btn" type="button" id="refreshMistakes">↻ गलतियाँ रिफ्रेश करें</button><div id="mistakeList"></div></section>
 <section id="custom" class="panel hidden"><h2>⚡ अपना टेस्ट खुद बनाएँ</h2><p class="muted">प्रश्न आपके प्रकाशित प्रश्न-बैंक से चुने जाएँगे।</p><div class="grid"><div class="field"><label for="subject">विषय</label><select id="subject"><option value="">विषय लोड हो रहा है...</option></select></div><div class="field"><label for="count">प्रश्नों की संख्या</label><select id="count"><option>10</option><option>20</option><option>30</option></select></div><div class="field"><label for="duration">समय</label><select id="duration"><option value="10">10 मिनट</option><option value="20" selected>20 मिनट</option><option value="30">30 मिनट</option><option value="45">45 मिनट</option></select></div></div><button class="btn" id="beginCustom">मेरा टेस्ट शुरू करें</button><div id="customStatus" class="muted"></div><div id="customQuiz" class="hidden"><div class="status">समय: <span id="customTimer" class="timer">20:00</span>　|　उत्तर दिए: <span id="customProgress">0</span></div><div id="customQuestions"></div><button class="btn" id="submitCustom">टेस्ट जमा करें</button></div><div id="customResult" class="hidden"></div></section>
 <section id="cards" class="panel hidden"><h2>🧠 Quick Revision Flashcards</h2><p class="muted">कार्ड पर टैप करें—उत्तर और याद रखने की ट्रिक दिखेगी।</p><div class="field"><label for="deck">Flashcard विषय</label><select id="deck"><option value="gk">GK-GS</option><option value="cg">छत्तीसगढ़ GK</option><option value="english">English Vocabulary</option></select></div><div class="flash-wrap"><div id="flash" class="flash"><div class="face front"><small>प्रश्न / शब्द</small><h2 id="flashFront">लोड हो रहा है...</h2><small>उत्तर देखने के लिए टैप करें</small></div><div class="face back"><small>उत्तर / अर्थ</small><h2 id="flashBack"></h2><p id="flashTrick"></p></div></div></div><div class="flash-actions"><button class="btn" id="prevCard">← पिछला</button><button class="btn" id="flipCard">कार्ड पलटें</button><button class="btn" id="nextCard">अगला →</button></div><p id="cardCount" class="muted" style="text-align:center"></p></section>
 <section id="states" class="panel hidden"><h2>🏛️ State Special Corner</h2><p class="muted">CGPSC और CGPSC की तैयारी के लिए राज्य-विशेष अध्ययन हब। विषयवार नोट्स और जिला-वार सामग्री क्रमशः जोड़ी जाएगी।</p><div class="grid"><a class="state-card" href="gk-gs.html"><b>छत्तीसगढ़ विशेष</b>जिला GK · नदियाँ · पर्वत · जनजातियाँ · योजनाएँ · बजट</a><a class="state-card" href="gk-gs.html"><b>छत्तीसगढ़ विशेष</b>जिला GK · नदियाँ · पर्वत · राष्ट्रीय उद्यान · योजनाएँ · बजट</a><a class="state-card" href="curriculum.html?subject=General%20Studies"><b>सिलेबस लाइब्रेरी</b>इतिहास और सामान्य अध्ययन के अध्याय</a><a class="state-card" href="materials.html"><b>नोट्स और PDF</b>उपलब्ध अध्ययन सामग्री देखें</a></div><p class="muted">नोट: यह प्रवेश-हब है; सभी जिला-वार नोट्स और बजट सामग्री अभी पूर्ण रूप से प्रकाशित नहीं हैं।</p></section>
@@ -20,22 +20,32 @@ function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['mistakes','custom','cards','states'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab));});
 async function init(){const {data:{session}}=await db.auth.getSession();currentUser=session?.user||null;await loadMistakes();await loadSubjects();}
 async function loadMistakes(){
- if(!currentUser){$('mistakeStatus').textContent='मेरी गलतियाँ देखने के लिए Student Login करें।';return;}
- try{
-  const {data:attempts,error}=await db.from('test_attempts').select('id').eq('user_id',currentUser.id).not('completed_at','is',null);
-  if(error)throw error;
-  if(!attempts?.length){$('mistakeStatus').textContent='अभी कोई टेस्ट इतिहास नहीं है। टेस्ट देने के बाद गलत प्रश्न यहाँ सेव होंगे।';return;}
-  const reviews=await Promise.all(attempts.map(async a=>{
-   const {data,error}=await db.rpc('get_test_attempt_review',{p_attempt_id:a.id});
+ const localKey="gyansetu_mistake_notebook_v1";
+ let local=[];try{local=JSON.parse(localStorage.getItem(localKey)||"[]");if(!Array.isArray(local))local=[];}catch(_){}
+ let remote=[],remoteError="";
+ if(currentUser){
+  try{
+   const {data:attempts,error}=await db.from('test_attempts').select('id').eq('user_id',currentUser.id).not('completed_at','is',null);
    if(error)throw error;
-   return data||[];
-  }));
-  const unique=[...new Map(reviews.flat().filter(q=>q.is_correct===false).map(q=>[q.question_id,q])).values()];
-  if(!unique.length){$('mistakeStatus').textContent='बहुत बढ़िया! अभी तक कोई गलत उत्तर सेव नहीं है।';return;}
-  $('mistakeStatus').textContent=unique.length+' अलग-अलग गलत प्रश्न मिले।';
-  $('mistakeList').innerHTML=unique.map((q,i)=>'<article class="question"><b>'+(i+1)+'. '+esc(q.question_text)+'</b><p class="muted">आपका उत्तर: '+esc(q.selected_answer||'उत्तर नहीं दिया')+'　|　सही उत्तर: '+esc(q.correct_answer)+'</p><p>'+['A','B','C','D'].map(k=>k+'. '+esc(q['option_'+k.toLowerCase()])).join('<br>')+'</p><div class="status">'+esc(q.explanation||'इस प्रश्न का विस्तृत समाधान अभी उपलब्ध नहीं है।')+'</div></article>').join('');
- }catch(e){$('mistakeStatus').textContent='गलत प्रश्न लोड नहीं हुए: '+e.message;}
+   if(attempts?.length){
+    const reviews=await Promise.all(attempts.map(async a=>{const {data,error}=await db.rpc('get_test_attempt_review',{p_attempt_id:a.id});if(error)throw error;return data||[];}));
+    remote=[...new Map(reviews.flat().filter(q=>q.is_correct===false).map(q=>[q.question_id,q])).values()];
+   }
+  }catch(e){remoteError=e.message||"सर्वर से गलतियाँ लोड नहीं हुईं";}
+ }
+ const localHtml=local.map((q,i)=>'<article class="question"><b>'+(i+1)+'. '+esc(q.question)+'</b><p class="muted">आपका उत्तर: '+esc(q.selected||'उत्तर नहीं दिया')+'　|　सही उत्तर: <b>'+esc(q.correct)+'</b></p><p>'+((q.options||[]).map((v,j)=>String.fromCharCode(65+j)+'. '+esc(v)).join('<br>'))+'</p><div class="status">'+esc(q.explanation||'व्याख्या उपलब्ध नहीं है।')+'</div><p class="muted">विषय: '+esc(q.subject||'सामान्य')+' · '+esc(q.testTitle||'Mock Test')+'</p><button class="btn" type="button" data-resolved="'+esc(q.key)+'">✓ समझ लिया / हटाएँ</button></article>').join('');
+ const remoteHtml=remote.map((q,i)=>'<article class="question"><b>'+(local.length+i+1)+'. '+esc(q.question_text)+'</b><p class="muted">आपका उत्तर: '+esc(q.selected_answer||'उत्तर नहीं दिया')+'　|　सही उत्तर: '+esc(q.correct_answer)+'</p><p>'+['A','B','C','D'].map(k=>k+'. '+esc(q['option_'+k.toLowerCase()])).join('<br>')+'</p><div class="status">'+esc(q.explanation||'इस प्रश्न का विस्तृत समाधान अभी उपलब्ध नहीं है।')+'</div></article>').join('');
+ $('mistakeList').innerHTML=localHtml+remoteHtml;
+ if(local.length||remote.length){$('mistakeStatus').textContent=local.length+' डिवाइस पर सेव गलत प्रश्न और '+remote.length+' लॉगिन टेस्ट के गलत प्रश्न मिले।';}
+ else if(remoteError){$('mistakeStatus').textContent='डिवाइस पर कोई स्थानीय गलती नहीं मिली। '+remoteError;}
+ else if(!currentUser){$('mistakeStatus').textContent='इस डिवाइस पर अभी कोई गलत प्रश्न सेव नहीं है। लॉगिन वाले टेस्ट की गलतियाँ देखने के लिए Student Login करें।';}
+ else{$('mistakeStatus').textContent='बहुत बढ़िया! अभी तक कोई गलत उत्तर सेव नहीं है।';}
+ $('mistakeList').querySelectorAll('[data-resolved]').forEach(btn=>btn.addEventListener('click',()=>{
+  const key=btn.getAttribute('data-resolved');local=local.filter(x=>String(x.key)!==String(key));localStorage.setItem(localKey,JSON.stringify(local));loadMistakes();
+ }));
 }
+
+$('refreshMistakes')?.addEventListener('click',loadMistakes);
 async function loadSubjects(){try{const {data,error}=await db.from('subjects').select('id,name').order('name');if(error)throw error;$('subject').innerHTML='<option value="">विषय चुनें</option>'+(data||[]).map(s=>'<option value="'+s.id+'">'+esc(s.name)+'</option>').join('');}catch(e){$('subject').innerHTML='<option value="">विषय लोड नहीं हुए</option>';$('customStatus').textContent=e.message;}}
 $('beginCustom').onclick=async()=>{
  if(!currentUser){$('customStatus').textContent='पहले Student Login करें।';return;}
