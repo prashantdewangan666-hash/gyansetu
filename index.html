@@ -627,7 +627,7 @@ $("#clearAnswer").addEventListener("click",()=>{answers[current]=null;renderQues
 $("#markReview").addEventListener("click",()=>{marked[current]=true;if(current<questions.length-1)current++;renderQuestion()});
 $("#submitTest").addEventListener("click",()=>{if(confirm("क्या आप टेस्ट सबमिट करना चाहते हैं?"))finishTest()});
 const speed={score:0,left:60,answer:null,timer:null,active:false};function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a}function nextSpeedQuestion(){const k=rand(1,4);let a,b,q,ans;if(k===1){a=rand(12,99);b=rand(3,19);q=a+" × "+b;ans=a*b}else if(k===2){a=rand(1,30);q=a+" का वर्ग";ans=a*a}else if(k===3){a=rand(1,20);q=a+" का घन";ans=a*a*a}else{a=rand(2,19)*5;b=[10,20,25,30,40,50,75][rand(0,6)];q=a+" का "+b+"%";ans=a*b/100}speed.answer=ans;$("#speedQuestion").textContent=q+" = ?";$("#speedAnswer").value=""}function finishSpeed(){clearInterval(speed.timer);speed.active=false;$("#speedAnswer").disabled=true;const best=Math.max(speed.score,Number(localStorage.getItem("gyansetu-speed-best")||0));localStorage.setItem("gyansetu-speed-best",best);$("#speedBest").textContent=best;$("#speedQuestion").textContent="चैलेंज पूरा!";$("#speedResult").textContent="कुल स्कोर: "+speed.score+" | स्पीड: "+speed.score+" Questions/Min | बेस्ट: "+best;$("#speedStart").disabled=false;$("#speedStart").textContent="फिर से खेलें"}$("#speedBest").textContent=localStorage.getItem("gyansetu-speed-best")||0;$("#speedStart").addEventListener("click",()=>{clearInterval(speed.timer);speed.score=0;speed.left=60;speed.active=true;$("#speedScore").textContent=0;$("#speedTimer").textContent=60;$("#speedResult").textContent="";$("#speedAnswer").disabled=false;$("#speedStart").disabled=true;nextSpeedQuestion();speed.timer=setInterval(()=>{speed.left--;$("#speedTimer").textContent=speed.left;if(speed.left<=0)finishSpeed()},1000)});$("#speedAnswer").addEventListener("input",()=>{if(speed.active&&$("#speedAnswer").value!==""&&Number($("#speedAnswer").value)===speed.answer){speed.score++;$("#speedScore").textContent=speed.score;nextSpeedQuestion()}});const backTop=$("#backTop");window.addEventListener("scroll",()=>backTop.classList.toggle("visible",window.scrollY>350),{passive:true});backTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));</script>}
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="portal.js"></script><script src="app-shell.js?v=20261218-home-menu-fix6"></script><style id="gs-header-menu-fallback-style">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="portal.js"></script><script src="app-shell.js?v=20261218-home-menu-fix7"></script><style id="gs-header-menu-fallback-style">
 .header .container.nav{position:relative!important;overflow:visible!important}
 .header .container.nav>.gs-header-menu-fallback{display:flex!important;align-items:center!important;flex:0 0 36px!important;margin-left:8px!important;position:relative!important;z-index:100100!important}
 .gs-header-menu-fallback>button{display:grid!important;place-items:center!important;width:36px!important;height:38px!important;min-width:36px!important;padding:0!important;border:1px solid #cbd5e1!important;border-radius:10px!important;background:#fff!important;color:#1e3a8a!important;font-size:27px!important;font-weight:900!important;line-height:1!important}
@@ -1375,34 +1375,28 @@ gsLoadPublishedTests();
 <script id="gs-home-header-authoritative-script">
 (()=>{const h=document.querySelector('.header .container.nav');if(!h)return;
 h.querySelectorAll('.gs-header-menu-fallback').forEach(x=>x.remove());
-let menu=h.querySelector('.gs-menu-wrap');
-if(!menu){menu=document.createElement('div');menu.className='gs-menu-wrap';}
-let toggle=menu.querySelector('.gs-menu-toggle');
-let panel=menu.querySelector('.gs-menu-panel');
-if(!toggle){toggle=document.createElement('button');toggle.type='button';toggle.className='gs-menu-toggle';toggle.textContent='⋮';toggle.setAttribute('aria-label','मेन्यू खोलें');toggle.setAttribute('aria-expanded','false');menu.appendChild(toggle);}
-if(!panel){panel=document.createElement('div');panel.className='gs-menu-panel';panel.hidden=true;menu.appendChild(panel);}
-h.appendChild(menu);
+const oldMenu=h.querySelector('.gs-menu-wrap');const menu=oldMenu||document.createElement('div');menu.className='gs-menu-wrap';
+let oldToggle=menu.querySelector('.gs-menu-toggle');let toggle=oldToggle?oldToggle.cloneNode(true):document.createElement('button');
+toggle.type='button';toggle.className='gs-menu-toggle';toggle.textContent='⋮';toggle.setAttribute('aria-label','मेन्यू खोलें');toggle.setAttribute('aria-expanded','false');toggle.hidden=false;toggle.removeAttribute('hidden');
+const panel=document.createElement('div');panel.className='gs-menu-panel';panel.hidden=true;
+const login=h.querySelector('#loginBtn');if(login){login.textContent='🔐  Login / Signup';login.style.cssText='display:flex!important;width:100%!important;min-height:44px!important;justify-content:center!important;margin:0 0 8px!important;';panel.appendChild(login);}
+const add=(label,fn)=>{const b=document.createElement('button');b.type='button';b.className='gs-menu-action';b.textContent=label;b.style.cssText='display:block!important;width:100%!important;min-height:42px;padding:11px 12px!important;border:0!important;border-radius:9px!important;background:transparent!important;color:#172554!important;text-align:left!important;font:700 14px Arial,sans-serif!important;cursor:pointer!important;';b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();close();fn();});panel.appendChild(b);return b;};
+const close=()=>{panel.hidden=true;toggle.setAttribute('aria-expanded','false');if(panel.parentNode===document.body)menu.appendChild(panel);panel.removeAttribute('style');};
+const darkLabel=add(document.body.classList.contains('dark')?'☀️  Light Mode':'🌙  Dark Mode',()=>{const dark=!document.body.classList.contains('dark');document.body.classList.toggle('dark',dark);try{localStorage.setItem('gyansetu-theme',dark?'dark':'light')}catch(_){}darkLabel.textContent=dark?'☀️  Light Mode':'🌙  Dark Mode';});
+const langLabel=add('🌐  भाषा: हिंदी / English',()=>{if(window.gyansetuToggleLanguage)window.gyansetuToggleLanguage();else alert('भाषा सुविधा अभी लोड हो रही है।');langLabel.textContent='🌐  भाषा: '+(window.gyansetuGetLanguage?.()==='en'?'English':'हिंदी')+' / '+(window.gyansetuGetLanguage?.()==='en'?'हिंदी':'English');});
+add('📞  Contact Us',()=>{if(window.gyansetuOpenInfo)window.gyansetuOpenInfo('contact');else{const m=document.querySelector('.gs-info-modal');if(m){m.hidden=false;document.body.classList.add('gs-info-open');}else location.hash='#contact';}});
+add('💬  Feedback',()=>{if(window.gyansetuOpenInfo)window.gyansetuOpenInfo('feedback');else{if(window.gyansetuOpenInfo)window.gyansetuOpenInfo('contact');else location.hash='#contact';}});
+add('◉  WhatsApp',()=>window.open('https://wa.me/','_blank','noopener,noreferrer'));
+add('✈  Telegram',()=>window.open('https://t.me/','_blank','noopener,noreferrer'));
+add('🛡️  Admin Panel',()=>{location.href='./admin.html';});
+menu.replaceChildren(toggle,panel);h.appendChild(menu);
+Object.assign(h.style,{position:'relative',overflow:'visible',paddingRight:'58px'});
 Object.assign(menu.style,{display:'flex',visibility:'visible',opacity:'1',position:'absolute',left:'auto',right:'10px',top:'50%',bottom:'auto',transform:'translateY(-50%)',width:'38px',height:'40px',minWidth:'38px',margin:'0',zIndex:'2147483000',alignItems:'center',justifyContent:'center'});
 Object.assign(toggle.style,{display:'grid',visibility:'visible',opacity:'1',position:'relative',width:'38px',height:'40px',minWidth:'38px',flex:'0 0 38px',color:'#1e3a8a',background:'#fff',border:'1px solid #cbd5e1',borderRadius:'10px',fontSize:'28px',fontWeight:'900',lineHeight:'1',placeItems:'center',padding:'0',zIndex:'2147483001'});
-toggle.hidden=false;toggle.removeAttribute('hidden');
-
-// Ensure the complete menu remains available even if the shared shell fails to initialize.
-if(!panel.querySelector('.gs-menu-action')){
- const addItem=(label,fn)=>{const b=document.createElement('button');b.type='button';b.className='gs-menu-action';b.dataset.gsMenuItem='1';b.textContent=label;b.style.cssText='display:block;width:100%;padding:12px;border:0;border-radius:9px;background:transparent;color:#172554;text-align:left;font:700 14px Arial,sans-serif;';b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();panel.hidden=true;menu.appendChild(panel);panel.removeAttribute('style');fn();});panel.appendChild(b);};
- const openContact=()=>{const modal=document.querySelector('.gs-info-modal');if(modal){modal.hidden=false;document.body.classList.add('gs-info-open');}else{location.hash='#contact';}};
- addItem('🌙  Dark Mode',()=>{const dark=!document.body.classList.contains('dark');document.body.classList.toggle('dark',dark);try{localStorage.setItem('gyansetu-theme',dark?'dark':'light')}catch(_){}});
- addItem('🌐  भाषा: हिंदी / English',()=>window.gyansetuToggleLanguage?.());
- addItem('📞  Contact Us',openContact);
- addItem('💬  Feedback',openContact);
- addItem('◉  WhatsApp',()=>window.open('https://wa.me/','_blank','noopener,noreferrer'));
- addItem('✈  Telegram',()=>window.open('https://t.me/','_blank','noopener,noreferrer'));
- addItem('🛡️  Admin Panel',()=>{location.href='./admin.html';});
-}
-
-const login=h.querySelector('#loginBtn');
-if(login&&panel&&!panel.contains(login)){login.textContent='🔐  Login / Signup';Object.assign(login.style,{display:'flex',width:'100%',minHeight:'44px',justifyContent:'center',margin:'0 0 8px'});panel.insertBefore(login,panel.firstChild);}
 const tools=h.querySelector('.navtools');if(tools)tools.style.setProperty('display','none','important');
-if(!toggle.dataset.gsBound){toggle.dataset.gsBound='1';toggle.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const opening=panel.hidden;panel.hidden=!opening;toggle.setAttribute('aria-expanded',String(opening));if(opening){Object.assign(panel.style,{position:'fixed',zIndex:'2147483647',width:'min(280px, calc(100vw - 24px))',maxWidth:'calc(100vw - 24px)',maxHeight:'70vh',overflowY:'auto',right:'12px',left:'auto',top:(toggle.getBoundingClientRect().bottom+8)+'px',background:'#fff',padding:'9px',border:'1px solid #e2e8f0',borderRadius:'14px',boxShadow:'0 14px 36px #0f172a30'});document.body.appendChild(panel);}else{menu.appendChild(panel);panel.removeAttribute('style');}});}
+toggle.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const opening=panel.hidden;if(!opening){close();return;}panel.hidden=false;toggle.setAttribute('aria-expanded','true');Object.assign(panel.style,{position:'fixed',zIndex:'2147483647',width:'min(280px, calc(100vw - 24px))',maxWidth:'calc(100vw - 24px)',maxHeight:'70vh',overflowY:'auto',right:'12px',left:'auto',top:(toggle.getBoundingClientRect().bottom+8)+'px',background:'#fff',padding:'9px',border:'1px solid #e2e8f0',borderRadius:'14px',boxShadow:'0 14px 36px #0f172a30'});document.body.appendChild(panel);});
+document.addEventListener('click',e=>{if(!menu.contains(e.target)&&!panel.contains(e.target))close();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
 })();
 </script>
 <!-- GYANSETU feature release: video classes, A4 notes, exam tracker, PYQ shifts -->
