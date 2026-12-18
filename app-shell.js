@@ -148,6 +148,7 @@ if(header){
   const links=document.createElement('div');links.className='gs-info-links';links.innerHTML='<a href="https://t.me/" target="_blank" rel="noopener">✈ Telegram</a><a href="https://www.whatsapp.com/" target="_blank" rel="noopener">◉ WhatsApp</a>';body.appendChild(links);
   infoModal.hidden=false;document.body.classList.add('gs-info-open');
  }
+ window.gyansetuOpenInfo=openInfo;
  const closeInfo=()=>{infoModal.hidden=true;document.body.classList.remove('gs-info-open');};
  infoModal.querySelector('.gs-info-close').addEventListener('click',closeInfo);infoModal.addEventListener('click',e=>{if(e.target===infoModal)closeInfo();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!infoModal.hidden)closeInfo();});
