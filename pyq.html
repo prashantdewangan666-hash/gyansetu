@@ -21,7 +21,7 @@
 <div class="eyebrow">GYANSETU • EXAM PRACTICE</div>
 <h2>अपना विषय चुनें</h2>
 <p>SSC, Railway, Banking और सभी प्रतियोगी परीक्षाओं के लिए एक ही जगह विषयवार अभ्यास करें।</p>
-<div class="hero-stats"><span><b id="totalCount">0</b><small>उपलब्ध प्रश्न</small></span><span><b id="subjectCount">0</b><small>विषय</small></span><span><b>वर्षवार</b><small>अभ्यास</small></span></div>
+<div class="hero-stats"><span><b id="subjectCount">0</b><small>विषय</small></span><span><b>वर्षवार</b><small>अभ्यास</small></span></div>
 </section>
 
 <section id="examPicker" class="exam-picker"><div class="section-heading"><div><small>SUBJECT-WISE PRACTICE</small><h2>विषय के अनुसार अभ्यास</h2><p>एक ही विषय में सभी परीक्षाओं के प्रश्न मिलेंगे</p></div></div><div id="subjectCards" class="subject-grid"></div></section><section id="savedHome" class="card" style="display:none"><span class="type">AI PRACTICE TESTS</span><h3 style="margin:8px 0 3px">मेरे सेव किए हुए AI टेस्ट</h3><p class="small">AI से बनाए गए टेस्ट — ये असली Previous Year Questions नहीं हैं।</p><div id="savedHomeList"></div></section>
@@ -53,7 +53,7 @@ function renderSavedHome(){
 function renderSubjectPicker(){
  const names=[...new Set(questions.map(q=>q.subjects?.name).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'hi'));
  const counts={};questions.forEach(q=>{const n=q.subjects?.name;if(n)counts[n]=(counts[n]||0)+1;});
- document.getElementById('totalCount').textContent=questions.length;
+ 
  document.getElementById('subjectCount').textContent=names.length;
  document.getElementById('subjectCards').innerHTML=names.length?names.map(n=>'<button class="subject-tile" onclick="selectSubject(decodeURIComponent(\''+encodeURIComponent(n)+'\'))"><span class="arrow">›</span><span class="subject-icon">'+iconForSubject(n)+'</span><strong>'+safe(n)+'</strong><small>'+(counts[n]||0)+' प्रश्न · सभी परीक्षाओं से</small></button>').join(''):'<div class="card">अभी विषयवार प्रश्न उपलब्ध नहीं हैं। प्रश्न प्रकाशित होने पर विषय यहाँ दिखाई देंगे।</div>';
  renderSavedHome();
