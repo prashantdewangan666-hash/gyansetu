@@ -664,6 +664,7 @@ const panel=document.createElement('div');panel.hidden=true;
 const add=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',e=>{e.stopPropagation();panel.hidden=true;toggle.setAttribute('aria-expanded','false');fn()});panel.appendChild(b)};
 add('🌙  Dark Mode',()=>{const dark=document.documentElement.getAttribute('data-theme')!=='dark';document.documentElement.setAttribute('data-theme',dark?'dark':'light');try{localStorage.setItem('gyansetu-theme',dark?'dark':'light')}catch(_){}});
 add('✉️  Contact Us',()=>{const contact=document.querySelector('#contact, a[href="#contact"]');if(contact)contact.click();else location.hash='#contact'});
+add('🌐  भाषा / Language',()=>{const language=document.querySelector('#langToggle');if(language)language.click()});
 const wa=document.createElement('a');wa.href='https://wa.me/';wa.target='_blank';wa.rel='noopener';wa.textContent='◉  WhatsApp';panel.appendChild(wa);
 const tg=document.createElement('a');tg.href='https://t.me/';tg.target='_blank';tg.rel='noopener';tg.textContent='✈  Telegram';panel.appendChild(tg);
 add('⚙️  Admin Panel',()=>location.href='./admin/');
