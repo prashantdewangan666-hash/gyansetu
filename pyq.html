@@ -103,14 +103,13 @@ const questionYear=q.exam_date
 return subjectName===selectedSubjectName&&(q.question_text+' '+examName+' '+subjectName+' '+questionYear).toLocaleLowerCase().includes(term);
 });
 
-document.getElementById('status').textContent=
-'कुल उपलब्ध प्रश्न: '+filtered.length;
+document.getElementById('status').textContent='';
 
 document.getElementById('questionList').innerHTML=
 filtered.length?filtered.map((q,i)=>`
 <div class="card">
 <span class="type ${q.question_type==='Real PYQ'?'real':''}">
-${q.question_type==='Real PYQ'?'Verified PYQ':'Practice Question'}
+${q.question_type==='Real PYQ'?'Verified PYQ':''}
 </span>
 
 <p><b>${safe(q.exams?.name||'सामान्य')}</b> |
