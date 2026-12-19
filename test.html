@@ -223,7 +223,7 @@ $("confirmPracticeUpload").addEventListener("click",async()=>{
   activeTest.is_published_to_practice=true;
   btn.textContent="✓ अपलोड पूरा";
   $("practiceSaveStatus").textContent=data.inserted+" नए प्रश्न अपलोड हुए। "+(data.skipped?" "+data.skipped+" डुप्लिकेट प्रश्न छोड़े गए।":"")+" अब ये "+activeTest.subject+" के Practice Zone में दिखाई देंगे।";
-  $("savePracticeTest").textContent="✓ Practice Zone में अपलोड हो गया";
+  renderTests();
   $("instantStatus").textContent=data.inserted+" प्रश्न "+activeTest.subject+" → "+activeTest.chapter_title+" में प्रकाशित हो गए।";
  }catch(e){$("practiceSaveStatus").textContent="अपलोड नहीं हुआ: "+(e.message||"कृपया फिर कोशिश करें।");btn.disabled=false;btn.textContent="✓ अभी अपलोड करें";}
 });
