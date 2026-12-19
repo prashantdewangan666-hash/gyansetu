@@ -49,7 +49,7 @@ body{background:#f5f7fb;color:#18243a;font-family:'Noto Sans Devanagari',Arial,s
 <h2>इस विषय के अध्याय</h2><p id="chapterStatus" class="muted">अध्याय लोड हो रहे हैं...</p><div id="chapters"></div>
 <h2>नोट्स और PDF</h2><p id="materialStatus" class="muted">सामग्री लोड हो रही है...</p><div id="materials"></div>
 <p><a href="gk-gs.html">← GK & GS पर वापस जाएँ</a></p></main>
-<script src="data/syllabus.js?v=20261219-history-dedup1"></script><script src="data/ancientHistoryData.js?v=20261219-harappan-visuals2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="data/syllabus.js?v=20261219-history-dedup1"></script><script src="data/ancientHistoryData.js?v=20261219-harappan-visuals2"></script>
 <script src="data/earlyHistoryData.js?v=20261219-early6"></script><script src="data/modernHistoryData.js?v=20261219-landrevenue1"></script><script src="data/vedicHistoryData.js?v=20261219-harsha1"></script><script src="data/medievalHistoryData.js?v=20261219-medieval-batch1"></script><script src="data/ancientExtendedHistoryData.js?v=20261219-ancient-extra1"></script><script src="data/artCultureHistoryData.js?v=20261219-artculture1"></script><script>
 const params=new URLSearchParams(location.search),query=params.get('q')||'सामान्य अध्ययन';
 const all=window.GYANSETU_SYLLABUS||[];
@@ -119,4 +119,48 @@ function render(){
  document.getElementById('materials').innerHTML='<div class="material"><b>अध्याय रूपरेखा</b><p>इस अध्याय के मुख्य उप-विषय ऊपर दिए गए हैं। इसी क्रम में अध्ययन करें।</p></div>';
 }
 render();
+// GYANSETU_TOPIC_MATERIAL_LOADER: show published material belonging to this exact chapter.
+(async function loadTopicMaterials(){
+ const box=document.getElementById('materials'),status=document.getElementById('materialStatus');
+ const subjectKey=params.get('subject')||'';
+ const clean=v=>String(v||'').toLocaleLowerCase('hi').replace(/[\\s\\u200c\\u200d]+/g,' ').trim();
+ const esc=v=>safe(v);
+ const embedUrl=value=>{try{const u=new URL(String(value||'')),host=u.hostname.replace(/^www\\./,'').toLowerCase();let id='';if(host==='youtu.be')id=u.pathname.split('/').filter(Boolean)[0]||'';else if(['youtube.com','m.youtube.com','youtube-nocookie.com'].includes(host))id=u.searchParams.get('v')||u.pathname.split('/').filter(Boolean).pop()||'';return /^[A-Za-z0-9_-]{11}$/.test(id)?'https://www.youtube-nocookie.com/embed/'+id:''}catch(e){return ''}};
+ try{
+  if(!window.supabase?.createClient)throw new Error('सामग्री सेवा लोड नहीं हुई');
+  const client=window.supabase.createClient('https://wxbwqjvhosjjdigyhmxa.supabase.co','sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk');
+  const subjectDef=(all||[]).find(x=>x.id===subjectKey)||null;
+  const [subRes,chapterRes]=await Promise.all([
+   client.from('subjects').select('id,name'),
+   client.from('chapters').select('id,title,subject_id').eq('is_published',true).ilike('title',requestedTitle)
+  ]);
+  if(subRes.error)throw subRes.error;
+  if(chapterRes.error)throw chapterRes.error;
+  const subjectNames=[subjectKey,subjectDef?.name,subjectDef?.en].filter(Boolean).map(clean);
+  const subjectIds=(subRes.data||[]).filter(x=>subjectNames.includes(clean(x.name))).map(x=>x.id);
+  const matched=(chapterRes.data||[]).filter(x=>clean(x.title)===clean(requestedTitle)&&(!subjectKey||!subjectIds.length||subjectIds.includes(x.subject_id)));
+  const chapterIds=matched.map(x=>x.id);
+  if(!chapterIds.length){
+   status.textContent='इस टॉपिक के लिए अभी प्रकाशित नोट्स/वीडियो नहीं मिले।';
+   return;
+  }
+  const {data:materials,error}=await client.from('study_materials')
+   .select('id,title,description,content,material_type,file_url,youtube_url,chapter_id,subject_id,is_published')
+   .eq('is_published',true).in('chapter_id',chapterIds);
+  if(error)throw error;
+  const rows=materials||[];
+  if(!rows.length){status.textContent='इस टॉपिक के Notes सेक्शन में अभी सामग्री प्रकाशित नहीं है।';return;}
+  box.innerHTML=rows.map(m=>{
+   const video=embedUrl(m.youtube_url||((m.material_type||'').toLowerCase().includes('video')?m.file_url:'')); 
+   const file=m.file_url&& !video ? '<p><a class="btn" href="'+esc(m.file_url)+'" target="_blank" rel="noopener">📄 PDF / फाइल खोलें</a></p>' : '';
+   const videoBlock=video?'<div class="gs-subject-video"><iframe src="'+esc(video)+'" title="'+esc(m.title||'अध्ययन वीडियो')+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>':'';
+   const content=m.content?'<div class="history-section"><p>'+esc(m.content).replace(/\\n/g,'<br>')+'</p></div>':'';
+   const description=m.description?'<p>'+esc(m.description)+'</p>':'';
+   return '<article class="material"><h3>'+esc(m.title||'अध्ययन सामग्री')+'</h3>'+description+videoBlock+content+file+'</article>';
+  }).join('');
+  status.textContent=rows.length+' प्रकाशित सामग्री इसी टॉपिक से दिखाई जा रही है।';
+ }catch(err){
+  status.textContent='नोट्स/वीडियो लोड नहीं हो पाए: '+(err?.message||'कनेक्शन समस्या');
+ }
+})();
 </script><script src="app-shell.js?v=20261218-language-working2"></script></body></html>
