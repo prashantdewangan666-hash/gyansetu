@@ -27,7 +27,7 @@
    "Synonyms and Antonyms":["Contextual Synonyms","Contextual Antonyms","Word Pair Selection","Confusing Word Sets"],
    "One Word Substitution":["Person-related Terms","Study and Science Terms","Government and Society Terms","Places and Collections"],
    "Idioms and Phrases":["Meaning Selection","Correct Usage","Sentence Completion","Confusable Idioms"],
-   "Spelling and Vocabulary":["Correct Spelling"," commonly Confused Words","Prefix and Suffix Clues","Root-based Vocabulary","Word Usage"],
+   "Spelling and Vocabulary":["Correct Spelling","Commonly Confused Words","Prefix and Suffix Clues","Root-based Vocabulary","Word Usage"],
    "Reading Comprehension":["Central Idea","Inference","Tone and Purpose","Fact-based Questions","Vocabulary in Context"]
   },
   computer:{
@@ -117,7 +117,7 @@
    "वायुमंडल की परतें, पवनें और चक्रवात":["वायुमंडल की परतें","स्थायी और मौसमी पवनें","दाब पेटियाँ","चक्रवात और प्रतिचक्रवात","मानसून पवन"],
    "विश्व के प्रमुख महाद्वीप, महासागर, जलसंधियां और मरुस्थल":["महाद्वीप और महासागर","प्रमुख जलसंधियाँ","विश्व के मरुस्थल","पर्वत और पठार","घास के मैदान"],
    "भारत का सामान्य परिचय, स्थिति और पड़ोसी देश":["अक्षांशीय-विस्तार","मानक समय","स्थलीय और समुद्री पड़ोसी","राज्य और केंद्रशासित प्रदेश","सीमावर्ती क्षेत्र"],
-   "भारत का भौतिक स्वरूप (हिमालय, मैदान, पठार, तटीय मैदान और द्वीप":["हिमालय की श्रेणियाँ","उत्तरी मैदान","प्रायद्वीपीय पठार","तटीय मैदान","अंडमान-निकोबार और लक्षद्वीप"],
+   "भारत का भौतिक स्वरूप (हिमालय, मैदान, पठार, तटीय मैदान और द्वीप)":["हिमालय की श्रेणियाँ","उत्तरी मैदान","प्रायद्वीपीय पठार","तटीय मैदान","अंडमान-निकोबार और लक्षद्वीप"],
    "भारत की प्रमुख नदियां, झीलें और जलप्रपात":["हिमालयी और प्रायद्वीपीय नदियाँ","उद्गम और सहायक नदियाँ","प्रमुख झीलें","प्रमुख जलप्रपात","नदी घाटियाँ"],
    "भारत की मिट्टी और प्राकृतिक वनस्पति":["जलोढ़-काली-लाल-लेटराइट मिट्टी","मृदा अपरदन","वन प्रकार","वन संरक्षण","मृदा-फसल संबंध"],
    "भारत की कृषि और प्रमुख फसलें":["खरीफ-रबी-जायद","खाद्यान्न और नकदी फसलें","हरित क्रांति","कृषि क्षेत्र","फसल-जलवायु संबंध"],
