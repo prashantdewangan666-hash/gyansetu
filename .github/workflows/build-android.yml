@@ -1,4 +1,4 @@
-name: Build GYANSETU Android APK
+name: Build GYANSETU Android
 
 on:
   workflow_dispatch:
@@ -36,9 +36,9 @@ jobs:
           mkdir -p android-app/www
           rsync -a --exclude='.git' --exclude='.github' --exclude='android-app' --exclude='node_modules' ./ android-app/www/
 
-      - name: Install Capacitor
+      - name: Install Capacitor 8
         working-directory: android-app
-        run: npm install
+        run: npm install --no-audit --no-fund
 
       - name: Generate Android project
         working-directory: android-app
@@ -48,14 +48,69 @@ jobs:
         working-directory: android-app
         run: npx cap sync android
 
-      - name: Build debug APK
+      - name: Set unique Android version code
+        run: |
+          sed -i "s/versionCode 1/versionCode ${GITHUB_RUN_NUMBER}/" android-app/android/app/build.gradle
+
+      - name: Build installable debug APK
         working-directory: android-app/android
         run: ./gradlew assembleDebug
 
-      - name: Upload GYANSETU APK
+      - name: Upload GYANSETU debug APK
         uses: actions/upload-artifact@v4
         with:
           name: GYANSETU-Android-APK
           path: android-app/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Configure Play Store release signing
+        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' && secrets.ANDROID_KEYSTORE_PASSWORD != '' && secrets.ANDROID_KEY_ALIAS != '' && secrets.ANDROID_KEY_PASSWORD != '' }}
+        working-directory: android-app/android
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_KEYSTORE_PATH: ${{ github.workspace }}/android-app/android/app/upload-keystore.jks
+        run: |
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > app/upload-keystore.jks
+          cat >> app/build.gradle <<'GRADLE'
+
+          android {
+              signingConfigs {
+                  release {
+                      storeFile file(System.getenv("ANDROID_KEYSTORE_PATH"))
+                      storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                      keyAlias System.getenv("ANDROID_KEY_ALIAS")
+                      keyPassword System.getenv("ANDROID_KEY_PASSWORD")
+                  }
+              }
+              buildTypes {
+                  release {
+                      signingConfig signingConfigs.release
+                  }
+              }
+          }
+          GRADLE
+
+      - name: Build signed Play Store AAB and release APK
+        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' && secrets.ANDROID_KEYSTORE_PASSWORD != '' && secrets.ANDROID_KEY_ALIAS != '' && secrets.ANDROID_KEY_PASSWORD != '' }}
+        working-directory: android-app/android
+        env:
+          ANDROID_KEYSTORE_PATH: ${{ github.workspace }}/android-app/android/app/upload-keystore.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: ./gradlew bundleRelease assembleRelease
+
+      - name: Upload signed Play Store files
+        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' && secrets.ANDROID_KEYSTORE_PASSWORD != '' && secrets.ANDROID_KEY_ALIAS != '' && secrets.ANDROID_KEY_PASSWORD != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: GYANSETU-Play-Store-Release
+          path: |
+            android-app/android/app/build/outputs/bundle/release/app-release.aab
+            android-app/android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 14
