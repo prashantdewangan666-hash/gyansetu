@@ -59,18 +59,27 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const db=supabase.createClient(
-'https://wxbwqjvhosjjdigyhmxa.supabase.co',
-'sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk'
-);
+// Practice Zone subject cards must work even if the Supabase CDN is unavailable.
+const db=(window.supabase&&typeof window.supabase.createClient==='function')
+ ? window.supabase.createClient('https://wxbwqjvhosjjdigyhmxa.supabase.co','sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk')
+ : null;
 
 let questions=[];
 let practiceAdmin=false;
-async function checkPracticeAdmin(){try{const {data:{user}}=await db.auth.getUser();if(!user){practiceAdmin=false;return;}const {data:profile,error}=await db.from('profiles').select('role').eq('id',user.id).single();practiceAdmin=!error&&profile?.role==='admin';}catch(e){practiceAdmin=false;}}
+async function checkPracticeAdmin(){try{if(!db){practiceAdmin=false;return;}const {data:{user}}=await db.auth.getUser();if(!user){practiceAdmin=false;return;}const {data:profile,error}=await db.from('profiles').select('role').eq('id',user.id).single();practiceAdmin=!error&&profile?.role==='admin';}catch(e){practiceAdmin=false;}}
 
 let selectedSubjectName=null;
 let selectedSubjectAliases=[];
-const practiceCatalog=(window.GYANSETU_SYLLABUS||[]).map(s=>({id:s.id,name:s.name,en:s.en||s.name,icon:s.icon||"📘"}));
+const fallbackPracticeSubjects=[
+{id:"maths",name:"गणित",en:"Maths",icon:"➗"},{id:"reasoning",name:"रीज़निंग",en:"Reasoning",icon:"🧠"},
+{id:"history",name:"इतिहास",en:"History",icon:"🏛️"},{id:"geography",name:"भूगोल",en:"Geography",icon:"🌍"},
+{id:"polity",name:"भारतीय राजव्यवस्था",en:"Polity",icon:"⚖️"},{id:"economy",name:"भारतीय अर्थव्यवस्था",en:"Economy",icon:"📊"},
+{id:"static-gk",name:"स्टैटिक जीके",en:"Static GK",icon:"🏆"},{id:"cggk",name:"छत्तीसगढ़ सामान्य ज्ञान",en:"Chhattisgarh GK",icon:"🏞️"},
+{id:"general-science",name:"सामान्य विज्ञान",en:"General Science",icon:"🔬"},{id:"hindi",name:"हिंदी",en:"Hindi",icon:"अ"},
+{id:"english",name:"अंग्रेजी",en:"English",icon:"🔤"},{id:"computer",name:"कंप्यूटर",en:"Computer",icon:"💻"},
+{id:"current-affairs",name:"करंट अफेयर्स",en:"Current Affairs",icon:"📰"}];
+const practiceCatalog=(Array.isArray(window.GYANSETU_SYLLABUS)&&window.GYANSETU_SYLLABUS.length
+ ? window.GYANSETU_SYLLABUS : fallbackPracticeSubjects).map(s=>({id:s.id,name:s.name,en:s.en||s.name,icon:s.icon||"📘",color:s.color}));
 const practiceAliases={maths:["maths","mathematics","गणित"],reasoning:["reasoning","रीज़निंग","तर्कशक्ति"],history:["history","इतिहास","प्राचीन इतिहास","प्राचीन भारत का इतिहास","मध्यकालीन इतिहास","मध्यकालीन भारत का इतिहास","आधुनिक इतिहास","आधुनिक भारत का इतिहास","विश्व इतिहास"],geography:["geography","भूगोल","भारत का भूगोल","विश्व भूगोल","विश्व का भूगोल","भौतिक भूगोल"],polity:["polity","indian polity","राजव्यवस्था","भारतीय राजव्यवस्था","भारतीय संविधान","भारतीय संविधान एवं राजव्यवस्था","पंचायती राज"],economy:["economy","indian economy","अर्थव्यवस्था","भारतीय अर्थव्यवस्था","बैंकिंग एवं वित्त"],"static-gk":["static gk","general studies","general knowledge","सामान्य अध्ययन","सामान्य ज्ञान","स्टैटिक जीके","विविध एवं स्टैटिक जीके","देश राजधानी एवं मुद्रा","पुरस्कार एवं सम्मान","पुस्तकें एवं लेखक","महत्वपूर्ण दिवस","खेलकूद","कला एवं संस्कृति","पर्यावरण एवं पारिस्थितिकी","विज्ञान एवं प्रौद्योगिकी"],cggk:["cggk","chhattisgarh gk","छत्तीसगढ़ सामान्य ज्ञान","छत्तीसगढ़ इतिहास","छत्तीसगढ़ भूगोल","छत्तीसगढ़ कला संस्कृति एवं जनजातियाँ","छत्तीसगढ़ राजव्यवस्था","छत्तीसगढ़ अर्थव्यवस्था","छत्तीसगढ़ विविध सामान्य ज्ञान"],"general-science":["general science","science","सामान्य विज्ञान","भौतिक विज्ञान","रसायन विज्ञान","जीव विज्ञान"],hindi:["hindi","हिंदी"],english:["english","अंग्रेजी","अंग्रेज़ी"],computer:["computer","कंप्यूटर","कंप्यूटर ज्ञान"],"current-affairs":["current affairs","करंट अफेयर्स","राष्ट्रीय करेंट अफेयर्स","अंतरराष्ट्रीय करेंट अफेयर्स","मासिक करेंट अफेयर्स"]};
 function normSubject(v){return String(v||"").toLocaleLowerCase("hi").replace(/[^a-z0-9\u0900-\u097f]/g,"");}
 const subjectIcons={'maths':'🧮','math':'🧮','गणित':'🧮','quantitative aptitude':'🧮','reasoning':'🧠','तर्कशक्ति':'🧠','रीजनिंग':'🧠','english':'📖','अंग्रेज़ी':'📖','अंग्रेजी':'📖','hindi':'📚','हिंदी':'📚','gk':'🇮🇳','gs':'🏛️','general knowledge':'🇮🇳','general studies':'🏛️','सामान्य ज्ञान':'🇮🇳','computer':'💻','कंप्यूटर':'💻','current affairs':'📰','करंट अफेयर्स':'📰','cg gk':'🏞️','छत्तीसगढ़ सामान्य ज्ञान':'🏞️'};
@@ -101,7 +110,8 @@ function selectSubject(id){
 function backToSubjects(){selectedSubjectName=null;document.getElementById('questionArea').hidden=true;document.getElementById('examPicker').hidden=false;renderSubjectPicker();window.scrollTo({top:0,behavior:'smooth'});}
 async function loadQuestions(){
 renderSubjectPicker();
-document.getElementById('status').textContent='प्रकाशित प्रश्न लोड हो रहे हैं…';
+document.getElementById('status').textContent=db?'प्रकाशित प्रश्न लोड हो रहे हैं…':'विषय उपलब्ध हैं। प्रश्न सर्वर से अभी कनेक्ट नहीं हो पाया है।';
+if(!db){questions=[];return;}
 try{
 const {data,error}=await db.from('questions')
 .select('id,question_text,option_a,option_b,option_c,option_d,exam_year,exam_date,exam_shift,source_url,question_type,created_at,exams(name),subjects(name)')
