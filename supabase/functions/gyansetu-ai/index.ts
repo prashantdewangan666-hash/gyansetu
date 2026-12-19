@@ -71,7 +71,7 @@ Deno.serve(async (req: Request) => {
       const chapterTitle = String(body.chapter_title || "").trim().slice(0, 180);
       const questions = Array.isArray(body.questions) ? body.questions : [];
       if (!subjectName || chapterTitle.length < 2) return json({ error: "विषय और अध्याय की जानकारी सही नहीं है।" }, 400);
-      if (!questions.length || questions.length > 50) return json({ error: "अपलोड के लिए 1 से 50 प्रश्न होने चाहिए।" }, 400);
+      if (!questions.length || questions.length > 100) return json({ error: "अपलोड के लिए 1 से 100 प्रश्न होने चाहिए।" }, 400);
       const valid = questions.every((q: any) =>
         typeof q.question === "string" && q.question.trim().length >= 8 &&
         Array.isArray(q.options) && q.options.length === 4 &&
@@ -151,7 +151,7 @@ Deno.serve(async (req: Request) => {
       const topic = String(body.topic || "").trim().slice(0, 180);
       const count = Number(body.count);
       if (topic.length < 2) return json({ error: "टेस्ट का विषय या अध्याय लिखें।" }, 400);
-      if (!Number.isInteger(count) || count < 1 || count > 50) return json({ error: "प्रश्नों की संख्या 1 से 50 के बीच रखें।" }, 400);
+      if (!Number.isInteger(count) || count < 1 || count > 100) return json({ error: "प्रश्नों की संख्या 1 से 100 के बीच रखें।" }, 400);
       generateTest = true;
       const examType = String(body.exam_type || "cg_state");
       const examLabels: Record<string, string> = {
@@ -225,7 +225,7 @@ Deno.serve(async (req: Request) => {
             method: "POST",
             headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
             body: JSON.stringify({ model, input: prompt, ...(needsLiveSearch ? { tools: [{ type: "google_search" }] } : {}) }),
-            signal: AbortSignal.timeout(15000),
+            signal: AbortSignal.timeout(25000),
           });
         } catch (fetchError) {
           console.error("Gemini network error", model, fetchError);
