@@ -73,10 +73,11 @@ function renderHistoryTopic(item){
  }).join('');
  const story=item.storySummary?'<section class="history-section story-summary"><h3>📖 कहानी के रूप में पूरा सारांश</h3><p>'+safe(item.storySummary)+'</p></section>':'';
  const facts='<section class="history-section"><h3>त्वरित तथ्य-संग्रह</h3><div class="history-facts">'+(item.facts||[]).map(x=>'<div class="history-fact">• '+safe(x)+'</div>').join('')+'</div></section>';
+ const quiz=item.quiz?.length?'<section class="history-section"><h3>📝 अभ्यास प्रश्न — उत्तर और व्याख्या सहित</h3>'+item.quiz.map((q,i)=>'<details class="history-quiz"><summary>प्रश्न '+(i+1)+': '+safe(q.question)+'</summary><ol type="A">'+q.options.map((o,j)=>'<li>'+safe(o)+(j===q.answer?' <b>✓ सही उत्तर</b>':'')+'</li>').join('')+'</ol><p><b>व्याख्या:</b> '+safe(q.explanation)+'</p></details>').join('')+'</section>':'';
  const refs=(item.references||[]).length?'<section class="history-section"><h3>अध्ययन संदर्भ</h3><ul class="reference-list">'+item.references.map(x=>'<li>'+safe(x)+'</li>').join('')+'</ul></section>':'';
  document.getElementById('chapters').innerHTML='<article class="chapter"><h3>'+safe(item.title)+'</h3><p>इस अध्याय के विस्तृत नोट्स नीचे दिए गए हैं।</p></article>';
  document.getElementById('materialStatus').textContent='CGPSC पाठ्यक्रम-केंद्रित विस्तृत नोट्स · SSC और Railway के तथ्य भी शामिल';
- document.getElementById('materials').innerHTML=intro+images+sections+story+facts+refs;
+ document.getElementById('materials').innerHTML=intro+images+sections+story+facts+quiz+refs;
  document.getElementById('topicPracticeLink')?.remove();
 }
 function renderHistoryIndex(mode='all'){
