@@ -620,7 +620,7 @@ document.addEventListener("click",function(e){
 
 
 </main>
-<section class="gs-share-section" id="shareGyansetu"><div class="container"><div class="gs-share-card"><div class="gs-share-copy"><span class="gs-share-kicker">GYANSETU · SHARE THE KNOWLEDGE</span><h2>GYANSETU अपने दोस्तों तक पहुँचाएँ</h2><p>एक लिंक शेयर करें और अपनी तैयारी के सफर में दूसरे विद्यार्थियों को भी जोड़ें।</p><div class="gs-share-url"><span>tinyurl.com/appgyansetu</span><button type="button" id="gsCopyShortLink">लिंक कॉपी करें</button></div><div class="gs-share-actions"><a class="btn gold" href="https://wa.me/?text=GYANSETU%20%E2%80%94%20%E0%A4%9C%E0%A5%8D%E0%A4%9E%E0%A4%BE%E0%A4%A8%20%E0%A4%B8%E0%A5%87%20%E0%A4%B8%E0%A4%AB%E0%A4%B2%E0%A4%A4%E0%A4%BE%20%E0%A4%A4%E0%A4%95%20https%3A%2F%2Ftinyurl.com%2Fappgyansetu" target="_blank" rel="noopener">WhatsApp पर शेयर करें ↗</a><span id="gsCopyLinkStatus" role="status" aria-live="polite"></span></div></div><a class="gs-qr-wrap" href="https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=12&data=https%3A%2F%2Ftinyurl.com%2Fappgyansetu" target="_blank" rel="noopener" aria-label="GYANSETU QR Code खोलें"><img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&data=https%3A%2F%2Ftinyurl.com%2Fappgyansetu" alt="GYANSETU वेबसाइट खोलने के लिए QR कोड"><b>स्कैन करके खोलें</b><small>QR कोड बड़ा करके देखें</small></a></div></div></section>
+<section class="gs-share-section" id="shareGyansetu"><div class="container"><div class="gs-qr-only-card"><h2>GYANSETU खोलने के लिए स्कैन करें</h2><p>कैमरे से QR कोड स्कैन करें और पढ़ाई शुरू करें।</p><a href="https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=16&data=https%3A%2F%2Ftinyurl.com%2Fappgyansetu" target="_blank" rel="noopener" aria-label="GYANSETU QR Code बड़ा खोलें"><img src="https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=12&data=https%3A%2F%2Ftinyurl.com%2Fappgyansetu" alt="GYANSETU वेबसाइट का QR कोड"></a><strong>स्कैन करें और GYANSETU से जुड़ें</strong></div></div></section>
 <footer class="footer"><div class="container"><div class="footer-grid"><div><a class="brand" href="#home" style="color:#fff"><span class="brand-icon">📘</span><span>GYANSETU<small style="color:#a9bad4">ज्ञान से सफलता तक</small></span></a><p>SSC और Railway प्रतियोगी परीक्षाओं की तैयारी के लिए आपका सरल हिंदी अध्ययन मंच। नियमित अभ्यास करें और अपने लक्ष्य की ओर बढ़ें।</p></div><div><h3>Quick Links</h3><a href="./subjects.html">विषयवार पढ़ाई</a><a href="./subjects.html">PDF ई-बुक</a><a href="admin/">Admin Login</a></div><div><h3>हमसे जुड़ें</h3><div class="socials"><a class="btn primary" href="https://t.me/" target="_blank" rel="noopener">✈ Telegram</a><a class="btn gold" href="https://whatsapp.com/" target="_blank" rel="noopener">☏ WhatsApp</a></div></div></div><div class="copyright">© 2026 GYANSETU · ज्ञान से सफलता तक</div></div></footer>
 
 <div id="adminApp"><div class="admin-shell">
@@ -1431,6 +1431,15 @@ gsLoadPublishedTests();
 <script id="gs-share-link-actions">
 (()=>{const b=document.getElementById("gsCopyShortLink"),status=document.getElementById("gsCopyLinkStatus");if(!b)return;const url="https://tinyurl.com/appgyansetu";b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(url);if(status)status.textContent="लिंक कॉपी हो गया ✓";b.textContent="कॉपी हो गया ✓";}catch(e){if(status)status.textContent="लिंक कॉपी नहीं हुआ — QR या WhatsApp से शेयर करें।";}});})();
 </script>
+<style id="gs-qr-only-style">
+.gs-qr-only-card{max-width:390px;margin:0 auto;padding:24px 18px 22px;border-radius:20px;background:linear-gradient(145deg,#0b1b3a,#1d4ed8);color:#fff;text-align:center;box-shadow:0 16px 38px #0b1b3a24}
+.gs-qr-only-card h2{margin:0 0 7px;color:#fff;font-size:21px;line-height:1.35}
+.gs-qr-only-card p{margin:0 0 16px;color:#dbeafe;font-size:12px}
+.gs-qr-only-card a{display:inline-flex;padding:12px;border-radius:16px;background:#fff}
+.gs-qr-only-card img{display:block;width:220px;height:220px;max-width:100%;object-fit:contain}
+.gs-qr-only-card strong{display:block;margin-top:13px;color:#fef3c7;font-size:12px}
+@media(max-width:480px){.gs-qr-only-card{max-width:330px;padding:21px 14px}.gs-qr-only-card img{width:200px;height:200px}}
+</style>
 </body>
 <style id="gs-header-final-mobile-fix">
 @media(max-width:768px){
