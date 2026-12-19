@@ -123,23 +123,25 @@ render();
 (async function loadTopicMaterials(){
  const box=document.getElementById('materials'),status=document.getElementById('materialStatus');
  const subjectKey=params.get('subject')||'';
+ const requestedTitle=query;
+ const directChapterId=params.get('chapterId')||'';
+ const directSubjectId=params.get('subjectId')||'';
  const clean=v=>String(v||'').toLocaleLowerCase('hi').replace(/[\\s\\u200c\\u200d]+/g,' ').trim();
  const esc=v=>safe(v);
  const embedUrl=value=>{try{const u=new URL(String(value||'')),host=u.hostname.replace(/^www\\./,'').toLowerCase();let id='';if(host==='youtu.be')id=u.pathname.split('/').filter(Boolean)[0]||'';else if(['youtube.com','m.youtube.com','youtube-nocookie.com'].includes(host))id=u.searchParams.get('v')||u.pathname.split('/').filter(Boolean).pop()||'';return /^[A-Za-z0-9_-]{11}$/.test(id)?'https://www.youtube-nocookie.com/embed/'+id:''}catch(e){return ''}};
  try{
   if(!window.supabase?.createClient)throw new Error('सामग्री सेवा लोड नहीं हुई');
   const client=window.supabase.createClient('https://wxbwqjvhosjjdigyhmxa.supabase.co','sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk');
-  const subjectDef=(all||[]).find(x=>x.id===subjectKey)||null;
-  const [subRes,chapterRes]=await Promise.all([
-   client.from('subjects').select('id,name'),
-   client.from('chapters').select('id,title,subject_id').eq('is_published',true).ilike('title',requestedTitle)
-  ]);
-  if(subRes.error)throw subRes.error;
-  if(chapterRes.error)throw chapterRes.error;
-  const subjectNames=[subjectKey,subjectDef?.name,subjectDef?.en].filter(Boolean).map(clean);
-  const subjectIds=(subRes.data||[]).filter(x=>subjectNames.includes(clean(x.name))).map(x=>x.id);
-  const matched=(chapterRes.data||[]).filter(x=>clean(x.title)===clean(requestedTitle)&&(!subjectKey||!subjectIds.length||subjectIds.includes(x.subject_id)));
-  const chapterIds=matched.map(x=>x.id);
+  let chapterIds=[];
+  if(directChapterId){
+   chapterIds=[directChapterId];
+  }else{
+   let chapterQuery=client.from('chapters').select('id,title,subject_id').eq('is_published',true).eq('title',requestedTitle);
+   if(directSubjectId)chapterQuery=chapterQuery.eq('subject_id',directSubjectId);
+   const {data:matched,error:chapterError}=await chapterQuery;
+   if(chapterError)throw chapterError;
+   chapterIds=(matched||[]).map(x=>x.id);
+  }
   if(!chapterIds.length){
    status.textContent='इस टॉपिक के लिए अभी प्रकाशित नोट्स/वीडियो नहीं मिले।';
    return;
