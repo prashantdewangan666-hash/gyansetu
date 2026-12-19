@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GYANSETU | ई-बुक मैनेजमेंट</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%;overflow-x:hidden}
+body{font-family:Inter,"Noto Sans Devanagari",system-ui,sans-serif;background:linear-gradient(180deg,#fff8df,#fffdf5);color:#302b20}
+header{padding:18px 16px;background:linear-gradient(120deg,#fff1b4,#fff8d8);border-bottom:1px solid #ead58d}
+.header-inner{max-width:850px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{margin:0;color:#4c3b12;font-size:24px}header p{margin:4px 0 0;color:#77612a;font-size:13px}
+main{width:min(850px,100%);margin:18px auto;padding:0 13px 40px}
+.card{background:#fffef8;border:1px solid #eadfb9;border-radius:18px;padding:clamp(15px,3vw,25px);box-shadow:0 12px 30px #5f4b190d}
+h2{margin:0 0 12px;color:#584414;font-size:21px}.muted{color:#756c58;font-size:13px;line-height:1.6}
+button{font:inherit;cursor:pointer;border:1px solid #e3c15a;border-radius:11px;background:#f4d875;color:#46350c;padding:11px 15px;font-weight:750;min-height:44px}
+.back{background:#fff4cb;border-color:#e8d28a;color:#725719}
+label{display:block;margin:18px 0 7px;color:#655222;font-weight:750;font-size:14px}
+input{display:block;width:100%;min-width:0;min-height:48px;padding:12px 14px;margin:7px 0 14px;border:1px solid #e4d9b8;border-radius:11px;background:white;color:#302b20;font:inherit;font-size:16px}
+input[type=file]{background:#fffdf5;border-style:dashed}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:10px 0 14px}
+.tab{width:100%;background:#fffdf4;color:#665222;border:1px solid #e8d9a9;font-size:13px;padding:10px 7px;overflow-wrap:anywhere}
+.tab.active{background:#f5df91;border-color:#d7b54c}
+.selected,.message{padding:11px 12px;border-radius:10px;background:#fff5d2;border:1px solid #ecdda9;color:#725719;line-height:1.5;overflow-wrap:anywhere}
+.ebook-row{padding:13px;margin:10px 0;border:1px solid #e9dfc2;border-radius:12px;background:#fffdf5;overflow-wrap:anywhere}
+.ebook-row b,.ebook-row small{display:block;margin-bottom:5px}.ebook-row a{display:inline-block;margin-top:8px;color:#765713}
+.danger{background:#fff0ed;border-color:#e8b7ad;color:#9b2c1e;margin-top:9px}
+.hidden{display:none!important}
+@media(max-width:520px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.tab{font-size:12px;min-height:44px}h1{font-size:21px}h2{font-size:19px}}
+</style>
+</head>
+<body>
+<header><div class="header-inner"><div><h1>GYANSETU</h1><p>विषयवार ई-बुक मैनेजमेंट</p></div><button class="back" type="button" onclick="location.href='admin.html'">← Admin Panel</button></div></header>
+<main>
+<section id="loginCard" class="card hidden">
+<h2>Admin Login</h2><p class="muted">ई-बुक मैनेजमेंट खोलने के लिए Admin Login करें।</p>
+<label>Gmail ID</label><input id="email" type="email" autocomplete="username" placeholder="Admin Gmail">
+<label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password">
+<button id="loginBtn" type="button" onclick="login()">Login करें</button><p id="loginMessage" class="message" role="status"></p>
+</section>
+<section id="ebookCard" class="card hidden">
+<h2>📘 विषयवार ई-बुक अपलोड</h2>
+<p class="muted">विषय चुनें, ई-बुक का नाम लिखें और PDF अपलोड करें।</p>
+<label>1. स्टडी मटेरियल का विषय चुनें</label>
+<div id="ebookSubjectTabs" class="tabs" role="group" aria-label="ई-बुक का विषय चुनें">
+<button type="button" class="tab active" data-ebook-subject="Maths">गणित</button>
+<button type="button" class="tab" data-ebook-subject="Reasoning">रीज़निंग</button>
+<button type="button" class="tab" data-ebook-subject="General Science">सामान्य विज्ञान</button>
+<button type="button" class="tab" data-ebook-subject="English">English</button>
+<button type="button" class="tab" data-ebook-subject="History">इतिहास</button>
+<button type="button" class="tab" data-ebook-subject="Geography">भूगोल</button>
+<button type="button" class="tab" data-ebook-subject="Polity">राजव्यवस्था</button>
+<button type="button" class="tab" data-ebook-subject="Economy">अर्थव्यवस्था</button>
+<button type="button" class="tab" data-ebook-subject="Static GK">Static GK</button>
+<button type="button" class="tab" data-ebook-subject="Chhattisgarh GK">छत्तीसगढ़ GK</button>
+<button type="button" class="tab" data-ebook-subject="Hindi">हिंदी</button>
+<button type="button" class="tab" data-ebook-subject="Computer">कंप्यूटर</button>
+<button type="button" class="tab" data-ebook-subject="Current Affairs">करंट अफेयर्स</button>
+</div>
+<p id="ebookSelectedSubject" class="selected">चुना गया विषय: गणित (Maths)</p>
+<label for="ebookTitle">2. ई-बुक का नाम</label><input id="ebookTitle" maxlength="180" placeholder="जैसे: भारतीय इतिहास — सम्पूर्ण ई-बुक">
+<label for="ebookFile">3. PDF ई-बुक फाइल चुनें (अधिकतम 50 MB)</label><input id="ebookFile" type="file" accept="application/pdf,.pdf">
+<button id="ebookUploadBtn" type="button" onclick="uploadEbook()">📤 चुने हुए विषय में ई-बुक अपलोड करें</button>
+<p id="ebookUploadMessage" class="message" role="status" aria-live="polite"></p>
+<hr style="border:0;border-top:1px solid #eadfb9;margin:22px 0">
+<h2>अपलोड की गई ई-बुक</h2><p id="ebookListMessage" class="muted">ई-बुक सूची लोड हो रही है...</p>
+<div id="ebookAdminList"></div><button type="button" class="back" onclick="loadAdminEbooks()">सूची Refresh करें</button>
+</section>
+</main>
+<script>
+const SUPABASE_URL="https://wxbwqjvhosjjdigyhmxa.supabase.co";
+const SUPABASE_KEY="sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+const labels={"Maths":"गणित (Maths)","Reasoning":"रीज़निंग (Reasoning)","General Science":"सामान्य विज्ञान (General Science)","English":"English","History":"इतिहास (History)","Geography":"भूगोल (Geography)","Polity":"राजव्यवस्था (Polity)","Economy":"अर्थव्यवस्था (Economy)","Static GK":"Static GK","Chhattisgarh GK":"छत्तीसगढ़ GK","Hindi":"हिंदी","Computer":"कंप्यूटर","Current Affairs":"करंट अफेयर्स (Current Affairs)"};
+let selected="Maths";
+function msg(id,value){$(id).textContent=value}
+function safeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function selectSubject(subject){if(!labels[subject])return;selected=subject;$("ebookSelectedSubject").textContent="चुना गया विषय: "+labels[subject];document.querySelectorAll("[data-ebook-subject]").forEach(b=>{const on=b.dataset.ebookSubject===subject;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on))})}
+document.querySelectorAll("[data-ebook-subject]").forEach(b=>b.addEventListener("click",()=>selectSubject(b.dataset.ebookSubject)));
+async function verifyAdmin(){const {data:{user},error:userError}=await db.auth.getUser();if(userError||!user)throw new Error("पहले Admin Login करें।");const {data:profile,error}=await db.from("profiles").select("role").eq("id",user.id).single();if(error||profile?.role!=="admin")throw new Error("इस अकाउंट को Admin अनुमति नहीं है।");return user}
+async function showPage(){try{await verifyAdmin();$("loginCard").classList.add("hidden");$("ebookCard").classList.remove("hidden");await loadAdminEbooks()}catch(e){$("ebookCard").classList.add("hidden");$("loginCard").classList.remove("hidden");msg("loginMessage",e.message||"Admin Login करें।")}}
+async function login(){const email=$("email").value.trim(),password=$("password").value;if(!email||!password){msg("loginMessage","Gmail और Password भरें।");return}const b=$("loginBtn");b.disabled=true;try{const {error}=await db.auth.signInWithPassword({email,password});if(error)throw error;await showPage()}catch(e){msg("loginMessage",e.message||"Login नहीं हुआ।")}finally{b.disabled=false}}
+async function uploadEbook(){const title=$("ebookTitle").value.trim(),file=$("ebookFile").files[0];if(title.length<2){msg("ebookUploadMessage","ई-बुक का नाम लिखें।");return}if(!file){msg("ebookUploadMessage","PDF फाइल चुनें।");return}if(file.size>50*1024*1024){msg("ebookUploadMessage","PDF फाइल 50 MB से छोटी होनी चाहिए।");return}if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf")){msg("ebookUploadMessage","केवल PDF फाइल चुनें।");return}const b=$("ebookUploadBtn");b.disabled=true;msg("ebookUploadMessage","ई-बुक अपलोड हो रही है...");let path="";try{await verifyAdmin();const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");path=selected.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"/"+Date.now()+"_"+safeName;const {error:upErr}=await db.storage.from("study-pdfs").upload(path,file,{upsert:false,contentType:"application/pdf"});if(upErr)throw upErr;const {data:urlData}=db.storage.from("study-pdfs").getPublicUrl(path);if(!urlData?.publicUrl)throw new Error("PDF का सार्वजनिक URL नहीं बन पाया।");const {error:insertErr}=await db.from("study_pdfs").insert({title,subject:selected,storage_path:path,public_url:urlData.publicUrl});if(insertErr){const {error:cleanup}=await db.storage.from("study-pdfs").remove([path]);path="";throw new Error("ई-बुक सूची में सेव नहीं हुई। "+insertErr.message+(cleanup?" Storage फाइल हटाने में भी समस्या हुई।":" अपलोड फाइल हटा दी गई।"))}path="";msg("ebookUploadMessage","सफलता! “"+title+"” ई-बुक "+labels[selected]+" में अपलोड हो गई है।");$("ebookTitle").value="";$("ebookFile").value="";await loadAdminEbooks()}catch(e){msg("ebookUploadMessage","ई-बुक अपलोड नहीं हुई: "+(e.message||"कृपया दोबारा प्रयास करें।"))}finally{b.disabled=false}}
+async function loadAdminEbooks(){msg("ebookListMessage","ई-बुक सूची लोड हो रही है...");try{await verifyAdmin();const {data,error}=await db.from("study_pdfs").select("id,title,subject,public_url,storage_path,created_at").order("created_at",{ascending:false});if(error)throw error;const rows=data||[];msg("ebookListMessage",rows.length+" ई-बुक मिलीं।");$("ebookAdminList").innerHTML=rows.length?rows.map(x=>'<div class="ebook-row"><b>'+safeHTML(x.title)+'</b><small>'+safeHTML(x.subject)+' · '+(x.created_at?new Date(x.created_at).toLocaleDateString("hi-IN"):"")+'</small><a href="'+safeHTML(x.public_url)+'" target="_blank" rel="noopener">ई-बुक खोलें ↗</a><button type="button" class="danger" data-delete-ebook="'+safeHTML(x.id)+'">🗑️ यह PDF डिलीट करें</button></div>').join(""):"<p>अभी कोई ई-बुक अपलोड नहीं हुई है।</p>";$("ebookAdminList").querySelectorAll("[data-delete-ebook]").forEach(b=>b.addEventListener("click",()=>deleteEbook(b.dataset.deleteEbook,b)))}catch(e){msg("ebookListMessage","ई-बुक सूची नहीं खुली: "+e.message)}}
+async function deleteEbook(id,b){if(!id||!confirm("क्या आप इस PDF ई-बुक को हमेशा के लिए डिलीट करना चाहते हैं? यह विद्यार्थियों की सूची से भी हट जाएगी।"))return;b.disabled=true;try{await verifyAdmin();const {data:item,error}=await db.from("study_pdfs").select("id,title,storage_path").eq("id",id).single();if(error)throw error;if(!item?.storage_path)throw new Error("Storage Path नहीं मिला; सुरक्षा के लिए डिलीट रोका गया।");const {error:se}=await db.storage.from("study-pdfs").remove([item.storage_path]);if(se)throw se;const {data:deleted,error:de}=await db.from("study_pdfs").delete().eq("id",id).select("id").single();if(de||!deleted)throw de||new Error("डिलीट की पुष्टि नहीं मिली।");msg("ebookListMessage","ई-बुक डिलीट हो गई।");await loadAdminEbooks()}catch(e){msg("ebookListMessage","PDF डिलीट नहीं हुई: "+e.message);b.disabled=false}}
+showPage();
+</script>
+</body>
+</html>
