@@ -78,20 +78,28 @@ function renderHistoryTopic(item){
  document.getElementById('materials').innerHTML='<div class="material"><b>'+safe(item.title)+'</b><p>यह अध्याय केवल अध्ययन नोट्स के रूप में है। इसमें कोई क्विज या टेस्ट नहीं रखा गया है।</p></div>';
  document.getElementById('topicPracticeLink')?.remove();
 }
-function renderHistoryIndex(){
- document.getElementById('topicTitle').textContent='प्राचीन भारतीय इतिहास';
- document.getElementById('topicDescription').textContent='पाषाण काल से संगम काल तक क्रमबद्ध अध्ययन';
- document.getElementById('chapterStatus').textContent='इस खंड में '+(window.GYANSETU_HISTORY_DATA.length)+' काल, सभ्यताएँ और स्थल-विशेष अध्याय उपलब्ध हैं।';
- const entries=[...window.GYANSETU_HISTORY_DATA];
- document.getElementById('chapters').innerHTML='<section class="history-section history-list"><h3>अध्ययन क्रम</h3>'+entries.map((x,i)=>'<a href="topic.html?q='+encodeURIComponent(x.title)+'">'+(i+1)+'. '+safe(x.title)+' →</a>').join('')+'</section>';
- document.getElementById('materialStatus').textContent='पाषाण काल से संगम काल तक अध्ययन सूची।';
+function renderHistoryIndex(mode='all'){
+ const subject=all.find(x=>x.id==='history');
+ const raw=(subject?.chapters||[]).map(c=>String(c[0]||'').trim()).filter(Boolean);
+ const seen=new Set(), chapters=raw.filter(name=>{const key=norm(name);if(seen.has(key))return false;seen.add(key);return true;});
+ const groups=mode==='ancient'?[{name:'प्राचीन भारत',items:chapters.slice(0,21),offset:0}]:mode==='medieval'?[{name:'मध्यकालीन भारत',items:chapters.slice(21,38),offset:21}]:mode==='modern'?[{name:'आधुनिक भारत',items:chapters.slice(38),offset:38}]:[
+  {name:'प्राचीन भारत',items:chapters.slice(0,21),offset:0},
+  {name:'मध्यकालीन भारत',items:chapters.slice(21,38),offset:21},
+  {name:'आधुनिक भारत',items:chapters.slice(38),offset:38}
+ ];
+ const total=groups.reduce((n,g)=>n+g.items.length,0);
+ document.getElementById('topicTitle').textContent=mode==='all'?'भारतीय इतिहास — संपूर्ण अध्ययन क्रम':groups[0].name;
+ document.getElementById('topicDescription').textContent='कालक्रम के अनुसार व्यवस्थित अध्याय · CGPSC मुख्य संदर्भ · SSC/Railway सहायक संदर्भ';
+ document.getElementById('chapterStatus').textContent=total+' अलग-अलग अध्याय · दोहराव हटाकर क्रमबद्ध सूची';
+ document.getElementById('chapters').innerHTML=groups.map(g=>'<section class="history-section history-list"><h3>'+safe(g.name)+' ('+g.items.length+' अध्याय)</h3>'+g.items.map((name,i)=>'<a href="topic.html?q='+encodeURIComponent(name)+'">'+(g.offset+i+1)+'. '+safe(name)+' →</a>').join('')+'</section>').join('');
+ document.getElementById('materialStatus').textContent='हर अध्याय एक ही बार दिखाया गया है। अध्याय चुनने पर उसके नोट्स या उपलब्ध रूपरेखा खुलेगी।';
  document.getElementById('materials').innerHTML='';
 }
 function render(){
  const q=norm(query);
  const historyData=[...(window.GYANSETU_EARLY_HISTORY_DATA||[]),...(window.GYANSETU_HISTORY_DATA||[]),...(window.GYANSETU_MODERN_HISTORY_DATA||[]),...(window.GYANSETU_VEDIC_HISTORY_DATA||[])];
  
- if(['प्राचीन इतिहास','प्रागैतिहासिक काल','प्राचीन भारतीय इतिहास'].includes(q)){renderHistoryIndex();return;}
+ if(['इतिहास','history','भारतीय इतिहास','संपूर्ण इतिहास'].includes(q)){renderHistoryIndex('all');return;} if(['प्राचीन इतिहास','प्रागैतिहासिक काल','प्राचीन भारतीय इतिहास'].includes(q)){renderHistoryIndex('ancient');return;} if(['मध्यकालीन इतिहास','मध्यकालीन भारत'].includes(q)){renderHistoryIndex('medieval');return;} if(['आधुनिक इतिहास','आधुनिक भारत'].includes(q)){renderHistoryIndex('modern');return;}
  const historyTopic=historyData.find(x=>(x.aliases||[]).some(a=>norm(a)===q)||norm(x.title)===q);
  if(historyTopic){renderHistoryTopic(historyTopic);return;}
 
