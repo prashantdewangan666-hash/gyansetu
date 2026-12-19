@@ -123,7 +123,7 @@ main #attemptHistory p{margin:5px 0!important;line-height:1.45!important}
 <main><section class="card"><section class="card" style="border:1px solid #c4b5fd;background:linear-gradient(135deg,#faf5ff,#eff6ff)">
 <h2 style="margin:0 0 8px">🤖 AI Live Instant Test</h2><p class="muted">विषय और अध्याय चुनकर AI टेस्ट बनाएँ। तैयार प्रश्नों को टेस्ट जोन के उसी विषय में प्रकाशित भी कर सकते हैं।</p>
 <div class="filters" style="width:100%;align-items:stretch">
-<label style="flex:1;min-width:190px;font-weight:700;font-size:13px"><span style="display:block;font-size:15px;font-weight:900;color:#4c1d95">① विषय चुनें</span><select id="instantSubject" style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#172554"><option value="">पहले विषय चुनें</option></select></label>
+<label style="flex:1;min-width:190px;font-weight:700;font-size:13px"><span style="display:block;font-size:15px;font-weight:900;color:#4c1d95">⓪ परीक्षा चुनें</span><select id="instantExam" style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#172554"><option value="cg_state" selected>छत्तीसगढ़ राज्य परीक्षाएँ</option><option value="cgpsc">CGPSC</option><option value="cg_vyapam">CG व्यापम</option><option value="cg_police">छत्तीसगढ़ पुलिस</option><option value="ssc">SSC</option><option value="railway">Railway RRB</option><option value="banking">Banking</option></select></label><label style="flex:1;min-width:190px;font-weight:700;font-size:13px"><span style="display:block;font-size:15px;font-weight:900;color:#4c1d95">① विषय चुनें</span><select id="instantSubject" style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#172554"><option value="">पहले विषय चुनें</option></select></label>
 <label style="flex:1;min-width:190px;font-weight:700;font-size:13px"><span style="display:block;font-size:15px;font-weight:900;color:#4c1d95">② अध्याय चुनें</span><select id="instantChapter" disabled style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#172554"><option value="">पहले विषय चुनें</option></select></label>
 <label style="min-width:125px;font-weight:700;font-size:13px"><span style="display:block;font-size:15px;font-weight:900;color:#4c1d95">③ कितने प्रश्न?</span><select id="instantCount" style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#172554"><option value="10">10 प्रश्न</option><option value="25" selected>25 प्रश्न</option><option value="50">50 प्रश्न</option></select></label>
 <button class="btn purple" id="instantGenerate" type="button" style="align-self:end;min-height:46px">AI से टेस्ट बनाएँ</button>
@@ -165,7 +165,7 @@ function normalizeQuestions(raw){
   const letter=String(rawAnswer??"").trim().toUpperCase().replace(/^OPTION[\s_-]*/,"");
   const parsed=Number.isInteger(Number(rawAnswer))&&String(rawAnswer).trim()!==""?Number(rawAnswer):"ABCD".indexOf(letter);
   const answer=Number.isInteger(parsed)&&parsed>=0&&parsed<=3?parsed:null;
-  return{id:q.id??q.question_id??null,question:q.question??q.question_text??"",options:Array.isArray(q.options)?q.options:[q.option_a,q.option_b,q.option_c,q.option_d],answer,explanation:q.explanation??""};
+  return{id:q.id??q.question_id??null,question:q.question??q.question_text??"",options:Array.isArray(q.options)?q.options:[q.option_a,q.option_b,q.option_c,q.option_d],answer,explanation:q.explanation??"",question_type:q.question_type??"exam_style",difficulty:q.difficulty??"hard"};
  }).filter(q=>q.question&&q.options.length===4&&q.options.every(x=>x!==null&&x!==undefined)&&((Number.isInteger(q.answer)&&q.answer>=0&&q.answer<=3)||Boolean(q.id)));
 }
 function addDemo(){tests.push({id:"demo-gyansetu-10",title:"GYANSETU Demo CBT Test",subject:"Mixed Subjects",exam_type:"Demo",duration_minutes:10,questions:demoQuestions,is_demo:true})}
@@ -202,7 +202,7 @@ async function startTest(id){
  $("runnerTitle").textContent="GYANSETU CBT Mock Test — "+activeTest.title;$("testRunner").classList.add("open");document.body.classList.add("test-active");document.body.style.overflow="hidden";renderQuestion();clearInterval(clock);clock=setInterval(()=>{left--;updateTimer();if(left<=0)finish(true)},1000);updateTimer();
 }
 function updateTimer(){$("timer").textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0");$("timer").style.color=left<=60?"#f87171":"#fbbf24"}
-function renderQuestion(){const q=qs[idx];seen[idx]=true;$("questionCount").textContent="प्रश्न "+(idx+1)+" / "+qs.length;$("questionArea").innerHTML='<h2>'+esc(q.question)+'</h2>'+q.options.map((o,j)=>'<label class="option"><input type="radio" name="answer" value="'+j+'" '+(answers[idx]===j?'checked':'')+'> <span><b>'+String.fromCharCode(65+j)+'.</b> '+esc(o)+'</span></label>').join('');$("previous").disabled=idx===0;document.querySelectorAll('input[name="answer"]').forEach(el=>el.addEventListener("change",()=>{answers[idx]=Number(el.value);renderPalette()}));$("progress").textContent="उत्तर दिए: "+answers.filter(x=>x!==-1).length+" / "+qs.length;renderPalette()}
+function renderQuestion(){const q=qs[idx];seen[idx]=true;$("questionCount").textContent="प्रश्न "+(idx+1)+" / "+qs.length;const typeLabel=q.question_type==="statement_based"?"कथन आधारित":q.question_type==="one_liner"?"वन लाइनर":"परीक्षा-शैली";const levelLabel=q.difficulty==="moderate"?"मध्यम":q.difficulty==="very_hard"?"अति कठिन":"कठिन";$("questionArea").innerHTML='<div style="display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px"><span style="font-size:12px;font-weight:800;background:#ede9fe;color:#5b21b6;border-radius:20px;padding:4px 9px">'+typeLabel+'</span><span style="font-size:12px;font-weight:800;background:#ffedd5;color:#9a3412;border-radius:20px;padding:4px 9px">'+levelLabel+'</span></div><h2>'+esc(q.question)+'</h2>'+q.options.map((o,j)=>'<label class="option"><input type="radio" name="answer" value="'+j+'" '+(answers[idx]===j?'checked':'')+'> <span><b>'+String.fromCharCode(65+j)+'.</b> '+esc(o)+'</span></label>').join('');$("previous").disabled=idx===0;document.querySelectorAll('input[name="answer"]').forEach(el=>el.addEventListener("change",()=>{answers[idx]=Number(el.value);renderPalette()}));$("progress").textContent="उत्तर दिए: "+answers.filter(x=>x!==-1).length+" / "+qs.length;renderPalette()}
 function renderPalette(){$("palette").innerHTML=qs.map((q,i)=>{const state=review[i]?(answers[i]!==-1?"both":"review"):answers[i]!==-1?"answered":seen[i]?"seen":"";return '<button type="button" class="'+state+(i===idx?" current":"")+'" data-i="'+i+'">'+(i+1)+'</button>'}).join('')}
 function closeRunner() {if(activeTest?.is_published_to_practice&&!activeTest.is_test_session_finished){activeTest.is_test_session_finished=true;tests=tests.filter(t=>String(t.id)!==String(activeTest.id));saveLocalAITests();renderTests();}clearInterval(clock);$("palettePanel").classList.remove("open");$("togglePalette").setAttribute("aria-expanded","false");$("testRunner").classList.remove("open");document.body.classList.remove("test-active");document.body.style.overflow=""}
 async function finish(auto=false){
@@ -281,7 +281,7 @@ async function finish(auto=false){
  }
 }
 $("instantGenerate").addEventListener("click", async () => {
- const catalog=GYANSETU_SUBJECT_CATALOG,selected=catalog.find(x=>x.id===$("instantSubject").value),chapter=$("instantChapter").value.trim(),topic=selected?(selected.name+" — "+chapter):"",count=Number($("instantCount").value),btn=$("instantGenerate");
+ const catalog=GYANSETU_SUBJECT_CATALOG,selected=catalog.find(x=>x.id===$("instantSubject").value),chapter=$("instantChapter").value.trim(),topic=selected?(selected.name+" — "+chapter):"",count=Number($("instantCount").value),examType=$("instantExam").value,examName=$("instantExam").selectedOptions[0]?.textContent||"छत्तीसगढ़ राज्य परीक्षाएँ",btn=$("instantGenerate");
  if(!selected){$("instantStatus").textContent="पहले विषय चुनें।";return;}
  if(!chapter){$("instantStatus").textContent="अब उस विषय का अध्याय चुनें।";return;}
  btn.disabled=true;$("instantStatus").textContent="Gemini AI आपका अभ्यास टेस्ट बना रहा है…";
@@ -289,11 +289,11 @@ $("instantGenerate").addEventListener("click", async () => {
   if(!db)throw new Error("Supabase उपलब्ध नहीं है।");
   const {data:sessionData}=await db.auth.getSession();
   if(!sessionData?.session)throw new Error("पहले Student Login करें, फिर AI Live Test बनाएँ।");
-  const {data,error}=await db.functions.invoke("gyansetu-ai",{body:{action:"generate_test",topic,count}});
+  const {data,error}=await db.functions.invoke("gyansetu-ai",{body:{action:"generate_test",topic,count,exam_type:examType}});
   if(error)throw error;if(data?.error)throw new Error(data.error);
   const generated=normalizeQuestions(data?.questions||[]);
   if(generated.length!==count)throw new Error("AI से पूरे प्रश्न नहीं मिले। फिर से कोशिश करें।");
-  const instant={id:"instant-"+Date.now(),title:topic+" — AI Live Test",subject:topic,subject_key:selected.id,chapter_title:chapter,exam_type:"AI Practice",duration_minutes:Math.max(5,Math.ceil(count*1.2)),questions:generated,is_instant:true};
+  const instant={id:"instant-"+Date.now(),title:examName+" — "+topic+" — AI Live Test",subject:topic,subject_key:selected.id,chapter_title:chapter,exam_type:examName,duration_minutes:Math.max(5,Math.ceil(count*1.2)),questions:generated,is_instant:true};
   tests.unshift(instant);saveLocalAITests();renderTests();
   $("instantStatus").textContent=generated.length+" प्रश्नों का टेस्ट तैयार है। नीचे “आपका AI टेस्ट” में “टेस्ट जोन में अपलोड करें” या “टेस्ट शुरू करें” चुनें।";
   $("aiGeneratedTestList").scrollIntoView({behavior:"smooth",block:"center"});
@@ -323,7 +323,7 @@ $("palette").addEventListener("click",e=>{const b=e.target.closest("[data-i]");i
 initInstantSelectors();
 function setupTouchPickers(){
  const sheet=$("pickerSheet"),title=$("pickerTitle"),search=$("pickerSearch"),list=$("pickerOptions");let current=null;
- const labels={instantSubject:"① विषय चुनें",instantChapter:"② अध्याय चुनें",instantCount:"③ कितने प्रश्न?"};
+ const labels={instantExam:"⓪ परीक्षा चुनें",instantSubject:"① विषय चुनें",instantChapter:"② अध्याय चुनें",instantCount:"③ कितने प्रश्न?"};
  function close(){sheet.classList.remove("open");current=null;search.value="";}
  function refresh(){document.querySelectorAll(".picker-trigger").forEach(b=>{const s=$(b.dataset.for);if(!s)return;const opt=s.options[s.selectedIndex];b.querySelector(".picker-value").textContent=opt&&s.value?opt.textContent:(s.id==="instantSubject"?"यहाँ विषय चुनें":s.id==="instantChapter"?"पहले विषय चुनें":"प्रश्न संख्या चुनें");b.disabled=s.disabled;});}
  function draw(){if(!current)return;const term=search.value.trim().toLocaleLowerCase("hi");const opts=[...current.options].filter(o=>o.value&&o.textContent.toLocaleLowerCase("hi").includes(term));list.innerHTML=opts.map(o=>'<button type="button" class="picker-option '+(o.value===current.value?'selected':'')+'" data-value="'+esc(o.value)+'">'+esc(o.textContent)+'</button>').join("")||'<p class="muted" style="padding:16px">कोई विकल्प नहीं मिला।</p>';}
