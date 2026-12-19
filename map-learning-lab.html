@@ -66,8 +66,10 @@ document.querySelectorAll('.country').forEach((card)=>{
    topics.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
    let items=(content[region][b.textContent]||[]);
    if(isCG&&b.textContent==='जिले और संभाग')items=divisions.map(d=>d[0]+' — '+d.slice(1).join(', '));
-   panel.innerHTML='<button class="topic-close" type="button">बंद करें ✕</button><h3>'+b.textContent+'</h3><p>'+(isCG?'छत्तीसगढ़ सामान्य ज्ञान • परीक्षा उपयोगी सूची':'भारत सामान्य ज्ञान • परीक्षा उपयोगी सूची')+'</p><div class="topic-list">'+items.map((x,i)=>'<div><b>'+(i+1)+'.</b>'+x+'</div>').join('')+'</div>';
-   panel.classList.add('show');panel.querySelector('.topic-close').onclick=()=>{panel.classList.remove('show');b.classList.remove('active')};
+   panel.innerHTML='<button class="topic-close" type="button">बंद करें ✕</button><h3>'+b.textContent+'</h3><p>'+(isCG?'छत्तीसगढ़ सामान्य ज्ञान • किसी संभाग पर टैप करके उसके जिले खोलें':'भारत सामान्य ज्ञान • परीक्षा उपयोगी सूची')+'</p><div class="topic-list">'+(isCG&&b.textContent==='जिले और संभाग'?divisions.map((d,i)=>'<button type="button" class="division-open" data-div="'+i+'"><b>'+d[0]+' ↓</b>जिले देखने के लिए खोलें</button>').join(''):items.map((x,i)=>'<div><b>'+(i+1)+'.</b>'+x+'</div>').join(''))+'</div>';
+   panel.classList.add('show');
+   panel.querySelectorAll('.division-open').forEach(db=>db.onclick=()=>{const d=divisions[Number(db.dataset.div)];panel.querySelector('h3').textContent=d[0];panel.querySelector('p').textContent='इस संभाग के जिले';panel.querySelector('.topic-list').innerHTML=d.slice(1).map((x,i)=>'<div><b>जिला '+(i+1)+'</b>'+x+'</div>').join('')+'<button type="button" class="topic-close back-div">← सभी संभाग</button>';panel.querySelector('.back-div').onclick=()=>b.click()});
+   panel.querySelector('.topic-close').onclick=()=>{panel.classList.remove('show');b.classList.remove('active')};
    panel.scrollIntoView({behavior:'smooth',block:'nearest'});
   });old.replaceWith(b);
  });
