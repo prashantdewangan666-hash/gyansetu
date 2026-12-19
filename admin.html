@@ -21,6 +21,64 @@ button:disabled{opacity:.5}
 .hidden{display:none}
 #status{padding:12px;line-height:1.5;overflow-wrap:anywhere}
 small{color:#b9c5d8}
+
+/* GYANSETU MOBILE-FIRST ADMIN POLISH */
+*{box-sizing:border-box}
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+header{padding-left:max(16px,env(safe-area-inset-left))!important;padding-right:max(16px,env(safe-area-inset-right))!important}
+main{width:100%!important;min-width:0!important}
+#dashboard,#adminContent,.admin-section-open,.card{min-width:0!important;max-width:100%!important}
+.card>*{max-width:100%}
+.card img,.card video,canvas{max-width:100%;height:auto}
+.card pre,.card code{max-width:100%;overflow-x:auto}
+.card table{display:block;width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.card input,.card select,.card textarea{min-width:0!important}
+.card textarea{min-height:112px!important;resize:vertical}
+.card button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.card button:not(.admin-back){min-height:48px}
+#adminHome .admin-tile{min-width:0;overflow-wrap:anywhere}
+#adminHome .admin-tile strong,#adminHome .admin-tile span{overflow-wrap:anywhere}
+#storageUsageStats{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}
+#storageUsageStats>div{min-width:0;padding:13px!important}
+#storageUsageStats b{overflow-wrap:anywhere}
+.ebook-subject-tabs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.ebook-subject-tab{min-width:0!important;padding:10px 8px!important;white-space:normal!important;overflow-wrap:anywhere}
+#draftList,#caList,#existingTestsList{min-width:0}
+#draftList>div,#caList>div,#existingTestsList>div,.ebook-admin-row{padding:13px!important;margin:9px 0!important;overflow-wrap:anywhere}
+#draftList button,#caList button,#existingTestsList button{margin:5px 5px 2px 0!important}
+@media(max-width:640px){
+ body{font-size:14px!important}
+ header h1{font-size:24px!important;line-height:1.25}
+ header p{font-size:12px!important;line-height:1.5}
+ main{padding-left:12px!important;padding-right:12px!important;padding-bottom:calc(28px + env(safe-area-inset-bottom))!important}
+ #adminHome{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #adminHome .admin-tile{min-height:112px!important;justify-content:flex-start!important}
+ #adminHome .admin-tile strong{font-size:13px!important}
+ #adminHome .admin-tile span{font-size:10.5px!important}
+ .card{padding:16px!important;margin-bottom:14px!important}
+ .card h2{font-size:19px!important;line-height:1.35;padding-bottom:11px!important}
+ label{font-size:13px!important;margin-top:13px!important}
+ input:not([type=checkbox]),select,textarea{font-size:16px!important;min-height:48px!important;padding:12px!important}
+ input[type=file]{font-size:13px!important;min-height:46px!important}
+ .card button{width:100%!important;min-height:48px!important;margin:7px 0 3px!important}
+ .card .admin-back{width:auto!important;min-width:110px}
+ #loginBox{width:100%!important;margin:18px auto!important;padding:20px!important}
+ #storageUsageStats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #storageUsageStats>div{padding:10px!important}
+ #storageUsageStats small{font-size:11px!important}
+ .ebook-subject-tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .ebook-subject-tab{font-size:12px!important;min-height:44px!important}
+}
+@media(max-width:380px){
+ #adminHome{gap:8px!important;padding:10px!important}
+ #adminHome .admin-tile{padding:12px 10px!important;min-height:108px!important}
+ #adminHome .admin-tile strong{font-size:12px!important}
+ #adminHome .admin-tile span{font-size:10px!important}
+ .card{padding:13px!important}
+ #storageUsageStats{grid-template-columns:1fr!important}
+}
+@media(hover:none){button:hover{box-shadow:0 4px 10px rgba(157,119,22,.10)}}
+
 /* Hide manual practice-question management; retain underlying data/functions for compatibility */
 #pyqCard,#pyqDraftCard{display:none!important}
 </style>
