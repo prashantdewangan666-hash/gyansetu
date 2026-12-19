@@ -124,6 +124,14 @@ render();
  const box=document.getElementById('materials'),status=document.getElementById('materialStatus');
  const subjectKey=params.get('subject')||'';
  const requestedTitle=query;
+ // History notes are bundled locally in the page. Do not let the separate
+ // Supabase upload/material lookup replace their ready-to-read content or leave
+ // the page waiting for a remote chapter match.
+ const localHistory=[...(window.GYANSETU_EARLY_HISTORY_DATA||[]),...(window.GYANSETU_HISTORY_DATA||[]),...(window.GYANSETU_MODERN_HISTORY_DATA||[]),...(window.GYANSETU_VEDIC_HISTORY_DATA||[]),...(window.GYANSETU_MEDIEVAL_HISTORY_DATA||[]),...(window.GYANSETU_ANCIENT_EXTENDED_DATA||[]),...(window.GYANSETU_ART_CULTURE_HISTORY_DATA||[])];
+ const normalizedQuery=String(requestedTitle||'').trim().toLocaleLowerCase('hi');
+ const hasLocalHistory=localHistory.some(item=>String(item.title||'').trim().toLocaleLowerCase('hi')===normalizedQuery||(item.aliases||[]).some(alias=>String(alias||'').trim().toLocaleLowerCase('hi')===normalizedQuery));
+ const isHistoryIndex=['इतिहास','history','भारतीय इतिहास','संपूर्ण इतिहास','प्राचीन इतिहास','प्रागैतिहासिक काल','प्राचीन भारतीय इतिहास','मध्यकालीन इतिहास','मध्यकालीन भारत','आधुनिक इतिहास','आधुनिक भारत'].includes(normalizedQuery);
+ if(hasLocalHistory||isHistoryIndex) return;
  const directChapterId=params.get('chapterId')||'';
  const directSubjectId=params.get('subjectId')||'';
  const clean=v=>String(v||'').toLocaleLowerCase('hi').replace(/[\\s\\u200c\\u200d]+/g,' ').trim();
