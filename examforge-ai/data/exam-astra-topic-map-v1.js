@@ -132,7 +132,7 @@ window.EXAM_ASTRA_EXAM_PROFILES = {
   rrb_ntpc:{label:"Railway RRB NTPC",family:"railway",focus:"NTPC के आधिकारिक CBT syllabus के अनुरूप General Awareness, Mathematics और General Intelligence & Reasoning; तथ्यात्मक GA, arithmetic, series, coding, puzzles और समय-प्रबंधन."},
   rrb_group_d:{label:"Railway Group D",family:"railway",focus:"Group D के आधिकारिक CBT syllabus के अनुरूप Mathematics, General Intelligence & Reasoning, General Science और General Awareness/Current Affairs; स्कूल-स्तरीय विज्ञान और तेज arithmetic."},
   rrb_alp:{label:"Railway ALP",family:"railway",focus:"ALP के नवीनतम आधिकारिक CBT syllabus और संबंधित trade/technical scope के अनुरूप गणित, रीजनिंग, सामान्य विज्ञान और तकनीकी योग्यता; technical प्रश्न केवल चुने हुए विषय से."},
-  cgpsc_pre:{label:"CGPSC Prelims",family:"cg",focus:"CGPSC के नवीनतम आधिकारिक पाठ्यक्रम के अनुसार छत्तीसगढ़ का इतिहास, भूगोल, अर्थव्यवस्था, संस्कृति, प्रशासन, राष्ट्रीय-अंतरराष्ट्रीय GK, संविधान, विज्ञान और aptitude; तथ्य-सटीक, कथन-आधारित, मिलान और विश्लेषणात्मक प्रश्न."},
+  cg_state:{label:"CGPSC Prelims",family:"cg",focus:"CGPSC के नवीनतम आधिकारिक पाठ्यक्रम के अनुसार छत्तीसगढ़ का इतिहास, भूगोल, अर्थव्यवस्था, संस्कृति, प्रशासन, राष्ट्रीय-अंतरराष्ट्रीय GK, संविधान, विज्ञान और aptitude; तथ्य-सटीक, कथन-आधारित, मिलान और विश्लेषणात्मक प्रश्न."},
   cg_vyapam:{label:"CG Vyapam",family:"cg",focus:"संबंधित भर्ती/प्रवेश परीक्षा के आधिकारिक विज्ञापन और syllabus के अनुसार विषय-वितरण; छत्तीसगढ़ सामान्य ज्ञान, सामान्य अध्ययन और पद-विशिष्ट विषयों को परीक्षा के अनुरूप रखें।"},
   cg_police:{label:"छत्तीसगढ़ पुलिस",family:"cg",focus:"छत्तीसगढ़ पुलिस भर्ती के नवीनतम आधिकारिक syllabus के अनुरूप सामान्य ज्ञान, छत्तीसगढ़ GK, गणित, रीजनिंग और पद के अनुसार सामान्य विज्ञान/अन्य विषय; स्पष्ट, तथ्यात्मक और समयबद्ध प्रश्न."}
 };
