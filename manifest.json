@@ -1,34 +1,30 @@
 {
-  "id": "/gyansetu/",
+  "id": "./",
   "name": "GYANSETU — ज्ञान से सफलता तक",
   "short_name": "GYANSETU",
   "description": "मुफ्त प्रतियोगी परीक्षा तैयारी: विषयवार PDF ई-बुक, PYQ, मॉक टेस्ट और करंट अफेयर्स।",
   "lang": "hi",
-  "start_url": "/gyansetu/index.html",
-  "scope": "/gyansetu/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "display_override": [
-    "standalone",
-    "minimal-ui"
-  ],
+  "display_override": ["standalone", "minimal-ui"],
+  "prefer_related_applications": false,
   "orientation": "portrait-primary",
   "background_color": "#F8FAFC",
   "theme_color": "#0F172A",
-  "categories": [
-    "education"
-  ],
+  "categories": ["education"],
   "icons": [
     {
-      "src": "/gyansetu/icons/gyansetu-192.png",
+      "src": "./icons/gyansetu-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     },
     {
-      "src": "/gyansetu/icons/gyansetu-512.png",
+      "src": "./icons/gyansetu-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }
