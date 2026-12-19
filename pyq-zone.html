@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GYANSETU | PYQ Zone</title>
+<link rel="stylesheet" href="global-mobile.css?v=20261219-pyq">
+<style>
+:root{--navy:#0f172a;--blue:#1d4ed8;--orange:#f97316;--bg:#f1f5f9;--line:#dbe3ef;--muted:#64748b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#172554;font-family:Inter,"Noto Sans Devanagari",system-ui,sans-serif}
+header{background:linear-gradient(120deg,#0f172a,#1e40af);color:#fff;padding:14px max(16px,calc((100% - 980px)/2));display:flex;align-items:center;justify-content:space-between}
+header b{font-size:18px}header small{display:block;color:#cbd5e1;font-size:11px}
+main{max-width:980px;margin:auto;padding:16px 14px 48px}
+.hero{background:linear-gradient(120deg,#111d38,#1d4ed8);color:white;border-radius:18px;padding:19px;margin-bottom:16px}
+.eyebrow{font-size:10px;letter-spacing:1.4px;color:#bfdbfe;font-weight:800}.hero h1{font-size:24px;margin:6px 0}.hero p{margin:0;color:#dbeafe;font-size:13px;line-height:1.55}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;margin:14px 0;box-shadow:0 5px 18px #0f172a08}
+.heading{font-size:17px;font-weight:900;margin:0 0 4px;color:#0f172a}.sub{font-size:12px;color:var(--muted);margin:0 0 13px}
+.exam-filters{display:flex;gap:8px;overflow-x:auto;padding:2px 1px 8px;scrollbar-width:thin}
+.exam-chip{flex:0 0 auto;border:1px solid #cbd5e1;border-radius:999px;background:#f8fafc;color:#334155;padding:10px 16px;font-size:13px;font-weight:800;white-space:nowrap}
+.exam-chip.active{background:#1d4ed8;border-color:#1d4ed8;color:#fff;box-shadow:0 5px 12px #1d4ed833}
+.info{font-size:12px;color:#64748b;line-height:1.6}
+.primary{border:0;border-radius:11px;background:var(--blue);color:white;padding:12px 16px;font-weight:800;font-size:14px}
+.secondary{border:1px solid #cbd5e1;border-radius:11px;background:white;color:#1e3a8a;padding:10px 14px;font-weight:800}
+#status{font-size:13px;color:#64748b;margin:12px 0}
+.question-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-flex;border-radius:99px;padding:5px 9px;background:#dcfce7;color:#166534;font-size:11px;font-weight:900}
+.progress{height:6px;background:#e2e8f0;border-radius:9px;overflow:hidden;margin:12px 0}.progress>i{display:block;height:100%;background:#2563eb;width:0}
+.question{font-size:18px;line-height:1.65;color:#0f172a;font-weight:800;margin:18px 0}
+.option{display:flex;gap:10px;align-items:flex-start;border:1px solid #dbe3ef;border-radius:12px;padding:12px;margin:9px 0;background:#fff;line-height:1.5}
+.option.selected{border-color:#2563eb;background:#eff6ff}.option input{margin-top:4px;accent-color:#1d4ed8}
+.meta{font-size:11px;color:#64748b;line-height:1.6;margin-top:14px;padding-top:10px;border-top:1px solid #e2e8f0}
+.qnav{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:16px;flex-wrap:wrap}
+.palette{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}.num{width:35px;height:35px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:#334155;font-weight:800}.num.done{background:#dcfce7;border-color:#86efac;color:#166534}.num.current{background:#1d4ed8;border-color:#1d4ed8;color:white}
+#testView[hidden],#examView[hidden],#resultView[hidden]{display:none}
+.review{border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0;background:#fff}.correct{color:#15803d}.wrong{color:#b91c1c}
+@media(max-width:520px){main{padding:12px 10px 36px}.hero{padding:16px}.hero h1{font-size:21px}.panel{padding:13px}.question{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div><b>GYANSETU</b><small>ज्ञान से सफलता तक</small></div><a href="index.html" style="color:#fff;text-decoration:none;font-size:13px">← होम</a></header>
+<main>
+<section class="hero"><div class="eyebrow">PREVIOUS YEAR QUESTIONS • VERIFIED BANK</div><h1>PYQ Zone</h1><p>परीक्षा चुनें और उपलब्ध वास्तविक पुराने प्रश्नों का टेस्ट शुरू करें। वर्ष चुनने का कोई अलग फ़िल्टर नहीं है।</p></section>
+<section id="examView">
+ <div class="panel"><h2 class="heading">अपनी परीक्षा चुनें</h2><p class="sub">हॉरिजॉन्टल फ़िल्टर को स्लाइड करें</p>
+  <div class="exam-filters" id="examFilters">
+   <button class="exam-chip active" data-exam="SSC">SSC</button><button class="exam-chip" data-exam="Railway">Railway</button><button class="exam-chip" data-exam="State PSC">State PSC</button><button class="exam-chip" data-exam="Banking">Banking</button><button class="exam-chip" data-exam="UPSC">UPSC</button><button class="exam-chip" data-exam="Vyapam">Vyapam</button><button class="exam-chip" data-exam="Other">Other Exams</button>
+  </div>
+  <div id="selectedExamInfo" class="info">SSC के सभी उपलब्ध सत्यापित PYQ अपने आप एक टेस्ट में व्यवस्थित होंगे।</div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="primary" id="generateBtn">⚡ PYQ टेस्ट तैयार करें</button><span id="availableCount" class="info">प्रश्न जाँचे जा रहे हैं…</span></div>
+ </div>
+ <div class="panel"><h3 class="heading">यह टेस्ट कैसे बनेगा?</h3><p class="info">सिस्टम केवल डेटाबेस में मौजूद <b>Real PYQ</b> और प्रकाशित प्रश्न ही चुनेगा। प्रश्न के साथ परीक्षा, वर्ष, शिफ्ट और स्रोत दिखेगा। कोई AI-निर्मित नया सवाल वास्तविक PYQ के रूप में नहीं जोड़ा जाएगा।</p></div>
+ <p id="status" role="status">सत्यापित प्रश्नों की उपलब्धता जाँची जा रही है…</p>
+</section>
+<section id="testView" hidden>
+ <div class="panel">
+  <div class="question-head"><div><span class="pill">VERIFIED PYQ</span><h2 class="heading" id="testTitle" style="margin-top:8px">PYQ Test</h2><div class="info" id="testMeta"></div></div><button class="secondary" id="exitBtn">बाहर जाएँ</button></div>
+  <div class="progress"><i id="progressBar"></i></div><div class="question-head"><b id="qCounter">प्रश्न 1</b><span class="info" id="answeredCount">हल किए: 0</span></div>
+  <div class="question" id="questionText"></div><div id="options"></div><div class="meta" id="questionMeta"></div>
+  <div class="qnav"><button class="secondary" id="prevBtn">← पिछला</button><button class="primary" id="nextBtn">अगला →</button></div>
+  <div class="palette" id="palette"></div><button class="primary" style="width:100%;background:#0f766e" id="submitBtn">टेस्ट सबमिट करें</button>
+ </div>
+</section>
+<section id="resultView" hidden><div class="panel"><h2 class="heading">आपका PYQ टेस्ट परिणाम</h2><div id="scoreSummary"></div><h3>उत्तर और समाधान</h3><div id="reviewList"></div><button class="primary" id="backBtn">PYQ Zone पर वापस जाएँ</button></div></section>
+<p style="margin:18px 4px"><a href="pyq.html">विषयवार Practice Zone खोलें →</a></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(()=>{
+const SUPABASE_URL="https://wxbwqjvhosjjdigyhmxa.supabase.co";
+const SUPABASE_KEY="sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk";
+const db=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
+const categories=["SSC","Railway","State PSC","Banking","UPSC","Vyapam","Other"];
+let activeExam="SSC",allQuestions=[],testQuestions=[],answers=[],current=0;
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function classify(q){
+ const name=String(q.exams?.name||"").toLowerCase(),cat=String(q.exams?.category||"").toLowerCase();
+ const v=name+" "+cat;
+ if(/ssc|staff selection/.test(v))return "SSC";
+ if(/railway|rrb|rpf/.test(v))return "Railway";
+ if(/bank|ibps|sbi|rbi/.test(v))return "Banking";
+ if(/upsc|civil service/.test(v))return "UPSC";
+ if(/vyapam/.test(v))return "Vyapam";
+ if(/psc|public service commission/.test(v))return "State PSC";
+ return "Other";
+}
+function filtered(){return allQuestions.filter(q=>classify(q)===activeExam)}
+async function loadBank(){
+ if(!db){$("status").textContent="डेटाबेस कनेक्ट नहीं हो पाया। इंटरनेट जाँचकर फिर कोशिश करें।";$("availableCount").textContent="डेटाबेस उपलब्ध नहीं";return}
+ $("status").textContent="प्रकाशित वास्तविक PYQ खोजे जा रहे हैं…";
+ try{
+  const {data,error}=await db.from("questions").select("id,question_text,option_a,option_b,option_c,option_d,correct_answer,explanation,exam_year,exam_date,exam_shift,source_url,question_type,exams(name,category)").eq("is_published",true).eq("question_type","Real PYQ").order("exam_year",{ascending:false}).limit(1000);
+  if(error)throw error;
+  allQuestions=data||[];updateAvailability();
+ }catch(e){$("status").textContent="PYQ बैंक लोड नहीं हुआ: "+(e.message||"कृपया बाद में कोशिश करें");$("availableCount").textContent="लोड त्रुटि"}
+}
+function updateAvailability(){
+ const n=filtered().length;
+ $("availableCount").textContent=n+" सत्यापित प्रश्न उपलब्ध";
+ $("status").textContent=n?activeExam+" के "+n+" सत्यापित PYQ उपलब्ध हैं। बटन दबाकर टेस्ट शुरू करें।":activeExam+" के सत्यापित PYQ अभी डेटाबेस में उपलब्ध नहीं हैं। प्रश्न उपलब्ध होने पर टेस्ट अपने आप तैयार होगा।";
+}
+function setExam(exam){
+ activeExam=exam;document.querySelectorAll(".exam-chip").forEach(b=>b.classList.toggle("active",b.dataset.exam===exam));
+ $("selectedExamInfo").textContent=exam+" के सभी उपलब्ध सत्यापित PYQ एक ही टेस्ट में अपने आप व्यवस्थित होंगे। वर्ष का अलग फ़िल्टर नहीं है।";updateAvailability();
+}
+function startTest(){
+ testQuestions=filtered().slice().sort(()=>Math.random()-.5);
+ if(!testQuestions.length){$("status").textContent=activeExam+" के लिए अभी कोई सत्यापित वास्तविक PYQ उपलब्ध नहीं है। AI से नए प्रश्न बनाकर उन्हें PYQ नहीं कहा जाएगा।";return}
+ answers=Array(testQuestions.length).fill(null);current=0;
+ $("examView").hidden=true;$("resultView").hidden=true;$("testView").hidden=false;
+ $("testTitle").textContent=activeExam+" — वास्तविक PYQ टेस्ट";
+ $("testMeta").textContent=testQuestions.length+" प्रश्न · उपलब्ध सभी प्रकाशित सत्यापित प्रश्न";
+ renderQuestion();window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderQuestion(){
+ const q=testQuestions[current],opts=[q.option_a,q.option_b,q.option_c,q.option_d];
+ $("qCounter").textContent="प्रश्न "+(current+1)+" / "+testQuestions.length;
+ $("answeredCount").textContent="हल किए: "+answers.filter(x=>x!==null).length;
+ $("progressBar").style.width=((current+1)/testQuestions.length*100)+"%";
+ $("questionText").textContent=q.question_text;
+ $("options").innerHTML=opts.map((v,i)=>'<label class="option '+(answers[current]===i?"selected":"")+'"><input type="radio" name="pyqAnswer" value="'+i+'" '+(answers[current]===i?"checked":"")+'><span><b>'+String.fromCharCode(65+i)+'.</b> '+esc(v)+'</span></label>').join("");
+ $("options").querySelectorAll("input").forEach(x=>x.addEventListener("change",()=>{answers[current]=Number(x.value);renderQuestion()}));
+ const exam=q.exams?.name||activeExam,year=q.exam_year||"वर्ष सत्यापित नहीं",shift=q.exam_shift||"शिफ्ट उपलब्ध नहीं";
+ $("questionMeta").innerHTML="परीक्षा: <b>"+esc(exam)+"</b> · वर्ष: <b>"+esc(year)+"</b> · शिफ्ट: <b>"+esc(shift)+"</b>"+(q.source_url?' · <a href="'+esc(q.source_url)+'" target="_blank" rel="noopener">स्रोत देखें ↗</a>':" · स्रोत लिंक उपलब्ध नहीं");
+ $("prevBtn").disabled=current===0;$("nextBtn").textContent=current===testQuestions.length-1?"अंतिम प्रश्न":"अगला →";
+ $("palette").innerHTML=testQuestions.map((_,i)=>'<button class="num '+(i===current?"current":answers[i]!==null?"done":"")+'" data-q="'+i+'">'+(i+1)+'</button>').join("");
+ $("palette").querySelectorAll("button").forEach(b=>b.onclick=()=>{current=Number(b.dataset.q);renderQuestion()});
+}
+function finish(){
+ let correct=0,wrong=0,skip=0;
+ testQuestions.forEach((q,i)=>{const key=String(q.correct_answer||"").trim().toUpperCase(),picked=answers[i];if(picked===null)skip++;else if("ABCD"[picked]===key)correct++;else wrong++});
+ $("testView").hidden=true;$("resultView").hidden=false;
+ $("scoreSummary").innerHTML='<div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0"><div class="panel"><b>'+correct+'</b><div class="info">सही</div></div><div class="panel"><b>'+wrong+'</b><div class="info">गलत</div></div><div class="panel"><b>'+skip+'</b><div class="info">छोड़े</div></div></div>';
+ $("reviewList").innerHTML=testQuestions.map((q,i)=>{const key=String(q.correct_answer||"").trim().toUpperCase(),idx="ABCD".indexOf(key),ok=answers[i]!==null&&answers[i]===idx;return '<article class="review"><b>'+(i+1)+'. '+esc(q.question_text)+'</b><p class="'+(ok?"correct":"wrong")+'">आपका उत्तर: '+(answers[i]===null?"नहीं दिया":String.fromCharCode(65+answers[i]))+' · सही उत्तर: '+(idx>=0?key:"जाँच उपलब्ध नहीं")+'</p><p class="info">'+esc(q.explanation||"विस्तृत समाधान अभी उपलब्ध नहीं है।")+'</p><p class="info">'+esc(q.exams?.name||activeExam)+" · "+esc(q.exam_year||"वर्ष उपलब्ध नहीं")+" · "+esc(q.exam_shift||"शिफ्ट उपलब्ध नहीं")+'</p></article>'}).join("");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".exam-chip").forEach(b=>b.addEventListener("click",()=>setExam(b.dataset.exam)));
+$("generateBtn").addEventListener("click",startTest);$("prevBtn").addEventListener("click",()=>{if(current>0){current--;renderQuestion()}});
+$("nextBtn").addEventListener("click",()=>{if(current<testQuestions.length-1){current++;renderQuestion()}});
+$("submitBtn").addEventListener("click",()=>{if(confirm("क्या आप PYQ टेस्ट सबमिट करना चाहते हैं?"))finish()});
+$("exitBtn").addEventListener("click",()=>{if(confirm("टेस्ट से बाहर निकलें? आपकी मौजूदा कोशिश समाप्त हो जाएगी।")){$("testView").hidden=true;$("examView").hidden=false;updateAvailability()}});
+$("backBtn").addEventListener("click",()=>{$("resultView").hidden=true;$("examView").hidden=false;updateAvailability();window.scrollTo({top:0,behavior:"smooth"})});
+loadBank();
+})();
+</script>
+</body></html>
