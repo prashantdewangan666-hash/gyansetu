@@ -64,6 +64,84 @@ small{color:#b9c5d8}
 
 </style>
 <link rel="stylesheet" href="global-mobile.css?v=20261218-premium2">
+
+<style id="gyansetu-admin-premium">
+/* GYANSETU PALE YELLOW ADMIN REDESIGN */
+:root{color-scheme:light;--admin-ink:#302b20;--admin-muted:#756c58;--admin-line:#eadfb9;--admin-cream:#fffbea;--admin-pale:#fff4c7;--admin-yellow:#f5d76e;--admin-deep:#8b6814;--admin-card:#fffef8;--admin-soft:#fff8df;--admin-shadow:0 14px 36px rgba(95,75,25,.09)}
+html{background:var(--admin-cream)}
+body{margin:0!important;min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#fff1b7 0,transparent 38%),linear-gradient(180deg,#fffbea 0%,#fffdf5 48%,#fff8df 100%)!important;color:var(--admin-ink)!important;font-family:Inter,"Noto Sans Devanagari",system-ui,-apple-system,sans-serif!important}
+header{position:relative;background:linear-gradient(120deg,#fff1b4,#ffefaa 55%,#fff8d8)!important;color:var(--admin-ink)!important;text-align:left!important;padding:25px max(22px,calc((100% - 1080px)/2)) 24px!important;border:0!important;border-bottom:1px solid #ead58d!important;box-shadow:0 5px 22px rgba(117,91,22,.08)}
+header:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:3px;background:linear-gradient(90deg,#d7a82d,#f7df8b,#d7a82d)}
+header h1{font-size:clamp(25px,4vw,34px)!important;letter-spacing:.4px;color:#4c3b12!important;font-weight:850}
+header p{margin:6px 0 0;color:#77612a!important;font-size:14px;font-weight:600}
+main{width:min(1080px,100%)!important;max-width:1080px!important;margin:26px auto!important;padding:0 20px 54px!important}
+#loginBox,.card{background:rgba(255,254,248,.96)!important;color:var(--admin-ink)!important;border:1px solid var(--admin-line)!important;border-radius:20px!important;box-shadow:var(--admin-shadow)!important;padding:clamp(18px,3vw,28px)!important;margin:0 0 20px!important;backdrop-filter:blur(12px)}
+#loginBox{max-width:480px;margin:34px auto!important}
+#loginBox h2,.card h2,#adminHome h2{color:#584414!important;font-size:clamp(20px,2.5vw,25px)!important;font-weight:800!important;letter-spacing:-.2px}
+.card h2{padding-bottom:14px;border-bottom:1px solid #f0e5c2;margin:0 0 18px!important}
+.card h3{color:#66521e!important;font-weight:800}
+#adminHome{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px!important;max-width:none!important;margin:0 0 24px!important;padding:20px!important;background:rgba(255,248,220,.75);border:1px solid #eddfb3;border-radius:22px}
+#adminHome .admin-home-head{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 2px 10px;border-bottom:1px solid #eadfb9;margin-bottom:2px}
+#adminHome .admin-home-head h2{margin:0!important}
+#adminHome .admin-home-head:before{content:"GYANSETU • CONTROL CENTER";display:block;position:absolute;transform:translateY(31px);font-size:10px;letter-spacing:1.4px;font-weight:800;color:#9b854a}
+#adminHome .admin-home-head button{width:auto!important;min-width:94px;background:#fff!important;color:#735b20!important;border:1px solid #e7d59c!important;border-radius:12px!important}
+#adminHome .admin-tile{position:relative;display:flex!important;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px;min-height:128px!important;padding:20px!important;text-align:left!important;background:linear-gradient(145deg,#fffef8,#fff7dc)!important;border:1px solid #e9dcae!important;border-radius:17px!important;color:var(--admin-ink)!important;box-shadow:0 5px 15px rgba(95,75,25,.045);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+#adminHome .admin-tile:active{transform:scale(.985)}
+#adminHome .admin-tile:before{content:"";position:absolute;left:0;top:15px;bottom:15px;width:4px;border-radius:0 6px 6px 0;background:#e4bd4d}
+#adminHome .admin-tile strong{color:#594516!important;font-size:17px!important;font-weight:800;margin:0!important}
+#adminHome .admin-tile span{font-size:13px!important;line-height:1.55;color:#7b715b!important;font-weight:500}
+#dashboard.admin-section-open > .card.admin-active{display:block!important;width:100%!important;max-width:none!important;margin:0 auto 22px!important}
+.admin-back{width:auto!important;min-height:42px;padding:9px 15px!important;margin:0 0 20px!important;background:#fff4cb!important;color:#725719!important;border:1px solid #e8d28a!important;border-radius:12px!important;box-shadow:none!important}
+label{display:block!important;margin:17px 0 7px!important;color:#655222!important;font-size:14px!important;font-weight:750!important}
+input:not([type=checkbox]),textarea,select{display:block;width:100%!important;max-width:100%!important;min-height:48px!important;margin:7px 0 14px!important;padding:12px 14px!important;background:#fff!important;color:#302b20!important;border:1px solid #e4d9b8!important;border-radius:12px!important;font:inherit!important;font-size:15px!important;box-shadow:inset 0 1px 2px rgba(70,55,20,.025)}
+input::placeholder,textarea::placeholder{color:#a69a7d!important}
+input:focus,textarea:focus,select:focus{outline:3px solid rgba(229,190,75,.22)!important;border-color:#d5ad3e!important}
+select option{background:#fff!important;color:#302b20!important}
+input[type=file]{padding:10px!important;background:#fffdf5!important;border-style:dashed!important}
+input[type=checkbox]{accent-color:#b88b1e}
+button{width:auto;min-height:46px;padding:11px 18px!important;margin:8px 7px 4px 0!important;background:linear-gradient(135deg,#f4d875,#eac451)!important;color:#46350c!important;border:1px solid #e3c15a!important;border-radius:12px!important;font-size:14px!important;font-weight:800!important;box-shadow:0 4px 10px rgba(157,119,22,.10);cursor:pointer}
+button:hover{filter:brightness(.985);box-shadow:0 6px 15px rgba(157,119,22,.14)}
+button:disabled{opacity:.48;cursor:not-allowed}
+#loginBtn,#uploadBtn,#ebookUploadBtn,#savePyqBtn,#createTestBtn,#saveCaBtn,#publishSubjectMaterialBtn{min-width:190px}
+small{color:#83775e!important;line-height:1.6}
+p{line-height:1.65;color:#625b4b}
+#loginMessage,#uploadMessage,#ebookUploadMessage,#pyqMessage,#draftMessage,#testBuilderMessage,#caMessage,#storageUsageMessage,#smMessage{padding:10px 12px;border-radius:10px;background:#fff8df;color:#655222;overflow-wrap:anywhere}
+#storageUsageStats{gap:12px!important}
+#storageUsageStats>div{background:#fff9e5!important;border:1px solid #ecdfb8!important;border-radius:13px!important}
+#storageUsageStats b{color:#745718!important}
+#storageUsageCard .storage-meter{background:#f4edda!important;border-color:#e5d9b6!important}
+#storageUsageBar{background:#5aaf78!important}
+.ebook-subject-tabs{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))!important;gap:10px!important}
+.ebook-subject-tab{min-height:46px!important;background:#fffdf4!important;color:#665222!important;border:1px solid #e8d9a9!important;border-radius:12px!important}
+.ebook-subject-tab.active{background:#f5df91!important;color:#4c3a0c!important;border-color:#d7b54c!important;box-shadow:0 0 0 2px rgba(215,181,76,.16)!important}
+.ebook-selected-subject{background:#fff5d2!important;color:#725719!important;border:1px solid #ecdda9!important}
+.ebook-admin-row,#draftList>div,#caList>div,#existingTestsList>div{background:#fffdf5!important;border:1px solid #e9dfc2!important;border-radius:13px!important;color:#302b20!important}
+#aiPyqImportBox,#aiQuestionGenerator{background:#fff9e6!important;border:1px solid #eadcae!important;border-radius:15px!important}
+#aiPyqImportBox p,#aiQuestionGenerator p{color:#6d624b!important}
+hr{border-color:#eadfb9!important}
+#status{color:#665222!important}
+.hidden{display:none!important}
+@media(min-width:760px){
+ #pdfUploadCard,#ebookUploadCard,#pyqCard,#pyqDraftCard,#currentAffairsCard,#testBuilderCard,#subjectMaterialCard{padding:30px!important}
+ #pdfUploadCard label,#ebookUploadCard label,#pyqCard label,#currentAffairsCard label,#testBuilderCard label{max-width:100%}
+}
+@media(max-width:640px){
+ header{padding:20px 18px 18px!important}
+ main{padding:0 13px 36px!important;margin:16px auto!important}
+ #adminHome{grid-template-columns:1fr 1fr!important;gap:10px!important;padding:13px!important;border-radius:17px!important}
+ #adminHome .admin-tile{min-height:118px!important;padding:15px 12px!important;border-radius:14px!important}
+ #adminHome .admin-tile strong{font-size:14px!important;line-height:1.4}
+ #adminHome .admin-tile span{font-size:11px!important;line-height:1.45}
+ #adminHome .admin-home-head{align-items:flex-start}
+ #adminHome .admin-home-head:before{display:none}
+ #adminHome .admin-home-head h2{font-size:19px!important}
+ #storageUsageStats{grid-template-columns:1fr!important}
+ .card{border-radius:16px!important}
+ button{max-width:100%}
+ .ebook-subject-tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:360px){#adminHome{grid-template-columns:1fr!important}}
+</style>
 </head>
 <body>
 
