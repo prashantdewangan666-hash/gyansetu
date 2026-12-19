@@ -89,7 +89,7 @@ function renderHistoryIndex(){
 }
 function render(){
  const q=norm(query);
- const historyData=[...(window.GYANSETU_HISTORY_DATA||[]),...(window.GYANSETU_MODERN_HISTORY_DATA||[])];
+ const historyData=[...(window.GYANSETU_EARLY_HISTORY_DATA||[]),...(window.GYANSETU_HISTORY_DATA||[]),...(window.GYANSETU_MODERN_HISTORY_DATA||[])];
  
  if(['प्राचीन इतिहास','प्रागैतिहासिक काल','प्राचीन भारतीय इतिहास'].includes(q)){renderHistoryIndex();return;}
  const historyTopic=historyData.find(x=>(x.aliases||[]).some(a=>norm(a)===q)||norm(x.title)===q);
