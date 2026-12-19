@@ -83,11 +83,11 @@ function renderHistoryIndex(mode='all'){
  const subject=all.find(x=>x.id==='history');
  const raw=(subject?.chapters||[]).map(c=>String(c[0]||'').trim()).filter(Boolean);
  const seen=new Set(), chapters=raw.filter(name=>{const key=norm(name);if(seen.has(key))return false;seen.add(key);return true;});
- const groups=mode==='ancient'?[{name:'प्राचीन भारत',items:chapters.slice(0,21),offset:0}]:mode==='medieval'?[{name:'मध्यकालीन भारत',items:chapters.slice(21,38),offset:21}]:mode==='modern'?[{name:'आधुनिक भारत',items:chapters.slice(38,61),offset:38}]:[
+ const groups=mode==='ancient'?[{name:'प्राचीन भारत',items:chapters.slice(0,21),offset:0}]:mode==='medieval'?[{name:'मध्यकालीन भारत',items:chapters.slice(21,38),offset:21}]:mode==='modern'?[{name:'आधुनिक भारत',items:chapters.slice(38,63),offset:38}]:[
   {name:'प्राचीन भारत',items:chapters.slice(0,21),offset:0},
   {name:'मध्यकालीन भारत',items:chapters.slice(21,38),offset:21},
   {name:'आधुनिक भारत',items:chapters.slice(38,61),offset:38},
-  {name:'भारतीय कला एवं संस्कृति तथा समेकित अध्ययन',items:chapters.slice(61),offset:61}
+  {name:'भारतीय कला एवं संस्कृति तथा समेकित अध्ययन',items:chapters.slice(63),offset:63}
  ];
  const total=groups.reduce((n,g)=>n+g.items.length,0);
  document.getElementById('topicTitle').textContent=mode==='all'?'भारतीय इतिहास — संपूर्ण अध्ययन क्रम':groups[0].name;
