@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0f172a"><title>EXAMFORGE AI | Smart CBT Test Maker</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#172554;font-family:Arial,'Noto Sans Devanagari',sans-serif}header{background:linear-gradient(120deg,#0f172a,#1d4ed8);color:#fff;padding:18px;text-align:center}header h1{margin:0;font-size:23px}header p{margin:5px 0 0;color:#dbeafe}main{max-width:1050px;margin:22px auto;padding:0 14px}.card{background:#fff;border-radius:15px;padding:18px;margin:14px 0;box-shadow:0 5px 20px #0f172a12}.muted{color:#64748b;font-size:14px}.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}.filters{display:flex;gap:8px;flex-wrap:wrap}.filters select{padding:10px;border:1px solid #cbd5e1;border-radius:9px;background:white;color:#172554}.test-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.test-section{margin-top:18px}.section-heading{display:flex;align-items:center;gap:10px;margin:0 0 12px}.section-heading h3{margin:0;font-size:18px}.type-badge{display:inline-flex;align-items:center;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:900;letter-spacing:.06em}.published-badge{background:#dcfce7;color:#166534;border:1px solid #86efac}.demo-badge{background:#ffedd5;color:#9a3412;border:1px solid #fdba74}.test-card{border:1px solid #dbe3ef;border-radius:13px;padding:16px;background:#fff}.test-card h3{margin:0 0 8px}.meta{display:flex;gap:7px;flex-wrap:wrap;color:#64748b;font-size:12px;margin:10px 0 14px}.meta span{background:#f1f5f9;padding:5px 8px;border-radius:20px}.btn{border:0;border-radius:9px;padding:11px 15px;font-weight:700;cursor:pointer;background:#1d4ed8;color:#fff}.btn.orange{background:#f97316}.btn.gray{background:#e2e8f0;color:#334155}.btn.purple{background:#7c3aed}.btn.green{background:#059669}.btn:disabled{opacity:.45;cursor:not-allowed}.hidden{display:none!important}#testRunner{position:fixed;inset:0;z-index:99999;background:#f1f5f9;overflow:auto;display:none}#testRunner.open{display:block}.runner-head{position:sticky;top:0;background:#0f172a;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:2}.runner-head strong{font-size:16px}.timer{font-size:22px;font-weight:800;color:#fbbf24}.runner-wrap{max-width:1100px;margin:16px auto;padding:0 14px}.runner-grid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:14px}.question h2{font-size:20px;line-height:1.6}.option{display:flex;gap:10px;align-items:flex-start;border:1px solid #dbe3ef;border-radius:10px;padding:13px;margin:9px 0;cursor:pointer}.option:has(input:checked){border-color:#2563eb;background:#eff6ff}.option input{margin-top:4px;accent-color:#2563eb}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;position:sticky;bottom:0;z-index:5;background:#fff;padding:12px 0 calc(14px + env(safe-area-inset-bottom));border-top:1px solid #e2e8f0;box-shadow:0 -8px 18px #0f172a0c}.runner-wrap{padding-bottom:calc(90px + env(safe-area-inset-bottom))}.runner-grid{align-items:start}.question{min-width:0}.option{line-height:1.55}.palette-card{position:fixed;z-index:100001;top:0;right:0;bottom:0;width:min(360px,88vw);max-width:100%;margin:0;border-radius:16px 0 0 16px;overflow-y:auto;transform:translateX(110%);transition:transform .22s ease;box-shadow:-18px 0 50px #0f172a40;padding:calc(18px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom))}.palette-card.open{transform:translateX(0)}.runner-grid{grid-template-columns:minmax(0,1fr)}.question{width:100%}.gs-bottom{transition:transform .15s}.test-active .gs-bottom{display:none!important}.test-active{padding-bottom:0!important;overflow:hidden!important}.test-active #testRunner{padding-bottom:env(safe-area-inset-bottom)}.test-active .runner-head{padding-top:calc(12px + env(safe-area-inset-top))}.test-active #practiceSaveDialog.hidden{display:none!important}.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.palette button{aspect-ratio:1;border:0;border-radius:8px;background:#e2e8f0;color:#334155;font-weight:800}.palette button.answered{background:#059669;color:#fff}.palette button.seen{background:#ef4444;color:#fff}.palette button.review{background:#7c3aed;color:#fff}.palette button.both{background:linear-gradient(135deg,#059669 50%,#7c3aed 50%);color:#fff}.palette button.current{outline:3px solid #2563eb;outline-offset:2px}.legend{font-size:12px;line-height:2;color:#475569}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}.result-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.stat{background:#eff6ff;border-radius:11px;padding:14px;text-align:center}.stat b{display:block;font-size:25px;color:#1d4ed8}.solution{border:1px solid #dbe3ef;border-left:5px solid #94a3b8;border-radius:10px;padding:13px;margin:10px 0}.solution.good{border-left-color:#059669}.solution.bad{border-left-color:#ef4444}.status{padding:10px;background:#eff6ff;border-radius:9px;margin:10px 0}@media(max-width:760px){.runner-grid{grid-template-columns:1fr}.palette{grid-template-columns:repeat(5,1fr)}.runner-head{display:flex;flex-wrap:wrap;align-items:center;padding-left:10px;padding-right:10px;gap:8px}.runner-head>strong{flex:1 0 100%;font-size:14px;max-width:none;overflow:visible;text-overflow:clip;white-space:normal}.runner-head>div{display:flex;flex:1 1 100%;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:6px;min-width:0}.runner-head .btn{flex:0 1 auto;min-width:0;padding:9px 10px;font-size:12px;white-space:nowrap}.timer{flex:0 0 auto;font-size:17px}#testRunner{height:100dvh;min-height:100vh;overscroll-behavior:contain}.question h2{font-size:19px;line-height:1.55}}
+
+/* PREMIUM AI TEST GENERATOR REDESIGN — preserve all controls and logic */
+body{background:radial-gradient(ellipse at 5% 0%,#e8eaff 0,transparent 36%),#f3f6fc!important;color:#172554!important;font-family:system-ui,'Noto Sans Devanagari',sans-serif!important}
+body>header{position:relative!important;text-align:left!important;padding:27px 18px 30px!important;background:radial-gradient(circle at 88% 15%,#8b5cf680,transparent 30%),linear-gradient(135deg,#10112f,#302477 60%,#1d4ed8)!important;border-radius:0 0 28px 28px!important;box-shadow:0 16px 40px #312e8140!important}
+body>header h1{font-size:25px!important;font-weight:900!important;letter-spacing:-.4px!important}
+body>header p{font-size:12px!important;color:#e0e7ff!important}
+main{max-width:980px!important;padding:16px 13px 38px!important;margin:0 auto!important}
+main>.card{border:1px solid #e1e8f4!important;border-radius:22px!important;padding:14px!important;background:#ffffffd9!important;box-shadow:0 10px 30px #1725540c!important}
+main>.card>.card:first-child{border:1px solid #ddd6fe!important;border-radius:20px!important;background:radial-gradient(circle at 100% 0%,#ddd6fe80,transparent 35%),linear-gradient(145deg,#fff,#f4f2ff)!important;padding:19px!important;box-shadow:0 10px 28px #6d28d90c!important}
+main>.card>.card:first-child h2{font-size:21px!important;font-weight:900!important;color:#302477!important;letter-spacing:-.4px!important}
+main .muted{font-size:12px!important;line-height:1.6!important;color:#64748b!important}
+main label{color:#25365b!important}
+main select,main input,main textarea{border:1px solid #d5deed!important;border-radius:13px!important;background:#fff!important;min-height:44px!important;box-shadow:0 2px 6px #17255408!important}
+main select:focus,main input:focus,main textarea:focus{outline:3px solid #c4b5fd!important;border-color:#8b5cf6!important}
+main .btn{border-radius:12px!important;padding:11px 16px!important;font-weight:850!important;box-shadow:0 5px 12px #1d4ed822!important}
+main .btn.purple{background:linear-gradient(135deg,#6d28d9,#4f46e5)!important}
+main .btn.orange{background:linear-gradient(135deg,#fb923c,#ea580c)!important}
+main .btn.green{background:linear-gradient(135deg,#10b981,#047857)!important}
+main .test-section{margin-top:24px!important}
+main .section-heading{padding-bottom:10px!important;border-bottom:1px solid #e7edf6!important}
+main .section-heading h3{font-size:17px!important;font-weight:900!important;color:#1e2d50!important}
+main .test-card{border:1px solid #e0e7f2!important;border-radius:18px!important;padding:16px!important;background:linear-gradient(145deg,#fff,#f9fbff)!important;box-shadow:0 7px 20px #1725540a!important}
+main .test-card h3{font-size:16px!important;font-weight:900!important}
+main .meta span{background:#eef2ff!important;color:#43558a!important;border-radius:999px!important}
+main .status{border:1px solid #dbeafe!important;border-radius:13px!important;background:#eff6ff!important}
+@media(max-width:600px){main{padding:12px 10px 30px!important}main>.card{padding:10px!important;border-radius:18px!important}main>.card>.card:first-child{padding:15px!important}body>header{padding:22px 15px 25px!important}}
+
+
+/* GYANSETU AI TEST — premium touch-first UI refresh */
+:root{--gs-ink:#172554;--gs-violet:#5b35c9;--gs-blue:#2454d7;--gs-soft:#eef2ff;--gs-line:#e4e9f4}
+body{background:radial-gradient(ellipse at 85% 5%,#ddd6fe80,transparent 32%),linear-gradient(180deg,#f7f8ff,#edf3fb)!important;color:var(--gs-ink)!important}
+body>header{padding:30px 20px 34px!important;background:radial-gradient(circle at 85% 0%,#a78bfa66,transparent 30%),linear-gradient(130deg,#11152f,#352477 58%,#1d4ed8)!important;border-radius:0 0 32px 32px!important}
+body>header:after{content:'✦  AI POWERED EXAM PRACTICE';display:inline-flex;margin-top:15px;padding:7px 12px;border:1px solid #ffffff42;border-radius:99px;color:#e9e7ff;font-size:10px;font-weight:900;letter-spacing:1.1px}
+body>header h1{font-size:clamp(23px,5vw,30px)!important;letter-spacing:.2px!important}
+main{max-width:900px!important;padding:18px 13px 40px!important}
+main>.card{border:1px solid #e1e7f2!important;border-radius:26px!important;padding:17px!important;background:#ffffffed!important;box-shadow:0 14px 36px #26345b12!important}
+main>.card>.card:first-child{position:relative;overflow:hidden;border:1px solid #d9d2ff!important;border-radius:24px!important;padding:20px!important;background:linear-gradient(145deg,#fff 0%,#f5f2ff 58%,#eff5ff 100%)!important;box-shadow:0 12px 28px #5841a312!important}
+main>.card>.card:first-child:before{content:'AI';position:absolute;right:-8px;top:-35px;font-size:120px;font-weight:1000;color:#6d5bd00b;pointer-events:none}
+main>.card>.card:first-child h2{font-size:22px!important;color:#33217b!important}
+main .filters{gap:12px!important;position:relative;z-index:1}
+main .filters label{display:block!important;min-width:100%!important;padding:12px!important;border:1px solid #e2e6f2!important;border-radius:17px!important;background:#ffffffd9!important;box-shadow:0 5px 15px #24345b08!important}
+main .filters label>span{font-size:13px!important;color:#5140a0!important;letter-spacing:.2px}
+main .filters select{display:none!important}
+.picker-trigger{display:flex;width:100%;min-height:52px;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;padding:13px 14px;border:1px solid #dfe4f0;border-radius:13px;background:linear-gradient(180deg,#fff,#f8f9ff);color:#24345b;text-align:left;font:700 15px system-ui,'Noto Sans Devanagari',sans-serif;box-shadow:0 3px 9px #1e2a4a08;cursor:pointer}
+.picker-trigger:after{content:'⌄';font-size:22px;color:#6546c5}.picker-trigger:disabled{opacity:.45;cursor:not-allowed}.picker-trigger .picker-value{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main #instantGenerate{width:100%;min-height:54px!important;margin-top:5px!important;border-radius:16px!important;background:linear-gradient(110deg,#6d28d9,#4f46e5 55%,#2454d7)!important;font-size:16px!important;box-shadow:0 10px 22px #5145cd38!important}
+main #instantStatus{position:relative;z-index:1;line-height:1.7!important;padding:13px!important}
+main #loadStatus{border-radius:15px!important}
+main .section-heading{align-items:center!important;margin:6px 0 15px!important;padding:0 0 13px!important}
+main .section-heading h3{font-size:20px!important}
+main .test-grid{grid-template-columns:1fr!important;gap:13px!important}
+main .test-card{position:relative;border:1px solid #e0e6f2!important;border-radius:22px!important;padding:18px!important;background:linear-gradient(145deg,#fff,#f7f8ff)!important;box-shadow:0 9px 24px #25365b0d!important}
+main .test-card:before{content:'';position:absolute;left:0;top:18px;bottom:18px;width:4px;border-radius:0 5px 5px 0;background:linear-gradient(#8b5cf6,#2563eb)}
+main .test-card h3{font-size:18px!important;line-height:1.55!important;margin:10px 0!important}
+main .test-card .meta{gap:7px!important}.test-card .meta span{padding:7px 10px!important;background:#eef2ff!important;color:#48558b!important;font-weight:700}
+main .test-card>div:last-child{display:grid!important;grid-template-columns:1fr!important;gap:9px!important}
+main .test-card .btn{min-height:48px!important;border-radius:14px!important;font-size:14px!important}
+main .test-card .btn.start{background:linear-gradient(110deg,#2454d7,#4338ca)!important}
+main .test-card .btn.green{background:linear-gradient(110deg,#10a978,#047857)!important}
+main #attemptHistory{margin-top:18px!important}
+#attemptHistory h2{font-size:21px!important}
+#pickerSheet{position:fixed;inset:0;z-index:100020;display:none;align-items:flex-end;justify-content:center;background:#0c1236a6;padding:12px;backdrop-filter:blur(7px)}
+#pickerSheet.open{display:flex;animation:pickerFade .18s ease}
+@keyframes pickerFade{from{opacity:0}to{opacity:1}}
+.picker-panel{width:min(560px,100%);max-height:min(78dvh,720px);display:flex;flex-direction:column;border:1px solid #ffffffb0;border-radius:26px 26px 18px 18px;background:#fff;box-shadow:0 25px 70px #090f2c55;overflow:hidden;animation:pickerUp .22s ease}
+@keyframes pickerUp{from{transform:translateY(35px)}to{transform:translateY(0)}}
+.picker-grip{width:42px;height:5px;border-radius:9px;background:#d6dbea;margin:10px auto 2px}
+.picker-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 18px 10px}.picker-top h3{margin:0;color:#202c55;font-size:19px}.picker-close{width:36px;height:36px;border:0;border-radius:50%;background:#f0f2f9;color:#3b4668;font-size:20px}
+#pickerSearch{margin:0 16px 10px;padding:13px 15px;border:1px solid #dce2ef;border-radius:13px;background:#f8faff;font-size:15px;outline:none}
+#pickerOptions{overflow:auto;padding:0 12px 18px;overscroll-behavior:contain}
+.picker-option{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:14px 13px;margin:4px 0;border:1px solid transparent;border-radius:13px;background:#fff;color:#27365d;text-align:left;font:650 15px system-ui,'Noto Sans Devanagari',sans-serif}
+.picker-option:active,.picker-option.selected{background:#f0edff;border-color:#d8ceff;color:#4c2bb5}.picker-option.selected:after{content:'✓';font-weight:900;color:#5b35c9}
+#testRunner{background:#f3f6fc!important}.runner-head{background:linear-gradient(110deg,#10152f,#302477 65%,#1d4ed8)!important;box-shadow:0 5px 18px #121a3c30!important}.runner-wrap{max-width:1000px!important;padding-top:14px!important}
+#testRunner .question{border:1px solid #e0e7f2!important;border-radius:22px!important;box-shadow:0 10px 28px #1725540d!important;padding:18px!important}
+#testRunner .question h2{font-size:clamp(18px,4vw,22px)!important;line-height:1.7!important;color:#1d2b52!important}
+#testRunner .option{border:1px solid #e0e6f1!important;border-radius:15px!important;padding:15px!important;background:#fff!important;transition:.15s ease}
+#testRunner .option:has(input:checked){border-color:#6d5ce7!important;background:#f1efff!important;box-shadow:0 0 0 2px #d9d2ff!important}
+#testRunner .actions{border-radius:16px 16px 0 0!important}
+#testRunner .btn{border-radius:12px!important}
+#testRunner .palette-card{border:1px solid #e0e6f2!important;border-radius:22px 0 0 22px!important}
+#testRunner .palette button{border-radius:11px!important}
+#practiceSaveDialog>div{border:1px solid #e5e7eb;border-radius:24px!important;box-shadow:0 25px 70px #0006!important}
+@media(min-width:620px){main .filters label{min-width:calc(50% - 8px)!important;flex:1!important}main .filters label:nth-child(3){min-width:150px!important;flex:0 0 180px!important}main .test-card>div:last-child{grid-template-columns:1fr 1fr!important}}
+@media(max-width:600px){body>header{padding:25px 17px 29px!important}main{padding:13px 10px 30px!important}main>.card{padding:12px!important}main>.card>.card:first-child{padding:16px!important}.picker-panel{max-height:82dvh}.runner-head{backdrop-filter:blur(12px)}}
+
+/* COMPACT AI TEST LAYOUT — reduce excess vertical whitespace */
+main{padding-top:9px!important;padding-bottom:22px!important}
+main>.card{padding:10px!important;margin:8px 0!important;border-radius:18px!important}
+main>.card>.card:first-child{padding:12px!important;border-radius:17px!important}
+main>.card>.card:first-child h2{font-size:19px!important;margin:0 0 4px!important}
+main>.card>.card:first-child>p{margin:4px 0 8px!important;line-height:1.45!important}
+main .filters{gap:7px!important;margin-top:7px!important}
+main .filters label{min-width:0!important;flex:1 1 calc(50% - 5px)!important;padding:8px!important;border-radius:13px!important}
+main .filters label>span{font-size:12px!important;line-height:1.3!important}
+.picker-trigger{min-height:43px!important;margin-top:5px!important;padding:9px 10px!important;border-radius:11px!important;font-size:13px!important}
+.picker-trigger:after{font-size:19px!important}
+main #instantGenerate{min-height:44px!important;margin-top:1px!important;padding:9px 12px!important;border-radius:12px!important;font-size:14px!important}
+main #instantStatus{margin:7px 0 0!important;padding:8px 10px!important;line-height:1.45!important;font-size:12px!important;border-radius:11px!important}
+main .card>.card:first-child>p:last-child{margin:5px 0 0!important}
+main #loadStatus{margin:7px 0!important;padding:8px 10px!important;font-size:12px!important}
+main .section-heading{margin:3px 0 8px!important;padding:0 0 7px!important}
+main .section-heading h3{font-size:18px!important}
+main .test-section{margin-top:9px!important}
+main .test-grid{gap:8px!important}
+main .test-card{padding:12px!important;border-radius:16px!important}
+main .test-card:before{top:12px!important;bottom:12px!important}
+main .test-card h3{font-size:16px!important;line-height:1.4!important;margin:5px 0!important}
+main .test-card .meta{gap:5px!important;margin:6px 0 9px!important}
+main .test-card .meta span{padding:5px 8px!important;font-size:11px!important}
+main .test-card>div:last-child{gap:7px!important}
+main .test-card .btn{min-height:40px!important;padding:8px 10px!important;border-radius:11px!important;font-size:13px!important}
+main #attemptHistory{margin-top:9px!important;padding:12px!important}
+main #attemptHistory h2{font-size:18px!important;margin:0 0 5px!important}
+main #attemptHistory p{margin:5px 0!important;line-height:1.45!important}
+@media(max-width:600px){main{padding:8px 9px 18px!important}main>.card{padding:9px!important;margin:7px 0!important}main>.card>.card:first-child{padding:11px!important}main .filters label{flex:1 1 calc(50% - 4px)!important}main .filters label:nth-child(3){flex:1 1 calc(50% - 4px)!important;min-width:0!important}main #instantGenerate{flex:1 1 100%!important;width:100%!important}main .test-card>div:last-child{grid-template-columns:1fr!important}}
+</style>
+</head><body>
+<header><h1>EXAMFORGE AI</h1><p>ज्ञान से सफलता तक · परीक्षा जैसा अभ्यास</p></header>
+<main><section class="card"><section class="card" style="border:1px solid #c4b5fd;background:linear-gradient(135deg,#faf5ff,#eff6ff)">
+<h2 style="margin:0 0 8px">🤖 AI Live Instant Test</h2><p class="muted">परीक्षा, विषय, अध्याय और 25/50 प्रश्न चुनें। AI टेस्ट तैयार होते ही CBT अपने-आप शुरू होगा।</p>
+<div class="filters" style="width:100%;align-items:stretch">
+<label style="flex:1;min-width:190px;font-weight:700;font-size:13px"><span style="display:block;font-size:15px;font-weight:900;color:#4c1d95">⓪ परीक्षा चुनें</span><select id="instantExam" style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#172554"><option value="cg_state" selected>छत्तीसगढ़ राज्य परीक्षाएँ</option><option value="cgpsc">CGPSC</option><option value="cg_vyapam">CG व्यापम</option><option value="cg_police">छत्तीसगढ़ पुलिस</option><option value="ssc">SSC</option><option value="railway">Railway RRB</option><option value="banking">Banking</option></select></label><label style="flex:1;min-width:190px;font-weight:700;font-size:13px"><span style="display:block;font-size:15px;font-weight:900;color:#4c1d95">① विषय चुनें</span><select id="instantSubject" style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#172554"><option value="">पहले विषय चुनें</option></select></label>
+<label style="flex:1;min-width:190px;font-weight:700;font-size:13px"><span style="display:block;font-size:15px;font-weight:900;color:#4c1d95">② अध्याय चुनें</span><select id="instantChapter" disabled style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#172554"><option value="">पहले विषय चुनें</option></select></label>
+<label style="min-width:125px;font-weight:700;font-size:13px"><span style="display:block;font-size:15px;font-weight:900;color:#4c1d95">③ कितने प्रश्न?</span><select id="instantCount" style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#172554"><option value="25" selected>25 प्रश्न</option><option value="50">50 प्रश्न</option></select></label>
+<button class="btn purple" id="instantGenerate" type="button" style="align-self:end;min-height:46px">AI से टेस्ट बनाएँ</button>
+</div><p id="instantStatus" class="status" aria-live="polite">AI Live Test के लिए Student Login आवश्यक है। विषय और अध्याय चुनकर टेस्ट बनाएँ।</p><p style="margin:8px 0 0;font-size:13px;color:#475569">लॉगिन नहीं है? <a href="../student.html" style="color:#1d4ed8;font-weight:800">Student Login करें →</a></p>
+</section><p id="loadStatus" class="status">विषय और अध्याय चुनकर AI टेस्ट बनाएँ। टेस्ट तैयार होते ही अपने-आप शुरू होगा।</p><section class="test-section"><div class="section-heading"><h3>आपका AI टेस्ट</h3><span class="type-badge" style="background:#ede9fe;color:#5b21b6">AI GENERATED</span></div><div id="aiGeneratedTestList" class="test-grid"></div><p id="aiGeneratedEmpty" class="muted">ऊपर विषय और अध्याय चुनकर AI टेस्ट बनाएँ। तैयार टेस्ट यहीं दिखाई देगा।</p></section></section><section class="card" id="attemptHistory"><h2 style="margin:0 0 8px">📊 मेरी Mock Test History</h2><p class="muted">इस डिवाइस पर आपके हाल के टेस्ट परिणाम सेव रहेंगे।</p><div id="attemptHistoryList" class="grid"></div></section>
+<p style="text-align:center;color:#64748b">EXAMFORGE AI · Smart Exam Practice</p></main>
+<div id="pickerSheet" aria-modal="true" role="dialog" aria-labelledby="pickerTitle"><div class="picker-panel"><div class="picker-grip"></div><div class="picker-top"><h3 id="pickerTitle">विकल्प चुनें</h3><button type="button" class="picker-close" id="pickerClose" aria-label="बंद करें">×</button></div><input id="pickerSearch" type="search" placeholder="🔎 खोजें..." autocomplete="off"><div id="pickerOptions"></div></div></div>
+<div id="testRunner" aria-modal="true" role="dialog"><div class="runner-head"><strong id="runnerTitle">GYANSETU CBT Test</strong><div style="display:flex;align-items:center;gap:8px"><button class="btn gray" id="togglePalette" type="button" aria-expanded="false" aria-controls="palettePanel">☰ प्रश्न सूची</button><span class="timer" id="timer">10:00</span><button class="btn gray" id="exitTest">बंद करें</button></div></div><div class="runner-wrap"><div class="runner-grid"><section class="card question"><div class="toolbar"><b id="questionCount">प्रश्न 1 / 10</b><span class="muted" id="progress">उत्तर दिए: 0</span></div><div id="questionArea"></div><div class="actions"><button class="btn gray" id="previous">Previous</button><button class="btn gray" id="clear">Clear Response</button><button class="btn purple" id="mark">Mark for Review &amp; Next</button><button class="btn green" id="saveNext">Save &amp; Next</button></div></section><aside class="card palette-card" id="palettePanel" aria-label="प्रश्न सूची"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">सभी प्रश्न</h3><button class="btn gray" id="closePalette" type="button">✕</button></div><div id="palette" class="palette"></div><p class="legend"><span class="dot" style="background:#059669"></span>उत्तर दिया<br><span class="dot" style="background:#ef4444"></span>देखा / छोड़ा<br><span class="dot" style="background:#7c3aed"></span>Review के लिए मार्क<br><span class="dot" style="background:#e2e8f0"></span>नहीं देखा</p><button class="btn orange" style="width:100%" id="submit">टेस्ट सबमिट करें</button></aside></div></div></div>
+<div id="practiceSaveDialog" class="hidden" role="dialog" aria-modal="true" aria-labelledby="practiceSaveTitle" style="position:fixed;inset:0;z-index:100010;background:#0f172acc;display:flex;align-items:center;justify-content:center;padding:18px"><div style="background:#fff;color:#172554;width:min(420px,100%);border-radius:18px;padding:20px;box-shadow:0 20px 60px #0005"><div style="display:flex;justify-content:space-between;align-items:center"><h3 id="practiceSaveTitle" style="margin:0">टेस्ट जोन में जोड़ें</h3><button type="button" class="btn gray" id="closePracticeSave">✕</button></div><p class="muted">यह टेस्ट अपने चुने हुए विषय और अध्याय के टेस्ट जोन सेक्शन में स्थायी रूप से प्रकाशित होगा।</p><p id="practiceSaveTarget" class="status"></p><button class="btn green" id="confirmPracticeUpload" type="button" style="width:100%">✓ अभी अपलोड करें</button><p id="practiceSaveStatus" class="status" aria-live="polite"></p></div></div>
+<script src="data/syllabus-v20261219.js?v=20261219-catalog-fix"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+const GYANSETU_SUBJECT_CATALOG=Array.isArray(window.GYANSETU_SYLLABUS)?window.GYANSETU_SYLLABUS:[];
+const db=window.supabase?.createClient('https://wxbwqjvhosjjdigyhmxa.supabase.co','sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk');
+const $=id=>document.getElementById(id);const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const demoQuestions=[
+{question:"भारत का संविधान कब लागू हुआ?",options:["15 अगस्त 1947","26 जनवरी 1950","26 नवंबर 1949","2 अक्टूबर 1950"],answer:1,explanation:"भारतीय संविधान 26 जनवरी 1950 को लागू हुआ।"},
+{question:"12 × 8 का मान कितना है?",options:["86","92","96","108"],answer:2,explanation:"12 × 8 = 96।"},
+{question:"श्रृंखला पूरी करें: 2, 4, 8, 16, ?",options:["18","24","30","32"],answer:3,explanation:"हर पद पिछले पद का दोगुना है, इसलिए अगला पद 32 है।"},
+{question:"'जल' का पर्यायवाची कौन-सा है?",options:["अनल","नीर","पवन","गगन"],answer:1,explanation:"नीर, जल का पर्यायवाची शब्द है।"},
+{question:"भारत की राजधानी क्या है?",options:["मुंबई","कोलकाता","नई दिल्ली","चेन्नई"],answer:2,explanation:"भारत की राजधानी नई दिल्ली है।"},
+{question:"यदि A=1, B=2, तो CAT का योग क्या होगा?",options:["21","22","24","26"],answer:2,explanation:"C=3, A=1 और T=20; कुल 24।"},
+{question:"कंप्यूटर का मस्तिष्क किसे कहा जाता है?",options:["CPU","Monitor","Keyboard","Mouse"],answer:0,explanation:"CPU निर्देशों को प्रोसेस करता है, इसलिए इसे कंप्यूटर का मस्तिष्क कहते हैं।"},
+{question:"छत्तीसगढ़ की राजधानी क्या है?",options:["बिलासपुर","दुर्ग","रायपुर","जगदलपुर"],answer:2,explanation:"छत्तीसगढ़ की राजधानी रायपुर है।"},
+{question:"विटामिन C का अच्छा स्रोत कौन है?",options:["आँवला","चावल","घी","नमक"],answer:0,explanation:"आँवला विटामिन C का समृद्ध स्रोत है।"},
+{question:"एक घंटे में कितने मिनट होते हैं?",options:["30","45","60","100"],answer:2,explanation:"एक घंटे में 60 मिनट होते हैं।"}
+];
+let tests=[],activeTest=null,qs=[],answers=[],seen=[],review=[],idx=0,left=600,clock=null,done=false;
+
+function renderAttemptHistory(){
+ const box=$("attemptHistoryList");if(!box)return;
+ let rows=[];try{rows=JSON.parse(localStorage.getItem("examforge_test_history_v1")||"[]")}catch(_){}
+ if(!rows.length){box.innerHTML='<p class="muted">अभी कोई टेस्ट हिस्ट्री नहीं है। पहला टेस्ट देकर अपना रिकॉर्ड यहाँ देखें।</p>';return;}
+ box.innerHTML=rows.slice(0,8).map(x=>'<article class="test-card"><h3>'+esc(x.title)+'</h3><div class="meta"><span>'+esc(x.subject)+'</span><span>'+new Date(x.date).toLocaleDateString("hi-IN")+'</span><span>'+x.total+' प्रश्न</span></div><p><b>स्कोर:</b> '+Number(x.score).toFixed(2)+' / '+x.maxScore+'　|　<b>Accuracy:</b> '+Number(x.accuracy).toFixed(1)+'%</p><p class="muted">सही '+x.correct+' · गलत '+x.wrong+' · छोड़े '+x.skip+'</p></article>').join("");
+}
+
+function normalizeQuestions(raw){
+ if(!Array.isArray(raw))return[];
+ return raw.map(q=>{
+  const rawAnswer=q.answer??q.correct_answer??q.correctAnswer;
+  const letter=String(rawAnswer??"").trim().toUpperCase().replace(/^OPTION[\s_-]*/,"");
+  const parsed=Number.isInteger(Number(rawAnswer))&&String(rawAnswer).trim()!==""?Number(rawAnswer):"ABCD".indexOf(letter);
+  const answer=Number.isInteger(parsed)&&parsed>=0&&parsed<=3?parsed:null;
+  return{id:q.id??q.question_id??null,question:q.question??q.question_text??"",options:Array.isArray(q.options)?q.options:[q.option_a,q.option_b,q.option_c,q.option_d],answer,explanation:q.explanation??"",question_type:q.question_type??"exam_style",difficulty:q.difficulty??"hard"};
+ }).filter(q=>q.question&&q.options.length===4&&q.options.every(x=>x!==null&&x!==undefined)&&((Number.isInteger(q.answer)&&q.answer>=0&&q.answer<=3)||Boolean(q.id)));
+}
+function addDemo(){tests.push({id:"demo-gyansetu-10",title:"EXAMFORGE AI Demo CBT Test",subject:"Mixed Subjects",exam_type:"Demo",duration_minutes:10,questions:demoQuestions,is_demo:true})}
+function saveLocalAITests(){try{localStorage.setItem("examforge_saved_ai_tests_v1",JSON.stringify(tests.filter(t=>t.is_instant&&!t.is_practice_zone&&!t.is_published_to_practice&&!t.is_test_session_finished).slice(0,30)));}catch(e){$("loadStatus").textContent="टेस्ट इस डिवाइस में सेव नहीं हो पाया: "+(e.message||"Storage full");}}
+function loadTests(){tests=[];try{const saved=JSON.parse(localStorage.getItem("examforge_saved_ai_tests_v1")||"[]");saved.forEach(x=>tests.push({...x,is_instant:true,is_saved_practice:true}));}catch(e){}renderTests();$("loadStatus").textContent=tests.some(x=>!x.is_practice_zone)?"आपके AI टेस्ट उपलब्ध हैं। हर टेस्ट को शुरू करें या टेस्ट जोन में अपलोड करें।":"AI से टेस्ट बनाइए — बनते ही अपलोड का विकल्प यहीं मिलेगा।";}
+function initInstantSelectors(){
+ const catalog=GYANSETU_SUBJECT_CATALOG;
+ const subject=$("instantSubject"),chapter=$("instantChapter"),status=$("instantStatus");
+ subject.innerHTML='<option value="">👇 यहाँ विषय चुनें</option>'+catalog.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.icon?x.icon+" ":"")+esc(x.name)+'</option>').join("");
+ chapter.innerHTML='<option value="">पहले विषय चुनें</option>';chapter.disabled=true;
+ if(!catalog.length){status.textContent="विषयों की सूची लोड नहीं हुई। पेज रीफ्रेश करें।";return;}
+ subject.addEventListener("change",()=>{
+  const selected=catalog.find(x=>x.id===subject.value);
+  const chapters=(selected?.chapters||[]).map(x=>Array.isArray(x)?x.join(" / "):String(x)).filter(Boolean);
+  chapter.innerHTML='<option value="">👇 अब अध्याय चुनें</option>'+chapters.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");
+  chapter.disabled=!chapters.length;
+  status.textContent=selected?selected.name+" चुना गया। अब नीचे अध्याय चुनें।":"पहले विषय चुनें।";
+ });
+ chapter.addEventListener("change",()=>{if(chapter.value)status.textContent="विषय और अध्याय चुने गए। अब AI से टेस्ट बनाएँ दबाएँ।";});
+}
+function renderTests(){
+ const ai=tests.filter(t=>t.is_instant&&!t.is_practice_zone&&!t.is_published_to_practice&&!t.is_test_session_finished);
+  const card=t=>'<article class="test-card"><span class="type-badge" style="background:#ede9fe;color:#5b21b6">AI GENERATED</span><h3>'+esc(t.title)+'</h3><div class="meta"><span>'+esc(t.subject||"सामान्य")+'</span><span>'+t.questions.length+' प्रश्न</span><span>'+Number(t.duration_minutes||10)+' मिनट</span></div><div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="btn start" data-id="'+esc(t.id)+'">टेस्ट शुरू करें</button><button type="button" class="btn green" data-publish-id="'+esc(t.id)+'">'+(t.is_published_to_practice?'✓ टेस्ट जोन में अपलोड हो चुका':'⬆ टेस्ट जोन में अपलोड करें')+'</button></div></article>';
+ $("aiGeneratedTestList").innerHTML=ai.map(card).join("");
+ $("aiGeneratedEmpty").classList.toggle("hidden",ai.length>0);
+}
+async function startTest(id){
+ activeTest=tests.find(t=>String(t.id)===String(id));if(!activeTest)return;
+ if(activeTest.is_published_test){
+  try{const {data,error}=await db.auth.getSession();if(error)throw error;if(!data?.session){$("loadStatus").textContent="इस प्रकाशित टेस्ट का परिणाम सेव करने के लिए पहले Student Login करें।";return;}}
+  catch(e){$("loadStatus").textContent="Login जाँच नहीं हो सकी: "+e.message;return;}
+ }
+ qs=activeTest.questions;answers=Array(qs.length).fill(-1);seen=Array(qs.length).fill(false);review=Array(qs.length).fill(false);idx=0;left=Math.max(1,Number(activeTest.duration_minutes)||10)*60;done=false;
+ $("runnerTitle").textContent="EXAMFORGE AI CBT Mock Test — "+activeTest.title;$("testRunner").classList.add("open");document.body.classList.add("test-active");document.body.style.overflow="hidden";renderQuestion();clearInterval(clock);clock=setInterval(()=>{left--;updateTimer();if(left<=0)finish(true)},1000);updateTimer();
+}
+function updateTimer(){$("timer").textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0");$("timer").style.color=left<=60?"#f87171":"#fbbf24"}
+function renderQuestion(){const q=qs[idx];seen[idx]=true;$("questionCount").textContent="प्रश्न "+(idx+1)+" / "+qs.length;const typeLabel=q.question_type==="statement_based"?"कथन आधारित":q.question_type==="one_liner"?"वन लाइनर":"परीक्षा-शैली";const levelLabel=q.difficulty==="moderate"?"मध्यम":q.difficulty==="very_hard"?"अति कठिन":"कठिन";$("questionArea").innerHTML='<div style="display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px"><span style="font-size:12px;font-weight:800;background:#ede9fe;color:#5b21b6;border-radius:20px;padding:4px 9px">'+typeLabel+'</span><span style="font-size:12px;font-weight:800;background:#ffedd5;color:#9a3412;border-radius:20px;padding:4px 9px">'+levelLabel+'</span></div><h2>'+esc(q.question)+'</h2>'+q.options.map((o,j)=>'<label class="option"><input type="radio" name="answer" value="'+j+'" '+(answers[idx]===j?'checked':'')+'> <span><b>'+String.fromCharCode(65+j)+'.</b> '+esc(o)+'</span></label>').join('');$("previous").disabled=idx===0;document.querySelectorAll('input[name="answer"]').forEach(el=>el.addEventListener("change",()=>{answers[idx]=Number(el.value);renderPalette()}));$("progress").textContent="उत्तर दिए: "+answers.filter(x=>x!==-1).length+" / "+qs.length;renderPalette()}
+function renderPalette(){$("palette").innerHTML=qs.map((q,i)=>{const state=review[i]?(answers[i]!==-1?"both":"review"):answers[i]!==-1?"answered":seen[i]?"seen":"";return '<button type="button" class="'+state+(i===idx?" current":"")+'" data-i="'+i+'">'+(i+1)+'</button>'}).join('')}
+function closeRunner() {if(activeTest?.is_published_to_practice&&!activeTest.is_test_session_finished){activeTest.is_test_session_finished=true;tests=tests.filter(t=>String(t.id)!==String(activeTest.id));saveLocalAITests();renderTests();}clearInterval(clock);$("palettePanel").classList.remove("open");$("togglePalette").setAttribute("aria-expanded","false");$("testRunner").classList.remove("open");document.body.classList.remove("test-active");document.body.style.overflow=""}
+async function finish(auto=false){
+ if(done)return;
+ if(!auto&&!confirm("क्या आप टेस्ट सबमिट करना चाहते हैं?"))return;
+ const submitButton=$("submit");submitButton.disabled=true;submitButton.textContent="परिणाम सेव हो रहा है…";
+ let correct=0,wrong=0,skip=0,score=0,maxScore=0,reviewRows=[];
+ try{
+  if(activeTest.is_published_test){
+   const {data:sessionData,error:sessionError}=await db.auth.getSession();if(sessionError)throw sessionError;
+   if(!sessionData?.session)throw new Error("परिणाम सेव करने के लिए Student Login करें।");
+   const payload=qs.map((q,i)=>answers[i]===-1?null:{question_id:q.id,selected_answer:"ABCD"[answers[i]]}).filter(Boolean);
+   const {data:summaryData,error:submitError}=await db.rpc("submit_test_attempt",{p_test_id:activeTest.id,p_answers:payload});
+   if(submitError)throw submitError;
+   const summary=Array.isArray(summaryData)?summaryData[0]:summaryData;
+   if(!summary?.attempt_id)throw new Error("सर्वर से टेस्ट परिणाम की पुष्टि नहीं मिली।");
+   const {data:reviewData,error:reviewError}=await db.rpc("get_test_attempt_review",{p_attempt_id:summary.attempt_id});
+   if(reviewError)console.warn("Test review could not be loaded:",reviewError.message);else reviewRows=Array.isArray(reviewData)?reviewData:[];
+   correct=Number(summary.correct_count||0);wrong=Number(summary.wrong_count||0);skip=Math.max(0,Number(summary.question_count||qs.length)-Number(summary.answered_count||0));
+   score=Number(summary.score||0);maxScore=Number(summary.total_marks||activeTest.total_marks||0);
+  }else if(activeTest.is_practice_zone){
+   for(let i=0;i<qs.length;i++){
+    const q=qs[i];const {data,error}=await db.rpc("get_pyq_answer",{p_question_id:q.id});
+    if(error)throw error;
+    const result=Array.isArray(data)?data[0]:data;
+    const correctAnswer=String(result?.correct_answer||"").trim().toUpperCase();
+    if(!result||!["A","B","C","D"].includes(correctAnswer))throw new Error("प्रश्न "+(i+1)+" की सही उत्तर-कुंजी उपलब्ध नहीं है। परिणाम नहीं निकाला गया।");
+    const isCorrect=answers[i]!==-1&&"ABCD"[answers[i]]===correctAnswer;
+    reviewRows.push({question_id:q.id,correct_answer:correctAnswer,explanation:result.explanation||"",is_correct:isCorrect});
+    if(answers[i]===-1)skip++;else if(isCorrect)correct++;else wrong++;
+   }
+   score=correct*2-wrong*.5;maxScore=qs.length*2;
+  }else{
+   if(!qs.every(q=>Number.isInteger(q.answer)&&q.answer>=0&&q.answer<=3))throw new Error("इस टेस्ट की उत्तर-कुंजी उपलब्ध नहीं है; परिणाम सुरक्षित रूप से नहीं निकाला जा सकता।");
+   qs.forEach((q,i)=>{if(answers[i]===-1)skip++;else if(answers[i]===q.answer)correct++;else wrong++;});
+   score=correct*2-wrong*.5;maxScore=qs.length*2;
+  }
+  done=true;clearInterval(clock);if(activeTest?.is_published_to_practice){activeTest.is_test_session_finished=true;tests=tests.filter(t=>String(t.id)!==String(activeTest.id));saveLocalAITests();renderTests();}
+  const accuracy=correct+wrong?((correct/(correct+wrong))*100):0;
+  try{
+   const historyKey="examforge_test_history_v1";
+   const history=JSON.parse(localStorage.getItem(historyKey)||"[]");
+   history.unshift({id:String(activeTest.id),title:String(activeTest.title||"Mock Test"),subject:String(activeTest.subject||"सामान्य"),date:new Date().toISOString(),total:qs.length,correct,wrong,skip,score:Number(score.toFixed(2)),maxScore,accuracy:Number(accuracy.toFixed(1))});
+   localStorage.setItem(historyKey,JSON.stringify(history.slice(0,30)));
+   const mistakeKey="examforge_mistake_notebook_v1";
+   const mistakes=JSON.parse(localStorage.getItem(mistakeKey)||"[]");
+   qs.forEach((q,i)=>{
+    const row=q.id?(reviewRows.find(x=>String(x.question_id)===String(q.id))||null):null;
+    const rightIndex=row?"ABCD".indexOf(String(row.correct_answer||"").trim().toUpperCase()):q.answer;
+    const isWrong=row?row.is_correct===false:(answers[i]!==-1&&answers[i]!==q.answer);
+    if(!isWrong||rightIndex<0||rightIndex>3)return;
+    const item={key:q.id?String(q.id):String(activeTest.id)+"-"+i,question:String(q.question||""),options:q.options.map(String),selected:answers[i]>=0?String(q.options[answers[i]]):"उत्तर नहीं दिया",correct:String(q.options[rightIndex]),explanation:String(row?.explanation||q.explanation||""),subject:String(activeTest.subject||"सामान्य"),testTitle:String(activeTest.title||"Mock Test"),date:new Date().toISOString()};
+    const at=mistakes.findIndex(x=>x.key===item.key&&x.question===item.question);
+    if(at>=0)mistakes[at]={...mistakes[at],...item};else mistakes.unshift(item);
+   });
+   localStorage.setItem(mistakeKey,JSON.stringify(mistakes.slice(0,300)));
+  }catch(storageError){console.warn("Local test history/mistake save skipped:",storageError);}
+
+  const key="examforge-test-best-"+activeTest.id;
+  try{localStorage.setItem(key,String(Math.max(score,Number(localStorage.getItem(key)||-Infinity))))}catch(_){}
+  const best=Number(localStorage.getItem(key)||score);
+  const reviewById=new Map(reviewRows.map(x=>[x.question_id,x]));
+  $("questionArea").innerHTML='<h2>टेस्ट परिणाम</h2><div class="result-stats"><div class="stat"><b>'+score.toFixed(2)+(maxScore?' / '+maxScore:'')+'</b><small>कुल स्कोर</small></div><div class="stat"><b>'+correct+'</b><small>सही उत्तर</small></div><div class="stat"><b>'+wrong+'</b><small>गलत उत्तर</small></div><div class="stat"><b>'+skip+'</b><small>छोड़े गए</small></div><div class="stat"><b>'+accuracy.toFixed(1)+'%</b><small>Accuracy</small></div><div class="stat"><b>'+best.toFixed(2)+'</b><small>आपका हाई-स्कोर</small></div></div><h3>प्रश्नों की व्याख्या</h3>'+qs.map((q,i)=>{
+   const row=q.id?reviewById.get(q.id):null;
+   const correctIndex=row?"ABCD".indexOf(String(row.correct_answer||"").trim().toUpperCase()):q.answer;
+   const isCorrect=row?row.is_correct===true:answers[i]===q.answer;
+   const correctText=correctIndex>=0&&correctIndex<4?esc(q.options[correctIndex]):"सर्वर से उपलब्ध नहीं";
+   const explanation=row?.explanation||q.explanation||"व्याख्या उपलब्ध नहीं है।";
+   return '<div class="solution '+(isCorrect?"good":answers[i]===-1?"":"bad")+'"><b>'+(i+1)+'. '+esc(q.question)+'</b><p>आपका उत्तर: '+(answers[i]===-1?"छोड़ा":esc(q.options[answers[i]]))+'<br>सही उत्तर: <b>'+correctText+'</b></p><p><b>व्याख्या:</b> '+esc(explanation)+'</p></div>';
+  }).join('')+'<button class="btn" id="finishClose">टेस्ट बंद करें</button>';
+  $("palette").innerHTML="";$("previous").disabled=true;$("clear").disabled=true;$("mark").disabled=true;$("saveNext").disabled=true;$("submit").disabled=true;$("finishClose").addEventListener("click",closeRunner);
+ }catch(e){
+  clearInterval(clock);submitButton.disabled=false;submitButton.textContent="फिर से सबमिट करें";
+  let errorBox=$("finishError");if(!errorBox){errorBox=document.createElement("p");errorBox.id="finishError";errorBox.className="status";$("questionArea").prepend(errorBox);}
+  errorBox.textContent="परिणाम सेव नहीं हुआ: "+(e.message||"कृपया फिर कोशिश करें।");
+ }
+}
+$("instantGenerate").addEventListener("click", async () => {
+ const catalog=GYANSETU_SUBJECT_CATALOG,selected=catalog.find(x=>x.id===$("instantSubject").value),chapter=$("instantChapter").value.trim(),topic=selected?(selected.name+" — "+chapter):"",count=Number($("instantCount").value),examType=$("instantExam").value,examName=$("instantExam").selectedOptions[0]?.textContent||"छत्तीसगढ़ राज्य परीक्षाएँ",btn=$("instantGenerate");
+ if(!selected){$("instantStatus").textContent="पहले विषय चुनें।";return;}
+ if(!chapter){$("instantStatus").textContent="अब उस विषय का अध्याय चुनें।";return;}
+ btn.disabled=true;$("instantStatus").textContent="Gemini AI आपका अभ्यास टेस्ट बना रहा है…";
+ try {
+  if(!db)throw new Error("Supabase उपलब्ध नहीं है।");
+  const {data:sessionData}=await db.auth.getSession();
+  if(!sessionData?.session)throw new Error("पहले Student Login करें, फिर AI Live Test बनाएँ।");
+  const {data,error}=await db.functions.invoke("gyansetu-ai",{body:{action:"generate_test",topic,count,exam_type:examType}});
+  if(error)throw error;if(data?.error)throw new Error(data.error);
+  const generated=normalizeQuestions(data?.questions||[]);
+  if(generated.length!==count)throw new Error("AI से पूरे प्रश्न नहीं मिले। फिर से कोशिश करें।");
+  const instant={id:"instant-"+Date.now(),title:examName+" — "+topic+" — AI Live Test",subject:topic,subject_key:selected.id,chapter_title:chapter,exam_type:examName,duration_minutes:Math.max(5,Math.ceil(count*1.2)),questions:generated,is_instant:true};
+  tests.unshift(instant);saveLocalAITests();renderTests();
+  $("instantStatus").textContent=generated.length+" प्रश्न तैयार हैं। आपका CBT टेस्ट शुरू हो रहा है…";
+  await startTest(instant.id);
+ } catch(e){$("instantStatus").textContent="AI टेस्ट नहीं बन पाया: "+(e.message||"अज्ञात त्रुटि");}
+ finally{btn.disabled=false;}
+});
+const handleTestCardClick=e=>{const publish=e.target.closest("[data-publish-id]");if(publish){const chosen=tests.find(t=>String(t.id)===String(publish.dataset.publishId));if(chosen){activeTest=chosen;$("practiceSaveStatus").textContent="";$("practiceSaveTarget").textContent="विषय: "+activeTest.subject+" | अध्याय: "+activeTest.chapter_title+" | प्रश्न: "+activeTest.questions.length;$("confirmPracticeUpload").disabled=Boolean(activeTest.is_published_to_practice);if(activeTest.is_published_to_practice)$("practiceSaveStatus").textContent="यह टेस्ट पहले ही टेस्ट जोन में अपलोड हो चुका है।";$("practiceSaveDialog").classList.remove("hidden");}return;}const b=e.target.closest("[data-id]");if(b)startTest(b.dataset.id)};$("aiGeneratedTestList").addEventListener("click",handleTestCardClick);const palettePanel=$("palettePanel");const setPaletteOpen=open=>{palettePanel.classList.toggle("open",open);$("togglePalette").setAttribute("aria-expanded",String(open));};$("togglePalette").addEventListener("click",()=>setPaletteOpen(!palettePanel.classList.contains("open")));$("closePalette").addEventListener("click",()=>setPaletteOpen(false));const saveDialog=$("practiceSaveDialog");
+$("closePracticeSave").addEventListener("click",()=>saveDialog.classList.add("hidden"));
+$("confirmPracticeUpload").addEventListener("click",async()=>{
+ const btn=$("confirmPracticeUpload");
+ try{
+  if(!activeTest?.subject_key||!activeTest?.chapter_title)throw new Error("विषय और अध्याय की जानकारी नहीं मिली। ऊपर से नया AI टेस्ट बनाएँ।");
+  if(!db)throw new Error("Supabase उपलब्ध नहीं है।");
+  btn.disabled=true;btn.textContent="अपलोड हो रहा है…";$("practiceSaveStatus").textContent="प्रश्न डेटाबेस में सेव किए जा रहे हैं…";
+  const {data,error}=await db.functions.invoke("gyansetu-ai",{body:{action:"publish_practice_questions",subject_key:activeTest.subject_key,chapter_title:activeTest.chapter_title,questions:activeTest.questions}});
+  if(error)throw error;if(data?.error)throw new Error(data.error);
+  activeTest.is_published_to_practice=true;saveLocalAITests();
+  btn.textContent="✓ अपलोड पूरा";
+  $("practiceSaveStatus").textContent=data.inserted+" नए प्रश्न अपलोड हुए। "+(data.skipped?" "+data.skipped+" डुप्लिकेट प्रश्न छोड़े गए।":"")+" अब ये "+activeTest.subject+" के Practice Zone में दिखाई देंगे।";
+  renderTests();
+  $("instantStatus").textContent=data.inserted+" प्रश्न "+activeTest.subject+" → "+activeTest.chapter_title+" में प्रकाशित हो गए। टेस्ट अब शुरू हो रहा है…";
+  $("practiceSaveDialog").classList.add("hidden");
+  await startTest(activeTest.id);
+ }catch(e){$("practiceSaveStatus").textContent="अपलोड नहीं हुआ: "+(e.message||"कृपया फिर कोशिश करें।");btn.disabled=false;btn.textContent="✓ अभी अपलोड करें";}
+});
+$("palette").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b&&!done){idx=Number(b.dataset.i);renderQuestion();setPaletteOpen(false)}});$("previous").addEventListener("click",()=>{if(idx>0){idx--;renderQuestion()}});$("clear").addEventListener("click",()=>{answers[idx]=-1;renderQuestion()});$("mark").addEventListener("click",()=>{review[idx]=true;if(idx<qs.length-1)idx++;renderQuestion()});$("saveNext").addEventListener("click",()=>{review[idx]=false;if(idx<qs.length-1)idx++;renderQuestion()});$("submit").addEventListener("click",()=>finish(false));$("exitTest").addEventListener("click",()=>{if(confirm("टेस्ट बंद करने पर आपका प्रयास समाप्त हो जाएगा। बंद करें?"))closeRunner()});
+initInstantSelectors();
+function setupTouchPickers(){
+ const sheet=$("pickerSheet"),title=$("pickerTitle"),search=$("pickerSearch"),list=$("pickerOptions");let current=null;
+ const labels={instantExam:"⓪ परीक्षा चुनें",instantSubject:"① विषय चुनें",instantChapter:"② अध्याय चुनें",instantCount:"③ कितने प्रश्न?"};
+ function close(){sheet.classList.remove("open");current=null;search.value="";}
+ function refresh(){document.querySelectorAll(".picker-trigger").forEach(b=>{const s=$(b.dataset.for);if(!s)return;const opt=s.options[s.selectedIndex];b.querySelector(".picker-value").textContent=opt&&s.value?opt.textContent:(s.id==="instantSubject"?"यहाँ विषय चुनें":s.id==="instantChapter"?"पहले विषय चुनें":"प्रश्न संख्या चुनें");b.disabled=s.disabled;});}
+ function draw(){if(!current)return;const term=search.value.trim().toLocaleLowerCase("hi");const opts=[...current.options].filter(o=>o.value&&o.textContent.toLocaleLowerCase("hi").includes(term));list.innerHTML=opts.map(o=>'<button type="button" class="picker-option '+(o.value===current.value?'selected':'')+'" data-value="'+esc(o.value)+'">'+esc(o.textContent)+'</button>').join("")||'<p class="muted" style="padding:16px">कोई विकल्प नहीं मिला।</p>';}
+ Object.keys(labels).forEach(id=>{const select=$(id);if(!select)return;const b=document.createElement("button");b.type="button";b.className="picker-trigger";b.dataset.for=id;b.innerHTML='<span class="picker-value"></span>';select.insertAdjacentElement("afterend",b);b.addEventListener("click",()=>{if(select.disabled)return;current=select;title.textContent=labels[id];search.style.display=select.options.length>8?"block":"none";draw();sheet.classList.add("open");if(search.style.display!=="none")search.focus();});});
+ list.addEventListener("click",e=>{const b=e.target.closest("[data-value]");if(!b||!current)return;current.value=b.dataset.value;current.dispatchEvent(new Event("change",{bubbles:true}));refresh();close();});
+ search.addEventListener("input",draw);$("pickerClose").addEventListener("click",close);sheet.addEventListener("click",e=>{if(e.target===sheet)close();});document.addEventListener("keydown",e=>{if(e.key==="Escape")close();});
+ const subject=$("instantSubject"),chapter=$("instantChapter");subject.addEventListener("change",refresh);chapter.addEventListener("change",refresh);refresh();
+}
+setupTouchPickers();
+const savedTestId=new URLSearchParams(location.search).get("savedTest");
+const requestedTopic=new URLSearchParams(location.search).get('topic');if(requestedTopic){const catalog=GYANSETU_SUBJECT_CATALOG;const found=catalog.find(x=>x.name===requestedTopic||x.en===requestedTopic||x.chapters?.some(c=>(Array.isArray(c)?c.join(" "):c)===requestedTopic));if(found){$("instantSubject").value=found.id;$("instantSubject").dispatchEvent(new Event("change"));if(found.chapters?.some(c=>(Array.isArray(c)?c.join(" "):c)===requestedTopic))$("instantChapter").value=requestedTopic;}}
+loadTests();renderAttemptHistory();if(savedTestId){const restored=tests.find(x=>String(x.id)===String(savedTestId));if(restored)startTest(restored.id);else $("loadStatus").textContent="यह सेव किया हुआ टेस्ट इस ब्राउज़र में नहीं मिला।";}
+</script></body></html>
