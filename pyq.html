@@ -49,7 +49,7 @@
 <div class="hero-stats"><span><b id="subjectCount">0 विषय</b></span><span><b>वर्षवार अभ्यास</b></span></div>
 </section>
 
-<section id="examPicker" class="exam-picker"><div class="section-heading"><div><small>SUBJECT-WISE PRACTICE</small><h2>विषय के अनुसार अभ्यास</h2><p>एक विषय • सभी परीक्षाओं के प्रश्न</p></div></div><div id="subjectCards" class="subject-grid"></div></section><section id="savedHome" class="card" style="display:none"><span class="type">AI PRACTICE TESTS</span><h3 style="margin:8px 0 3px">मेरे सेव किए हुए AI टेस्ट</h3><p class="small">AI से बनाए गए टेस्ट — ये असली Previous Year Questions नहीं हैं।</p><div id="savedHomeList"></div></section>
+<section id="examPicker" class="exam-picker"><div class="section-heading"><div><small>SUBJECT-WISE PRACTICE</small><h2>विषय के अनुसार अभ्यास</h2><p>एक विषय • सभी परीक्षाओं के प्रश्न</p></div></div><div id="subjectCards" class="subject-grid"></div></section>
 <section id="questionArea" hidden><div class="question-top"><button class="back-btn" onclick="backToSubjects()">← सभी विषय</button><div><small>SUBJECT PRACTICE</small><h2 id="selectedSubjectTitle">Practice Zone</h2></div></div><input id="search" placeholder="इस विषय में प्रश्न खोजें...">
 <p id="status">प्रश्न लोड हो रहे हैं...</p>
 <div id="questionList"></div></section>
@@ -95,7 +95,6 @@ function renderSubjectPicker(){
  document.getElementById("subjectCount").textContent=subjects.length;
  const subjectLogos={maths:"🧮",reasoning:"🧩",history:"🏛️",geography:"🌍",polity:"⚖️",economy:"📊","static-gk":"🏆",cggk:"🏞️","general-science":"🔬",hindi:"अ",english:"🔤",computer:"💻","current-affairs":"📰"};
  document.getElementById("subjectCards").innerHTML=subjects.map(s=>'<button class="subject-tile" style="--subject-accent:'+safe(s.color||"#d6a63b")+'" onclick="selectSubject(\''+s.id+'\')"><span class="arrow">›</span><span class="subject-icon">'+(subjectLogos[s.id]||safe(s.icon))+'</span><strong>'+safe(s.name)+'</strong><small>AI टेस्ट और अभ्यास शुरू करें →</small></button>').join("");
- renderSavedHome();
 }
 function selectSubject(id){
  const subject=practiceCatalog.find(s=>s.id===id);if(!subject)return;
