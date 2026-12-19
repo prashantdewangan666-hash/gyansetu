@@ -100,18 +100,21 @@ function selectSubject(id){
 }
 function backToSubjects(){selectedSubjectName=null;document.getElementById('questionArea').hidden=true;document.getElementById('examPicker').hidden=false;renderSubjectPicker();window.scrollTo({top:0,behavior:'smooth'});}
 async function loadQuestions(){
+renderSubjectPicker();
+document.getElementById('status').textContent='प्रकाशित प्रश्न लोड हो रहे हैं…';
+try{
 const {data,error}=await db.from('questions')
 .select('id,question_text,option_a,option_b,option_c,option_d,exam_year,exam_date,exam_shift,source_url,question_type,created_at,exams(name),subjects(name)')
 .eq('is_published',true)
 .order('exam_year',{ascending:false});
 
-if(error){
-document.getElementById('status').textContent='समस्या: '+error.message;
-return;
-}
-
+if(error)throw error;
 questions=data||[];
-renderSubjectPicker();
+document.getElementById('status').textContent=questions.length?'प्रश्न उपलब्ध हैं। विषय चुनकर अभ्यास शुरू करें।':'अभी कोई प्रकाशित प्रश्न उपलब्ध नहीं है। विषय चुनकर उपलब्ध AI टेस्ट देखें।';
+}catch(error){
+questions=[];
+document.getElementById('status').textContent='प्रश्न अभी लोड नहीं हो पाए ('+(error?.message||'नेटवर्क समस्या')+')। विषयों की सूची उपलब्ध है; बाद में पुनः प्रयास करें।';
+}
 }
 
 function safe(v){
@@ -227,6 +230,7 @@ try{
 
 document.getElementById('search').addEventListener('input',render);
 
+renderSubjectPicker();
 (async()=>{await checkPracticeAdmin();await loadQuestions();})();
 </script>
 <script src="app-shell.js?v=20261218-menu-removed"></script>
