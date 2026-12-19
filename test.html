@@ -80,7 +80,7 @@ function normalizeQuestions(raw){
  }).filter(q=>q.question&&q.options.length===4&&q.options.every(x=>x!==null&&x!==undefined)&&((Number.isInteger(q.answer)&&q.answer>=0&&q.answer<=3)||Boolean(q.id)));
 }
 function addDemo(){tests.push({id:"demo-gyansetu-10",title:"GYANSETU Demo CBT Test",subject:"Mixed Subjects",exam_type:"Demo",duration_minutes:10,questions:demoQuestions,is_demo:true})}
-function saveLocalAITests(){try{localStorage.setItem("gyansetu_saved_ai_tests_v1",JSON.stringify(tests.filter(t=>t.is_instant&&!t.is_practice_zone).slice(0,30)));}catch(e){$("loadStatus").textContent="टेस्ट इस डिवाइस में सेव नहीं हो पाया: "+(e.message||"Storage full");}}
+function saveLocalAITests(){try{localStorage.setItem("gyansetu_saved_ai_tests_v1",JSON.stringify(tests.filter(t=>t.is_instant&&!t.is_practice_zone&&!t.is_published_to_practice).slice(0,30)));}catch(e){$("loadStatus").textContent="टेस्ट इस डिवाइस में सेव नहीं हो पाया: "+(e.message||"Storage full");}}
 function loadTests(){tests=[];try{const saved=JSON.parse(localStorage.getItem("gyansetu_saved_ai_tests_v1")||"[]");saved.forEach(x=>tests.push({...x,is_instant:true,is_saved_practice:true}));}catch(e){}renderTests();$("loadStatus").textContent=tests.some(x=>!x.is_practice_zone)?"आपके AI टेस्ट उपलब्ध हैं। हर टेस्ट को शुरू करें या टेस्ट जोन में अपलोड करें।":"AI से टेस्ट बनाइए — बनते ही अपलोड का विकल्प यहीं मिलेगा।";}
 function initInstantSelectors(){
  const catalog=GYANSETU_SUBJECT_CATALOG;
@@ -98,7 +98,7 @@ function initInstantSelectors(){
  chapter.addEventListener("change",()=>{if(chapter.value)status.textContent="विषय और अध्याय चुने गए। अब AI से टेस्ट बनाएँ दबाएँ।";});
 }
 function renderTests(){
- const ai=tests.filter(t=>t.is_instant&&!t.is_practice_zone);
+ const ai=tests.filter(t=>t.is_instant&&!t.is_practice_zone&&!t.is_published_to_practice);
   const card=t=>'<article class="test-card"><span class="type-badge" style="background:#ede9fe;color:#5b21b6">AI GENERATED</span><h3>'+esc(t.title)+'</h3><div class="meta"><span>'+esc(t.subject||"सामान्य")+'</span><span>'+t.questions.length+' प्रश्न</span><span>'+Number(t.duration_minutes||10)+' मिनट</span></div><div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="btn start" data-id="'+esc(t.id)+'">टेस्ट शुरू करें</button><button type="button" class="btn green" data-publish-id="'+esc(t.id)+'">'+(t.is_published_to_practice?'✓ टेस्ट जोन में अपलोड हो चुका':'⬆ टेस्ट जोन में अपलोड करें')+'</button></div></article>';
  $("aiGeneratedTestList").innerHTML=ai.map(card).join("");
  $("aiGeneratedEmpty").classList.toggle("hidden",ai.length>0);
@@ -221,7 +221,7 @@ $("confirmPracticeUpload").addEventListener("click",async()=>{
   btn.disabled=true;btn.textContent="अपलोड हो रहा है…";$("practiceSaveStatus").textContent="प्रश्न डेटाबेस में सेव किए जा रहे हैं…";
   const {data,error}=await db.functions.invoke("gyansetu-ai",{body:{action:"publish_practice_questions",subject_key:activeTest.subject_key,chapter_title:activeTest.chapter_title,questions:activeTest.questions}});
   if(error)throw error;if(data?.error)throw new Error(data.error);
-  activeTest.is_published_to_practice=true;saveLocalAITests();
+  activeTest.is_published_to_practice=true;saveLocalAITests();renderTests();
   btn.textContent="✓ अपलोड पूरा";
   $("practiceSaveStatus").textContent=data.inserted+" नए प्रश्न अपलोड हुए। "+(data.skipped?" "+data.skipped+" डुप्लिकेट प्रश्न छोड़े गए।":"")+" अब ये "+activeTest.subject+" के Practice Zone में दिखाई देंगे।";
   renderTests();
