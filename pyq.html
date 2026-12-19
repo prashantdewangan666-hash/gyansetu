@@ -140,6 +140,11 @@ return url.protocol==='https:'?url.href:'';
 }catch(e){return '';}
 }
 
+function renderQuestion(q,i){
+ const question=String(q.question_text||"");
+ const options=[q.option_a,q.option_b,q.option_c,q.option_d].filter(x=>x!==null&&x!==undefined&&String(x).trim()!=="");
+ return '<article class="card" style="border:1px solid #cbd5e1"><div class="small">'+safe(q.exams?.name||"अभ्यास प्रश्न")+(q.exam_year?' · '+safe(q.exam_year):'')+'</div><h3 style="margin:10px 0;line-height:1.65">'+(i+1)+'. '+safe(question)+'</h3>'+options.map((option,j)=>'<div class="option"><b>'+String.fromCharCode(65+j)+'.</b> '+safe(option)+'</div>').join('')+'<button type="button" onclick="showAnswer('+i+')" style="margin-top:8px">उत्तर और समाधान देखें</button><div id="answer'+i+'" class="answer" aria-live="polite"></div></article>';
+}
 function render(){
 if(!selectedSubjectName)return;
 const term=document.getElementById('search').value.toLocaleLowerCase();
@@ -181,7 +186,7 @@ if(pyqs.length){
  html+=pyqs.map((q,i)=>renderQuestion(q,i)).join('')+'</section>';
 }
 document.getElementById('questionList').innerHTML=html||'<div class="card">इस विषय में अभी प्रश्न उपलब्ध नहीं हैं। प्रश्न प्रकाशित होते ही यहाँ दिखाई देंगे।</div>';
-window.filteredQuestions=allVisible;
+window.filteredQuestions=pyqs;
 }
 function openBatchInCBT(index){
  const batch=window.practiceCbtBatches?.[index];if(!batch?.questions?.length){alert('इस टेस्ट में प्रश्न उपलब्ध नहीं हैं।');return;}
