@@ -21,6 +21,8 @@ button:disabled{opacity:.5}
 .hidden{display:none}
 #status{padding:12px;line-height:1.5;overflow-wrap:anywhere}
 small{color:#b9c5d8}
+/* Hide manual practice-question management; retain underlying data/functions for compatibility */
+#pyqCard,#pyqDraftCard{display:none!important}
 </style>
 <style>
 /* Simple PDF-only admin screen */
@@ -170,8 +172,6 @@ hr{border-color:#eadfb9!important}
 <button type="button" class="admin-tile" onclick="showAdminSection('storageUsageCard')"><strong>💾 स्टोरेज उपयोग देखें</strong><span>800 MB पर चेतावनी और उपयोग की स्थिति</span></button>
 <button type="button" class="admin-tile" onclick="showAdminSection('pdfUploadCard')"><strong>📚 पढ़ाई की सामग्री जोड़ें</strong><span>विषय → टॉपिक → PDF अपलोड करें</span></button>
 <button type="button" class="admin-tile" onclick="showAdminSection('ebookUploadCard')"><strong>📘 ई-बुक अपलोड करें</strong><span>विषय का टैब चुनें और PDF ई-बुक अपलोड करें</span></button>
-<button type="button" class="admin-tile" onclick="showAdminSection('pyqCard')"><strong>🎯 Practice प्रश्न जोड़ें</strong><span>नए अभ्यास प्रश्न, विकल्प और सही उत्तर सेव करें</span></button>
-<button type="button" class="admin-tile" onclick="showAdminSection('pyqDraftCard')"><strong>🔍 Practice प्रश्न जाँचें</strong><span>AI और मैन्युअल Draft जाँचकर प्रकाशित करें</span></button>
 <button type="button" class="admin-tile" onclick="showAdminSection('testBuilderCard')"><strong>🧪 टेस्ट बनाएँ</strong><span>प्रश्न चुनकर Online Test तैयार करें</span></button>
 <button type="button" class="admin-tile" onclick="showAdminSection('currentAffairsCard')"><strong>📰 करेंट अफेयर्स</strong><span>समाचार जोड़ें और प्रकाशित करें</span></button>
 </div>
