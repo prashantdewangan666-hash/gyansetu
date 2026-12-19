@@ -205,7 +205,83 @@ main>.card{display:contents!important}
  #builderPanel .filters{grid-template-columns:1fr!important}
  .astra-hero-foot{letter-spacing:.4px}
 }
-</style></head><body>
+</style>
+<style id="astra-layout-v2">
+/* EXAM ASTRA — fresh editorial dashboard layout */
+:root{--astra-night:#171b2c;--astra-indigo:#22283d;--astra-blue:#3157d5;--astra-lime:#ffb84d;--astra-ink:#1b2235;--astra-muted:#788094;--astra-line:#e7e8ed}
+html,body{background:#f5f3ee!important;color:var(--astra-ink)!important}
+body{font-family:Inter,system-ui,'Noto Sans Devanagari',sans-serif!important}
+.astra-hero{padding:18px max(16px,calc((100% - 900px)/2)) 20px!important;border-radius:0 0 22px 22px!important;background:linear-gradient(115deg,#171b2c 0%,#252d49 72%,#354a83 100%)!important;box-shadow:none!important}
+.astra-hero:after{width:130px;height:130px;right:-42px;bottom:-82px;border-color:#ffb84d55;box-shadow:0 0 0 18px #ffb84d0c,0 0 0 38px #ffb84d08}
+.astra-mark{background:#ffb84d!important;color:#22283d!important;border-radius:9px!important}
+.astra-live{border-color:#ffb84d66!important;color:#ffe3b7!important}
+.astra-live i{background:#ffb84d!important;box-shadow:0 0 10px #ffb84d!important}
+.astra-hero h1{margin:17px 0 4px!important;font-size:clamp(24px,5.5vw,33px)!important;letter-spacing:-.4px!important}
+.astra-hero h1 span{color:#ffbd62!important}
+.astra-hero>p{color:#d4d8e4!important}
+.astra-hero-foot{margin-top:17px!important;padding-top:10px!important;color:#c0c6d7!important}
+main{max-width:760px!important;padding:12px 12px 32px!important}
+.astra-tabs{position:sticky!important;top:5px!important;margin:0 -2px 12px!important;padding:5px!important;gap:4px!important;border:1px solid #e3e0d8!important;border-radius:14px!important;background:#fffefa!important;box-shadow:0 5px 16px #20283b0b!important}
+.astra-tab{min-height:43px!important;border-radius:10px!important;color:#73798a!important;font-size:12px!important}
+.astra-tab.active{background:#20283b!important;color:#ffbd62!important;box-shadow:none!important}
+.astra-panel{padding:14px!important;margin-bottom:11px!important;border:1px solid #e8e4dc!important;border-radius:17px!important;background:#fffefa!important;box-shadow:0 5px 18px #272b3508!important}
+#builderPanel{background:#fffefa!important;border-color:#e6e0d4!important}
+#builderPanel:before{right:-62px;top:-86px;border-color:#ffb84d28;box-shadow:0 0 0 23px #ffb84d0b,0 0 0 46px #ffb84d08}
+.astra-panel-title{align-items:flex-start!important}
+.astra-kicker{color:#b36b17!important;letter-spacing:1.5px!important;font-size:9px!important}
+.astra-panel-title h2{font-size:20px!important;color:#20283b!important}
+.astra-panel-title .muted{color:#777e8e!important;font-size:12px!important}
+.astra-orbit{width:46px!important;height:46px!important;flex-basis:46px!important;border-radius:14px!important;background:#20283b!important;color:#ffbd62!important;box-shadow:none!important;transform:none!important}
+.astra-steps{gap:5px!important;margin:13px 0 12px!important;font-size:9px!important}
+.astra-steps span{background:#f1eee7!important;color:#777b86!important;padding:6px 8px!important}
+.astra-steps span.current{background:#fff0d9!important;color:#99570c!important}
+.astra-steps i{background:#e7e2d9!important}
+#builderPanel .filters{gap:8px!important}
+#builderPanel .filters label{padding:10px!important;border:1px solid #e9e5dc!important;border-radius:12px!important;background:#fff!important;box-shadow:none!important}
+#builderPanel .filters label>span{color:#535c70!important;font-size:11px!important}
+#builderPanel .picker-trigger{min-height:44px!important;border-color:#e5e1d8!important;border-radius:9px!important;background:#f8f7f3!important;color:#20283b!important;font-size:12px!important}
+#builderPanel .picker-trigger:after{color:#b36b17!important}
+#builderPanel #instantGenerate{min-height:49px!important;border-radius:11px!important;background:#20283b!important;color:#fff!important;box-shadow:0 5px 12px #20283b20!important;font-size:14px!important}
+#builderPanel #instantGenerate:before{color:#ffbd62!important}
+#builderPanel #instantStatus{border-color:#eee5d7!important;border-radius:10px!important;background:#fbf6ed!important;color:#685b48!important}
+#builderPanel>p:last-child{color:#777e8e!important}
+#loadStatus{border-color:#e8e4dc!important;border-radius:11px!important;background:#fffefa!important;color:#777e8e!important}
+#testsPanel .section-heading{padding-bottom:10px!important;border-bottom:1px solid #ece8df!important}
+#testsPanel .section-heading h3,#attemptHistory h2{color:#20283b!important;font-size:18px!important}
+#testsPanel .type-badge{background:#fff0d9!important;color:#9b5b12!important;border:1px solid #f2dfc3!important}
+#testsPanel .test-card{border:1px solid #e9e5dc!important;border-radius:14px!important;background:#fff!important;box-shadow:none!important}
+#testsPanel .test-card:before{background:#ffb84d!important;width:3px!important}
+#testsPanel .test-card h3{color:#20283b!important;font-size:16px!important}
+#testsPanel .meta span{background:#f3f1eb!important;color:#626b7e!important}
+#testsPanel .test-card .btn.start{background:#20283b!important}
+#testsPanel .test-card .btn.green{background:#26765d!important}
+#attemptHistory{border-radius:17px!important;background:#fffefa!important}
+#attemptHistory .stat{background:#f5f1e8!important;border:1px solid #ece5d8!important}
+#attemptHistory .stat b{color:#a15f16!important}
+#pickerSheet{background:#171b2cb8!important}
+.picker-panel{border-radius:20px 20px 14px 14px!important;background:#fffefa!important}
+.picker-top h3{color:#20283b!important}
+.picker-option{border-radius:10px!important;color:#30394e!important}
+.picker-option:active,.picker-option.selected{background:#fff0d9!important;border-color:#f0d6ad!important;color:#8d510e!important}
+.picker-option.selected:after{color:#b36b17!important}
+#pickerSearch{display:none!important}
+@media(max-width:520px){
+ .astra-hero{padding:16px 15px 17px!important;border-radius:0 0 18px 18px!important}
+ .astra-brandline{font-size:12px!important}
+ .astra-hero h1{margin-top:15px!important;font-size:25px!important}
+ .astra-hero-foot{font-size:8px!important}
+ main{padding:10px 9px 24px!important}
+ .astra-panel{padding:11px!important;border-radius:14px!important}
+ .astra-panel-title h2{font-size:18px!important}
+ .astra-orbit{width:40px!important;height:40px!important;flex-basis:40px!important}
+ #builderPanel .filters{gap:7px!important}
+ #builderPanel .filters label{padding:8px!important;border-radius:10px!important}
+ #builderPanel .picker-trigger{min-height:42px!important;padding:8px!important;font-size:11px!important}
+ .astra-steps{font-size:8px!important}
+ .astra-tab{font-size:11px!important}
+}
+</style>
+</head><body>
 <header class="astra-hero"><div class="astra-brandline"><span class="astra-mark">✦</span><span>EXAM ASTRA <em>AI</em></span><span class="astra-live"><i></i> SMART CBT</span></div><h1>तैयारी अब होगी <span>स्मार्ट।</span></h1><p>हर सवाल की तैयारी, हर परीक्षा पर वार!</p><div class="astra-hero-foot"><span>SSC · RAILWAY · CG EXAMS</span><span>AI POWERED PRACTICE</span></div></header>
 <main><nav class="astra-tabs" aria-label="मुख्य टैब"><button type="button" class="astra-tab active" data-tab="builder"><span>✦</span><b>टेस्ट बनाएं</b></button><button type="button" class="astra-tab" data-tab="tests"><span>▤</span><b>मेरे टेस्ट</b></button><button type="button" class="astra-tab" data-tab="history"><span>◷</span><b>रिजल्ट</b></button></nav><section class="card"><section id="builderPanel" class="card astra-panel" style="border:1px solid #c4b5fd;background:linear-gradient(135deg,#faf5ff,#eff6ff)">
 <div class="astra-panel-title"><div><span class="astra-kicker">YOUR PERSONAL EXAM LAB</span><h2 style="margin:0 0 6px">अपना अगला Mock Test तैयार करें</h2><p class="muted">अपनी परीक्षा चुनें, टॉपिक तय करें और AI से अभ्यास शुरू करें।</p></div><div class="astra-orbit">AI</div></div><div class="astra-steps"><span class="current">01 परीक्षा</span><i></i><span>02 विषय</span><i></i><span>03 टेस्ट</span></div>
