@@ -74,9 +74,9 @@ function renderHistoryTopic(item){
  const story=item.storySummary?'<section class="history-section story-summary"><h3>📖 कहानी के रूप में पूरा सारांश</h3><p>'+safe(item.storySummary)+'</p></section>':'';
  const facts='<section class="history-section"><h3>त्वरित तथ्य-संग्रह</h3><div class="history-facts">'+(item.facts||[]).map(x=>'<div class="history-fact">• '+safe(x)+'</div>').join('')+'</div></section>';
  const refs=(item.references||[]).length?'<section class="history-section"><h3>अध्ययन संदर्भ</h3><ul class="reference-list">'+item.references.map(x=>'<li>'+safe(x)+'</li>').join('')+'</ul></section>':'';
- document.getElementById('chapters').innerHTML=intro+images+sections+facts+refs;
- document.getElementById('materialStatus').textContent='CGPSC पाठ्यक्रम-केंद्रित विस्तृत नोट्स। SSC और Railway के तथ्य भी संदर्भ के रूप में शामिल हैं।';
- document.getElementById('materials').innerHTML='<div class="material"><b>'+safe(item.title)+'</b><p>यह अध्याय केवल अध्ययन नोट्स के रूप में है। इसमें कोई क्विज या टेस्ट नहीं रखा गया है।</p></div>';
+ document.getElementById('chapters').innerHTML='<article class="chapter"><h3>'+safe(item.title)+'</h3><p>इस अध्याय के विस्तृत नोट्स नीचे दिए गए हैं।</p></article>';
+ document.getElementById('materialStatus').textContent='CGPSC पाठ्यक्रम-केंद्रित विस्तृत नोट्स · SSC और Railway के तथ्य भी शामिल';
+ document.getElementById('materials').innerHTML=intro+images+sections+story+facts+refs;
  document.getElementById('topicPracticeLink')?.remove();
 }
 function renderHistoryIndex(mode='all'){
@@ -87,7 +87,7 @@ function renderHistoryIndex(mode='all'){
   {name:'प्राचीन भारत',items:chapters.slice(0,21),offset:0},
   {name:'मध्यकालीन भारत',items:chapters.slice(21,38),offset:21},
   {name:'आधुनिक भारत',items:chapters.slice(38,63),offset:38},
-  {name:'भारतीय कला एवं संस्कृति तथा समेकित अध्ययन',items:[],offset:63}
+  {name:'भारतीय कला एवं संस्कृति तथा समेकित अध्ययन',items:chapters.slice(63),offset:63}
  ];
  const total=groups.reduce((n,g)=>n+g.items.length,0);
  document.getElementById('topicTitle').textContent=mode==='all'?'भारतीय इतिहास — संपूर्ण अध्ययन क्रम':groups[0].name;
