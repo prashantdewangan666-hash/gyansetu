@@ -29,7 +29,7 @@ main{padding:24px 0 50px}.grid{display:grid;grid-template-columns:repeat(2,minma
 </div><div class="note">📌 ऊपर दोनों मुख्य मैप अब दिखाई देंगे। विषयवार अलग-अलग मैप और इंटरैक्टिव अभ्यास अगले चरणों में जोड़े जाएँगे। मैप-आधारित Learn, Practice, Quiz और Revision गतिविधियाँ इसी सेक्शन में जोड़ी जाएँगी।</div></main>
 <script>
 (function(){
-const content={
+window.gyansetuMapContent={
 'भारत':{
 'राज्य और राजधानियाँ':['आंध्र प्रदेश — अमरावती','अरुणाचल प्रदेश — ईटानगर','असम — दिसपुर','बिहार — पटना','छत्तीसगढ़ — रायपुर','गोवा — पणजी','गुजरात — गांधीनगर','हरियाणा — चंडीगढ़','हिमाचल प्रदेश — शिमला','झारखंड — राँची','कर्नाटक — बेंगलुरु','केरल — तिरुवनंतपुरम','मध्य प्रदेश — भोपाल','महाराष्ट्र — मुंबई','मणिपुर — इंफाल','मेघालय — शिलांग','मिजोरम — आइजोल','नागालैंड — कोहिमा','ओडिशा — भुवनेश्वर','पंजाब — चंडीगढ़','राजस्थान — जयपुर','सिक्किम — गंगटोक','तमिलनाडु — चेन्नई','तेलंगाना — हैदराबाद','त्रिपुरा — अगरतला','उत्तर प्रदेश — लखनऊ','उत्तराखंड — देहरादून','पश्चिम बंगाल — कोलकाता'],
 'पर्वत और दर्रे':['हिमालय','काराकोरम','अरावली','विंध्य','सतपुड़ा','पश्चिमी घाट','पूर्वी घाट','नाथू ला','जोज़िला','शिपकी ला','रोहतांग दर्रा'],
@@ -54,6 +54,7 @@ const content={
 'हस्तशिल्प केंद्र':['कोंडागांव — बेलमेटल/ढोकरा शिल्प','बस्तर — लकड़ी शिल्प','कोंडागांव — लौह शिल्प','नारायणपुर — गोदना/जनजातीय कला','रायगढ़ — कोसा रेशम']
 }
 };
+const content=window.gyansetuMapContent;
 const divisions=[
 ['रायपुर संभाग','रायपुर','बलौदाबाजार-भाटापारा','धमतरी','गरियाबंद','महासमुंद'],
 ['बिलासपुर संभाग','बिलासपुर','जांजगीर-चांपा','कोरबा','मुंगेली','रायगढ़','सक्ति','सारंगढ़-बिलाईगढ़','गौरेला-पेण्ड्रा-मरवाही'],
@@ -85,8 +86,8 @@ document.querySelectorAll('.country').forEach((card)=>{
 <script>
 (function(){
  const gallery=document.getElementById('map-gallery'),cards=document.getElementById('map-cards'),work=document.getElementById('map-workspace');
- if(!gallery||!cards||typeof content==='undefined')return;
- const entries=[];Object.keys(content).forEach(region=>Object.keys(content[region]).forEach(topic=>entries.push({region,topic,items:content[region][topic]})));
+ if(!gallery||!cards||typeof window.gyansetuMapContent==='undefined')return;
+ const entries=[];Object.keys(window.gyansetuMapContent).forEach(region=>Object.keys(window.gyansetuMapContent[region]).forEach(topic=>entries.push({region,topic,items:window.gyansetuMapContent[region][topic]})));
  const icons={'राज्य और राजधानियाँ':'🏙️','पर्वत और दर्रे':'⛰️','नदियाँ और बाँध':'🌊','झीलें और जलप्रपात':'🏞️','राष्ट्रीय उद्यान':'🐅','खनिज और उद्योग':'⛏️','कृषि और मिट्टी':'🌾','इतिहास के स्थल':'🏛️','बंदरगाह और द्वीप':'⚓','जिले और संभाग':'📍','नदियाँ और जलप्रपात':'💧','बाँध और जलाशय':'🚰','खनिज क्षेत्र':'⛏️','जनजातीय क्षेत्र':'🛖','लोकनृत्य और मेले':'🥁','मंदिर और किले':'🛕','पुरातात्विक स्थल':'🏺','हस्तशिल्प केंद्र':'🎨'};
  let current=null,mode='learn',qIndex=0,score=0;
  entries.forEach((e,i)=>{const b=document.createElement('button');b.className='map-card';b.innerHTML='<span class="emoji">'+(icons[e.topic]||'🗺️')+'</span><b>'+e.topic+'</b><small>'+e.region+' • '+e.items.length+' अध्ययन बिंदु</small>';b.onclick=()=>open(e);cards.appendChild(b)});
