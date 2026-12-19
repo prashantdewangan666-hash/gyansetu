@@ -48,6 +48,14 @@ small{color:#b9c5d8}
 #dashboard.admin-section-open > .card.admin-active{display:block!important;max-width:650px;margin:24px auto}
 .admin-back{width:auto!important;padding:9px 14px!important;margin:0 0 16px!important;background:#334968!important;color:#fff!important}
 @media(max-width:480px){#adminHome{grid-template-columns:1fr}}
+.ebook-subject-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:10px 0 14px}
+.ebook-subject-tab{width:100%;min-height:48px;margin:0;padding:10px 8px;background:#203653;color:#e8eef8;border:1px solid #49617f;border-radius:10px;font-size:13px;line-height:1.35;cursor:pointer;touch-action:manipulation}
+.ebook-subject-tab.active{background:#e6b957;color:#17243b;border-color:#f2c66d;box-shadow:0 0 0 2px #e6b95740}
+.ebook-selected-subject{padding:10px 12px;border-radius:9px;background:#203653;color:#f2c66d;font-weight:700;font-size:13px}
+.ebook-admin-row{padding:12px;margin:9px 0;border:1px solid #46536b;border-radius:10px;background:#101d31;overflow-wrap:anywhere}
+.ebook-admin-row b{display:block;margin-bottom:5px}.ebook-admin-row small{display:block;line-height:1.5}
+@media(max-width:480px){.ebook-subject-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.ebook-subject-tab{font-size:12px;padding:9px 6px}}
+
 </style>
 <link rel="stylesheet" href="global-mobile.css?v=20261218-premium2">
 </head>
@@ -76,6 +84,7 @@ small{color:#b9c5d8}
 <div id="adminHome">
 <div class="admin-home-head"><h2>Admin काम चुनें</h2><button type="button" onclick="logout()">Logout</button></div>
 <button type="button" class="admin-tile" onclick="showAdminSection('pdfUploadCard')"><strong>📚 पढ़ाई की सामग्री जोड़ें</strong><span>विषय → टॉपिक → PDF अपलोड करें</span></button>
+<button type="button" class="admin-tile" onclick="showAdminSection('ebookUploadCard')"><strong>📘 ई-बुक अपलोड करें</strong><span>विषय का टैब चुनें और PDF ई-बुक अपलोड करें</span></button>
 <button type="button" class="admin-tile" onclick="showAdminSection('pyqCard')"><strong>🎯 Practice प्रश्न जोड़ें</strong><span>नए अभ्यास प्रश्न, विकल्प और सही उत्तर सेव करें</span></button>
 <button type="button" class="admin-tile" onclick="showAdminSection('pyqDraftCard')"><strong>🔍 Practice प्रश्न जाँचें</strong><span>AI और मैन्युअल Draft जाँचकर प्रकाशित करें</span></button>
 <button type="button" class="admin-tile" onclick="showAdminSection('testBuilderCard')"><strong>🧪 टेस्ट बनाएँ</strong><span>प्रश्न चुनकर Online Test तैयार करें</span></button>
@@ -111,6 +120,39 @@ small{color:#b9c5d8}
 
 <button id="uploadBtn" onclick="uploadMaterial()">Upload और Publish करें</button>
 <p id="uploadMessage"></p>
+</div>
+<div class="card" id="ebookUploadCard">
+<h2>📘 विषयवार ई-बुक अपलोड</h2>
+<p><small>पहले नीचे विषय का टैब चुनें। फिर उस विषय की PDF ई-बुक अपलोड करें। यहाँ अध्याय चुनने की जरूरत नहीं है।</small></p>
+<label>1. स्टडी मटेरियल का विषय चुनें</label>
+<div id="ebookSubjectTabs" class="ebook-subject-tabs" role="group" aria-label="ई-बुक का विषय चुनें">
+<button type="button" class="ebook-subject-tab active" data-ebook-subject="Maths" aria-pressed="true">गणित</button>
+<button type="button" class="ebook-subject-tab" data-ebook-subject="Reasoning" aria-pressed="false">रीज़निंग</button>
+<button type="button" class="ebook-subject-tab" data-ebook-subject="General Science" aria-pressed="false">सामान्य विज्ञान</button>
+<button type="button" class="ebook-subject-tab" data-ebook-subject="English" aria-pressed="false">English</button>
+<button type="button" class="ebook-subject-tab" data-ebook-subject="History" aria-pressed="false">इतिहास</button>
+<button type="button" class="ebook-subject-tab" data-ebook-subject="Geography" aria-pressed="false">भूगोल</button>
+<button type="button" class="ebook-subject-tab" data-ebook-subject="Polity" aria-pressed="false">राजव्यवस्था</button>
+<button type="button" class="ebook-subject-tab" data-ebook-subject="Economy" aria-pressed="false">अर्थव्यवस्था</button>
+<button type="button" class="ebook-subject-tab" data-ebook-subject="Static GK" aria-pressed="false">Static GK</button>
+<button type="button" class="ebook-subject-tab" data-ebook-subject="Chhattisgarh GK" aria-pressed="false">छत्तीसगढ़ GK</button>
+<button type="button" class="ebook-subject-tab" data-ebook-subject="Hindi" aria-pressed="false">हिंदी</button>
+<button type="button" class="ebook-subject-tab" data-ebook-subject="Computer" aria-pressed="false">कंप्यूटर</button>
+<button type="button" class="ebook-subject-tab" data-ebook-subject="Current Affairs" aria-pressed="false">करंट अफेयर्स</button>
+</div>
+<input type="hidden" id="ebookSubject" value="Maths">
+<p id="ebookSelectedSubject" class="ebook-selected-subject">चुना गया विषय: गणित (Maths)</p>
+<label for="ebookTitle">2. ई-बुक का नाम</label>
+<input id="ebookTitle" maxlength="180" placeholder="जैसे: भारतीय इतिहास — सम्पूर्ण ई-बुक">
+<label for="ebookFile">3. PDF ई-बुक फाइल चुनें (अधिकतम 50 MB)</label>
+<input id="ebookFile" type="file" accept="application/pdf,.pdf">
+<button type="button" id="ebookUploadBtn" onclick="uploadEbook()">📤 चुने हुए विषय में ई-बुक अपलोड करें</button>
+<p id="ebookUploadMessage" role="status" aria-live="polite"></p>
+<hr style="border-color:#46536b;margin:20px 0">
+<h3>अपलोड की गई ई-बुक</h3>
+<p id="ebookListMessage">ई-बुक सूची लोड हो रही है...</p>
+<div id="ebookAdminList"></div>
+<button type="button" onclick="loadAdminEbooks()">ई-बुक सूची Refresh करें</button>
 </div>
 <div class="card" id="subjectMaterialCard">
 <h2>अध्याय और स्टडी मटेरियल जोड़ें (Add Subject Material)</h2>
@@ -345,6 +387,7 @@ async function checkAdmin(){
   $("dashboard").classList.remove("hidden");
     showAdminHome();
   await Promise.all([loadSubjects(),loadPYQOptions(),loadDrafts(),loadTestBuilderQuestions(),loadExistingTests(),loadCurrentAffairs(),loadVideos(),loadBiographies()]);
+  await loadAdminEbooks();
   loadAIQueueInfo();
   if(location.hash==="#ai-pyq-import")showAdminSection("pyqCard");
 }
@@ -811,6 +854,64 @@ async function publishSubjectMaterial(){
  }catch(error){message("smMessage","प्रकाशित नहीं हुआ: "+safeAdminError("Admin action",error));}
  finally{button.disabled=false;}
 }
+
+const ebookSubjectLabels={
+ "Maths":"गणित (Maths)","Reasoning":"रीज़निंग (Reasoning)","General Science":"सामान्य विज्ञान (General Science)",
+ "English":"English","History":"इतिहास (History)","Geography":"भूगोल (Geography)","Polity":"राजव्यवस्था (Polity)",
+ "Economy":"अर्थव्यवस्था (Economy)","Static GK":"Static GK","Chhattisgarh GK":"छत्तीसगढ़ GK","Hindi":"हिंदी",
+ "Computer":"कंप्यूटर","Current Affairs":"करंट अफेयर्स (Current Affairs)"
+};
+function selectEbookSubject(subject){
+ if(!Object.prototype.hasOwnProperty.call(ebookSubjectLabels,subject))return;
+ $("ebookSubject").value=subject;
+ document.querySelectorAll("[data-ebook-subject]").forEach(tab=>{
+  const active=tab.dataset.ebookSubject===subject;
+  tab.classList.toggle("active",active);tab.setAttribute("aria-pressed",active?"true":"false");
+ });
+ $("ebookSelectedSubject").textContent="चुना गया विषय: "+ebookSubjectLabels[subject];
+}
+document.querySelectorAll("[data-ebook-subject]").forEach(tab=>tab.addEventListener("click",()=>selectEbookSubject(tab.dataset.ebookSubject)));
+async function uploadEbook(){
+ const title=$("ebookTitle").value.trim(),subject=$("ebookSubject").value,file=$("ebookFile").files[0];
+ if(!subject||!ebookSubjectLabels[subject]){message("ebookUploadMessage","पहले विषय का टैब चुनें।");return;}
+ if(title.length<2){message("ebookUploadMessage","ई-बुक का नाम लिखें।");return;}
+ if(!file){message("ebookUploadMessage","अपलोड करने के लिए PDF फाइल चुनें।");return;}
+ if(file.size>50*1024*1024){message("ebookUploadMessage","PDF फाइल 50 MB से छोटी होनी चाहिए।");return;}
+ if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf")){message("ebookUploadMessage","कृपया केवल PDF ई-बुक चुनें।");return;}
+ const button=$("ebookUploadBtn");button.disabled=true;message("ebookUploadMessage","ई-बुक अपलोड हो रही है...");
+ let uploadedPath="";
+ try{
+  await verifyAdminAction();
+  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+  uploadedPath=subject.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"/"+Date.now()+"_"+safeName;
+  const {error:uploadError}=await db.storage.from("study-pdfs").upload(uploadedPath,file,{upsert:false,contentType:"application/pdf"});
+  if(uploadError)throw uploadError;
+  const {data:urlData}=db.storage.from("study-pdfs").getPublicUrl(uploadedPath);
+  if(!urlData?.publicUrl)throw new Error("PDF का सार्वजनिक URL नहीं बन पाया।");
+  const {error:insertError}=await db.from("study_pdfs").insert({title,subject,storage_path:uploadedPath,public_url:urlData.publicUrl});
+  if(insertError){
+   const {error:cleanupError}=await db.storage.from("study-pdfs").remove([uploadedPath]);
+   uploadedPath="";
+   throw new Error("ई-बुक सूची में सेव नहीं हुई। "+insertError.message+(cleanupError?" Storage फाइल हटाने में भी समस्या हुई।":" अपलोड की गई फाइल हटा दी गई।"));
+  }
+  uploadedPath="";
+  message("ebookUploadMessage","सफलता! “"+title+"” ई-बुक "+ebookSubjectLabels[subject]+" में अपलोड हो गई है।");
+  $("ebookTitle").value="";$("ebookFile").value="";
+  await loadAdminEbooks();
+ }catch(error){message("ebookUploadMessage","ई-बुक अपलोड नहीं हुई: "+(error?.message||safeAdminError("E-book upload",error)));}
+ finally{button.disabled=false;}
+}
+async function loadAdminEbooks(){
+ message("ebookListMessage","ई-बुक सूची लोड हो रही है...");
+ try{
+  const {data,error}=await db.from("study_pdfs").select("id,title,subject,public_url,created_at").order("created_at",{ascending:false}).limit(100);
+  if(error)throw error;
+  const rows=data||[];
+  message("ebookListMessage",rows.length+" ई-बुक मिलीं।");
+  $("ebookAdminList").innerHTML=rows.length?rows.map(item=>'<div class="ebook-admin-row"><b>'+safeHTML(item.title)+'</b><small>'+safeHTML(item.subject)+' · '+(item.created_at?new Date(item.created_at).toLocaleDateString("hi-IN"):"")+'</small><a href="'+safeHTML(item.public_url)+'" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;color:#f2c66d">ई-बुक खोलें ↗</a></div>').join(""):"<p>अभी कोई ई-बुक अपलोड नहीं हुई है।</p>";
+ }catch(error){message("ebookListMessage","ई-बुक सूची नहीं खुली: "+safeAdminError("E-book list",error));}
+}
+selectEbookSubject("Maths");
 
 async function uploadMaterial(){
   const title = $("title").value.trim();
