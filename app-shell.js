@@ -207,6 +207,39 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(a&&
 
 ;(()=>{if(document.getElementById('gsAiChatModal'))return;
 const css=document.createElement('style');css.textContent='.gs-bottom .gs-ai-trigger{border:0;background:linear-gradient(145deg,#3b82f6,#1d4ed8)!important;color:#fff!important;border-radius:50%!important;width:54px;height:54px;transform:translateY(-10px);box-shadow:0 7px 18px #0005;font-weight:700;cursor:pointer}.gs-bottom .gs-ai-trigger span:first-child{font-size:24px}.gs-bottom{grid-template-columns:repeat(5,minmax(0,1fr))!important}.gs-bottom a{min-width:0}#gsAiChatModal{position:fixed;inset:0;z-index:100020;background:#07152acc;display:none;align-items:flex-end;justify-content:center;padding:12px}#gsAiChatModal.open{display:flex}#gsAiChatModal .gs-ai-panel{width:min(620px,100%);max-height:82vh;background:#fff;color:#17233b;border-radius:20px;overflow:hidden;box-shadow:0 22px 70px #0006;display:flex;flex-direction:column}#gsAiChatModal .gs-ai-head{padding:14px 16px;background:linear-gradient(120deg,#0f172a,#2563eb);color:white;display:flex;align-items:center;justify-content:space-between}#gsAiChatModal .gs-ai-head h3{margin:0;font-size:16px}#gsAiChatModal .gs-ai-head small{display:block;font-size:10px;color:#dbeafe}#gsAiChatModal .gs-ai-close{border:0;border-radius:9px;background:#ffffff20;color:#fff;width:34px;height:34px;font-size:22px}#gsAiChatModal .gs-ai-messages{padding:14px;overflow:auto;min-height:180px;max-height:46vh;display:flex;flex-direction:column;gap:9px}#gsAiChatModal .gs-ai-msg{max-width:92%;padding:10px 13px;border-radius:14px;font-size:13px;line-height:1.6;white-space:pre-wrap}#gsAiChatModal .gs-ai-msg.bot{align-self:flex-start;background:#eff6ff;color:#172554}#gsAiChatModal .gs-ai-msg.user{align-self:flex-end;background:#1d4ed8;color:white}#gsAiChatModal .gs-ai-prompts{display:flex;gap:7px;overflow:auto;padding:0 13px 10px}#gsAiChatModal .gs-ai-prompts button{flex:0 0 auto;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;border-radius:20px;padding:7px 10px;font-size:10px;font-weight:700}#gsAiChatModal .gs-ai-tools{display:flex;flex-wrap:wrap;gap:7px;padding:0 12px 8px}#gsAiChatModal .gs-ai-tools button,#gsAiChatModal .gs-ai-photo-label{border:1px solid #cbd5e1;background:#f1f5f9;color:#1e3a8a;border-radius:10px;padding:8px 10px;font-size:11px;font-weight:700}#gsAiChatModal .gs-ai-photo-label input{display:none}#gsAiChatModal .gs-ai-photo-preview{display:none;max-width:calc(100% - 24px);max-height:130px;object-fit:contain;margin:0 12px 6px;border-radius:10px}#gsAiChatModal .gs-ai-photo-status{padding:0 12px 6px;color:#64748b;font-size:10px}#gsAiChatModal .gs-ai-form{display:flex;gap:8px;padding:12px;border-top:1px solid #e2e8f0}#gsAiChatModal .gs-ai-form input{flex:1;min-width:0;border:1px solid #cbd5e1;border-radius:11px;padding:11px;font-size:13px;background:#f8fafc;color:#17233b}#gsAiChatModal .gs-ai-form button{border:0;border-radius:11px;padding:0 15px;background:#2563eb;color:white;font-weight:800}#gsAiChatModal .gs-ai-status{padding:0 13px 10px;color:#64748b;font-size:10px;min-height:20px}@media(min-width:761px){#gsAiChatModal{align-items:center}}';document.head.appendChild(css);
+/* App-wide Android mobile fit: prevent clipped layouts and sideways swiping. */
+const mobileFit=document.createElement('style');
+mobileFit.id='gs-android-mobile-fit';
+mobileFit.textContent=`
+html,body{width:100%;max-width:100%;overflow-x:clip!important}
+body{margin-left:auto!important;margin-right:auto!important;-webkit-text-size-adjust:100%;overscroll-behavior-x:none}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+img,video,canvas,svg,iframe{max-width:100%}
+main,header,footer,section,article,nav,.container,.wrap,.content,.page,.panel,.card,.modal,.modal-box,.hero,.section,.grid,.row,.toolbar,.actions{max-width:100%}
+main,.container,.wrap,.content,.page{width:100%;margin-left:auto!important;margin-right:auto!important}
+p,h1,h2,h3,h4,h5,h6,a,button,label,small,span,li,td,th{overflow-wrap:anywhere}
+input,select,textarea{max-width:100%;font-size:16px!important}
+button,a,[role=button],input,select,textarea{touch-action:manipulation}
+button,a.btn,.btn,[role=button],.iconbtn,.close{min-height:44px}
+@media(max-width:760px){
+ body{padding-left:0!important;padding-right:0!important}
+ main,.container,.wrap,.content,.page{width:100%!important;max-width:100%!important;margin-left:auto!important;margin-right:auto!important;padding-left:12px!important;padding-right:12px!important}
+ .grid,.two,.four,.test-layout,.footer-grid,.boost-grid,.word-list{grid-template-columns:minmax(0,1fr)!important}
+ .grid>* ,.two>*,.four>*,.test-layout>*,.footer-grid>*,.boost-grid>*,.word-list>*{min-width:0!important;width:100%;max-width:100%}
+ .nav,.navlinks,.navtools,.header-actions,.actions,.toolbar,.hero-actions,.modal-actions{flex-wrap:wrap!important;max-width:100%!important}
+ .navlinks{overflow:visible!important;white-space:normal!important}
+ .navlinks a{white-space:normal!important}
+ .card,.panel,.modal-box,.question-area,.palette{width:100%!important;max-width:100%!important}
+ .modal{padding:8px!important}
+ .modal-box{max-height:calc(100dvh - 16px)!important;overflow-y:auto!important}
+ table{width:100%!important;max-width:100%!important;table-layout:fixed!important;display:table!important}
+ th,td{white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-word!important;padding:6px 4px!important;font-size:12px!important}
+ pre,code{white-space:pre-wrap!important;overflow-wrap:anywhere!important;max-width:100%!important}
+ .gs-bottom{left:0!important;right:0!important;width:100%!important;max-width:100%!important}
+}
+`;
+document.head.appendChild(mobileFit);
+
 const modal=document.createElement('div');modal.id='gsAiChatModal';modal.innerHTML='<section class="gs-ai-panel" role="dialog" aria-modal="true" aria-label="AI गुरु चैट"><header class="gs-ai-head"><div><h3>🤖 AI गुरु</h3><small>SSC • Railway • Maths • हिंदी में सवाल पूछें</small></div><button type="button" class="gs-ai-close" aria-label="बंद करें">×</button></header><div class="gs-ai-messages" id="gsAiMessages"><div class="gs-ai-msg bot">नमस्ते! मैं आपका AI गुरु हूँ। SSC, Railway, Maths के सवाल, शॉर्ट ट्रिक्स या किसी टॉपिक की आसान व्याख्या पूछिए।</div></div><div class="gs-ai-prompts"><button type="button" data-gs-prompt="प्रतिशत निकालने की आसान शॉर्ट ट्रिक समझाओ">प्रतिशत ट्रिक</button><button type="button" data-gs-prompt="Railway NTPC के लिए गणित के 5 महत्वपूर्ण सवाल दो">Railway Maths</button><button type="button" data-gs-prompt="SSC Reasoning में Coding-Decoding समझाओ">SSC Reasoning</button></div><div class="gs-ai-tools"><button type="button" id="gsAiVoice">🎙️ बोलकर पूछें</button><button type="button" id="gsAiSpeak">🔊 जवाब सुनें</button><label class="gs-ai-photo-label">📷 फोटो से सवाल<input type="file" id="gsAiPhoto" accept="image/*" capture="environment"></label></div><img id="gsAiPhotoPreview" class="gs-ai-photo-preview" alt="चुने गए सवाल की फोटो"><div id="gsAiPhotoStatus" class="gs-ai-photo-status" aria-live="polite"></div><form class="gs-ai-form" id="gsAiForm"><input id="gsAiInput" autocomplete="off" placeholder="अपना सवाल लिखें..." required><button id="gsAiSend" type="submit">भेजें</button></form><div class="gs-ai-status" id="gsAiStatus" aria-live="polite"></div></section>';document.body.appendChild(modal);
 const close=()=>modal.classList.remove('open');modal.querySelector('.gs-ai-close').onclick=close;modal.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 const messages=modal.querySelector('#gsAiMessages'),input=modal.querySelector('#gsAiInput'),status=modal.querySelector('#gsAiStatus'),send=modal.querySelector('#gsAiSend');let history=[],client=null,loadingSdk=null;
