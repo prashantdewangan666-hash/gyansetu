@@ -63,12 +63,12 @@ function renderHistoryTopic(item){
  document.getElementById('topicDescription').textContent=item.period+' | CGPSC मुख्य संदर्भ · SSC/Railway अतिरिक्त संदर्भ';
  document.getElementById('askAI').href='ai-assistant.html?topic='+encodeURIComponent(item.title);
  const intro=item.intro?'<section class="history-section"><h3>परिचय</h3><p>'+safe(item.intro)+'</p></section>':'';
- const images=(item.images||[]).length?'<div class="history-gallery">'+item.images.map(im=>'<figure class="history-section"><img src="'+safe(im.src)+'" alt="'+safe(im.alt)+'" loading="lazy"><figcaption>'+safe(im.caption)+'</figcaption></figure>').join('')+'</div>':'';
+ const images=(item.images||[]).length?'<div class="history-gallery">'+item.images.map(im=>'<figure class="history-section"><img src="'+safe(im.src)+'" alt="'+safe(im.alt)+'" loading="lazy" onerror="this.closest('figure').style.display='none'"><figcaption>'+safe(im.caption)+'</figcaption></figure>').join('')+'</div>':'';
  document.getElementById('chapterStatus').textContent='विस्तृत नोट्स · '+(item.sections||[]).length+' अध्ययन खंड · '+(item.facts||[]).length+' महत्वपूर्ण तथ्य';
  const sections=(item.sections||[]).map((sec,i)=>{
   const paragraphs=(sec.paragraphs||[]).map(p=>'<p>'+safe(p)+'</p>').join('');
   const points=(sec.points||[]).length?'<ul>'+sec.points.map(p=>'<li>'+safe(p)+'</li>').join('')+'</ul>':'';
-  const image=sec.image?'<figure><img src="'+safe(sec.image.src)+'" alt="'+safe(sec.image.alt)+'" loading="lazy"><figcaption>'+safe(sec.image.caption)+'</figcaption></figure>':'';
+  const image=sec.image?'<figure><img src="'+safe(sec.image.src)+'" alt="'+safe(sec.image.alt)+'" loading="lazy" onerror="this.closest('figure').style.display='none'"><figcaption>'+safe(sec.image.caption)+'</figcaption></figure>':'';
   return '<article class="history-section"><h3>'+safe(sec.heading)+'</h3>'+paragraphs+image+points+'</article>';
  }).join('');
  const story=item.storySummary?'<section class="history-section story-summary"><h3>📖 कहानी के रूप में पूरा सारांश</h3><p>'+safe(item.storySummary)+'</p></section>':'';
