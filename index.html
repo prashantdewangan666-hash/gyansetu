@@ -489,7 +489,7 @@ body.dark .gs-quick-head h2{color:#fff0c5!important}
 
 <header class="header"><div class="container nav"><a class="brand" href="#home"><span class="brand-icon"><img src="icons/gyansetu.svg" alt="GYANSETU ऐप लोगो"></span><span><strong class="gs-brand-name">GYANSETU</strong><small class="gs-brand-hindi">ज्ञानसेतु · ज्ञान से सफलता तक</small></span></a><span class="ai-badge">✦ AI गुरु</span><button class="iconbtn menu-btn" id="menuBtn">☰</button><nav class="navlinks" id="navLinks"><a href="#home" data-app-tab="home">होम</a><a href="#ai" data-app-tab="ai">AI गुरु</a><a href="#profile" id="studentDashboardNav" data-app-tab="profile" onclick="event.preventDefault();if(window.__gyansetuActivateTab){window.__gyansetuActivateTab('profile');}else{location.hash='#profile';}return false;">Student Dashboard</a><a href="./subjects.html">Study Material</a><a href="./subjects.html">PDF ई-बुक</a></nav><div class="navtools"><input id="siteSearch" class="search" type="search" placeholder="टॉपिक खोजें" aria-label="टॉपिक खोजें" style="display:none"><button class="iconbtn" id="themeBtn">🌙</button><button class="btn primary login-btn" id="loginBtn">Login / Signup</button></div></div></header>
 <main>
-<section class="hero" id="home"><div class="container hero-inner"><div><span class="pill">✦ सभी विद्यार्थियों के लिए मुफ्त शिक्षा</span><h1>आपकी सफलता की तैयारी,<br><span>अब एक ही जगह!</span></h1><p>प्रतियोगी परीक्षाओं के लिए विषयवार सिलेबस, PDF ई-बुक, पिछले वर्षों के प्रश्न और लाइव अभ्यास — सरल हिंदी में, आपकी तैयारी के हर कदम पर।</p><div class="hero-actions"><a class="btn gold" href="./subjects.html">मुफ़्त पढ़ाई शुरू करें →</a></div></div><div class="hero-art"><div class="study-orbit"><span class="study-book">📚</span></div></div></div></section>
+<section class="hero" id="home"><div class="container hero-inner"><div><span class="pill">✦ सभी विद्यार्थियों के लिए मुफ्त शिक्षा</span><h1>आपकी सफलता की तैयारी,<br><span>अब एक ही जगह!</span></h1><p>प्रतियोगी परीक्षाओं के लिए विषयवार सिलेबस, PDF ई-बुक, पिछले वर्षों के प्रश्न और लाइव अभ्यास — सरल हिंदी में, आपकी तैयारी के हर कदम पर।</p><div class="hero-actions"><a class="btn gold" href="./subjects.html">मुफ़्त पढ़ाई शुरू करें →</a><button class="btn hero-login-cta" type="button" onclick="document.getElementById(&quot;loginBtn&quot;).click()">🔐 Login / Signup</button></div></div><div class="hero-art"><div class="study-orbit"><span class="study-book">📚</span></div></div></div></section>
 <section class="gs-goal-tracker" id="gsGoalTracker"><div class="gs-goal-inner">
 <div class="gs-goal-heading"><span>🎯</span><div><h2>मेरा लक्ष्य</h2><p>परीक्षा की उल्टी गिनती और रोज़ की पढ़ाई का हिसाब</p></div></div>
 <div class="gs-goal-fields"><label>टारगेट एग्जाम<select id="gsGoalExam"><option value="SSC">SSC</option><option value="Railway">Railway</option><option value="CGPSC">CGPSC</option><option value="CG Vyapam">CG Vyapam</option><option value="Banking">Banking</option><option value="Other Central Exam">Other Central Exam</option></select></label><label>परीक्षा की तारीख<input id="gsGoalDate" type="date"></label><label>दैनिक पढ़ाई का लक्ष्य (मिनट)<input id="gsDailyTarget" type="number" min="15" max="720" step="15" value="120"></label><button type="button" id="gsGoalSave">लक्ष्य सेव करें</button></div>
@@ -620,6 +620,7 @@ document.addEventListener("click",function(e){
 
 
 </main>
+<section class="gs-share-section" id="shareGyansetu"><div class="container"><div class="gs-share-card"><div class="gs-share-copy"><span class="gs-share-kicker">GYANSETU · SHARE THE KNOWLEDGE</span><h2>GYANSETU अपने दोस्तों तक पहुँचाएँ</h2><p>एक लिंक शेयर करें और अपनी तैयारी के सफर में दूसरे विद्यार्थियों को भी जोड़ें।</p><div class="gs-share-url"><span>tinyurl.com/appgyansetu</span><button type="button" id="gsCopyShortLink">लिंक कॉपी करें</button></div><div class="gs-share-actions"><a class="btn gold" href="https://wa.me/?text=GYANSETU%20%E2%80%94%20%E0%A4%9C%E0%A5%8D%E0%A4%9E%E0%A4%BE%E0%A4%A8%20%E0%A4%B8%E0%A5%87%20%E0%A4%B8%E0%A4%AB%E0%A4%B2%E0%A4%A4%E0%A4%BE%20%E0%A4%A4%E0%A4%95%20https%3A%2F%2Ftinyurl.com%2Fappgyansetu" target="_blank" rel="noopener">WhatsApp पर शेयर करें ↗</a><span id="gsCopyLinkStatus" role="status" aria-live="polite"></span></div></div><a class="gs-qr-wrap" href="https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=12&data=https%3A%2F%2Ftinyurl.com%2Fappgyansetu" target="_blank" rel="noopener" aria-label="GYANSETU QR Code खोलें"><img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&data=https%3A%2F%2Ftinyurl.com%2Fappgyansetu" alt="GYANSETU वेबसाइट खोलने के लिए QR कोड"><b>स्कैन करके खोलें</b><small>QR कोड बड़ा करके देखें</small></a></div></div></section>
 <footer class="footer"><div class="container"><div class="footer-grid"><div><a class="brand" href="#home" style="color:#fff"><span class="brand-icon">📘</span><span>GYANSETU<small style="color:#a9bad4">ज्ञान से सफलता तक</small></span></a><p>SSC और Railway प्रतियोगी परीक्षाओं की तैयारी के लिए आपका सरल हिंदी अध्ययन मंच। नियमित अभ्यास करें और अपने लक्ष्य की ओर बढ़ें।</p></div><div><h3>Quick Links</h3><a href="./subjects.html">विषयवार पढ़ाई</a><a href="./subjects.html">PDF ई-बुक</a><a href="admin/">Admin Login</a></div><div><h3>हमसे जुड़ें</h3><div class="socials"><a class="btn primary" href="https://t.me/" target="_blank" rel="noopener">✈ Telegram</a><a class="btn gold" href="https://whatsapp.com/" target="_blank" rel="noopener">☏ WhatsApp</a></div></div></div><div class="copyright">© 2026 GYANSETU · ज्ञान से सफलता तक</div></div></footer>
 
 <div id="adminApp"><div class="admin-shell">
@@ -1412,6 +1413,24 @@ gsLoadPublishedTests();
 <script src="practice-view-fix.js?v=20261217-fullscreen2"></script>
 
 
+<style id="gs-share-home-premium">
+.hero-login-cta{background:#ffffff16!important;color:#fff!important;border:1px solid #ffffff70!important;box-shadow:0 7px 18px #06132935}
+.gs-share-section{padding:28px 0 58px;background:var(--bg)}
+.gs-share-card{display:flex;align-items:center;justify-content:space-between;gap:26px;padding:26px 30px;border-radius:22px;background:linear-gradient(120deg,#0b1b3a,#17458b 72%,#2457c5);color:#fff;box-shadow:0 18px 45px #0b1b3a22}
+.gs-share-copy{min-width:0;flex:1}.gs-share-kicker{font-size:10px;font-weight:900;letter-spacing:1.2px;color:#facc15}
+.gs-share-copy h2{margin:8px 0;font-size:clamp(22px,3vw,30px);line-height:1.35;color:#fff}
+.gs-share-copy p{max-width:520px;margin:0 0 15px;color:#d7e4fa;font-size:13px}
+.gs-share-url{display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:470px;padding:7px 8px 7px 13px;border:1px solid #ffffff45;border-radius:12px;background:#ffffff12}
+.gs-share-url span{flex:1;min-width:160px;font:700 13px Inter,Arial,sans-serif;color:#fff}
+.gs-share-url button{border:0;border-radius:9px;padding:9px 12px;background:#facc15;color:#14213a;font-size:12px;font-weight:900}
+.gs-share-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:13px}.gs-share-actions #gsCopyLinkStatus{font-size:11px;color:#d7e4fa}
+.gs-qr-wrap{flex:0 0 190px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:14px;border-radius:17px;background:#fff;color:#14213a;text-decoration:none;text-align:center}
+.gs-qr-wrap img{display:block;width:150px;height:150px;max-width:100%;object-fit:contain}.gs-qr-wrap b{font-size:12px}.gs-qr-wrap small{font-size:10px;color:#64748b}
+@media(max-width:620px){.gs-share-section{padding:16px 0 38px}.gs-share-card{padding:20px 16px;flex-direction:column;align-items:stretch;gap:17px;border-radius:17px}.gs-qr-wrap{align-self:center;width:100%;max-width:210px;flex-basis:auto}.gs-share-url span{font-size:12px}.gs-share-actions .btn{width:100%}}
+</style>
+<script id="gs-share-link-actions">
+(()=>{const b=document.getElementById("gsCopyShortLink"),status=document.getElementById("gsCopyLinkStatus");if(!b)return;const url="https://tinyurl.com/appgyansetu";b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(url);if(status)status.textContent="लिंक कॉपी हो गया ✓";b.textContent="कॉपी हो गया ✓";}catch(e){if(status)status.textContent="लिंक कॉपी नहीं हुआ — QR या WhatsApp से शेयर करें।";}});})();
+</script>
 </body>
 <style id="gs-header-final-mobile-fix">
 @media(max-width:768px){
