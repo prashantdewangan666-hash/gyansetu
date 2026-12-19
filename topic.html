@@ -49,8 +49,8 @@ body{background:#f5f7fb;color:#18243a;font-family:'Noto Sans Devanagari',Arial,s
 <h2>इस विषय के अध्याय</h2><p id="chapterStatus" class="muted">अध्याय लोड हो रहे हैं...</p><div id="chapters"></div>
 <h2>नोट्स और PDF</h2><p id="materialStatus" class="muted">सामग्री लोड हो रही है...</p><div id="materials"></div>
 <p><a href="gk-gs.html">← GK & GS पर वापस जाएँ</a></p></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="data/syllabus.js?v=20261219-history-dedup1"></script><script src="data/ancientHistoryData.js?v=20261219-harappan-visuals2"></script>
-<script src="data/earlyHistoryData.js?v=20261219-early6"></script><script src="data/modernHistoryData.js?v=20261219-landrevenue1"></script><script src="data/vedicHistoryData.js?v=20261219-harsha1"></script><script src="data/medievalHistoryData.js?v=20261219-medieval-batch1"></script><script src="data/ancientExtendedHistoryData.js?v=20261219-ancient-extra1"></script><script src="data/artCultureHistoryData.js?v=20261219-artculture1"></script><script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="data/syllabus.js?v=20261219-history-dedup1"></script><script src="data/ancientHistoryData.js?v=20261219-history-full1"></script>
+<script src="data/earlyHistoryData.js?v=20261219-early6"></script><script src="data/modernHistoryData.js?v=20261219-modern-full1"></script><script src="data/vedicHistoryData.js?v=20261219-harsha1"></script><script src="data/medievalHistoryData.js?v=20261219-medieval-full1"></script><script src="data/ancientExtendedHistoryData.js?v=20261219-ancient-full1"></script><script src="data/artCultureHistoryData.js?v=20261219-artculture-full1"></script><script>
 const params=new URLSearchParams(location.search),query=params.get('q')||'सामान्य अध्ययन';
 const all=window.GYANSETU_SYLLABUS||[];
 const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
