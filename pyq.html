@@ -120,10 +120,12 @@ const {data,error}=await db.from('questions')
 
 if(error)throw error;
 questions=data||[];
+if(selectedSubjectName)render();
 document.getElementById('status').textContent=questions.length?'प्रश्न उपलब्ध हैं। विषय चुनकर अभ्यास शुरू करें।':'अभी कोई प्रकाशित प्रश्न उपलब्ध नहीं है। विषय चुनकर उपलब्ध AI टेस्ट देखें।';
 }catch(error){
 questions=[];
 document.getElementById('status').textContent='प्रश्न अभी लोड नहीं हो पाए ('+(error?.message||'नेटवर्क समस्या')+')। विषयों की सूची उपलब्ध है; बाद में पुनः प्रयास करें।';
+if(selectedSubjectName)render();
 }
 }
 
