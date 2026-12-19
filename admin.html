@@ -260,11 +260,11 @@ body,main,#loginBox,#dashboard,#adminHome,.admin-section-open,.card,
 <div id="dashboard" class="hidden">
 <div id="adminHome">
 <div class="admin-home-head"><h2>Admin काम चुनें</h2><button type="button" onclick="logout()">Logout</button></div>
-<button type="button" class="admin-tile" onclick="showAdminSection('storageUsageCard')"><strong>💾 स्टोरेज उपयोग देखें</strong><span>800 MB पर चेतावनी और उपयोग की स्थिति</span></button>
-<button type="button" class="admin-tile" onclick="showAdminSection('pdfUploadCard')"><strong>📚 पढ़ाई की सामग्री जोड़ें</strong><span>विषय → टॉपिक → PDF अपलोड करें</span></button>
+<button type="button" class="admin-tile" onclick="location.href='admin.html?section=storageUsageCard'"><strong>💾 स्टोरेज उपयोग देखें</strong><span>800 MB पर चेतावनी और उपयोग की स्थिति</span></button>
+<button type="button" class="admin-tile" onclick="location.href='admin.html?section=pdfUploadCard'"><strong>📚 पढ़ाई की सामग्री जोड़ें</strong><span>विषय → टॉपिक → PDF अपलोड करें</span></button>
 <button type="button" class="admin-tile" onclick="location.href='ebook-admin.html'"><strong>📘 ई-बुक अपलोड करें</strong><span>अलग पेज पर विषयवार PDF ई-बुक अपलोड करें</span></button>
-<button type="button" class="admin-tile" onclick="showAdminSection('testBuilderCard')"><strong>🧪 टेस्ट बनाएँ</strong><span>प्रश्न चुनकर Online Test तैयार करें</span></button>
-<button type="button" class="admin-tile" onclick="showAdminSection('currentAffairsCard')"><strong>📰 करेंट अफेयर्स</strong><span>समाचार जोड़ें और प्रकाशित करें</span></button>
+<button type="button" class="admin-tile" onclick="location.href='admin.html?section=testBuilderCard'"><strong>🧪 टेस्ट बनाएँ</strong><span>प्रश्न चुनकर Online Test तैयार करें</span></button>
+<button type="button" class="admin-tile" onclick="location.href='admin.html?section=currentAffairsCard'"><strong>📰 करेंट अफेयर्स</strong><span>समाचार जोड़ें और प्रकाशित करें</span></button>
 </div>
 <div class="card" id="storageUsageCard">
 <h2>💾 GYANSETU स्टोरेज मॉनिटर</h2>
@@ -525,7 +525,7 @@ function showAdminSection(id){
  $("adminHome").style.display="none";
  document.querySelectorAll("#dashboard > .card").forEach(item=>{item.classList.remove("admin-active");item.querySelector(".admin-back")?.remove();});
  card.classList.add("admin-active");
- const back=document.createElement("button");back.type="button";back.className="admin-back";back.textContent="← सभी सेक्शन पर वापस जाएँ";back.onclick=showAdminHome;
+ const back=document.createElement("button");back.type="button";back.className="admin-back";back.textContent="← सभी सेक्शन पर वापस जाएँ";back.onclick=()=>{location.href='admin.html';};
  card.insertBefore(back,card.firstChild);
  window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -610,10 +610,16 @@ async function checkAdmin(){
 
   $("loginBox").classList.add("hidden");
   $("dashboard").classList.remove("hidden");
-  if(new URLSearchParams(location.search).get("section")==="ebooks"){
+  const requestedSection=new URLSearchParams(location.search).get("section");
+  const allowedSections=["storageUsageCard","pdfUploadCard","testBuilderCard","currentAffairsCard","videosCard","biographiesCard","subjectMaterialCard"];
+  if(requestedSection==="ebooks"){
     showAdminSection("ebookUploadCard");
     const heading=$("ebookUploadCard")?.querySelector("h2");
     if(heading)heading.textContent="📘 अलग ई-बुक अपलोड पेज";
+  }else if(allowedSections.includes(requestedSection)){
+    showAdminSection(requestedSection);
+    const sectionHeading=$(requestedSection)?.querySelector("h2");
+    if(sectionHeading)document.title="GYANSETU | "+sectionHeading.textContent.trim();
   }else{
     showAdminHome();
   }
