@@ -43,6 +43,12 @@ small{color:#b9c5d8}
 #adminHome .admin-home-head{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px}
 #adminHome .admin-home-head h2{margin:0}
 #adminHome .admin-home-head button{width:auto;padding:9px 14px}
+#storageUsageCard .storage-meter{height:13px;background:#0b1220;border:1px solid #46536b;border-radius:99px;overflow:hidden;margin:14px 0}
+#storageUsageBar{height:100%;width:0;background:#10b981;transition:width .3s}
+#storageUsageBar.warn{background:#f59e0b}#storageUsageBar.danger{background:#ef4444}
+#storageUsageStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}
+#storageUsageStats>div{padding:12px;background:#101d31;border:1px solid #46536b;border-radius:10px}
+#storageUsageStats b{display:block;color:#f2c66d;font-size:17px}#storageUsageStats small{font-size:11px}
 #dashboard.admin-menu-open > .card{display:none!important}
 #dashboard.admin-menu-open #adminHome{display:grid}
 #dashboard.admin-section-open > .card.admin-active{display:block!important;max-width:650px;margin:24px auto}
@@ -83,12 +89,27 @@ small{color:#b9c5d8}
 <div id="dashboard" class="hidden">
 <div id="adminHome">
 <div class="admin-home-head"><h2>Admin काम चुनें</h2><button type="button" onclick="logout()">Logout</button></div>
+<button type="button" class="admin-tile" onclick="showAdminSection('storageUsageCard')"><strong>💾 स्टोरेज उपयोग देखें</strong><span>800 MB पर चेतावनी और उपयोग की स्थिति</span></button>
 <button type="button" class="admin-tile" onclick="showAdminSection('pdfUploadCard')"><strong>📚 पढ़ाई की सामग्री जोड़ें</strong><span>विषय → टॉपिक → PDF अपलोड करें</span></button>
 <button type="button" class="admin-tile" onclick="showAdminSection('ebookUploadCard')"><strong>📘 ई-बुक अपलोड करें</strong><span>विषय का टैब चुनें और PDF ई-बुक अपलोड करें</span></button>
 <button type="button" class="admin-tile" onclick="showAdminSection('pyqCard')"><strong>🎯 Practice प्रश्न जोड़ें</strong><span>नए अभ्यास प्रश्न, विकल्प और सही उत्तर सेव करें</span></button>
 <button type="button" class="admin-tile" onclick="showAdminSection('pyqDraftCard')"><strong>🔍 Practice प्रश्न जाँचें</strong><span>AI और मैन्युअल Draft जाँचकर प्रकाशित करें</span></button>
 <button type="button" class="admin-tile" onclick="showAdminSection('testBuilderCard')"><strong>🧪 टेस्ट बनाएँ</strong><span>प्रश्न चुनकर Online Test तैयार करें</span></button>
 <button type="button" class="admin-tile" onclick="showAdminSection('currentAffairsCard')"><strong>📰 करेंट अफेयर्स</strong><span>समाचार जोड़ें और प्रकाशित करें</span></button>
+</div>
+<div class="card" id="storageUsageCard">
+<h2>💾 GYANSETU स्टोरेज मॉनिटर</h2>
+<p><small>Supabase के study-pdfs और study-materials बकेट का वास्तविक उपयोग। यह मॉनिटर Admin लॉगिन के बाद डेटा रीफ्रेश करता है।</small></p>
+<div id="storageUsageMessage" role="status" aria-live="polite">स्टोरेज उपयोग जाँचा जा रहा है…</div>
+<div id="storageUsageStats">
+<div><small>अभी इस्तेमाल</small><b id="storageUsed">—</b></div>
+<div><small>चेतावनी सीमा</small><b>800 MB</b></div>
+<div><small>प्लान सीमा</small><b>1 GB</b></div>
+</div>
+<div class="storage-meter" aria-label="Storage usage"><div id="storageUsageBar"></div></div>
+<p id="storageUsagePercent"><small>उपयोग की गणना हो रही है…</small></p>
+<button type="button" id="refreshStorageBtn" onclick="loadStorageUsage()">अभी Refresh करें</button>
+<p><small>800 MB पहुँचने पर इस पैनल में चेतावनी दिखाई देगी। सुरक्षित माइग्रेशन के लिए 800 MB से पहले तैयारी करें।</small></p>
 </div>
 <div class="card" id="pdfUploadCard">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
@@ -289,6 +310,41 @@ const SUPABASE_KEY = "sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk";
 
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+
+function formatStorageSize(bytes){
+ const mb=bytes/1048576;
+ return mb>=1024?(bytes/1073741824).toFixed(2)+" GB":mb.toFixed(1)+" MB";
+}
+async function loadStorageUsage(){
+ const msg=$("storageUsageMessage"),btn=$("refreshStorageBtn");
+ if(btn)btn.disabled=true;
+ if(msg)msg.textContent="स्टोरेज उपयोग जाँचा जा रहा है…";
+ try{
+  const {data,error}=await db.rpc("gyansetu_admin_storage_usage");
+  if(error)throw error;
+  const usage=Array.isArray(data)?data[0]:data;
+  if(!usage)throw new Error("Storage usage data unavailable");
+  const bytes=Number(usage.total_bytes||0),threshold=Number(usage.warning_threshold_bytes||838860800),limit=Number(usage.storage_limit_bytes||1073741824);
+  const pct=Math.min(100,bytes/limit*100),usedPct=bytes/limit*100;
+  $("storageUsed").textContent=formatStorageSize(bytes);
+  $("storageUsageBar").style.width=pct+"%";
+  $("storageUsageBar").classList.toggle("warn",bytes>=threshold&&bytes<limit);
+  $("storageUsageBar").classList.toggle("danger",bytes>=limit);
+  $("storageUsagePercent").textContent=usedPct.toFixed(1)+"% इस्तेमाल | "+formatStorageSize(Math.max(0,limit-bytes))+" बाकी";
+  if(bytes>=threshold){
+   msg.textContent="⚠️ चेतावनी: स्टोरेज 800 MB की सीमा तक पहुँच गया है। अब नई स्टोरेज पर सुरक्षित माइग्रेशन की तैयारी करें।";
+   msg.style.color="#fbbf24";
+  }else{
+   msg.textContent="✅ स्टोरेज सामान्य है। 800 MB पहुँचने पर यहाँ चेतावनी दिखाई देगी।";
+   msg.style.color="#86efac";
+  }
+ }catch(e){
+  msg.textContent="स्टोरेज की जानकारी नहीं मिल सकी। दोबारा Refresh करें।";
+  msg.style.color="#fca5a5";
+  console.error("Storage usage monitor:",e);
+ }finally{if(btn)btn.disabled=false;}
+}
+
 function showAdminHome(){
  const dash=$("dashboard");dash.classList.remove("admin-section-open");dash.classList.add("admin-menu-open");
  document.querySelectorAll("#dashboard > .card").forEach(card=>{card.classList.remove("admin-active");card.querySelector(".admin-back")?.remove();});
@@ -386,6 +442,7 @@ async function checkAdmin(){
   $("loginBox").classList.add("hidden");
   $("dashboard").classList.remove("hidden");
     showAdminHome();
+  await loadStorageUsage();
   await Promise.all([loadSubjects(),loadPYQOptions(),loadDrafts(),loadTestBuilderQuestions(),loadExistingTests(),loadCurrentAffairs(),loadVideos(),loadBiographies()]);
   await loadAdminEbooks();
   loadAIQueueInfo();
