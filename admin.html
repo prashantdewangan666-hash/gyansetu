@@ -262,7 +262,7 @@ body,main,#loginBox,#dashboard,#adminHome,.admin-section-open,.card,
 <div class="admin-home-head"><h2>Admin काम चुनें</h2><button type="button" onclick="logout()">Logout</button></div>
 <button type="button" class="admin-tile" onclick="showAdminSection('storageUsageCard')"><strong>💾 स्टोरेज उपयोग देखें</strong><span>800 MB पर चेतावनी और उपयोग की स्थिति</span></button>
 <button type="button" class="admin-tile" onclick="showAdminSection('pdfUploadCard')"><strong>📚 पढ़ाई की सामग्री जोड़ें</strong><span>विषय → टॉपिक → PDF अपलोड करें</span></button>
-<button type="button" class="admin-tile" onclick="showAdminSection('ebookUploadCard')"><strong>📘 ई-बुक अपलोड करें</strong><span>विषय का टैब चुनें और PDF ई-बुक अपलोड करें</span></button>
+<button type="button" class="admin-tile" onclick="location.href='admin.html?section=ebooks'"><strong>📘 ई-बुक अपलोड करें</strong><span>अलग पेज पर विषयवार PDF ई-बुक अपलोड करें</span></button>
 <button type="button" class="admin-tile" onclick="showAdminSection('testBuilderCard')"><strong>🧪 टेस्ट बनाएँ</strong><span>प्रश्न चुनकर Online Test तैयार करें</span></button>
 <button type="button" class="admin-tile" onclick="showAdminSection('currentAffairsCard')"><strong>📰 करेंट अफेयर्स</strong><span>समाचार जोड़ें और प्रकाशित करें</span></button>
 </div>
@@ -610,7 +610,13 @@ async function checkAdmin(){
 
   $("loginBox").classList.add("hidden");
   $("dashboard").classList.remove("hidden");
+  if(new URLSearchParams(location.search).get("section")==="ebooks"){
+    showAdminSection("ebookUploadCard");
+    const heading=$("ebookUploadCard")?.querySelector("h2");
+    if(heading)heading.textContent="📘 अलग ई-बुक अपलोड पेज";
+  }else{
     showAdminHome();
+  }
   await loadStorageUsage();
   await Promise.all([loadSubjects(),loadPYQOptions(),loadDrafts(),loadTestBuilderQuestions(),loadExistingTests(),loadCurrentAffairs(),loadVideos(),loadBiographies()]);
   await loadAdminEbooks();
