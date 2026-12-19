@@ -7,7 +7,10 @@ window.GYANSETU_HISTORY_DATA = [
     intro: "सिंधु या हड़प्पा सभ्यता भारतीय उपमहाद्वीप की पहली सुविकसित नगरीय सभ्यताओं में से एक थी। इसका विस्तार आज के पाकिस्तान और उत्तर-पश्चिमी भारत के बड़े भूभाग में था। इसकी पहचान योजनाबद्ध नगरों, पकी ईंटों, जल-निकासी, मानकीकृत बाट-माप, मुहरों, शिल्प उत्पादन और दूरस्थ व्यापार से होती है। इसे हड़प्पा सभ्यता इसलिए कहा जाता है क्योंकि 1921 में हड़प्पा की खुदाई ने इस पुरातात्विक संस्कृति की पहचान स्थापित करने में निर्णायक भूमिका निभाई।",
     images: [
       {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Mohenjo-daro.jpg?width=1200",alt:"मोहनजोदड़ो के उत्खनित नगर के अवशेष",caption:"मोहनजोदड़ो के उत्खनित अवशेष। फोटो: Saqib Qayyum, Wikimedia Commons."},
-      {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Great_Bath_of_Mohenjo-daro.jpg?width=1200",alt:"मोहनजोदड़ो का महान स्नानागार",caption:"महान स्नानागार—मोहनजोदड़ो। फोटो: Soban, Wikimedia Commons (CC BY-SA 3.0)."}
+      {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Great_Bath_of_Mohenjo-daro.jpg?width=1200",alt:"मोहनजोदड़ो का महान स्नानागार",caption:"महान स्नानागार—मोहनजोदड़ो। फोटो: Soban, Wikimedia Commons (CC BY-SA 3.0)."},
+      {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Indus_culture_sites_distribution_map_2500-1900.png",alt:"परिपक्व हड़प्पा सभ्यता के प्रमुख स्थलों का वितरण मानचित्र",caption:"हड़प्पाई स्थलों का वितरण मानचित्र—नगरों और क्षेत्रीय बस्तियों का व्यापक विस्तार। स्रोत: Wikimedia Commons, Merikanto."},
+      {src:"https://upload.wikimedia.org/wikipedia/commons/7/75/Kalibangan_arterial_thoroughfare%2C_Harappan.jpg",alt:"कालीबंगा में उत्खनित सड़क और नगर संरचना",caption:"कालीबंगा की उत्खनित सड़क—नगर नियोजन और बस्ती संरचना का पुरातात्विक साक्ष्य। स्रोत: Wikimedia Commons."},
+      {src:"https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Harappan_%28Indus_Valley%29_Shell_Bracelets_and_Shell_Artifacts.jpg/1280px-Harappan_%28Indus_Valley%29_Shell_Bracelets_and_Shell_Artifacts.jpg",alt:"हड़प्पाई शंख की चूड़ियाँ और शिल्प वस्तुएँ",caption:"शंख की चूड़ियाँ और शिल्प-वस्तुएँ—हड़प्पाई कारीगरी का उदाहरण। स्रोत: Wikimedia Commons."}
     ],
     sections: [
       {
@@ -84,6 +87,7 @@ window.GYANSETU_HISTORY_DATA = [
         paragraphs:[
           "किस स्थल से कौन-सी वस्तु मिली—यह तथ्यात्मक अध्ययन का केंद्रीय भाग है। लेकिन केवल नाम रटने के बजाय यह समझना जरूरी है कि उस वस्तु से कृषि, व्यापार, जल प्रबंधन, शिल्प या सामाजिक जीवन के बारे में क्या जानकारी मिलती है।"
         ],
+        image:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Indus_culture_sites_distribution_map_2500-1900.png",alt:"हड़प्पाई सभ्यता के प्रमुख पुरातात्विक स्थलों का मानचित्र",caption:"मानचित्र में सिंधु क्षेत्र, पंजाब, राजस्थान, हरियाणा और गुजरात तक फैले हड़प्पाई स्थलों का वितरण।"},
         points:[
           "हड़प्पा (पंजाब, पाकिस्तान): सभ्यता को नाम देने वाला प्रमुख स्थल; कब्रिस्तान R-37 और अन्य दफन-संबंधी अवशेषों के लिए महत्वपूर्ण।",
           "मोहनजोदड़ो (सिंध, पाकिस्तान): महान स्नानागार, कांस्य नर्तकी, दाढ़ी वाले पुरुष की प्रतिमा और विकसित नगर संरचना।",
