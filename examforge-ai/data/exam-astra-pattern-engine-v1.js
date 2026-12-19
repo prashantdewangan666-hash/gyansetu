@@ -67,6 +67,34 @@
       construction:"CG Vyapam एकल परीक्षा-पैटर्न नहीं है. चुने हुए भर्ती/प्रवेश परीक्षा के आधिकारिक विज्ञापन और syllabus के अनुरूप ही विषय, स्तर और प्रश्न बनाएं. पद-विशिष्ट हिस्सा तभी जोड़ें जब परीक्षा का नाम/पोस्ट ज्ञात हो.",
       cautions:"सिर्फ cg_vyapam चयन से किसी खास भर्ती का exact pattern या weightage न गढ़ें."
     },
+    cg_ssb: {
+      evidence:"official-board-and-post-notification-required",
+      difficulty:{moderate:35,hard:50,very_hard:15},
+      sections:["सामान्य ज्ञान एवं छत्तीसगढ़ सामान्य ज्ञान","सामान्य हिंदी","गणित एवं तर्कशक्ति","सामान्य विज्ञान/कंप्यूटर (विज्ञापनानुसार)","पद/समूह-विशिष्ट तकनीकी विषय"],
+      construction:"CGSSB (छत्तीसगढ़ कर्मचारी चयन मंडल) के लिए परीक्षा को समूह, पद और नवीनतम आधिकारिक विज्ञापन के अनुसार बनाएं. सामान्य भाग में छत्तीसगढ़ GK, संविधान, इतिहास, भूगोल, हिंदी, गणित और रीजनिंग रखें; तकनीकी भाग केवल चुने हुए पद/विषय के अनुरूप हो.",
+      cautions:"CGSSB की हर भर्ती का एक जैसा पैटर्न न मानें. पद, समूह, शैक्षणिक स्तर और आधिकारिक syllabus उपलब्ध न हो तो तकनीकी weightage या exact प्रश्न-वितरण न गढ़ें."
+    },
+    cg_power: {
+      evidence:"power-company-post-notification-required",
+      difficulty:{moderate:25,hard:55,very_hard:20},
+      sections:["सामान्य जागरूकता एवं छत्तीसगढ़ GK","गणित/रीजनिंग","इलेक्ट्रिकल/मैकेनिकल/सिविल/इलेक्ट्रॉनिक्स/कंप्यूटर तकनीकी विषय","सुरक्षा, उपकरण एवं विद्युत मूल सिद्धांत (पद के अनुसार)"],
+      construction:"छत्तीसगढ़ राज्य विद्युत कंपनियों CSPDCL (वितरण), CSPTCL (पारेषण) और CSPGCL (उत्पादन) की भर्ती के लिए पहले पद और शाखा पहचानें. AE/JE/तकनीकी पदों में संबंधित डिप्लोमा/डिग्री स्तर के core concepts, circuits, machines, power systems, measurements, protection, safety या संबंधित discipline के प्रश्न दें. गैर-तकनीकी पदों के लिए केवल विज्ञापन में दिए विषय लें.",
+      cautions:"किसी भी बिजली विभाग भर्ती का एक समान syllabus न मानें. AE, JE, DEO, Attendant, Stenographer और अन्य पदों का स्तर अलग है. पोस्ट/ब्रांच चुने बिना technical set को सामान्य न बनाएं."
+    },
+    cg_tet: {
+      evidence:"official-CGTET-paper-and-notification-aligned",
+      difficulty:{moderate:40,hard:45,very_hard:15},
+      sections:["बाल विकास एवं शिक्षाशास्त्र","भाषा-I","भाषा-II","गणित एवं पर्यावरण अध्ययन (Paper I)","गणित-विज्ञान अथवा सामाजिक अध्ययन (Paper II)"],
+      construction:"CG TET के लिए Paper I (कक्षा 1–5) और Paper II (कक्षा 6–8) अलग रखें. बाल विकास, समावेशी शिक्षा, सीखने-सिखाने की प्रक्रिया, भाषा शिक्षण, गणित/EVS या विज्ञान/सामाजिक अध्ययन में pedagogy सहित प्रश्न बनाएं. भाषा-I/II का चयन और प्रश्न उसी भाषा के अनुसार रखें.",
+      cautions:"Paper I और Paper II के विषयों को आपस में न मिलाएं. नवीनतम CG TET notification के अनुसार भाषा, प्रश्न संख्या और संरचना सत्यापित करें."
+    },
+    ctet: {
+      evidence:"official-ctet-information-bulletin-aligned",
+      difficulty:{moderate:40,hard:45,very_hard:15},
+      sections:["Child Development and Pedagogy","Language I","Language II","Mathematics and Environmental Studies (Paper I)","Mathematics & Science OR Social Studies/Social Science (Paper II)"],
+      construction:"CTET Paper I (Classes I–V) और Paper II (Classes VI–VIII) को अलग-अलग रखें. प्रश्न NCERT-संबद्ध अवधारणाओं, बाल विकास, समावेशी कक्षा, learning pedagogy, भाषा शिक्षण और संबंधित विषय की pedagogy पर आधारित हों. चुने हुए पेपर और भाषा के अनुरूप ही प्रश्न दें.",
+      cautions:"CTET को CG TET के साथ न मिलाएं. Paper II में Mathematics & Science तथा Social Studies/Social Science में से चुने गए विकल्प के अनुरूप प्रश्न बनाएं; नवीनतम CBSE bulletin से संरचना सत्यापित करें."
+    },
     cg_police: {
       evidence:"official-recruitment-notification-required",
       difficulty:{moderate:35,hard:50,very_hard:15},
