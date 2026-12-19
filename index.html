@@ -1514,5 +1514,22 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
 
 
 </html>
+
+<!-- Remove only extra floating Login / Signup shortcut; keep hero and normal login controls -->
+<style id="gs-remove-floating-login-shortcut">
+/* Hide only standalone fixed Login/Signup shortcuts, never the hero CTA or auth dialog. */
+body .gs-floating-login-shortcut, body .mobile-login-shortcut, body [data-floating-login="true"]{display:none!important}
+</style>
+<script id="gs-remove-floating-login-shortcut-script">
+(()=>{
+ const clean=()=>document.querySelectorAll('body button,body a,[role="button"]').forEach(el=>{
+  if(el.closest('#auth-section,.modal,.hero,.header,.mobile-bottom-nav,#appProfilePanel'))return;
+  const label=(el.innerText||el.textContent||el.getAttribute('aria-label')||'').replace(/\\s+/g,' ').trim();
+  if(!/login\\s*\\/\\s*signup|login\\s+signup|sign\\s*in\\s*\\/\\s*sign\\s*up/i.test(label))return;
+  if(getComputedStyle(el).position==='fixed'||el.classList.contains('gs-floating-login-shortcut')||el.classList.contains('mobile-login-shortcut'))el.style.setProperty('display','none','important');
+ });
+ clean();new MutationObserver(clean).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style']});
+})();
+</script>
 </body>
 </html>
