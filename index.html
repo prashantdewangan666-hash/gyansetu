@@ -1512,18 +1512,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
 .gs-promo-controls>.gs-promo-dot{background:#cbd5e1!important}.gs-promo-controls>.gs-promo-dot.active{background:#2563eb!important}
 </style>
 
-<style id="gs-login-visibility-hotfix">
-/* Always keep the main Login/Signup entry visible on the homepage */
-.hero .hero-actions .hero-login-cta{display:inline-flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:5!important;min-height:44px!important}
-@media(max-width:768px){
- .gs-mobile-login-shortcut{display:flex!important;position:fixed!important;left:50%!important;bottom:14px!important;transform:translateX(-50%)!important;z-index:99990!important;align-items:center!important;justify-content:center!important;min-width:190px!important;min-height:46px!important;padding:11px 20px!important;border:1px solid #ffffff55!important;border-radius:999px!important;background:#1d4ed8!important;color:#fff!important;font-weight:800!important;font-size:14px!important;box-shadow:0 8px 28px #0b1b3a55!important}
- body{padding-bottom:68px!important}
-}
-@media(min-width:769px){.gs-mobile-login-shortcut{display:none!important}}
-</style>
-<script id="gs-mobile-login-shortcut-script">
-(()=>{if(document.getElementById('gsMobileLoginShortcut'))return;const b=document.createElement('button');b.id='gsMobileLoginShortcut';b.type='button';b.className='gs-mobile-login-shortcut';b.textContent='🔐 Login / Signup';b.addEventListener('click',()=>{const login=document.getElementById('loginBtn');if(login)login.click();else document.querySelector('.hero-login-cta')?.click();});document.body.appendChild(b);})();
-</script>
+
 </html>
 </body>
 </html>
