@@ -133,7 +133,7 @@ function finish(){
  $("reviewList").innerHTML=testQuestions.map((q,i)=>{const key=String(q.correct_answer||"").trim().toUpperCase(),idx="ABCD".indexOf(key),ok=answers[i]!==null&&answers[i]===idx;return '<article class="review"><b>'+(i+1)+'. '+esc(q.question_text)+'</b><p class="'+(ok?"correct":"wrong")+'">आपका उत्तर: '+(answers[i]===null?"नहीं दिया":String.fromCharCode(65+answers[i]))+' · सही उत्तर: '+(idx>=0?key:"जाँच उपलब्ध नहीं")+'</p><p class="info">'+esc(q.explanation||"विस्तृत समाधान अभी उपलब्ध नहीं है।")+'</p><p class="info">'+esc(q.exams?.name||activeExam)+" · "+esc(q.exam_year||"वर्ष उपलब्ध नहीं")+" · "+esc(q.exam_shift||"शिफ्ट उपलब्ध नहीं")+'</p></article>'}).join("");
  window.scrollTo({top:0,behavior:"smooth"});
 }
-document.querySelectorAll(".exam-chip").forEach(b=>b.addEventListener("click",()=>setExam(b.dataset.exam)));
+document.querySelectorAll(".exam-chip").forEach(b=>b.addEventListener("click",()=>{setExam(b.dataset.exam);startTest();}));
 $("generateBtn").addEventListener("click",startTest);$("prevBtn").addEventListener("click",()=>{if(current>0){current--;renderQuestion()}});
 $("nextBtn").addEventListener("click",()=>{if(current<testQuestions.length-1){current++;renderQuestion()}});
 $("submitBtn").addEventListener("click",()=>{if(confirm("क्या आप PYQ टेस्ट सबमिट करना चाहते हैं?"))finish()});
