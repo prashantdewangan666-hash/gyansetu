@@ -798,7 +798,7 @@ async function saveVideo(){
 }
 async function loadVideos(){
   message("videoListMessage","वीडियो सूची लोड हो रही है...");
-  const {data,error}=await db.from("videos").select("id,title,video_url,is_published,subjects(name)").order("created_at",{ascending:false}).limit(100);
+  const {data,error}=await db.from("videos").select("id,title,video_url,is_published,subjects(name)").order("created_at",{ascending:false});
   if(error){message("videoListMessage","सूची लोड नहीं हुई: "+safeAdminError("Admin action",error));return;}
   const rows=data||[];message("videoListMessage",rows.length+" वीडियो मिले।");
   $("videoList").innerHTML=rows.length?rows.map(x=>`<div style="border:1px solid #46536b;border-radius:8px;padding:12px;margin:10px 0"><b>${safeHTML(x.title)}</b><p><small>${safeHTML(x.subjects?.name||"सामान्य")} | ${x.is_published?"Published":"Draft"}</small></p><button type="button" data-video-toggle="${safeHTML(x.id)}" data-current="${x.is_published?"true":"false"}">${x.is_published?"Unpublish करें":"Publish करें"}</button></div>`).join(""):'<p>अभी कोई वीडियो नहीं है।</p>';
@@ -829,7 +829,7 @@ async function saveBiography(){
 }
 async function loadBiographies(){
   message("bioListMessage","सूची लोड हो रही है...");
-  const {data,error}=await db.from("biographies").select("id,name,category,is_published").order("created_at",{ascending:false}).limit(100);
+  const {data,error}=await db.from("biographies").select("id,name,category,is_published").order("created_at",{ascending:false});
   if(error){message("bioListMessage","सूची लोड नहीं हुई: "+safeAdminError("Admin action",error));return;}
   const rows=data||[];message("bioListMessage",rows.length+" परिचय मिले।");
   $("bioList").innerHTML=rows.length?rows.map(x=>"<div style='border:1px solid #46536b;border-radius:8px;padding:12px;margin:10px 0'><b>"+safeHTML(x.name)+"</b><p><small>"+safeHTML(x.category||"सामान्य")+" | "+(x.is_published?"Published":"Draft")+"</small></p><button type='button' data-bio-toggle='"+safeHTML(x.id)+"' data-current='"+(x.is_published?"true":"false")+"'>"+(x.is_published?"Unpublish करें":"Publish करें")+"</button></div>").join(""):"<p>अभी कोई जीवन परिचय नहीं है।</p>";
@@ -962,7 +962,7 @@ async function loadAdminEbooks(){
  message("ebookListMessage","ई-बुक सूची लोड हो रही है...");
  try{
   await verifyAdminAction();
-  const {data,error}=await db.from("study_pdfs").select("id,title,subject,public_url,storage_path,created_at").order("created_at",{ascending:false}).limit(100);
+  const {data,error}=await db.from("study_pdfs").select("id,title,subject,public_url,storage_path,created_at").order("created_at",{ascending:false});
   if(error)throw error;
   const rows=data||[];
   message("ebookListMessage",rows.length+" ई-बुक मिलीं।");
