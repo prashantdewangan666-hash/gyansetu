@@ -978,22 +978,24 @@ function showEconomyChapter(index){
  '<section style="margin-top:12px;border:1px solid #e2e8f0;border-radius:14px;padding:16px"><div style="font-size:12px;color:#168653;font-weight:800">🎯 Practice MCQs • अभ्यास प्रश्न</div><h4 style="margin:6px 0">अध्याय-वार अभ्यास</h4><p style="font-size:13px;color:#64748b;margin:0">आसान, मध्यम और कठिन स्तर के बहुविकल्पीय प्रश्न, सही उत्तर तथा व्याख्या इस सेक्शन में जोड़ी जाएगी।</p><div style="margin-top:10px;padding:12px;border-radius:10px;background:#f0fdf4;color:#64748b;font-size:12px">प्रश्न बैंक जल्द ही उपलब्ध होगा।</div></section>';
  document.getElementById("gsBackToEconomy")?.addEventListener("click",renderEconomyChapters);
 }
-async function openSubject(key){
-if(key==="current"){location.href="current-affairs.html";return;}
-if(key==="economy"){renderEconomyChapters();modal.classList.add("open");modal.style.setProperty("display","flex","important");modal.style.setProperty("pointer-events","auto","important");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";return;}
-if(key==="science"){renderScienceCategories();modal.classList.add("open");modal.style.setProperty("display","flex","important");modal.style.setProperty("pointer-events","auto","important");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";return;}
-const subject=data[key];if(!subject)return;title.textContent=subject.title;
-if(key==="reasoning"){renderReasoningList();modal.classList.add("open");modal.style.setProperty("display","flex","important");modal.style.setProperty("pointer-events","auto","important");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";return;}
-if(key==="gk"){renderStaticGKList();modal.classList.add("open");modal.style.setProperty("display","flex","important");modal.style.setProperty("pointer-events","auto","important");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";return;}
-if(key==="maths"){
- body.innerHTML='<div style="padding:18px;text-align:center;color:#64748b">अध्याय लोड हो रहे हैं…</div>';
- modal.classList.add("open");modal.style.setProperty("display","flex","important");modal.style.setProperty("pointer-events","auto","important");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
- await loadMathsChapters();renderChapterList();return;
-}
-body.innerHTML=subject.chapters.length
-?'<h4>📚 अध्यायवार पढ़ाई</h4><ol class="gs-chapter-list">'+subject.chapters.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ol>'
-:'<div role="status" style="text-align:center;padding:24px 12px"><div style="font-size:34px">📚</div><h4 style="margin:8px 0">अभी कोई अध्याय नहीं जोड़ा गया है</h4><p style="margin:0;color:#64748b;font-size:13px">इस विषय की अध्याय सूची खाली है। नए अध्याय जोड़ने पर वे यहाँ दिखाई देंगे।</p></div>';
-modal.classList.add("open");modal.style.setProperty("display","flex","important");modal.style.setProperty("pointer-events","auto","important");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
+function openSubject(key){
+ const subject=data[key]||{};
+ const titles={current:"📰 करेंट अफेयर्स (Current Affairs)",economy:"📊 अर्थव्यवस्था (Economy)",science:"🔬 सामान्य विज्ञान (General Science)"};
+ const subjectTitle=subject.title||titles[key]||String(key||"विषय");
+ title.textContent=subjectTitle;
+ body.innerHTML='<div class="gs-ebook-panel" style="border:1px solid #dbe4f0;border-radius:16px;padding:20px 16px;margin-top:8px;background:var(--surface,#fff);text-align:center">'+
+ '<div style="font-size:42px;margin-bottom:8px">📘</div>'+
+ '<h4 style="margin:0 0 8px;font-size:19px">Open E-Book</h4>'+
+ '<p style="margin:0 auto 16px;max-width:420px;color:#64748b;font-size:13px;line-height:1.7">इस विषय की ई-बुक यहाँ खुलेगी। अभी कोई ई-बुक अपलोड नहीं की गई है।</p>'+
+ '<div style="border:1px dashed #94a3b8;border-radius:12px;padding:18px 12px;background:#f8fafc">'+
+ '<div style="font-size:13px;font-weight:700;color:#334155">📂 ई-बुक लाइब्रेरी</div>'+
+ '<div style="font-size:12px;color:#64748b;margin-top:5px">आपकी अपलोड की गई PDF ई-बुक यहाँ दिखाई देगी।</div>'+
+ '</div></div>';
+ modal.classList.add("open");
+ modal.style.setProperty("display","flex","important");
+ modal.style.setProperty("pointer-events","auto","important");
+ modal.setAttribute("aria-hidden","false");
+ document.body.style.overflow="hidden";
 }
 function close(){modal.classList.remove("open");modal.style.removeProperty("display");modal.style.removeProperty("pointer-events");modal.setAttribute("aria-hidden","true");document.body.style.overflow="";}
 document.querySelectorAll("#gsSubjectGrid [data-subject],#notesGrid [data-subject]").forEach(card=>{if(card.dataset.gsSubjectBound==="1")return;card.dataset.gsSubjectBound="1";card.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();openSubject(card.dataset.subject);});});
