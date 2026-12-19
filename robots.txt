@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://prashantdewangan666-hash.github.io/gyansetu/sitemap.xml
