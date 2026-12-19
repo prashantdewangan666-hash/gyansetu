@@ -50,7 +50,7 @@ body{background:#f5f7fb;color:#18243a;font-family:'Noto Sans Devanagari',Arial,s
 <h2>नोट्स और PDF</h2><p id="materialStatus" class="muted">सामग्री लोड हो रही है...</p><div id="materials"></div>
 <p><a href="gk-gs.html">← GK & GS पर वापस जाएँ</a></p></main>
 <script src="data/syllabus.js?v=20261219-history-dedup1"></script><script src="data/ancientHistoryData.js?v=20261219-harappan-visuals2"></script>
-<script src="data/earlyHistoryData.js?v=20261219-early6"></script><script src="data/modernHistoryData.js?v=20261219-landrevenue1"></script><script src="data/vedicHistoryData.js?v=20261219-harsha1"></script><script>
+<script src="data/earlyHistoryData.js?v=20261219-early6"></script><script src="data/modernHistoryData.js?v=20261219-landrevenue1"></script><script src="data/vedicHistoryData.js?v=20261219-harsha1"></script><script src="data/medievalHistoryData.js?v=20261219-medieval-batch1"></script><script>
 const params=new URLSearchParams(location.search),query=params.get('q')||'सामान्य अध्ययन';
 const all=window.GYANSETU_SYLLABUS||[];
 const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -83,10 +83,11 @@ function renderHistoryIndex(mode='all'){
  const subject=all.find(x=>x.id==='history');
  const raw=(subject?.chapters||[]).map(c=>String(c[0]||'').trim()).filter(Boolean);
  const seen=new Set(), chapters=raw.filter(name=>{const key=norm(name);if(seen.has(key))return false;seen.add(key);return true;});
- const groups=mode==='ancient'?[{name:'प्राचीन भारत',items:chapters.slice(0,21),offset:0}]:mode==='medieval'?[{name:'मध्यकालीन भारत',items:chapters.slice(21,38),offset:21}]:mode==='modern'?[{name:'आधुनिक भारत',items:chapters.slice(38),offset:38}]:[
+ const groups=mode==='ancient'?[{name:'प्राचीन भारत',items:chapters.slice(0,21),offset:0}]:mode==='medieval'?[{name:'मध्यकालीन भारत',items:chapters.slice(21,38),offset:21}]:mode==='modern'?[{name:'आधुनिक भारत',items:chapters.slice(38,61),offset:38}]:[
   {name:'प्राचीन भारत',items:chapters.slice(0,21),offset:0},
   {name:'मध्यकालीन भारत',items:chapters.slice(21,38),offset:21},
-  {name:'आधुनिक भारत',items:chapters.slice(38),offset:38}
+  {name:'आधुनिक भारत',items:chapters.slice(38,61),offset:38},
+  {name:'भारतीय कला एवं संस्कृति तथा समेकित अध्ययन',items:chapters.slice(61),offset:61}
  ];
  const total=groups.reduce((n,g)=>n+g.items.length,0);
  document.getElementById('topicTitle').textContent=mode==='all'?'भारतीय इतिहास — संपूर्ण अध्ययन क्रम':groups[0].name;
@@ -98,7 +99,7 @@ function renderHistoryIndex(mode='all'){
 }
 function render(){
  const q=norm(query);
- const historyData=[...(window.GYANSETU_EARLY_HISTORY_DATA||[]),...(window.GYANSETU_HISTORY_DATA||[]),...(window.GYANSETU_MODERN_HISTORY_DATA||[]),...(window.GYANSETU_VEDIC_HISTORY_DATA||[])];
+ const historyData=[...(window.GYANSETU_EARLY_HISTORY_DATA||[]),...(window.GYANSETU_HISTORY_DATA||[]),...(window.GYANSETU_MODERN_HISTORY_DATA||[]),...(window.GYANSETU_VEDIC_HISTORY_DATA||[]),...(window.GYANSETU_MEDIEVAL_HISTORY_DATA||[])];
  
  if(['इतिहास','history','भारतीय इतिहास','संपूर्ण इतिहास'].includes(q)){renderHistoryIndex('all');return;} if(['प्राचीन इतिहास','प्रागैतिहासिक काल','प्राचीन भारतीय इतिहास'].includes(q)){renderHistoryIndex('ancient');return;} if(['मध्यकालीन इतिहास','मध्यकालीन भारत'].includes(q)){renderHistoryIndex('medieval');return;} if(['आधुनिक इतिहास','आधुनिक भारत'].includes(q)){renderHistoryIndex('modern');return;}
  const historyTopic=historyData.find(x=>(x.aliases||[]).some(a=>norm(a)===q)||norm(x.title)===q);
