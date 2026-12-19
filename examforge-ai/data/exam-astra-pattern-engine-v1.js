@@ -75,11 +75,11 @@
       cautions:"CGSSB की हर भर्ती का एक जैसा पैटर्न न मानें. पद, समूह, शैक्षणिक स्तर और आधिकारिक syllabus उपलब्ध न हो तो तकनीकी weightage या exact प्रश्न-वितरण न गढ़ें."
     },
     cg_power: {
-      evidence:"power-company-post-notification-required",
-      difficulty:{moderate:25,hard:55,very_hard:20},
-      sections:["सामान्य जागरूकता एवं छत्तीसगढ़ GK","गणित/रीजनिंग","इलेक्ट्रिकल/मैकेनिकल/सिविल/इलेक्ट्रॉनिक्स/कंप्यूटर तकनीकी विषय","सुरक्षा, उपकरण एवं विद्युत मूल सिद्धांत (पद के अनुसार)"],
-      construction:"छत्तीसगढ़ राज्य विद्युत कंपनियों CSPDCL (वितरण), CSPTCL (पारेषण) और CSPGCL (उत्पादन) की भर्ती के लिए पहले पद और शाखा पहचानें. AE/JE/तकनीकी पदों में संबंधित डिप्लोमा/डिग्री स्तर के core concepts, circuits, machines, power systems, measurements, protection, safety या संबंधित discipline के प्रश्न दें. गैर-तकनीकी पदों के लिए केवल विज्ञापन में दिए विषय लें.",
-      cautions:"किसी भी बिजली विभाग भर्ती का एक समान syllabus न मानें. AE, JE, DEO, Attendant, Stenographer और अन्य पदों का स्तर अलग है. पोस्ट/ब्रांच चुने बिना technical set को सामान्य न बनाएं."
+      evidence:"DEO-role-aligned; exact pattern and weightage require the relevant CSPDCL/CSPTCL/CSPGCL recruitment notification",
+      difficulty:{moderate:45,hard:45,very_hard:10},
+      sections:["सामान्य ज्ञान एवं छत्तीसगढ़ सामान्य ज्ञान","सामान्य हिंदी","अंकगणित एवं तार्किक क्षमता","कंप्यूटर ज्ञान एवं MS Office","डेटा एंट्री, कार्यालयी कार्य एवं अभिलेख प्रबंधन"],
+      construction:"यह प्रोफाइल केवल छत्तीसगढ़ राज्य विद्युत कंपनी के Data Entry Operator (DEO) पद के लिए है. प्रश्नों में सामान्य जागरूकता, छत्तीसगढ़ GK, हिंदी व्याकरण/भाषा, बुनियादी अंकगणित, रीजनिंग, कंप्यूटर fundamentals, operating system, file management, keyboard shortcuts, word processing, spreadsheets, email/internet, data accuracy, records और office procedures शामिल करें. डेटा एंट्री अभ्यास में निर्देशानुसार text handling, accuracy और speed concepts पर आधारित प्रश्न दें. चुने हुए विषय और अध्याय से बाहर प्रश्न न बनाएं.",
+      cautions:"AE/JE या Electrical/Mechanical technical trade के प्रश्न बिल्कुल न मिलाएं. DEO भर्ती का सटीक syllabus, typing/skill test, प्रश्न संख्या, समय और विषय-भार केवल संबंधित नवीनतम आधिकारिक भर्ती विज्ञापन से तय करें; बिना विज्ञापन के इन्हें निश्चित न बताएं."
     },
     cg_tet: {
       evidence:"official-CGTET-paper-and-notification-aligned",
