@@ -78,6 +78,11 @@ jobs:
                           or "${" in ref):
                       continue
                   target = ref.split("?", 1)[0].split("#", 1)[0]
+                  # GitHub Pages project sites are hosted below /<repo>/.
+                  if target.startswith("/gyansetu/"):
+                      target = target[len("/gyansetu/"):]
+                  elif target.startswith("/"):
+                      target = target.lstrip("/")
                   if target and not Path(target).exists():
                       raise SystemExit(f"Broken local reference in {name}: {ref}")
               scripts = re.findall(
