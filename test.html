@@ -29,6 +29,63 @@ main .meta span{background:#eef2ff!important;color:#43558a!important;border-radi
 main .status{border:1px solid #dbeafe!important;border-radius:13px!important;background:#eff6ff!important}
 @media(max-width:600px){main{padding:12px 10px 30px!important}main>.card{padding:10px!important;border-radius:18px!important}main>.card>.card:first-child{padding:15px!important}body>header{padding:22px 15px 25px!important}}
 
+
+/* GYANSETU AI TEST — premium touch-first UI refresh */
+:root{--gs-ink:#172554;--gs-violet:#5b35c9;--gs-blue:#2454d7;--gs-soft:#eef2ff;--gs-line:#e4e9f4}
+body{background:radial-gradient(ellipse at 85% 5%,#ddd6fe80,transparent 32%),linear-gradient(180deg,#f7f8ff,#edf3fb)!important;color:var(--gs-ink)!important}
+body>header{padding:30px 20px 34px!important;background:radial-gradient(circle at 85% 0%,#a78bfa66,transparent 30%),linear-gradient(130deg,#11152f,#352477 58%,#1d4ed8)!important;border-radius:0 0 32px 32px!important}
+body>header:after{content:'✦  AI POWERED EXAM PRACTICE';display:inline-flex;margin-top:15px;padding:7px 12px;border:1px solid #ffffff42;border-radius:99px;color:#e9e7ff;font-size:10px;font-weight:900;letter-spacing:1.1px}
+body>header h1{font-size:clamp(23px,5vw,30px)!important;letter-spacing:.2px!important}
+main{max-width:900px!important;padding:18px 13px 40px!important}
+main>.card{border:1px solid #e1e7f2!important;border-radius:26px!important;padding:17px!important;background:#ffffffed!important;box-shadow:0 14px 36px #26345b12!important}
+main>.card>.card:first-child{position:relative;overflow:hidden;border:1px solid #d9d2ff!important;border-radius:24px!important;padding:20px!important;background:linear-gradient(145deg,#fff 0%,#f5f2ff 58%,#eff5ff 100%)!important;box-shadow:0 12px 28px #5841a312!important}
+main>.card>.card:first-child:before{content:'AI';position:absolute;right:-8px;top:-35px;font-size:120px;font-weight:1000;color:#6d5bd00b;pointer-events:none}
+main>.card>.card:first-child h2{font-size:22px!important;color:#33217b!important}
+main .filters{gap:12px!important;position:relative;z-index:1}
+main .filters label{display:block!important;min-width:100%!important;padding:12px!important;border:1px solid #e2e6f2!important;border-radius:17px!important;background:#ffffffd9!important;box-shadow:0 5px 15px #24345b08!important}
+main .filters label>span{font-size:13px!important;color:#5140a0!important;letter-spacing:.2px}
+main .filters select{display:none!important}
+.picker-trigger{display:flex;width:100%;min-height:52px;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;padding:13px 14px;border:1px solid #dfe4f0;border-radius:13px;background:linear-gradient(180deg,#fff,#f8f9ff);color:#24345b;text-align:left;font:700 15px system-ui,'Noto Sans Devanagari',sans-serif;box-shadow:0 3px 9px #1e2a4a08;cursor:pointer}
+.picker-trigger:after{content:'⌄';font-size:22px;color:#6546c5}.picker-trigger:disabled{opacity:.45;cursor:not-allowed}.picker-trigger .picker-value{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main #instantGenerate{width:100%;min-height:54px!important;margin-top:5px!important;border-radius:16px!important;background:linear-gradient(110deg,#6d28d9,#4f46e5 55%,#2454d7)!important;font-size:16px!important;box-shadow:0 10px 22px #5145cd38!important}
+main #instantStatus{position:relative;z-index:1;line-height:1.7!important;padding:13px!important}
+main #loadStatus{border-radius:15px!important}
+main .section-heading{align-items:center!important;margin:6px 0 15px!important;padding:0 0 13px!important}
+main .section-heading h3{font-size:20px!important}
+main .test-grid{grid-template-columns:1fr!important;gap:13px!important}
+main .test-card{position:relative;border:1px solid #e0e6f2!important;border-radius:22px!important;padding:18px!important;background:linear-gradient(145deg,#fff,#f7f8ff)!important;box-shadow:0 9px 24px #25365b0d!important}
+main .test-card:before{content:'';position:absolute;left:0;top:18px;bottom:18px;width:4px;border-radius:0 5px 5px 0;background:linear-gradient(#8b5cf6,#2563eb)}
+main .test-card h3{font-size:18px!important;line-height:1.55!important;margin:10px 0!important}
+main .test-card .meta{gap:7px!important}.test-card .meta span{padding:7px 10px!important;background:#eef2ff!important;color:#48558b!important;font-weight:700}
+main .test-card>div:last-child{display:grid!important;grid-template-columns:1fr!important;gap:9px!important}
+main .test-card .btn{min-height:48px!important;border-radius:14px!important;font-size:14px!important}
+main .test-card .btn.start{background:linear-gradient(110deg,#2454d7,#4338ca)!important}
+main .test-card .btn.green{background:linear-gradient(110deg,#10a978,#047857)!important}
+main #attemptHistory{margin-top:18px!important}
+#attemptHistory h2{font-size:21px!important}
+#pickerSheet{position:fixed;inset:0;z-index:100020;display:none;align-items:flex-end;justify-content:center;background:#0c1236a6;padding:12px;backdrop-filter:blur(7px)}
+#pickerSheet.open{display:flex;animation:pickerFade .18s ease}
+@keyframes pickerFade{from{opacity:0}to{opacity:1}}
+.picker-panel{width:min(560px,100%);max-height:min(78dvh,720px);display:flex;flex-direction:column;border:1px solid #ffffffb0;border-radius:26px 26px 18px 18px;background:#fff;box-shadow:0 25px 70px #090f2c55;overflow:hidden;animation:pickerUp .22s ease}
+@keyframes pickerUp{from{transform:translateY(35px)}to{transform:translateY(0)}}
+.picker-grip{width:42px;height:5px;border-radius:9px;background:#d6dbea;margin:10px auto 2px}
+.picker-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 18px 10px}.picker-top h3{margin:0;color:#202c55;font-size:19px}.picker-close{width:36px;height:36px;border:0;border-radius:50%;background:#f0f2f9;color:#3b4668;font-size:20px}
+#pickerSearch{margin:0 16px 10px;padding:13px 15px;border:1px solid #dce2ef;border-radius:13px;background:#f8faff;font-size:15px;outline:none}
+#pickerOptions{overflow:auto;padding:0 12px 18px;overscroll-behavior:contain}
+.picker-option{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:14px 13px;margin:4px 0;border:1px solid transparent;border-radius:13px;background:#fff;color:#27365d;text-align:left;font:650 15px system-ui,'Noto Sans Devanagari',sans-serif}
+.picker-option:active,.picker-option.selected{background:#f0edff;border-color:#d8ceff;color:#4c2bb5}.picker-option.selected:after{content:'✓';font-weight:900;color:#5b35c9}
+#testRunner{background:#f3f6fc!important}.runner-head{background:linear-gradient(110deg,#10152f,#302477 65%,#1d4ed8)!important;box-shadow:0 5px 18px #121a3c30!important}.runner-wrap{max-width:1000px!important;padding-top:14px!important}
+#testRunner .question{border:1px solid #e0e7f2!important;border-radius:22px!important;box-shadow:0 10px 28px #1725540d!important;padding:18px!important}
+#testRunner .question h2{font-size:clamp(18px,4vw,22px)!important;line-height:1.7!important;color:#1d2b52!important}
+#testRunner .option{border:1px solid #e0e6f1!important;border-radius:15px!important;padding:15px!important;background:#fff!important;transition:.15s ease}
+#testRunner .option:has(input:checked){border-color:#6d5ce7!important;background:#f1efff!important;box-shadow:0 0 0 2px #d9d2ff!important}
+#testRunner .actions{border-radius:16px 16px 0 0!important}
+#testRunner .btn{border-radius:12px!important}
+#testRunner .palette-card{border:1px solid #e0e6f2!important;border-radius:22px 0 0 22px!important}
+#testRunner .palette button{border-radius:11px!important}
+#practiceSaveDialog>div{border:1px solid #e5e7eb;border-radius:24px!important;box-shadow:0 25px 70px #0006!important}
+@media(min-width:620px){main .filters label{min-width:calc(50% - 8px)!important;flex:1!important}main .filters label:nth-child(3){min-width:150px!important;flex:0 0 180px!important}main .test-card>div:last-child{grid-template-columns:1fr 1fr!important}}
+@media(max-width:600px){body>header{padding:25px 17px 29px!important}main{padding:13px 10px 30px!important}main>.card{padding:12px!important}main>.card>.card:first-child{padding:16px!important}.picker-panel{max-height:82dvh}.runner-head{backdrop-filter:blur(12px)}}
 </style><link rel="stylesheet" href="global-mobile.css?v=20261218-premium2">
 </head><body>
 <header><h1>GYANSETU CBT TEST</h1><p>ज्ञान से सफलता तक · परीक्षा जैसा अभ्यास</p></header>
@@ -42,6 +99,7 @@ main .status{border:1px solid #dbeafe!important;border-radius:13px!important;bac
 </div><p id="instantStatus" class="status" aria-live="polite">AI Live Test के लिए Student Login आवश्यक है। विषय और अध्याय चुनकर टेस्ट बनाएँ।</p><p style="margin:8px 0 0;font-size:13px;color:#475569">लॉगिन नहीं है? <a href="student.html" style="color:#1d4ed8;font-weight:800">Student Login करें →</a></p>
 </section><p id="loadStatus" class="status">विषय और अध्याय चुनकर AI टेस्ट बनाएँ। टेस्ट बनते ही शुरू हो जाएगा।</p><section class="test-section"><div class="section-heading"><h3>आपका AI टेस्ट</h3><span class="type-badge" style="background:#ede9fe;color:#5b21b6">AI GENERATED</span></div><div id="aiGeneratedTestList" class="test-grid"></div><p id="aiGeneratedEmpty" class="muted">ऊपर विषय और अध्याय चुनकर AI टेस्ट बनाएँ। तैयार टेस्ट यहीं दिखाई देगा।</p></section></section><section class="card" id="attemptHistory"><h2 style="margin:0 0 8px">📊 मेरी Mock Test History</h2><p class="muted">इस डिवाइस पर आपके हाल के टेस्ट परिणाम सेव रहेंगे।</p><div id="attemptHistoryList" class="grid"></div></section>
 <p><a href="index.html">← GYANSETU Home</a></p></main>
+<div id="pickerSheet" aria-modal="true" role="dialog" aria-labelledby="pickerTitle"><div class="picker-panel"><div class="picker-grip"></div><div class="picker-top"><h3 id="pickerTitle">विकल्प चुनें</h3><button type="button" class="picker-close" id="pickerClose" aria-label="बंद करें">×</button></div><input id="pickerSearch" type="search" placeholder="🔎 खोजें..." autocomplete="off"><div id="pickerOptions"></div></div></div>
 <div id="testRunner" aria-modal="true" role="dialog"><div class="runner-head"><strong id="runnerTitle">GYANSETU CBT Test</strong><div style="display:flex;align-items:center;gap:8px"><button class="btn gray" id="togglePalette" type="button" aria-expanded="false" aria-controls="palettePanel">☰ प्रश्न सूची</button><span class="timer" id="timer">10:00</span><button class="btn gray" id="exitTest">बंद करें</button></div></div><div class="runner-wrap"><div class="runner-grid"><section class="card question"><div class="toolbar"><b id="questionCount">प्रश्न 1 / 10</b><span class="muted" id="progress">उत्तर दिए: 0</span></div><div id="questionArea"></div><div class="actions"><button class="btn gray" id="previous">Previous</button><button class="btn gray" id="clear">Clear Response</button><button class="btn purple" id="mark">Mark for Review &amp; Next</button><button class="btn green" id="saveNext">Save &amp; Next</button></div></section><aside class="card palette-card" id="palettePanel" aria-label="प्रश्न सूची"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">सभी प्रश्न</h3><button class="btn gray" id="closePalette" type="button">✕</button></div><div id="palette" class="palette"></div><p class="legend"><span class="dot" style="background:#059669"></span>उत्तर दिया<br><span class="dot" style="background:#ef4444"></span>देखा / छोड़ा<br><span class="dot" style="background:#7c3aed"></span>Review के लिए मार्क<br><span class="dot" style="background:#e2e8f0"></span>नहीं देखा</p><button class="btn orange" style="width:100%" id="submit">टेस्ट सबमिट करें</button></aside></div></div></div>
 <div id="practiceSaveDialog" class="hidden" role="dialog" aria-modal="true" aria-labelledby="practiceSaveTitle" style="position:fixed;inset:0;z-index:100010;background:#0f172acc;display:flex;align-items:center;justify-content:center;padding:18px"><div style="background:#fff;color:#172554;width:min(420px,100%);border-radius:18px;padding:20px;box-shadow:0 20px 60px #0005"><div style="display:flex;justify-content:space-between;align-items:center"><h3 id="practiceSaveTitle" style="margin:0">टेस्ट जोन में जोड़ें</h3><button type="button" class="btn gray" id="closePracticeSave">✕</button></div><p class="muted">यह टेस्ट अपने चुने हुए विषय और अध्याय के टेस्ट जोन सेक्शन में स्थायी रूप से प्रकाशित होगा।</p><p id="practiceSaveTarget" class="status"></p><button class="btn green" id="confirmPracticeUpload" type="button" style="width:100%">✓ अभी अपलोड करें</button><p id="practiceSaveStatus" class="status" aria-live="polite"></p></div></div>
 <script src="data/syllabus-v20261219.js?v=20261219-catalog-fix"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
@@ -232,6 +290,18 @@ $("confirmPracticeUpload").addEventListener("click",async()=>{
 });
 $("palette").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b&&!done){idx=Number(b.dataset.i);renderQuestion();setPaletteOpen(false)}});$("previous").addEventListener("click",()=>{if(idx>0){idx--;renderQuestion()}});$("clear").addEventListener("click",()=>{answers[idx]=-1;renderQuestion()});$("mark").addEventListener("click",()=>{review[idx]=true;if(idx<qs.length-1)idx++;renderQuestion()});$("saveNext").addEventListener("click",()=>{review[idx]=false;if(idx<qs.length-1)idx++;renderQuestion()});$("submit").addEventListener("click",()=>finish(false));$("exitTest").addEventListener("click",()=>{if(confirm("टेस्ट बंद करने पर आपका प्रयास समाप्त हो जाएगा। बंद करें?"))closeRunner()});
 initInstantSelectors();
+function setupTouchPickers(){
+ const sheet=$("pickerSheet"),title=$("pickerTitle"),search=$("pickerSearch"),list=$("pickerOptions");let current=null;
+ const labels={instantSubject:"① विषय चुनें",instantChapter:"② अध्याय चुनें",instantCount:"③ कितने प्रश्न?"};
+ function close(){sheet.classList.remove("open");current=null;search.value="";}
+ function refresh(){document.querySelectorAll(".picker-trigger").forEach(b=>{const s=$(b.dataset.for);if(!s)return;const opt=s.options[s.selectedIndex];b.querySelector(".picker-value").textContent=opt&&s.value?opt.textContent:(s.id==="instantSubject"?"यहाँ विषय चुनें":s.id==="instantChapter"?"पहले विषय चुनें":"प्रश्न संख्या चुनें");b.disabled=s.disabled;});}
+ function draw(){if(!current)return;const term=search.value.trim().toLocaleLowerCase("hi");const opts=[...current.options].filter(o=>o.value&&o.textContent.toLocaleLowerCase("hi").includes(term));list.innerHTML=opts.map(o=>'<button type="button" class="picker-option '+(o.value===current.value?'selected':'')+'" data-value="'+esc(o.value)+'">'+esc(o.textContent)+'</button>').join("")||'<p class="muted" style="padding:16px">कोई विकल्प नहीं मिला।</p>';}
+ Object.keys(labels).forEach(id=>{const select=$(id);if(!select)return;const b=document.createElement("button");b.type="button";b.className="picker-trigger";b.dataset.for=id;b.innerHTML='<span class="picker-value"></span>';select.insertAdjacentElement("afterend",b);b.addEventListener("click",()=>{if(select.disabled)return;current=select;title.textContent=labels[id];search.style.display=select.options.length>8?"block":"none";draw();sheet.classList.add("open");if(search.style.display!=="none")search.focus();});});
+ list.addEventListener("click",e=>{const b=e.target.closest("[data-value]");if(!b||!current)return;current.value=b.dataset.value;current.dispatchEvent(new Event("change",{bubbles:true}));refresh();close();});
+ search.addEventListener("input",draw);$("pickerClose").addEventListener("click",close);sheet.addEventListener("click",e=>{if(e.target===sheet)close();});document.addEventListener("keydown",e=>{if(e.key==="Escape")close();});
+ const subject=$("instantSubject"),chapter=$("instantChapter");subject.addEventListener("change",refresh);chapter.addEventListener("change",refresh);refresh();
+}
+setupTouchPickers();
 const savedTestId=new URLSearchParams(location.search).get("savedTest");
 const requestedTopic=new URLSearchParams(location.search).get('topic');if(requestedTopic){const catalog=GYANSETU_SUBJECT_CATALOG;const found=catalog.find(x=>x.name===requestedTopic||x.en===requestedTopic||x.chapters?.some(c=>(Array.isArray(c)?c.join(" "):c)===requestedTopic));if(found){$("instantSubject").value=found.id;$("instantSubject").dispatchEvent(new Event("change"));if(found.chapters?.some(c=>(Array.isArray(c)?c.join(" "):c)===requestedTopic))$("instantChapter").value=requestedTopic;}}
 loadTests();renderAttemptHistory();if(savedTestId){const restored=tests.find(x=>String(x.id)===String(savedTestId));if(restored)startTest(restored.id);else $("loadStatus").textContent="यह सेव किया हुआ टेस्ट इस ब्राउज़र में नहीं मिला।";}
