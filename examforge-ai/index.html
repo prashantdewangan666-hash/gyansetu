@@ -794,4 +794,45 @@ html body .palette button.current{outline-color:#d4a017!important}
 html body .palette button.answered{background:#087443!important}
 html body .palette button.seen{background:#b91c1c!important}
 html body nav,html body .bottom-nav{background:#fffdf7!important;border-top:2px solid #d4a017!important}
-</style></body></html>
+</style><style id="astra-cbt-mobile-fit-20261220">
+/* CBT: exam-like layout with a no-clipping mobile question canvas */
+html body #testRunner{box-sizing:border-box;width:100%;max-width:100vw;overflow-x:hidden;overflow-y:auto;background:#f7f5eb!important;color:#172033}
+html body #testRunner *{box-sizing:border-box}
+html body #testRunner .runner-head{position:sticky;top:0;z-index:100002;min-height:62px;padding:10px 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(110deg,#7f1d1d,#075b3c)!important;border-bottom:2px solid #d4a017}
+html body #testRunner .runner-head>strong{min-width:0;max-width:100%;overflow-wrap:anywhere;font-size:clamp(13px,3.6vw,17px)}
+html body #testRunner .runner-head>div{display:flex;align-items:center;gap:7px;min-width:0;max-width:100%}
+html body #testRunner .timer{font-size:clamp(18px,5vw,24px);white-space:nowrap}
+html body #testRunner .runner-wrap{width:100%;max-width:980px;margin:12px auto;padding:0 12px calc(105px + env(safe-area-inset-bottom))}
+html body #testRunner .runner-grid{display:grid;grid-template-columns:minmax(0,1fr);width:100%;min-width:0;gap:12px}
+html body #testRunner .question{width:100%;min-width:0;max-width:100%;overflow-wrap:anywhere;padding:clamp(12px,3.5vw,22px);border:1px solid #dfd4b8;border-radius:13px;background:#fffdf7}
+html body #testRunner #questionArea{width:100%;max-width:100%;min-width:0;overflow-wrap:anywhere;word-break:normal}
+html body #testRunner #questionArea h2{font-size:clamp(17px,4.5vw,22px);line-height:1.65;font-weight:700;white-space:normal;overflow-wrap:anywhere;word-break:normal;margin:12px 0 16px;color:#172033}
+html body #testRunner .option{width:100%;max-width:100%;min-width:0;display:flex;align-items:flex-start;gap:10px;padding:13px 12px;margin:10px 0;border:1px solid #d8dce2;border-radius:10px;background:#fff;line-height:1.55;white-space:normal;overflow-wrap:anywhere;word-break:normal}
+html body #testRunner .option span{min-width:0;flex:1;overflow-wrap:anywhere}
+html body #testRunner .option input{flex:0 0 auto;margin:4px 0 0;transform:scale(1.12)}
+html body #testRunner .option:has(input:checked){border:2px solid #d4a017;background:#fff6d9}
+html body #testRunner .actions{position:sticky;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;padding:10px 0 calc(12px + env(safe-area-inset-bottom));background:#fffdf7!important;border-top:1px solid #d4a017;box-shadow:0 -7px 18px #17203312}
+html body #testRunner .actions .btn{width:100%;min-width:0;min-height:44px;padding:9px 7px;font-size:13px;white-space:normal;line-height:1.25}
+html body #testRunner .palette-card{background:#fffdf7;border:1px solid #d4a017}
+html body #testRunner .palette{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+html body #testRunner .palette button{min-width:0;min-height:42px}
+html body #testRunner .palette button.answered{background:#087443!important;color:#fff}
+html body #testRunner .palette button.seen{background:#a51d24!important;color:#fff}
+html body #testRunner .palette button.review{background:#d4a017!important;color:#30250b}
+html body #testRunner .palette button.current{outline:3px solid #d4a017;outline-offset:2px}
+html body #testRunner .cbt-questionbar,html body #testRunner .toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+@media(min-width:850px){
+ html body #testRunner .runner-grid{grid-template-columns:minmax(0,1fr) 285px}
+ html body #testRunner .palette-card{position:sticky;top:90px;width:100%;max-height:calc(100vh - 110px);transform:none;border-radius:13px}
+ html body #testRunner .actions{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:420px){
+ html body #testRunner .runner-head{padding:8px 9px;gap:6px}
+ html body #testRunner .runner-head>div{gap:5px}
+ html body #testRunner .runner-head .btn{padding:8px 9px;font-size:12px}
+ html body #testRunner .runner-wrap{padding-left:9px;padding-right:9px}
+ html body #testRunner .question{padding:11px}
+ html body #testRunner .actions .btn{font-size:12px}
+}
+</style>
+</body></html>
