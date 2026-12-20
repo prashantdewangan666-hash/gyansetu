@@ -715,3 +715,10 @@ window.EXAM_ASTRA_DEPTH_MAP = {
     ]
   }
 };
+
+// Exact aliases matching the syllabus catalog's chapter titles.
+window.EXAM_ASTRA_DEPTH_MAP["general-science"]["जीव विज्ञान: आनुवंशिकी और मेंडल के नियम"]=window.EXAM_ASTRA_DEPTH_MAP["general-science"]["जीव विज्ञान: आनुवंशिकी और विकासवाद"];
+window.EXAM_ASTRA_DEPTH_MAP["general-science"]["जीव विज्ञान: रोग, रोगजनक और प्रतिरक्षा"]=window.EXAM_ASTRA_DEPTH_MAP["general-science"]["जीव विज्ञान: मानव रोग और प्रतिरक्षा"];
+window.EXAM_ASTRA_DEPTH_MAP["general-science"]["जीव विज्ञान: पोषण, विटामिन और खनिज"]=window.EXAM_ASTRA_DEPTH_MAP["general-science"]["जीव विज्ञान: पोषण, विटामिन और खनिज"] || ["कार्बोहाइड्रेट-प्रोटीन-वसा","विटामिन के स्रोत एवं कमी रोग","खनिज लवण","संतुलित आहार","कुपोषण"];
+window.EXAM_ASTRA_DEPTH_MAP["general-science"]["जीव विज्ञान: पारिस्थितिकी और खाद्य श्रृंखला"]=window.EXAM_ASTRA_DEPTH_MAP["general-science"]["जीव विज्ञान: पारिस्थितिकी और पर्यावरण"];
+window.EXAM_ASTRA_DEPTH_MAP["general-science"]["जीव विज्ञान: जैव विविधता और संरक्षण"]=window.EXAM_ASTRA_DEPTH_MAP["general-science"]["जीव विज्ञान: वनस्पति एवं प्राणी विविधता"];
