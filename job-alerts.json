@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-20T15:47:20.475803+00:00",
-  "count": 1,
+  "updatedAt": "2026-12-20T18:57:19.456997+00:00",
+  "count": 2,
   "items": [
     {
       "board": "CGSSB",
@@ -10,6 +10,16 @@
       "vacancies": "215 पद",
       "lastDate": "8 जनवरी 2027, शाम 5 बजे",
       "link": "https://cgssb.cgstate.gov.in/",
+      "verifiedOn": "2026-12-18"
+    },
+    {
+      "board": "CGPSC",
+      "region": "छत्तीसगढ़",
+      "title": "सूबेदार / उप निरीक्षक / प्लाटून कमांडर मुख्य परीक्षा 2024 — केवल पहले से चयनित छूटे अभ्यर्थियों के लिए",
+      "status": "open",
+      "vacancies": "341 पद (केवल प्रीलिम्स में चयनित अभ्यर्थी)",
+      "lastDate": "26 दिसंबर 2026, रात 11:59 बजे",
+      "link": "https://psc.cg.gov.in/PDFs/Notifications/SUBEDAR,_SUB_INSPECTOR_CADRE_&_PLATOON_COMMANDER_RECRUITMENT-2024_MAINS_ONLINE_APPLICATION_DATE_EXTEND_NOTIFICATION%20%20(16-12-2026).pdf",
       "verifiedOn": "2026-12-18"
     }
   ],
