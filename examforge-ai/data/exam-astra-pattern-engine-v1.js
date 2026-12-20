@@ -133,6 +133,29 @@
       ssc:"भारत एवं पड़ोसी देशों का इतिहास, संस्कृति, भूगोल, अर्थव्यवस्था, polity, सामान्य विज्ञान, वैज्ञानिक अनुसंधान और current affairs; छत्तीसगढ़-विशिष्ट प्रश्न तभी जब प्रश्न का विषय/स्रोत स्वाभाविक रूप से माँगे, अलग CG section न थोपें."
     }
   };
+  const formatStrategy = {
+    cg_state: {
+      statement:"CGPSC Prelims के लिए कथन 1/2/3, सही/गलत कथन, कूट (केवल सही संयोजन), सही युग्म, कालक्रम, कारण-परिणाम और अवधारणा-आधारित प्रश्नों को पर्याप्त प्राथमिकता दें. सीधे तथ्यात्मक प्रश्न भी रखें; किसी भी एक format को हर विषय पर जबरन न थोपें.",
+      mix:{direct_or_concept:25,statement_or_code:40,matching_or_sequence:20,application_or_data:15},
+      subjectNotes:"CG GK, इतिहास, भूगोल, संविधान, अर्थव्यवस्था, पर्यावरण और विज्ञान में कथन/कूट/युग्म उपयोगी हैं. गणित और aptitude में वास्तविक गणना, DI, तर्क और puzzle format रखें."
+    },
+    cg_recruitment: {
+      statement:"CG भर्ती/व्यापम/CGSSB के लिए संबंधित 2025-26 भर्ती के उपलब्ध वास्तविक पेपर और अधिसूचना से format चुनें. जहाँ पेपर में कथन-आधारित या J-K-L-M कूट प्रश्न दिखें, उसी विषय में ऐसे प्रश्न शामिल करें; वन-लाइनर, सीधे MCQ और application प्रश्न पूरी तरह बंद न करें.",
+      mix:{direct_or_concept:35,statement_or_code:30,matching_or_sequence:20,application_or_skill:15},
+      subjectNotes:"गणित में हल/गणना, reasoning में series/arrangement/coding/puzzle, भाषा में grammar usage, कंप्यूटर में application और concept, विज्ञान/GK में statement/code/matching को विषयानुसार मिलाएं. DEO/Police/TET जैसे पदों का syllabus अलग रखें."
+    },
+    ssc: {
+      statement:"SSC 2025-26 के चुने हुए exam और tier के वास्तविक प्रश्न-शैली का पालन करें. Standard single-correct MCQ, calculation-based Quant, verbal/non-verbal reasoning, English grammar/vocabulary/comprehension और GA factual/conceptual questions मुख्य रहें. Statement/code/matching केवल उन topics में दें जहाँ SSC papers में स्वाभाविक रूप से उपयोग होता है; CG-style coded statements को जबरन न डालें.",
+      mix:{standard_single_correct:70,statement_or_multi_fact:10,matching_or_sequence:10,application_or_comprehension:10},
+      subjectNotes:"CGL, CHSL, MTS, GD के स्तर और लागू sections अलग रखें. Tier-II modules, sectional timing और negative marking केवल संबंधित नवीनतम official notice से लें."
+    }
+  };
+  function getFormatStrategy(examKey) {
+    if (examKey === "cg_state") return formatStrategy.cg_state;
+    if (["cg_vyapam","cg_ssb","cg_power","cg_tet","cg_police"].includes(examKey)) return formatStrategy.cg_recruitment;
+    if (String(examKey || "").startsWith("ssc_")) return formatStrategy.ssc;
+    return null;
+  }
   function getRules(examKey, subjectKey, chapter, subtopic, count) {
     const p = profiles[examKey] || profiles.ssc_cgl;
     return {
@@ -160,6 +183,7 @@
         : String(examKey || "").startsWith("cg_")
           ? "STRICT CHHATTISGARH EXAM ISOLATION: follow only the selected CG exam/post and its latest notification. Tailor every included subject—maths, reasoning, Hindi, English, computer, science, India GK and CG GK—to that exam. Never copy SSC section mix, difficulty or question templates by default. Do not assume every CG exam has every subject."
           : "STRICT SELECTED-EXAM ISOLATION: follow only the selected exam's official syllabus, stage, post and language options. Do not import SSC or Chhattisgarh-specific patterns unless they belong to the selected exam.",
+      question_format_strategy: getFormatStrategy(examKey),
       count: Number(count) || 10,
       hardRules:[
         "Generate exactly the requested number of distinct MCQs.",
@@ -168,7 +192,11 @@
         "Explain the concept first, then a short exam-appropriate solving method where useful.",
         "Do not invent PYQ provenance, dates, shift names, official weightage or latest-trend claims.",
         "If a fact is uncertain or time-sensitive, avoid it rather than fabricate an answer.",
-        "Avoid duplicate stems, repeated option patterns and answer-position bias."
+        "Avoid duplicate stems, repeated option patterns and answer-position bias.",
+        "Apply question_format_strategy when present; use its format mix as an adaptive design guide, not a claim of exact official weightage.",
+        "For statement/code questions, define each statement clearly and ensure the keyed combination matches the truth values; do not create ambiguous J/K/L/M codes.",
+        "Use coded statement formats only when appropriate to the selected exam, subject and observed paper style; never force them into every question.",
+        "Use current 2025-26 paper patterns only when supported by actual accessible papers or reliable analysis; label unverified trend assumptions as practice design, not confirmed frequency."
       ]
     };
   }
