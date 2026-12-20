@@ -685,8 +685,25 @@ $("instantGenerate").addEventListener("click", async () => {
   const {data:sessionData}=await db.auth.getSession();
   if(!sessionData?.session)throw new Error("पहले Student Login करें, फिर AI Live Test बनाएँ।");
   const payload={action:"generate_test",topic,count,exam_type:examType,test_scope:scope,scope_instructions:scopeInstructions,scope_subject_name:subjectName,scope_chapter_title:chapter,scope_subtopic_title:subtopic,scope_chapters:chapterList,scope_all_subjects:scope==="full_exam"?catalog.map(x=>({name:x.name,chapters:(x.chapters||[]).map(c=>Array.isArray(c)?c.join(" / "):String(c))})):[],subject_key:selected?.id||"",chapter_title:chapter||topic,subtopic_title:scope==="subtopic"?subtopic:scopeInstructions,exam_profile:profile?.focus||"",exam_rules:window.EXAM_ASTRA_PATTERN_ENGINE?.getRules(examType,selected?.id||"",chapter||"",scopeInstructions,count)||{},app_name:"EXAM ASTRA AI",syllabus_version:"2026-12-19-v1"};
-  const {data,error}=await db.functions.invoke("exam-astra-ai",{body:payload});
-  if(error)throw error;if(data?.error)throw new Error(data.error);
+  const invokeExamAstra=async()=>{
+   const result=await db.functions.invoke("exam-astra-ai",{body:payload});
+   if(result.error){
+    let detail=result.error.message||"Edge Function अनुरोध विफल हुआ।";
+    try{const response=result.error.context;if(response&&typeof response.clone==="function"){const body=await response.clone().json();if(body?.error)detail=body.error;}}catch{}
+    const failure=new Error(detail);failure.status=result.error.context?.status||0;throw failure;
+   }
+   if(result.data?.error)throw new Error(result.data.error);
+   return result.data;
+  };
+  let data;
+  try{data=await invokeExamAstra();}
+  catch(firstError){
+   const duplicate=/दोहर|डुप्लिकेट|duplicate|पहले के टेस्ट/i.test(firstError.message||"");
+   if(firstError.status===409||duplicate){
+    $("instantStatus").textContent="एक पुराना प्रश्न मिल गया। EXAM ASTRA नए प्रश्नों के साथ दोबारा कोशिश कर रहा है…";
+    data=await invokeExamAstra();
+   }else throw firstError;
+  }
   const generated=normalizeQuestions(data?.questions||[]);
   if(generated.length!==count)throw new Error("AI से पूरे प्रश्न नहीं मिले। फिर से कोशिश करें।");
   const instant={id:"astra-"+Date.now(),title:examName+" — "+topic+" — AI Live Test",subject:topic,subject_key:selected?.id||"",chapter_title:chapter||topic,subtopic_title:scopeInstructions,test_scope:scope,exam_type:examName,duration_minutes:Math.max(5,Math.ceil(count*1.2)),questions:generated,is_instant:true};
