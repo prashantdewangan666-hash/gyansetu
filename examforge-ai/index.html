@@ -496,7 +496,67 @@ input,select,textarea{background:#fffef9!important;color:#173b2d!important;borde
 nav,.bottom-nav,.astra-bottom-nav{background:rgba(255,253,245,.97)!important;border-top:1px solid #d4a017!important;backdrop-filter:blur(16px)!important}
 .astra-hidden{display:none!important}
 a{color:#087653}
-</style></head><body>
+</style>
+<style id="astra-green-yellow-theme">
+/* EXAM ASTRA: GREEN HEADER + YELLOW PAGE BACKGROUND */
+:root{
+ --astra-green:#087443;
+ --astra-green-dark:#064e3b;
+ --astra-yellow:#f5d778;
+ --astra-yellow-bg:#fff1b8;
+ --astra-yellow-card:#fff9df;
+ --astra-green-ink:#17452f;
+}
+html,body{
+ background:linear-gradient(180deg,#f5d778 0%,#ffe9a0 48%,#fff1b8 100%)!important;
+ color:var(--astra-green-ink)!important;
+}
+body>header,body header,html body>header,html body header,
+.astra-hero,.app-header,.topbar,.hero,.hero-header{
+ background:linear-gradient(120deg,#064e3b 0%,#087443 58%,#0b8050 100%)!important;
+ color:#fff!important;
+ border-bottom:3px solid #e5b323!important;
+}
+body header *,body>header *,html body .astra-hero *{
+ color:#fff!important;
+}
+html body main,html body main section,html body .tab-content,
+html body .panel,html body .content-area{
+ background:transparent!important;
+}
+html body main>.card,html body main .card,html body main .test-card,
+html body main .solution,html body main .stat,html body .modal-content{
+ background:var(--astra-yellow-card)!important;
+ border:1px solid #d4a017!important;
+ color:var(--astra-green-ink)!important;
+}
+html body main h1,html body main h2,html body main h3,
+html body main h4,html body main label{
+ color:var(--astra-green-dark)!important;
+}
+html body .btn,html body button.btn,html body main button,
+html body #testRunner button.btn{
+ background:linear-gradient(115deg,#087443,#064e3b)!important;
+ color:#fff!important;
+ border:1px solid #d4a017!important;
+}
+html body #testRunner{
+ background:linear-gradient(180deg,#f5d778,#fff1b8)!important;
+ color:#17452f!important;
+}
+html body #testRunner .runner-head{
+ background:linear-gradient(110deg,#064e3b,#087443)!important;
+ border-bottom:2px solid #d4a017!important;
+}
+html body #testRunner .question,html body #testRunner .palette-card,
+html body #testRunner .runner-wrap .card{
+ background:#fff9df!important;
+ color:#17452f!important;
+ border-color:#d4a017!important;
+}
+</style>
+
+</head><body>
 <header class="astra-hero">
  <div class="app-top"><div class="app-brand"><span class="app-logo">A</span><span><b>EXAM ASTRA</b><small>AI EXAM PREPARATION</small></span></div><span class="app-live"><i></i> LIVE</span></div>
  <div class="app-welcome"><div><small>YOUR DAILY PREPARATION</small><h1>आज क्या <em>जीतना है?</em></h1><p>हर सवाल की तैयारी, हर परीक्षा पर वार!</p></div><div class="app-astrabadge">✦<small>AI</small></div></div>
