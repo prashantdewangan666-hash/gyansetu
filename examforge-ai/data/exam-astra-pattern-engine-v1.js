@@ -159,7 +159,7 @@
         ? "STRICT SSC ISOLATION: follow only the selected SSC exam and tier syllabus, question style, difficulty and section rules. Never import CG exam pattern, CG-specific GK weighting, CG recruitment subjects or state-book assumptions."
         : String(examKey || "").startsWith("cg_")
           ? "STRICT CHHATTISGARH EXAM ISOLATION: follow only the selected CG exam/post and its latest notification. Tailor every included subject—maths, reasoning, Hindi, English, computer, science, India GK and CG GK—to that exam. Never copy SSC section mix, difficulty or question templates by default. Do not assume every CG exam has every subject."
-          : "STRICT SELECTED-EXAM ISOLATION: follow only the selected exam's official syllabus, stage, post and language options. Do not import SSC or Chhattisgarh-specific patterns unless they belong to the selected exam.";
+          : "STRICT SELECTED-EXAM ISOLATION: follow only the selected exam's official syllabus, stage, post and language options. Do not import SSC or Chhattisgarh-specific patterns unless they belong to the selected exam.",
       count: Number(count) || 10,
       hardRules:[
         "Generate exactly the requested number of distinct MCQs.",
