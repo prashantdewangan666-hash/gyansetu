@@ -377,9 +377,119 @@ body>main>p:last-child{color:#778da8!important}
 @media(max-width:370px){#builderPanel .filters{grid-template-columns:1fr!important}}
 </style>
 
-</head><body>
-<header class="astra-hero"><div class="astra-brandline"><span class="astra-mark">✦</span><span>EXAM ASTRA <em>AI</em></span><span class="astra-live"><i></i> SMART CBT</span></div><h1>तैयारी अब होगी <span>स्मार्ट।</span></h1><p>हर सवाल की तैयारी, हर परीक्षा पर वार!</p><div class="astra-hero-foot"><span>SSC · RAILWAY · CG EXAMS</span><span>AI POWERED PRACTICE</span></div></header>
-<main><nav class="astra-tabs" aria-label="मुख्य टैब"><button type="button" class="astra-tab active" data-tab="builder"><span>✦</span><b>टेस्ट बनाएं</b></button><button type="button" class="astra-tab" data-tab="tests"><span>▤</span><b>मेरे टेस्ट</b></button><button type="button" class="astra-tab" data-tab="history"><span>◷</span><b>रिजल्ट</b></button></nav><section class="card"><section id="builderPanel" class="card astra-panel" style="border:1px solid #c4b5fd;background:linear-gradient(135deg,#faf5ff,#eff6ff)">
+<style id="astra-layout-redesign-20261220">
+:root{--app-bg:#f4f6fb;--app-ink:#18233b;--app-muted:#738099;--app-blue:#263e83;--app-indigo:#4357b7;--app-orange:#ff8a43;--app-line:#e5eaf3}
+html,body{background:var(--app-bg)!important;color:var(--app-ink)!important;font-family:Inter,system-ui,'Noto Sans Devanagari',sans-serif!important}
+body{background:linear-gradient(180deg,#e9efff 0,#f5f7fc 330px,#f4f6fb 100%)!important}
+.astra-hero{padding:18px max(16px,calc((100% - 900px)/2)) 24px!important;border-radius:0 0 28px 28px!important;background:linear-gradient(125deg,#17274f,#263e83 62%,#4c5fbb)!important;box-shadow:0 14px 35px #1e32632c!important}
+.astra-hero:after{width:155px;height:155px;right:-60px;bottom:-90px;border-color:#ffffff2b!important;box-shadow:0 0 0 22px #ffffff0d,0 0 0 44px #ffffff08!important}
+.app-top,.app-brand,.app-welcome,.app-categories{display:flex;align-items:center}
+.app-top{justify-content:space-between;position:relative;z-index:1}
+.app-brand{gap:10px;color:#fff}
+.app-logo{display:grid;place-items:center;width:38px;height:38px;border-radius:13px;background:#ff9a58;color:#17264d;font-weight:1000;font-size:23px;box-shadow:0 5px 15px #07142e55}
+.app-brand b{display:block;font-size:14px;letter-spacing:1.1px}
+.app-brand small{display:block;margin-top:2px;color:#b9c8e8;font-size:8px;letter-spacing:1.5px}
+.app-live{display:flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid #ffffff32;border-radius:30px;color:#dce7ff;font-size:9px;font-weight:850;letter-spacing:1px}
+.app-live i{width:6px;height:6px;border-radius:50%;background:#57e1ae;box-shadow:0 0 8px #57e1ae}
+.app-welcome{justify-content:space-between;gap:10px;margin-top:24px;position:relative;z-index:1}
+.app-welcome>div:first-child>small{color:#ffb27e;font-size:9px;font-weight:900;letter-spacing:1.4px}
+.app-welcome h1{margin:7px 0 4px!important;color:#fff!important;font-size:clamp(25px,6vw,34px)!important;line-height:1.3!important}
+.app-welcome h1 em{font-style:normal;color:#ffb27e}
+.app-welcome p{margin:0!important;color:#c9d6f2!important;font-size:12px!important}
+.app-astrabadge{display:grid;place-items:center;flex:0 0 62px;width:62px;height:62px;border:1px solid #ffffff35;border-radius:22px;background:#ffffff13;color:#ffb27e;font-size:28px;transform:rotate(7deg)}
+.app-astrabadge small{font-size:9px;font-weight:900;letter-spacing:2px}
+.app-categories{gap:7px;flex-wrap:wrap;margin-top:20px;position:relative;z-index:1}
+.app-categories span{padding:6px 10px;border:1px solid #ffffff2c;border-radius:30px;background:#ffffff12;color:#e1eaff;font-size:9px;font-weight:850;letter-spacing:.5px}
+main{max-width:900px!important;width:min(900px,100%)!important;margin:0 auto!important;padding:15px 13px 105px!important}
+.astra-tabs{position:fixed!important;z-index:999!important;left:50%!important;bottom:max(10px,env(safe-area-inset-bottom))!important;top:auto!important;transform:translateX(-50%);width:min(460px,calc(100% - 24px))!important;display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:4px!important;padding:7px!important;border:1px solid #e0e5f0!important;border-radius:20px!important;background:#fffffff2!important;box-shadow:0 12px 38px #1d2b4c26!important;backdrop-filter:blur(18px)!important}
+.astra-tab{min-height:53px!important;display:flex!important;flex-direction:column!important;gap:3px!important;border-radius:14px!important;color:#7d879b!important;font-size:10px!important}
+.astra-tab span{font-size:19px!important;line-height:1!important}
+.astra-tab.active{background:#edf1ff!important;color:#304a9b!important}
+.app-dashboard{margin:0 0 13px;padding:18px;border:1px solid #e5eaf4;border-radius:23px;background:#fff;box-shadow:0 8px 25px #253b6b0b}
+.dashboard-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
+.dashboard-heading small{color:#7180a0;font-size:9px;font-weight:950;letter-spacing:1.3px}
+.dashboard-heading h2{margin:4px 0 0;color:#1b2946;font-size:19px;font-weight:950}
+.dashboard-spark{display:grid;place-items:center;width:35px;height:35px;border-radius:12px;background:#fff1e7;color:#ed7d38;font-size:19px}
+.dashboard-tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.dash-tile{display:flex;align-items:center;gap:10px;min-width:0;padding:12px;border:1px solid #e8edf5;border-radius:15px;background:#f9faff;text-align:left;color:#26344f;font:inherit;cursor:pointer}
+.dash-primary{grid-column:1/-1;background:linear-gradient(110deg,#263e83,#4b5fba);border:0;color:#fff;padding:14px}
+.dash-icon{display:grid;place-items:center;flex:0 0 35px;width:35px;height:35px;border-radius:11px;background:#e9edff;color:#3d55a5;font-size:17px;font-weight:900}
+.dash-primary .dash-icon{background:#ffffff20;color:#ffd0a9}
+.dash-tile span:nth-child(2){display:block;min-width:0;flex:1}
+.dash-tile b{display:block;font-size:12px;font-weight:950}
+.dash-tile small{display:block;margin-top:3px;color:#8792a8;font-size:9px;line-height:1.4}
+.dash-primary small{color:#d7e2ff}
+.dash-tile strong{font-size:22px;color:#8797b5}
+.dash-primary strong{color:#ffd0a9}
+.dashboard-note{display:flex;align-items:center;gap:9px;margin-top:12px;padding:10px 11px;border-radius:12px;background:#fff6ef;color:#d87535}
+.dashboard-note>span{font-size:17px}
+.dashboard-note b{display:block;font-size:10px}
+.dashboard-note small{display:block;margin-top:2px;color:#8a7c73;font-size:9px}
+.astra-panel{padding:17px!important;border:1px solid #e5eaf3!important;border-radius:22px!important;background:#fff!important;box-shadow:0 8px 24px #253b6b0a!important;color:#1d2a44!important}
+#builderPanel{background:#fff!important;border-color:#e1e7f2!important}
+.astra-panel-title h2{color:#1d2a44!important;font-size:19px!important}
+.astra-kicker{color:#5268b4!important}
+.astra-panel-title .muted,.muted{color:#7a879e!important}
+.astra-orbit{background:linear-gradient(145deg,#263e83,#566cc7)!important;color:#ffd09f!important}
+.astra-steps span{background:#f0f3fa!important;color:#7b88a1!important}
+.astra-steps span.current{background:#e9edff!important;color:#3c55a5!important}
+#builderPanel .filters label{background:#fbfcff!important;border:1px solid #e5eaf3!important;box-shadow:none!important}
+#builderPanel .filters label>span{color:#52617d!important}
+#builderPanel select{background:#fff!important;color:#1c2943!important;border-color:#dce3ef!important;color-scheme:light!important}
+#builderPanel .picker-trigger{background:#f7f9fd!important;color:#25334f!important;border-color:#dce3ef!important}
+#builderPanel #instantGenerate{background:linear-gradient(105deg,#263e83,#5267c2)!important;box-shadow:0 8px 18px #344d9b2e!important}
+#builderPanel #instantStatus,#loadStatus{background:#f6f8fc!important;border-color:#e5eaf3!important;color:#61708a!important}
+#testsPanel .test-card,#attemptHistory .test-card{background:#fff!important;border-color:#e5eaf3!important;color:#25334f!important;box-shadow:0 5px 16px #253b6b0c!important}
+#testsPanel .test-card h3{color:#1d2a44!important}
+#testsPanel .meta span{background:#f0f3fa!important;color:#72809a!important}
+#testsPanel .test-card .btn.start{background:#304a98!important}
+#attemptHistory h2,#testsPanel .section-heading h3{color:#1d2a44!important}
+#pickerSheet{background:#18233d66!important;backdrop-filter:blur(7px)!important}
+.picker-panel{background:#fff!important;color:#1d2a44!important;border:1px solid #e3e8f2!important}
+.picker-top h3{color:#1d2a44!important}
+.picker-option{background:#f8faff!important;color:#26344f!important}
+.picker-option.selected{background:#e9efff!important;color:#344f9f!important;border-color:#9eafe8!important}
+#testRunner{background:#f3f6fc!important;color:#1d2a44!important}
+#testRunner .runner-head{background:linear-gradient(110deg,#17274f,#304b9a)!important}
+#testRunner .runner-wrap .question,#testRunner .palette-card{background:#fff!important;color:#1d2a44!important;border:1px solid #e2e8f2!important}
+#testRunner .question h2{color:#1d2a44!important}
+#testRunner .option{background:#f8faff!important;border-color:#dfe6f1!important;color:#25334f!important}
+#testRunner .actions{background:#fff!important;border-color:#e1e7f0!important}
+#testRunner .btn.gray{background:#edf1f8!important;color:#35435e!important}
+#testRunner .btn.purple{background:#344f9e!important;color:#fff!important}
+#testRunner .btn.green{background:#07865f!important;color:#fff!important}
+#testRunner .btn.orange{background:#e77b36!important;color:#fff!important}
+#practiceSaveDialog>div{background:#fff!important;color:#1d2a44!important}
+@media(max-width:620px){
+ .astra-hero{padding:16px 15px 20px!important;border-radius:0 0 25px 25px!important}
+ .app-welcome{margin-top:19px}
+ .app-astrabadge{width:53px;height:53px;flex-basis:53px;border-radius:18px}
+ main{padding:12px 10px 100px!important}
+ .app-dashboard{padding:15px;border-radius:20px}
+ .dashboard-tiles{gap:8px}
+ .dash-tile{padding:10px;gap:8px}
+ .dash-icon{width:31px;height:31px;flex-basis:31px}
+ .astra-panel{padding:14px!important;border-radius:19px!important}
+ #builderPanel .filters{grid-template-columns:1fr 1fr!important}
+ #builderPanel .filters label{padding:9px!important}
+ #testsPanel .test-grid,#attemptHistoryList{grid-template-columns:1fr!important}
+}
+@media(max-width:370px){#builderPanel .filters{grid-template-columns:1fr!important}.app-categories span{font-size:8px;padding:5px 8px}}
+</style></head><body>
+<header class="astra-hero">
+ <div class="app-top"><div class="app-brand"><span class="app-logo">A</span><span><b>EXAM ASTRA</b><small>AI EXAM PREPARATION</small></span></div><span class="app-live"><i></i> LIVE</span></div>
+ <div class="app-welcome"><div><small>YOUR DAILY PREPARATION</small><h1>आज क्या <em>जीतना है?</em></h1><p>हर सवाल की तैयारी, हर परीक्षा पर वार!</p></div><div class="app-astrabadge">✦<small>AI</small></div></div>
+ <div class="app-categories"><span>SSC</span><span>RAILWAY</span><span>CG EXAMS</span><span>CTET / TET</span></div>
+</header>
+<main><nav class="astra-tabs" aria-label="मुख्य नेविगेशन"><button type="button" class="astra-tab active" data-tab="builder"><span>⌂</span><b>होम</b></button><button type="button" class="astra-tab" data-tab="tests"><span>▤</span><b>मेरे टेस्ट</b></button><button type="button" class="astra-tab" data-tab="history"><span>▥</span><b>परिणाम</b></button></nav><section class="card"><section class="app-dashboard">
+ <div class="dashboard-heading"><div><small>EXAM DASHBOARD</small><h2>अपनी तैयारी शुरू करें</h2></div><span class="dashboard-spark">✦</span></div>
+ <div class="dashboard-tiles">
+  <button type="button" class="dash-tile dash-primary" id="dashStart"><span class="dash-icon">✦</span><span><b>AI मॉक टेस्ट</b><small>अपनी परीक्षा का टेस्ट बनाएं</small></span><strong>›</strong></button>
+  <button type="button" class="dash-tile" id="dashTests"><span class="dash-icon">▤</span><span><b>मेरे टेस्ट</b><small>तैयार टेस्ट और अभ्यास</small></span><strong>›</strong></button>
+  <button type="button" class="dash-tile" id="dashResults"><span class="dash-icon">▥</span><span><b>रिजल्ट एनालिसिस</b><small>अपनी प्रगति देखें</small></span><strong>›</strong></button>
+ </div>
+ <div class="dashboard-note"><span>⚡</span><div><b>Smart Practice Mode</b><small>टॉपिक चुनें • प्रश्न हल करें • अपनी तैयारी परखें</small></div></div>
+</section>\n<section id="builderPanel" class="card astra-panel" style="border:1px solid #c4b5fd;background:linear-gradient(135deg,#faf5ff,#eff6ff)">
 <div class="astra-panel-title"><div><span class="astra-kicker">YOUR PERSONAL EXAM LAB</span><h2 style="margin:0 0 6px">अपना अगला Mock Test तैयार करें</h2><p class="muted">अपनी परीक्षा चुनें, टॉपिक तय करें और AI से अभ्यास शुरू करें।</p></div><div class="astra-orbit">AI</div></div><div class="astra-steps"><span class="current">01 परीक्षा</span><i></i><span>02 विषय</span><i></i><span>03 टेस्ट</span></div>
 <div class="filters" style="width:100%;align-items:stretch">
 <label style="flex:1;min-width:190px;font-weight:700;font-size:13px"><span style="display:block;font-size:15px;font-weight:900;color:#4c1d95">⓪ परीक्षा चुनें</span><select id="instantExam" style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#172554"><option value="cg_vyapam" selected>CG व्यापम / पुरानी परीक्षाएँ</option><option value="cg_ssb">CGSSB (छत्तीसगढ़ कर्मचारी चयन मंडल)</option><option value="cg_power">छत्तीसगढ़ बिजली विभाग DEO</option><option value="cg_tet">CG TET (Paper I / II)</option><option value="ctet">CTET (Paper I / II)</option><option value="cg_state">CGPSC Prelims</option><option value="cg_police">छत्तीसगढ़ पुलिस</option><option value="ssc_cgl">SSC CGL</option><option value="ssc_chsl">SSC CHSL</option><option value="ssc_mts">SSC MTS</option><option value="ssc_gd">SSC GD</option><option value="rrb_ntpc">Railway NTPC</option><option value="rrb_group_d">Railway Group D</option><option value="rrb_alp">Railway ALP</option></select></label><label style="flex:1;min-width:190px;font-weight:700;font-size:13px"><span style="display:block;font-size:15px;font-weight:900;color:#4c1d95">① टेस्ट का स्तर चुनें</span><select id="instantScope" style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#172554"><option value="subtopic" selected>एक सब-टॉपिक टेस्ट</option><option value="chapter_mix">एक अध्याय का मिक्स टेस्ट</option><option value="subject_mix">पूरे विषय के सभी अध्याय</option><option value="full_exam">पूरी परीक्षा का फुल मॉक टेस्ट</option></select></label><label style="flex:1;min-width:190px;font-weight:700;font-size:13px"><span style="display:block;font-size:15px;font-weight:900;color:#4c1d95">① विषय चुनें</span><select id="instantSubject" style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#172554"><option value="">पहले विषय चुनें</option></select></label>
@@ -623,4 +733,9 @@ setupTouchPickers();
 const savedTestId=new URLSearchParams(location.search).get("savedTest");
 const requestedTopic=new URLSearchParams(location.search).get('topic');if(requestedTopic){const catalog=GYANSETU_SUBJECT_CATALOG;const found=catalog.find(x=>x.name===requestedTopic||x.en===requestedTopic||x.chapters?.some(c=>(Array.isArray(c)?c.join(" "):c)===requestedTopic));if(found){$("instantSubject").value=found.id;$("instantSubject").dispatchEvent(new Event("change"));if(found.chapters?.some(c=>(Array.isArray(c)?c.join(" "):c)===requestedTopic))$("instantChapter").value=requestedTopic;}}
 loadTests();renderAttemptHistory();if(savedTestId){const restored=tests.find(x=>String(x.id)===String(savedTestId));if(restored)startTest(restored.id);else $("loadStatus").textContent="यह सेव किया हुआ टेस्ट इस ब्राउज़र में नहीं मिला।";}
+</script><script id="astra-dashboard-actions-20261220">
+(function(){
+ const actions={dashStart:"builder",dashTests:"tests",dashResults:"history"};
+ Object.entries(actions).forEach(([id,tab])=>{const el=document.getElementById(id);if(el)el.addEventListener("click",()=>{const target=document.querySelector('.astra-tab[data-tab="'+tab+'"]');if(target)target.click();if(tab==="builder"){const panel=document.getElementById("builderPanel");if(panel)panel.scrollIntoView({behavior:"smooth",block:"start"});}});});
+})();
 </script></body></html>
