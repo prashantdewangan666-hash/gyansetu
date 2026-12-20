@@ -103,6 +103,36 @@
       cautions:"आरक्षक/चालक/अन्य पदों की शर्तें अलग हो सकती हैं; पद और नवीनतम विज्ञापन के बिना exact section weightage न बताएं."
     }
   };
+  const subjectConstruction = {
+    maths: {
+      cg:"छत्तीसगढ़ भर्ती के चुने हुए पद/परीक्षा के स्तर के अनुसार अंकगणित, संख्या-पद्धति, प्रतिशत, अनुपात, औसत, लाभ-हानि, ब्याज, समय-कार्य, चाल-दूरी, क्षेत्रमिति, बीजगणित और DI में से केवल अधिसूचना-संगत विषय लें. CGPSC aptitude और सामान्य भर्ती गणित को एक स्तर न मानें.",
+      ssc:"SSC के चुने हुए CGL/CHSL/MTS/GD और Tier के अनुरूप arithmetic, algebra, geometry, mensuration, trigonometry, statistics/DI का स्तर रखें. CGL के उन्नत प्रश्न MTS/GD में न डालें."
+    },
+    reasoning: {
+      cg:"चयनित CG परीक्षा के अनुरूप analogy, classification, series, coding, direction, blood relation, ranking, syllogism, statement, arrangement और analytical ability; केवल पाठ्यक्रम-संगत प्रकार.",
+      ssc:"SSC के चुने हुए exam/tier के अनुरूप verbal और non-verbal reasoning, analogy, series, coding, classification, Venn, paper folding, embedded figures, syllogism और critical thinking."
+    },
+    english: {
+      cg:"केवल उस CG भर्ती के syllabus के अनुसार grammar, vocabulary, comprehension, sentence correction, usage और functional English; यदि परीक्षा में English नहीं है तो अनावश्यक English section न जोड़ें.",
+      ssc:"SSC शैली के error spotting, fill blanks, synonyms-antonyms, spelling, idioms, one-word substitution, voice, narration, sentence improvement/order, cloze और comprehension; exam-specific level रखें."
+    },
+    hindi: {
+      cg:"CG भर्ती के अनुरूप व्याकरण, शब्द-ज्ञान, वाक्य-शुद्धि, संधि-समास, उपसर्ग-प्रत्यय, मुहावरे-लोकोक्तियाँ, बोध और जहाँ लागू हो छत्तीसगढ़ी भाषा/साहित्य; notification से बाहर साहित्यिक गहराई न जोड़ें.",
+      ssc:"SSC में हिंदी तभी रखें जब चुने हुए exam/language option में लागू हो; GD जैसे विकल्पों में निर्धारित हिंदी स्तर रखें. CG-विशिष्ट साहित्य या स्थानीय तथ्य न मिलाएं."
+    },
+    computer: {
+      cg:"पद-विशिष्ट कंप्यूटर स्तर: DEO में computer fundamentals, OS, file management, keyboard shortcuts, Word, Excel, email, internet, data accuracy और office procedures; अन्य CG पदों में केवल विज्ञापन-संगत कंप्यूटर ज्ञान.",
+      ssc:"SSC में कंप्यूटर ज्ञान केवल उस परीक्षा/tier/post में जहाँ निर्धारित हो; CHSL/CGL के लागू computer module और qualifying nature को ध्यान में रखें. बिना आवश्यकता कंप्यूटर को सभी SSC परीक्षाओं का समान अनिवार्य section न बनाएं."
+    },
+    science: {
+      cg:"CG परीक्षा के स्तर के अनुसार Physics, Chemistry, Biology और दैनिक जीवन/पर्यावरण के तथ्यात्मक प्रश्न; CGPSC और 10वीं-स्तर की भर्ती में कठिनाई अलग रखें.",
+      ssc:"SSC CGL/CHSL/MTS/GD के निर्धारित General Awareness स्तर पर सामान्य विज्ञान; MTS/GD में बुनियादी school-level, CGL/CHSL में संबंधित syllabus के अनुरूप."
+    },
+    gk: {
+      cg:"भारत सामान्य अध्ययन और छत्तीसगढ़ सामान्य ज्ञान को परीक्षा के syllabus के अनुसार अलग-अलग रखें; CG इतिहास, भूगोल, जनजाति, संस्कृति, अर्थव्यवस्था, प्रशासन, योजनाएँ और राज्य करेंट अफेयर्स का उपयुक्त अनुपात केवल आधिकारिक syllabus से तय करें.",
+      ssc:"भारत एवं पड़ोसी देशों का इतिहास, संस्कृति, भूगोल, अर्थव्यवस्था, polity, सामान्य विज्ञान, वैज्ञानिक अनुसंधान और current affairs; छत्तीसगढ़-विशिष्ट प्रश्न तभी जब प्रश्न का विषय/स्रोत स्वाभाविक रूप से माँगे, अलग CG section न थोपें."
+    }
+  };
   function getRules(examKey, subjectKey, chapter, subtopic, count) {
     const p = profiles[examKey] || profiles.ssc_cgl;
     return {
@@ -113,6 +143,21 @@
       construction: p.construction,
       cautions: p.cautions,
       scope: {subject:subjectKey || "", chapter:chapter || "", question_type:subtopic || ""},
+      subject_construction: (() => {
+        const key = String(subjectKey || "").toLowerCase();
+        const bucket = /math|गणित|quant/.test(key) ? "maths"
+          : /reason|रीजन|तर्क/.test(key) ? "reasoning"
+          : /english|अंग्रेजी/.test(key) ? "english"
+          : /hindi|हिंदी|हिन्दी/.test(key) ? "hindi"
+          : /computer|कंप्यूटर/.test(key) ? "computer"
+          : /science|विज्ञान|physics|chemistry|biology/.test(key) ? "science"
+          : /gk|general|सामान्य|cg|छत्तीसगढ़/.test(key) ? "gk" : "";
+        const region = String(examKey || "").startsWith("ssc_") ? "ssc" : "cg";
+        return bucket ? (subjectConstruction[bucket]?.[region] || "") : "";
+      })(),
+      exam_isolation: String(examKey || "").startsWith("ssc_")
+        ? "STRICT SSC ISOLATION: follow only the selected SSC exam and tier syllabus, question style, difficulty and section rules. Never import CG exam pattern, CG-specific GK weighting, CG recruitment subjects or state-book assumptions."
+        : "STRICT CHHATTISGARH EXAM ISOLATION: follow only the selected CG exam/post and its latest notification. Tailor every included subject—maths, reasoning, Hindi, English, computer, science, India GK and CG GK—to that exam. Never copy SSC section mix, difficulty or question templates by default. Do not assume every CG exam has every subject.";
       count: Number(count) || 10,
       hardRules:[
         "Generate exactly the requested number of distinct MCQs.",
