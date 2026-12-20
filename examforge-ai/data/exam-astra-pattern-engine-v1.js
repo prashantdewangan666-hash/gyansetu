@@ -136,13 +136,13 @@
   const formatStrategy = {
     cg_state: {
       statement:"CGPSC Prelims के लिए कथन 1/2/3, सही/गलत कथन, कूट (केवल सही संयोजन), सही युग्म, कालक्रम, कारण-परिणाम और अवधारणा-आधारित प्रश्नों को पर्याप्त प्राथमिकता दें. सीधे तथ्यात्मक प्रश्न भी रखें; किसी भी एक format को हर विषय पर जबरन न थोपें.",
-      mix:{direct_or_concept:20,statement_or_code:45,matching_or_sequence:20,application_or_data:15},
-      subjectNotes:"CG GK और छत्तीसगढ़-विशिष्ट इतिहास, भूगोल, जनजाति, लोककला-संस्कृति, अर्थव्यवस्था, प्रशासन, योजनाएँ तथा राज्य करेंट अफेयर्स में कथन 1/2/3, J-K-L-M कूट, सही युग्म, मिलान और कालक्रम को सबसे अधिक प्राथमिकता दें. भारत सामान्य अध्ययन के इतिहास, भूगोल, polity, economy, science और environment में भी विषयानुसार statement-based प्रश्न रखें. गणित और aptitude में वास्तविक गणना, DI, तर्क और puzzle format रखें."
+      mix:{statement_based_or_coded:50,non_statement_based:50},
+      subjectNotes:"पूरे CGPSC टेस्ट में कुल प्रश्नों का 50% कथन-आधारित/कूट-आधारित और 50% गैर-कथन आधारित रखें. CG GK तथा छत्तीसगढ़ इतिहास, भूगोल, जनजाति, लोककला-संस्कृति, अर्थव्यवस्था, प्रशासन, योजनाएँ और राज्य करेंट अफेयर्स में कथन 1/2/3, J-K-L-M कूट, सही युग्म, मिलान और कालक्रम शामिल करें. भारत सामान्य अध्ययन के इतिहास, भूगोल, polity, economy, science और environment में भी यही 50:50 अनुपात विषयानुसार रखें. गणित और aptitude में statement-style तभी रखें जब विषय के अनुकूल हो; बाकी में गणना, DI, तर्क और puzzle रखें."
     },
     cg_recruitment: {
       statement:"CG भर्ती/व्यापम/CGSSB के लिए संबंधित 2025-26 भर्ती के उपलब्ध वास्तविक पेपर और अधिसूचना से format चुनें. जहाँ पेपर में कथन-आधारित या J-K-L-M कूट प्रश्न दिखें, उसी विषय में ऐसे प्रश्न शामिल करें; वन-लाइनर, सीधे MCQ और application प्रश्न पूरी तरह बंद न करें.",
-      mix:{direct_or_concept:30,statement_or_code:35,matching_or_sequence:20,application_or_skill:15},
-      subjectNotes:"CG GK और छत्तीसगढ़ इतिहास, भूगोल, जनजाति, संस्कृति, अर्थव्यवस्था, प्रशासन, योजनाओं में कथन-आधारित/J-K-L-M कूट, सही युग्म और कालक्रम को इस सामान्य mix से भी अधिक प्राथमिकता दें. भारत सामान्य अध्ययन (इतिहास, भूगोल, polity, economy, science, environment) में भी उपयुक्त statement/code/matching प्रश्न रखें. गणित में गणना, reasoning में series/arrangement/coding/puzzle, भाषा में grammar usage, कंप्यूटर में application और concept रखें. DEO/Police/TET जैसे पदों का syllabus अलग रखें."
+      mix:{statement_based_or_coded:50,non_statement_based:50},
+      subjectNotes:"हर CG भर्ती/CGSSB/व्यापम/DEO/Police/TET टेस्ट में कुल प्रश्नों का 50% कथन-आधारित/कूट-आधारित और 50% गैर-कथन आधारित रखें, बशर्ते चुने हुए पद के syllabus में संबंधित विषय शामिल हो. CG GK तथा भारत सामान्य अध्ययन के इतिहास, भूगोल, polity, economy, science, environment, छत्तीसगढ़ इतिहास, भूगोल, जनजाति, संस्कृति, प्रशासन और योजनाओं में कथन 1/2/3, J-K-L-M कूट, सही युग्म, मिलान और कालक्रम शामिल करें. गणित में गणना, reasoning में series/arrangement/coding/puzzle, भाषा में grammar usage, कंप्यूटर में application और concept रखें. DEO/Police/TET जैसे पदों का अलग syllabus और subject scope सुरक्षित रखें."
     },
     ssc: {
       statement:"SSC 2025-26 के चुने हुए exam और tier के वास्तविक प्रश्न-शैली का पालन करें. Standard single-correct MCQ, calculation-based Quant, verbal/non-verbal reasoning, English grammar/vocabulary/comprehension और GA factual/conceptual questions मुख्य रहें. Statement/code/matching केवल उन topics में दें जहाँ SSC papers में स्वाभाविक रूप से उपयोग होता है; CG-style coded statements को जबरन न डालें.",
@@ -193,6 +193,7 @@
         "Do not invent PYQ provenance, dates, shift names, official weightage or latest-trend claims.",
         "If a fact is uncertain or time-sensitive, avoid it rather than fabricate an answer.",
         "Avoid duplicate stems, repeated option patterns and answer-position bias.",
+        "For CG exams, maintain an overall 50:50 test-level ratio: 50% statement-based/coded/matching/sequence questions and 50% non-statement-based direct, conceptual, calculation, application or skill questions, limited to formats suitable for the selected subject and official syllabus. Do not force statement formats into arithmetic or language skill items where they do not fit.",
         "Apply question_format_strategy when present; use its format mix as an adaptive design guide, not a claim of exact official weightage.",
         "For statement/code questions, define each statement clearly and ensure the keyed combination matches the truth values; do not create ambiguous J/K/L/M codes.",
         "Use coded statement formats only when appropriate to the selected exam, subject and observed paper style; never force them into every question.",
