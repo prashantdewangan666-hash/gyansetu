@@ -713,7 +713,7 @@ $("instantGenerate").addEventListener("click", async () => {
  } catch(e){$("instantStatus").textContent="AI टेस्ट नहीं बन पाया: "+(e.message||"अज्ञात त्रुटि");}
  finally{btn.disabled=false;}
 });
-const handleTestCardClick=e=>{const publish=e.target.closest("[data-publish-id]");if(publish){const chosen=tests.find(t=>String(t.id)===String(publish.dataset.publishId));if(chosen){activeTest=chosen;$("practiceSaveStatus").textContent="";$("practiceSaveTarget").textContent="विषय: "+activeTest.subject+" | अध्याय: "+activeTest.chapter_title+" | प्रश्न: "+activeTest.questions.length;$("confirmPracticeUpload").disabled=Boolean(activeTest.is_published_to_practice);if(activeTest.is_published_to_practice)$("practiceSaveStatus").textContent="यह टेस्ट पहले ही टेस्ट जोन में अपलोड हो चुका है।";$("practiceSaveDialog").classList.remove("hidden");}return;}const b=e.target.closest("[data-id]");if(b)startTest(b.dataset.id)};$("aiGeneratedTestList").addEventListener("click",handleTestCardClick);const palettePanel=$("palettePanel");const setPaletteOpen=open=>{palettePanel.classList.toggle("open",open);$("togglePalette").setAttribute("aria-expanded",String(open));};$("togglePalette").addEventListener("click",()=>setPaletteOpen(!palettePanel.classList.contains("open")));$("closePalette").addEventListener("click",()=>setPaletteOpen(false));const saveDialog=$("practiceSaveDialog");
+const handleTestCardClick=e=>{const publish=e.target.closest("[data-publish-id]");if(publish){const chosen=tests.find(t=>String(t.id)===String(publish.dataset.publishId));if(chosen){activeTest=chosen;$("practiceSaveStatus").textContent="";$("practiceSaveTarget").textContent="विषय: "+activeTest.subject+" | अध्याय: "+activeTest.chapter_title+" | प्रश्न: "+activeTest.questions.length;$("confirmPracticeUpload").disabled=Boolean(activeTest.is_published_to_practice);if(activeTest.is_published_to_practice)$("practiceSaveStatus").textContent="यह टेस्ट पहले ही टेस्ट जोन में अपलोड हो चुका है।";$("practiceSaveDialog").classList.remove("hidden");}return;}const b=e.target.closest("[data-id]");if(b)startTest(b.dataset.id)};$("aiGeneratedTestList").addEventListener("click",handleTestCardClick);const palettePanel=$("palettePanel");const setPaletteOpen=open=>{if(open){palettePanel.scrollTop=0;const p=$("palette");if(p)p.scrollTop=0;}palettePanel.classList.toggle("open",open);$("togglePalette").setAttribute("aria-expanded",String(open));};$("togglePalette").addEventListener("click",()=>setPaletteOpen(!palettePanel.classList.contains("open")));$("closePalette").addEventListener("click",()=>setPaletteOpen(false));const saveDialog=$("practiceSaveDialog");
 $("closePracticeSave").addEventListener("click",()=>saveDialog.classList.add("hidden"));
 $("confirmPracticeUpload").addEventListener("click",async()=>{
  const btn=$("confirmPracticeUpload");
@@ -952,6 +952,37 @@ nav a,footer a,.bottom-nav a,.gs-bottom a,.bottom-navigation a,.mobile-nav a,.ap
  }
  html body #testRunner .palette-card .legend{font-size:10px!important;line-height:1.6!important}
  html body #testRunner .palette-card #submit{min-height:38px!important;padding:8px!important;font-size:12px!important}
+}
+</style>
+
+<style id="astra-mobile-question-palette-fix-20261220-v2">
+@media(max-width:760px){
+ html body #testRunner .palette-card,
+ html body #testRunner .palette-card.open{
+  position:fixed!important;
+  top:210px!important;
+  right:8px!important;
+  left:auto!important;
+  bottom:8px!important;
+  width:230px!important;
+  max-width:calc(100vw - 24px)!important;
+  height:auto!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:10px!important;
+  overflow-y:auto!important;
+  z-index:100004!important;
+  border:2px solid #d4a017!important;
+  border-radius:13px!important;
+  transform:translateX(calc(100% + 20px))!important;
+  box-shadow:-8px 8px 28px #2b180833!important;
+ }
+ html body #testRunner .palette-card.open{transform:translateX(0)!important}
+ html body #testRunner .palette-card>div:first-child h3{font-size:14px!important}
+ html body #testRunner .palette{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:5px!important}
+ html body #testRunner .palette button{width:100%!important;min-width:0!important;min-height:31px!important;height:31px!important;aspect-ratio:auto!important;padding:0!important;border-radius:6px!important;font-size:11px!important;line-height:1!important}
+ html body #testRunner .palette-card .legend{font-size:10px!important;line-height:1.5!important;margin:8px 0}
+ html body #testRunner .palette-card #submit{min-height:36px!important;padding:7px!important;font-size:12px!important}
 }
 </style>
 </body></html>
