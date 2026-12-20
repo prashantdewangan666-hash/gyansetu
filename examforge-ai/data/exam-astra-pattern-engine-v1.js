@@ -136,24 +136,30 @@
   const formatStrategy = {
     cg_state: {
       statement:"CGPSC Prelims के लिए कथन 1/2/3, सही/गलत कथन, कूट (केवल सही संयोजन), सही युग्म, कालक्रम, कारण-परिणाम और अवधारणा-आधारित प्रश्नों को पर्याप्त प्राथमिकता दें. सीधे तथ्यात्मक प्रश्न भी रखें; किसी भी एक format को हर विषय पर जबरन न थोपें.",
-      mix:{statement_based_or_coded:50,non_statement_based:50},
+      mix:{statement_based:33,direct_or_concept:33,matching_sequence_or_application:34},
       subjectNotes:"पूरे CGPSC टेस्ट में कुल प्रश्नों का 50% कथन-आधारित/कूट-आधारित और 50% गैर-कथन आधारित रखें. CG GK तथा छत्तीसगढ़ इतिहास, भूगोल, जनजाति, लोककला-संस्कृति, अर्थव्यवस्था, प्रशासन, योजनाएँ और राज्य करेंट अफेयर्स में कथन 1/2/3, J-K-L-M कूट, सही युग्म, मिलान और कालक्रम शामिल करें. भारत सामान्य अध्ययन के इतिहास, भूगोल, polity, economy, science और environment में भी यही 50:50 अनुपात विषयानुसार रखें. गणित और aptitude में statement-style तभी रखें जब विषय के अनुकूल हो; बाकी में गणना, DI, तर्क और puzzle रखें."
     },
     cg_recruitment: {
       statement:"CG भर्ती/व्यापम/CGSSB के लिए संबंधित 2025-26 भर्ती के उपलब्ध वास्तविक पेपर और अधिसूचना से format चुनें. जहाँ पेपर में कथन-आधारित या J-K-L-M कूट प्रश्न दिखें, उसी विषय में ऐसे प्रश्न शामिल करें; वन-लाइनर, सीधे MCQ और application प्रश्न पूरी तरह बंद न करें.",
-      mix:{statement_based_or_coded:50,non_statement_based:50},
+      mix:{statement_based:33,direct_or_concept:33,matching_sequence_or_application:34},
       subjectNotes:"हर CG भर्ती/CGSSB/व्यापम/DEO/Police/TET टेस्ट में कुल प्रश्नों का 50% कथन-आधारित/कूट-आधारित और 50% गैर-कथन आधारित रखें, बशर्ते चुने हुए पद के syllabus में संबंधित विषय शामिल हो. CG GK तथा भारत सामान्य अध्ययन के इतिहास, भूगोल, polity, economy, science, environment, छत्तीसगढ़ इतिहास, भूगोल, जनजाति, संस्कृति, प्रशासन और योजनाओं में कथन 1/2/3, J-K-L-M कूट, सही युग्म, मिलान और कालक्रम शामिल करें. गणित में गणना, reasoning में series/arrangement/coding/puzzle, भाषा में grammar usage, कंप्यूटर में application और concept रखें. DEO/Police/TET जैसे पदों का अलग syllabus और subject scope सुरक्षित रखें."
     },
     ssc: {
-      statement:"SSC 2025-26 के चुने हुए exam और tier के वास्तविक प्रश्न-शैली का पालन करें. Standard single-correct MCQ, calculation-based Quant, verbal/non-verbal reasoning, English grammar/vocabulary/comprehension और GA factual/conceptual questions मुख्य रहें. Statement/code/matching केवल उन topics में दें जहाँ SSC papers में स्वाभाविक रूप से उपयोग होता है; CG-style coded statements को जबरन न डालें.",
-      mix:{standard_single_correct:70,statement_or_multi_fact:10,matching_or_sequence:10,application_or_comprehension:10},
-      subjectNotes:"CGL, CHSL, MTS, GD के स्तर और लागू sections अलग रखें. Tier-II modules, sectional timing और negative marking केवल संबंधित नवीनतम official notice से लें."
+      statement:"SSC 2025-26 के चुने हुए exam और tier की प्रश्न-शैली का पालन करें. कुल टेस्ट में लगभग 33% कथन-आधारित प्रश्न केवल Statement 1/2/3 वाले प्रारूप में रखें; J-K-L-M coded-combination format न दें. शेष लगभग 33% सीधे/कॉन्सेप्ट MCQ और 34% matching, sequence, application, calculation या comprehension आधारित प्रश्न रखें. गणित, रीजनिंग, English और GA में चुने हुए SSC पेपर के स्वाभाविक प्रारूप को प्राथमिकता दें.",
+      mix:{statement_based_three_statements:33,direct_or_concept:33,matching_sequence_or_application:34},
+      subjectNotes:"CGL, CHSL, MTS, GD के स्तर और लागू sections अलग रखें. SSC में Statement 1/2/3 का अर्थ स्पष्ट कथनों की सत्यता/सही संयोजन जाँचना है; J-K-L-M कूट न बनाएं. Tier-II modules, sectional timing और negative marking केवल संबंधित नवीनतम official notice से लें."
     }
+    railway: {
+      statement:"Railway NTPC/Group D/ALP में कुल टेस्ट के लगभग 33% प्रश्न Statement 1/2/3 आधारित रखें; J-K-L-M coded-combination format न दें. लगभग 33% सीधे/कॉन्सेप्ट MCQ और 34% matching, sequence, application, calculation या comprehension आधारित प्रश्न रखें. CBT stage और पद/ट्रेड के syllabus के अनुसार प्रश्न चुनें.",
+      mix:{statement_based_three_statements:33,direct_or_concept:33,matching_sequence_or_application:34},
+      subjectNotes:"Railway में कथन आधारित प्रश्न केवल स्पष्ट Statement 1/2/3 format में हों; J-K-L-M कूट नहीं. गणित में calculation, reasoning में series/coding/puzzle, GA/Science में factual और concept questions, तथा matching/sequence/application को विषयानुसार रखें. NTPC, Group D और ALP के स्तर अलग रखें."
+    },
   };
   function getFormatStrategy(examKey) {
     if (examKey === "cg_state") return formatStrategy.cg_state;
     if (["cg_vyapam","cg_ssb","cg_power","cg_tet","cg_police"].includes(examKey)) return formatStrategy.cg_recruitment;
     if (String(examKey || "").startsWith("ssc_")) return formatStrategy.ssc;
+    if (["rrb_ntpc","rrb_group_d","rrb_alp"].includes(examKey)) return formatStrategy.railway;
     return null;
   }
   function getRules(examKey, subjectKey, chapter, subtopic, count) {
@@ -193,7 +199,7 @@
         "Do not invent PYQ provenance, dates, shift names, official weightage or latest-trend claims.",
         "If a fact is uncertain or time-sensitive, avoid it rather than fabricate an answer.",
         "Avoid duplicate stems, repeated option patterns and answer-position bias.",
-        "For CG exams, maintain an overall 50:50 test-level ratio: 50% statement-based/coded/matching/sequence questions and 50% non-statement-based direct, conceptual, calculation, application or skill questions, limited to formats suitable for the selected subject and official syllabus. Do not force statement formats into arithmetic or language skill items where they do not fit.",
+        "For CG exams, use an approximately one-third/one-third/one-third test-level mix: 33% statement-based, 33% direct or concept MCQs, and 34% matching, sequence, application or skill questions. Keep J-K-L-M coded combinations only in suitable CG exam formats. For SSC and Railway, statement-based questions must use Statement 1/2/3 style only; do not generate J-K-L-M coded combinations.",
         "Apply question_format_strategy when present; use its format mix as an adaptive design guide, not a claim of exact official weightage.",
         "For statement/code questions, define each statement clearly and ensure the keyed combination matches the truth values; do not create ambiguous J/K/L/M codes.",
         "Use coded statement formats only when appropriate to the selected exam, subject and observed paper style; never force them into every question.",
