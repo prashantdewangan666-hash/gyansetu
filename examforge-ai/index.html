@@ -915,4 +915,43 @@ nav a,footer a,.bottom-nav a,.gs-bottom a,.bottom-navigation a,.mobile-nav a,.ap
 #testRunner .palette button.seen{background:#e5b323!important;color:#3b2508!important}
 #testRunner .palette button.review{background:#ffe7a0!important;color:#5f1115!important;border:2px solid #a20f18!important}
 </style>
+
+<style id="astra-mobile-question-palette-fix-20261220">
+/* Keep the CBT question-number drawer below the sticky test header on phones. */
+@media(max-width:760px){
+ html body #testRunner .runner-head{z-index:100002}
+ html body #testRunner .palette-card,
+ html body #testRunner .palette-card.open{
+  position:fixed!important;
+  top:calc(env(safe-area-inset-top) + 104px)!important;
+  right:8px!important;
+  bottom:calc(env(safe-area-inset-bottom) + 8px)!important;
+  left:auto!important;
+  width:min(260px,76vw)!important;
+  max-width:calc(100vw - 16px)!important;
+  max-height:none!important;
+  height:auto!important;
+  overflow-y:auto!important;
+  z-index:100004!important;
+  padding:12px!important;
+  border:2px solid #d4a017!important;
+  border-radius:14px!important;
+  transform:translateX(110%)!important;
+ }
+ html body #testRunner .palette-card.open{transform:translateX(0)!important}
+ html body #testRunner .palette{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:5px!important}
+ html body #testRunner .palette button{
+  min-width:0!important;
+  min-height:32px!important;
+  height:32px!important;
+  aspect-ratio:auto!important;
+  padding:0!important;
+  border-radius:7px!important;
+  font-size:12px!important;
+  line-height:1!important;
+ }
+ html body #testRunner .palette-card .legend{font-size:10px!important;line-height:1.6!important}
+ html body #testRunner .palette-card #submit{min-height:38px!important;padding:8px!important;font-size:12px!important}
+}
+</style>
 </body></html>
