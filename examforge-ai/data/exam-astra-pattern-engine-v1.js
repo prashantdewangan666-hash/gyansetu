@@ -155,6 +155,27 @@
       subjectNotes:"Railway में कथन आधारित प्रश्न केवल स्पष्ट Statement 1/2/3 format में हों; J-K-L-M कूट नहीं. गणित में calculation, reasoning में series/coding/puzzle, GA/Science में factual और concept questions, तथा matching/sequence/application को विषयानुसार रखें. NTPC, Group D और ALP के स्तर अलग रखें."
     },
   };
+
+  // Full-paper blueprints. Notification-specific recruitments remain marked dynamic.
+  const paperPatterns = {
+    ssc_gd:{stage:"CBT",papers:[{name:"Computer Based Examination",questions:80,marks:160,minutes:60,negative:0.5,sections:[["General Intelligence & Reasoning",20],["General Knowledge & General Awareness",20],["Elementary Mathematics",20],["English/Hindi",20]]}]},
+    ssc_cgl:{stage:"Tier-I",papers:[{name:"Tier-I",questions:100,marks:200,minutes:60,negative:0.5,sections:[["General Intelligence & Reasoning",25],["General Awareness",25],["Quantitative Aptitude",25],["English Comprehension",25]]},{name:"Tier-II Paper-I",questions:130,marks:390,minutes:135,negative:null,sections:[["Mathematical Abilities",30],["Reasoning & General Intelligence",30],["English Language & Comprehension",45],["General Awareness",25]]}]},
+    ssc_chsl:{stage:"Tier-I",papers:[{name:"Tier-I",questions:100,marks:200,minutes:60,negative:0.5,sections:[["English Language",25],["General Intelligence",25],["Quantitative Aptitude",25],["General Awareness",25]]}]},
+    ssc_mts:{stage:"Session-I + Session-II",papers:[{name:"Session-I",questions:40,marks:120,minutes:45,negative:0,sections:[["Numerical and Mathematical Ability",20],["Reasoning Ability and Problem Solving",20]]},{name:"Session-II",questions:50,marks:150,minutes:45,negative:1,sections:[["General Awareness",25],["English Language and Comprehension",25]]}]},
+    rrb_ntpc:{stage:"CBT-1",papers:[{name:"CBT-1",questions:100,marks:100,minutes:90,negative:1/3,sections:[["General Awareness",40],["Mathematics",30],["General Intelligence & Reasoning",30]]},{name:"CBT-2",questions:120,marks:120,minutes:90,negative:1/3,sections:[["General Awareness",50],["Mathematics",35],["General Intelligence & Reasoning",35]]}]},
+    rrb_group_d:{stage:"CBT",papers:[{name:"CBT",questions:100,marks:100,minutes:90,negative:1/3,sections:[["General Science",25],["Mathematics",25],["General Intelligence & Reasoning",30],["General Awareness & Current Affairs",20]]}]},
+    rrb_alp:{stage:"CBT-1",papers:[{name:"CBT-1",questions:75,marks:75,minutes:60,negative:1/3,sections:[["Mathematics",20],["Mental Ability",25],["General Science",20],["General Awareness",10]]},{name:"CBT-2 Part-A",questions:100,marks:100,minutes:90,negative:1/3,sections:[["Mathematics",25],["General Intelligence & Reasoning",25],["Basic Science & Engineering",40],["General Awareness",10]]}]},
+    cg_state:{stage:"Prelims",papers:[{name:"Prelims Paper-I General Studies",questions:100,marks:200,minutes:120,negative:2/3,sections:[["India General Studies",50],["Chhattisgarh General Knowledge",50]]},{name:"Prelims Paper-II Aptitude (Qualifying)",questions:100,marks:200,minutes:120,negative:2/3,sections:[["Reasoning, Aptitude, Numeracy, Hindi & Chhattisgarhi",100]]}]},
+    cg_tet:{stage:"Paper-I / Paper-II",papers:[{name:"Paper-I (Classes I-V)",questions:150,marks:150,minutes:150,negative:0,sections:[["Child Development & Pedagogy",30],["Language-I",30],["Language-II",30],["Mathematics",30],["Environmental Studies",30]]},{name:"Paper-II (Classes VI-VIII)",questions:150,marks:150,minutes:150,negative:0,sections:[["Child Development & Pedagogy",30],["Language-I",30],["Language-II",30],["Mathematics & Science OR Social Studies",60]]}]},
+    ctet:{stage:"Paper-I / Paper-II",papers:[{name:"Paper-I (Classes I-V)",questions:150,marks:150,minutes:150,negative:0,sections:[["Child Development & Pedagogy",30],["Language-I",30],["Language-II",30],["Mathematics",30],["Environmental Studies",30]]},{name:"Paper-II (Classes VI-VIII)",questions:150,marks:150,minutes:150,negative:0,sections:[["Child Development & Pedagogy",30],["Language-I",30],["Language-II",30],["Mathematics & Science OR Social Studies",60]]}]}
+  };
+  function getPaperPattern(examKey, paperIndex) {
+    const p = paperPatterns[examKey];
+    if (!p) return {available:false,stage:"Notification-specific",message:"इस परीक्षा का पेपर पैटर्न पद/भर्ती की नवीनतम अधिसूचना के अनुसार तय होगा; कोई काल्पनिक फुल मार्क्स लागू नहीं होंगे."};
+    const index = Number.isInteger(Number(paperIndex)) ? Number(paperIndex) : 0;
+    const paper = p.papers[Math.min(Math.max(index,0),p.papers.length-1)];
+    return {available:true,stage:p.stage,paper,allPapers:p.papers};
+  }
   function getFormatStrategy(examKey) {
     if (examKey === "cg_state") return formatStrategy.cg_state;
     if (["cg_vyapam","cg_ssb","cg_power","cg_tet","cg_police"].includes(examKey)) return formatStrategy.cg_recruitment;
@@ -207,5 +228,5 @@
       ]
     };
   }
-  window.EXAM_ASTRA_PATTERN_ENGINE = {version:"1.0.0",profiles,getRules};
+  window.EXAM_ASTRA_PATTERN_ENGINE = {version:"1.1.0",profiles,getRules,paperPatterns,getPaperPattern};
 })();
