@@ -758,8 +758,8 @@ $("instantGenerate").addEventListener("click", async () => {
  try {
   if(!db)throw new Error("Supabase उपलब्ध नहीं है।");
   const payload={action:"generate_test",topic,count,language:$("instantLanguage")?.value||"hi",exam_type:examType,test_scope:scope,scope_instructions:scopeInstructions,scope_subject_name:subjectName,scope_chapter_title:chapter,scope_subtopic_title:subtopic,scope_chapters:chapterList,scope_all_subjects:scope==="full_exam"?catalog.map(x=>({name:x.name,chapters:(x.chapters||[]).map(c=>Array.isArray(c)?c.join(" / "):String(c))})):[],subject_key:selected?.id||"",chapter_title:chapter||topic,subtopic_title:scope==="subtopic"?subtopic:scopeInstructions,exam_profile:profile?.focus||"",paper_pattern:paperPattern?.available?paperPattern.paper:null,exam_rules:window.EXAM_ASTRA_PATTERN_ENGINE?.getRules(examType,selected?.id||"",chapter||"",scopeInstructions,count)||{},app_name:"EXAM ASTRA AI",syllabus_version:"2026-12-19-v1"};
-  const invokeExamAstra=async()=>{
-   const result=await db.functions.invoke("exam-astra-ai",{body:payload});
+  const invokeExamAstra=async(requestPayload=payload)=>{
+   const result=await db.functions.invoke("exam-astra-ai",{body:requestPayload});
    if(result.error){
     let detail=result.error.message||"Edge Function अनुरोध विफल हुआ।";
     try{const response=result.error.context;if(response&&typeof response.clone==="function"){const body=await response.clone().json();if(body?.error)detail=body.error;}}catch{}
@@ -768,16 +768,40 @@ $("instantGenerate").addEventListener("click", async () => {
    if(result.data?.error)throw new Error(result.data.error);
    return result.data;
   };
-  let data;
-  try{data=await invokeExamAstra();}
-  catch(firstError){
-   const duplicate=/दोहर|डुप्लिकेट|duplicate|पहले के टेस्ट/i.test(firstError.message||"");
-   if(firstError.status===409||duplicate){
-    $("instantStatus").textContent="एक पुराना प्रश्न मिल गया। EXAM ASTRA नए प्रश्नों के साथ दोबारा कोशिश कर रहा है…";
-    data=await invokeExamAstra();
-   }else throw firstError;
+  const generatedRaw=[];
+  const generationBatches=[];
+  if(scope==="full_exam"&&paperPattern?.available&&Array.isArray(paperPattern.paper.sections)){
+   paperPattern.paper.sections.forEach(section=>{
+    const sectionName=String(section[0]||"").trim();let remaining=Number(section[1]||0);
+    while(sectionName&&remaining>0){const batchCount=Math.min(25,remaining);generationBatches.push({count:batchCount,sectionName});remaining-=batchCount;}
+   });
+  }else{
+   let remaining=count;while(remaining>0){const batchCount=Math.min(25,remaining);generationBatches.push({count:batchCount,sectionName:""});remaining-=batchCount;}
   }
-  const generated=normalizeQuestions(data?.questions||[]);
+  for(let batchIndex=0;batchIndex<generationBatches.length;batchIndex++){
+   const batch=generationBatches[batchIndex];
+   const batchPayload={...payload,count:batch.count};
+   if(batch.sectionName){
+    batchPayload.topic=examName+" — "+batch.sectionName+" — "+topic;
+    batchPayload.paper_pattern={...(paperPattern?.paper||{}),questions:batch.count,sections:[[batch.sectionName,batch.count]]};
+    batchPayload.exam_rules=window.EXAM_ASTRA_PATTERN_ENGINE?.getRules(examType,selected?.id||"",chapter||"",scopeInstructions,batch.count)||payload.exam_rules;
+   }
+   $("instantStatus").textContent="AI प्रश्न तैयार कर रहा है… भाग "+(batchIndex+1)+"/"+generationBatches.length+" ("+generatedRaw.length+"/"+count+" प्रश्न)";
+   let data;
+   try{data=await invokeExamAstra(batchPayload);}
+   catch(firstError){
+    const duplicate=/दोहर|डुप्लिकेट|duplicate|पहले के टेस्ट/i.test(firstError.message||"");
+    if(firstError.status===409||duplicate){
+     $("instantStatus").textContent="एक पुराना प्रश्न मिला। इस भाग के लिए नए प्रश्न तैयार हो रहे हैं…";
+     data=await invokeExamAstra(batchPayload);
+    }else throw firstError;
+   }
+   const batchQuestions=normalizeQuestions(data?.questions||[]);
+   if(batchQuestions.length!==batch.count)throw new Error("भाग "+(batchIndex+1)+" में "+batchQuestions.length+" प्रश्न मिले; "+batch.count+" चाहिए थे।");
+   if(batch.sectionName)batchQuestions.forEach(q=>{q.section=batch.sectionName;});
+   generatedRaw.push(...batchQuestions);
+  }
+  const generated=generatedRaw;
   if(generated.length!==count)throw new Error("AI से पूरे प्रश्न नहीं मिले। फिर से कोशिश करें।");
   const instant={id:"astra-"+Date.now(),title:examName+" — "+topic+" — AI Live Test",subject:topic,subject_key:selected?.id||"",chapter_title:chapter||topic,subtopic_title:scopeInstructions,test_scope:scope,exam_type:examName,duration_minutes:paperPattern?.available?paperPattern.paper.minutes:Math.max(5,Math.ceil(count*1.2)),total_marks:paperPattern?.available?paperPattern.paper.marks:count*2,negative_marks:paperPattern?.available?paperPattern.paper.negative:0.5,section_distribution:paperPattern?.available?paperPattern.paper.sections:[],paper_name:paperPattern?.available?paperPattern.paper.name:"",questions:generated,is_instant:true};
   tests.unshift(instant);saveLocalAITests();renderTests();
