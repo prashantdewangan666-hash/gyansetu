@@ -683,29 +683,27 @@ async function finish(auto=false){
   ["instantSubject","instantChapter","instantSubtopic"].forEach(id=>{
    const el=$(id),label=el?.closest("label");
    if(label)label.style.display=full?"none":"";
-  }
-
-  const full=scope.value==="full_exam",pattern=engine.getPaperPattern(exam.value,Number($("astraPaperStage")?.value||0));
+  });
+  const pattern=engine?.getPaperPattern(exam.value,Number($("astraPaperStage")?.value||0));
   [...countSelect.options].forEach(o=>{if(o.dataset.paperAuto==="1")o.remove();});
   savedCountLabels.forEach(x=>{const o=[...countSelect.options].find(y=>y.value===x.value);if(o)o.textContent=x.text;});
   if(full&&pattern?.available){
    const n=Number(pattern.paper.questions);
    let option=[...countSelect.options].find(o=>Number(o.value)===n);
-   if(!option){
-    option=document.createElement("option");option.value=String(n);option.dataset.paperAuto="1";countSelect.appendChild(option);
-   }
+   if(!option){option=document.createElement("option");option.value=String(n);countSelect.appendChild(option);}
    option.textContent=n+" प्रश्न · चुने हुए पेपर के अनुसार";
    option.dataset.paperAuto="1";
-   countSelect.value=String(n);
-   countSelect.disabled=true;
-   countSelect.title="चुने हुए पेपर के आधिकारिक प्रश्नों की संख्या अपने-आप लागू है";
-   const pickerButton=document.querySelector('.picker-trigger[data-for="instantCount"]');if(pickerButton){pickerButton.querySelector(".picker-value").textContent=option.textContent;pickerButton.disabled=true;}
+   countSelect.value=String(n);countSelect.disabled=true;
+   countSelect.title="चुने हुए पेपर के प्रश्न अपने-आप लागू हैं";
   }else{
    countSelect.disabled=false;countSelect.title="";
-   const pickerButton=document.querySelector('.picker-trigger[data-for="instantCount"]');if(pickerButton){pickerButton.querySelector(".picker-value").textContent=countSelect.options[countSelect.selectedIndex]?.textContent||"प्रश्न संख्या चुनें";pickerButton.disabled=false;}
    if(![...countSelect.options].some(o=>o.value===countSelect.value))countSelect.value="25";
   }
-  const pickerButton=document.querySelector(".picker-trigger[data-for='instantCount']");if(pickerButton){pickerButton.querySelector(".picker-value").textContent=countSelect.options[countSelect.selectedIndex]?.textContent||"प्रश्न संख्या चुनें";pickerButton.disabled=countSelect.disabled;}
+  const pickerButton=document.querySelector(".picker-trigger[data-for='instantCount']");
+  if(pickerButton){
+   pickerButton.querySelector(".picker-value").textContent=countSelect.options[countSelect.selectedIndex]?.textContent||"प्रश्न संख्या चुनें";
+   pickerButton.disabled=countSelect.disabled;
+  }
  }
  window.__astraSyncQuestionCount=syncQuestionCount;
 
