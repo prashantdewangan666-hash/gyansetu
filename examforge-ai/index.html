@@ -593,8 +593,7 @@ function prepareSectionQuestions(test){
   .map(x=>({name:String(Array.isArray(x)?x[0]:(x.name||x.section||"")).trim(),count:Number(Array.isArray(x)?x[1]:(x.count||x.questions||0))}))
   .filter(x=>x.name&&x.count>0);
  if(defs.length<2)return;
- const allTagged=test.questions.every(q=>String(q.section||"").trim());
- if(allTagged){test.questions.forEach(q=>{q.section=String(q.section).trim();});return;}
+ // Use the official paper section counts as the source of truth so every tab has the exact prescribed question count.
  let cursor=0;
  defs.forEach(def=>{for(let n=0;n<def.count&&cursor<test.questions.length;n++,cursor++)test.questions[cursor].section=def.name;});
  while(cursor<test.questions.length){test.questions[cursor].section=defs[defs.length-1].name;cursor++;}
