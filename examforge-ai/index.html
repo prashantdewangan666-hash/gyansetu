@@ -679,6 +679,12 @@ async function finish(auto=false){
  const exam=$("instantExam"),scope=$("instantScope"),engine=window.EXAM_ASTRA_PATTERN_ENGINE; const countSelect=$("instantCount");
  const savedCountLabels=[...countSelect.options].map(o=>({value:o.value,text:o.textContent}));
  function syncQuestionCount(){
+  const full=scope.value==="full_exam";
+  ["instantSubject","instantChapter","instantSubtopic"].forEach(id=>{
+   const el=$(id),label=el?.closest("label");
+   if(label)label.style.display=full?"none":"";
+  }
+
   const full=scope.value==="full_exam",pattern=engine.getPaperPattern(exam.value,Number($("astraPaperStage")?.value||0));
   [...countSelect.options].forEach(o=>{if(o.dataset.paperAuto==="1")o.remove();});
   savedCountLabels.forEach(x=>{const o=[...countSelect.options].find(y=>y.value===x.value);if(o)o.textContent=x.text;});
@@ -699,7 +705,9 @@ async function finish(auto=false){
    const pickerButton=document.querySelector('.picker-trigger[data-for="instantCount"]');if(pickerButton){pickerButton.querySelector(".picker-value").textContent=countSelect.options[countSelect.selectedIndex]?.textContent||"प्रश्न संख्या चुनें";pickerButton.disabled=false;}
    if(![...countSelect.options].some(o=>o.value===countSelect.value))countSelect.value="25";
   }
+  const pickerButton=document.querySelector(".picker-trigger[data-for='instantCount']");if(pickerButton){pickerButton.querySelector(".picker-value").textContent=countSelect.options[countSelect.selectedIndex]?.textContent||"प्रश्न संख्या चुनें";pickerButton.disabled=countSelect.disabled;}
  }
+ window.__astraSyncQuestionCount=syncQuestionCount;
 
  if(!exam||!engine)return;
  const stageLabel=document.createElement("label");
@@ -801,6 +809,7 @@ function setupTouchPickers(){
  const subject=$("instantSubject"),chapter=$("instantChapter"),subtopic=$("instantSubtopic"),scope=$("instantScope");subject.addEventListener("change",refresh);chapter.addEventListener("change",refresh);subtopic.addEventListener("change",refresh);scope.addEventListener("change",refresh);refresh();
 }
 setupTouchPickers();
+if(window.__astraSyncQuestionCount)window.__astraSyncQuestionCount();
 (function setupAstraTabs(){
  const buttons=[...document.querySelectorAll(".astra-tab")];
  const panels={builder:$("builderPanel"),tests:$("testsPanel"),history:$("attemptHistory")};
