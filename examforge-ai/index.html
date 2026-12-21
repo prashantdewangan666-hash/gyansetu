@@ -693,8 +693,10 @@ async function finish(auto=false){
    countSelect.value=String(n);
    countSelect.disabled=true;
    countSelect.title="चुने हुए पेपर के आधिकारिक प्रश्नों की संख्या अपने-आप लागू है";
+   const pickerButton=document.querySelector('.picker-trigger[data-for="instantCount"]');if(pickerButton){pickerButton.querySelector(".picker-value").textContent=option.textContent;pickerButton.disabled=true;}
   }else{
    countSelect.disabled=false;countSelect.title="";
+   const pickerButton=document.querySelector('.picker-trigger[data-for="instantCount"]');if(pickerButton){pickerButton.querySelector(".picker-value").textContent=countSelect.options[countSelect.selectedIndex]?.textContent||"प्रश्न संख्या चुनें";pickerButton.disabled=false;}
    if(![...countSelect.options].some(o=>o.value===countSelect.value))countSelect.value="25";
   }
  }
