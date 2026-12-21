@@ -148,7 +148,7 @@
       statement:"SSC 2025-26 के चुने हुए exam और tier की प्रश्न-शैली का पालन करें. कुल टेस्ट में लगभग 33% कथन-आधारित प्रश्न केवल Statement 1/2/3 वाले प्रारूप में रखें; J-K-L-M coded-combination format न दें. शेष लगभग 33% सीधे/कॉन्सेप्ट MCQ और 34% matching, sequence, application, calculation या comprehension आधारित प्रश्न रखें. गणित, रीजनिंग, English और GA में चुने हुए SSC पेपर के स्वाभाविक प्रारूप को प्राथमिकता दें.",
       mix:{statement_based_three_statements:33,direct_or_concept:33,matching_sequence_or_application:34},
       subjectNotes:"CGL, CHSL, MTS, GD के स्तर और लागू sections अलग रखें. SSC में Statement 1/2/3 का अर्थ स्पष्ट कथनों की सत्यता/सही संयोजन जाँचना है; J-K-L-M कूट न बनाएं. Tier-II modules, sectional timing और negative marking केवल संबंधित नवीनतम official notice से लें."
-    }
+    },
     railway: {
       statement:"Railway NTPC/Group D/ALP में कुल टेस्ट के लगभग 33% प्रश्न Statement 1/2/3 आधारित रखें; J-K-L-M coded-combination format न दें. लगभग 33% सीधे/कॉन्सेप्ट MCQ और 34% matching, sequence, application, calculation या comprehension आधारित प्रश्न रखें. CBT stage और पद/ट्रेड के syllabus के अनुसार प्रश्न चुनें.",
       mix:{statement_based_three_statements:33,direct_or_concept:33,matching_sequence_or_application:34},
