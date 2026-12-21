@@ -676,7 +676,29 @@ async function finish(auto=false){
 }
 
 (function(){
- const exam=$("instantExam"),scope=$("instantScope"),engine=window.EXAM_ASTRA_PATTERN_ENGINE;
+ const exam=$("instantExam"),scope=$("instantScope"),engine=window.EXAM_ASTRA_PATTERN_ENGINE; const countSelect=$("instantCount");
+ const savedCountLabels=[...countSelect.options].map(o=>({value:o.value,text:o.textContent}));
+ function syncQuestionCount(){
+  const full=scope.value==="full_exam",pattern=engine.getPaperPattern(exam.value,Number($("astraPaperStage")?.value||0));
+  [...countSelect.options].forEach(o=>{if(o.dataset.paperAuto==="1")o.remove();});
+  savedCountLabels.forEach(x=>{const o=[...countSelect.options].find(y=>y.value===x.value);if(o)o.textContent=x.text;});
+  if(full&&pattern?.available){
+   const n=Number(pattern.paper.questions);
+   let option=[...countSelect.options].find(o=>Number(o.value)===n);
+   if(!option){
+    option=document.createElement("option");option.value=String(n);option.dataset.paperAuto="1";countSelect.appendChild(option);
+   }
+   option.textContent=n+" प्रश्न · चुने हुए पेपर के अनुसार";
+   option.dataset.paperAuto="1";
+   countSelect.value=String(n);
+   countSelect.disabled=true;
+   countSelect.title="चुने हुए पेपर के आधिकारिक प्रश्नों की संख्या अपने-आप लागू है";
+  }else{
+   countSelect.disabled=false;countSelect.title="";
+   if(![...countSelect.options].some(o=>o.value===countSelect.value))countSelect.value="25";
+  }
+ }
+
  if(!exam||!engine)return;
  const stageLabel=document.createElement("label");
  const stageStyle=document.createElement("style");stageStyle.textContent="#astraPaperStageWrap select{display:block!important;width:100%!important}";document.head.appendChild(stageStyle);
@@ -698,7 +720,9 @@ async function finish(auto=false){
   info.textContent=paper.questions+" प्रश्न · "+paper.marks+" पूर्णांक · "+paper.minutes+" मिनट · नेगेटिव मार्किंग: "+(paper.negative===0?"नहीं":paper.negative===null?"अधिसूचना अनुसार":paper.negative+" अंक");
  }
  exam.addEventListener("change",refresh);scope.addEventListener("change",refresh);
- stageLabel.addEventListener("change",refresh);refresh();
+ stageLabel.addEventListener("change",()=>{refresh();syncQuestionCount();});
+ exam.addEventListener("change",syncQuestionCount);scope.addEventListener("change",syncQuestionCount);
+ refresh();syncQuestionCount();
 })();
 
 $("instantGenerate").addEventListener("click", async () => {
