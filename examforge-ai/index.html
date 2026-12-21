@@ -518,7 +518,7 @@ a{color:#087653}
 <div id="pickerSheet" aria-modal="true" role="dialog" aria-labelledby="pickerTitle"><div class="picker-panel"><div class="picker-grip"></div><div class="picker-top"><h3 id="pickerTitle">विकल्प चुनें</h3><button type="button" class="picker-close" id="pickerClose" aria-label="बंद करें">×</button></div><input id="pickerSearch" type="search" placeholder="🔎 खोजें..." autocomplete="off"><div id="pickerOptions"></div></div></div>
 <div id="testRunner" aria-modal="true" role="dialog"><div class="runner-head"><strong id="runnerTitle">EXAM ASTRA CBT Test</strong><div style="display:flex;align-items:center;gap:8px"><button class="btn gray" id="togglePalette" type="button" aria-expanded="false" aria-controls="palettePanel">☰ प्रश्न सूची</button><span class="timer" id="timer">10:00</span><button class="btn gray" id="exitTest">बंद करें</button></div></div><div class="runner-wrap"><div class="runner-grid"><section class="card question"><div class="toolbar"><b id="questionCount">प्रश्न 1 / 10</b><span class="muted" id="progress">उत्तर दिए: 0</span></div><div id="questionArea"></div><div class="actions"><button class="btn gray" id="previous">Previous</button><button class="btn gray" id="clear">Clear Response</button><button class="btn purple" id="mark">Mark for Review &amp; Next</button><button class="btn green" id="saveNext">Save &amp; Next</button></div></section><aside class="card palette-card" id="palettePanel" aria-label="प्रश्न सूची"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">सभी प्रश्न</h3><button class="btn gray" id="closePalette" type="button">✕</button></div><div id="palette" class="palette"></div><p class="legend"><span class="dot" style="background:#059669"></span>उत्तर दिया<br><span class="dot" style="background:#ef4444"></span>देखा / छोड़ा<br><span class="dot" style="background:#7c3aed"></span>Review के लिए मार्क<br><span class="dot" style="background:#e2e8f0"></span>नहीं देखा</p><button class="btn orange" style="width:100%" id="submit">टेस्ट सबमिट करें</button></aside></div></div></div>
 <div id="practiceSaveDialog" class="hidden" role="dialog" aria-modal="true" aria-labelledby="practiceSaveTitle" style="position:fixed;inset:0;z-index:100010;background:#0f172acc;display:flex;align-items:center;justify-content:center;padding:18px"><div style="background:#fff;color:#172554;width:min(420px,100%);border-radius:18px;padding:20px;box-shadow:0 20px 60px #0005"><div style="display:flex;justify-content:space-between;align-items:center"><h3 id="practiceSaveTitle" style="margin:0">टेस्ट जोन में जोड़ें</h3><button type="button" class="btn gray" id="closePracticeSave">✕</button></div><p class="muted">यह टेस्ट अपने चुने हुए विषय और अध्याय के टेस्ट जोन सेक्शन में स्थायी रूप से प्रकाशित होगा।</p><p id="practiceSaveTarget" class="status"></p><button class="btn green" id="confirmPracticeUpload" type="button" style="width:100%">✓ अभी अपलोड करें</button><p id="practiceSaveStatus" class="status" aria-live="polite"></p></div></div>
-<script src="data/syllabus-v20261219.js?v=20261220-book-aligned"></script><script src="data/exam-astra-topic-map-v1.js?v=1"></script><script src="data/exam-astra-topic-map-v2.js?v=2"></script><script src="data/exam-astra-cg-topic-map-v1.js?v=20261220-expanded"></script><script src="data/exam-astra-complete-topic-map-v1.js?v=20261220-complete1"></script><script src="data/exam-astra-book-topic-map-v1.js?v=1"></script><script src="data/exam-astra-depth-map-v1.js?v=20261220"></script><script src="data/exam-astra-pattern-engine-v1.js?v=20261220-pattern4"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+<script src="data/syllabus-v20261219.js?v=20261220-book-aligned"></script><script src="data/exam-astra-topic-map-v1.js?v=1"></script><script src="data/exam-astra-topic-map-v2.js?v=2"></script><script src="data/exam-astra-cg-topic-map-v1.js?v=20261220-expanded"></script><script src="data/exam-astra-complete-topic-map-v1.js?v=20261220-complete1"></script><script src="data/exam-astra-book-topic-map-v1.js?v=1"></script><script src="data/exam-astra-depth-map-v1.js?v=20261220"></script><script src="data/exam-astra-pattern-engine-v1.js?v=20261221-paper1"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const GYANSETU_SUBJECT_CATALOG=Array.isArray(window.GYANSETU_SYLLABUS)?window.GYANSETU_SYLLABUS:[];
 const db=window.supabase?.createClient('https://wxbwqjvhosjjdigyhmxa.supabase.co','sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk');
 const $=id=>document.getElementById(id);const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -674,18 +674,45 @@ async function finish(auto=false){
   errorBox.textContent="परिणाम सेव नहीं हुआ: "+(e.message||"कृपया फिर कोशिश करें।");
  }
 }
+
+(function(){
+ const exam=$("instantExam"),scope=$("instantScope"),engine=window.EXAM_ASTRA_PATTERN_ENGINE;
+ if(!exam||!engine)return;
+ const stageLabel=document.createElement("label");
+ stageLabel.id="astraPaperStageWrap";
+ stageLabel.style.cssText="display:none;flex:1;min-width:190px;font-weight:700;font-size:13px";
+ stageLabel.innerHTML='<span style="display:block;font-size:15px;font-weight:900;color:#4c1d95">पेपर / चरण चुनें</span><select id="astraPaperStage" style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#172554"></select>';
+ const info=document.createElement("div");info.id="astraPaperInfo";info.className="status";info.style.display="none";
+ const examLabel=exam.closest("label");examLabel?.after(stageLabel);stageLabel.after(info);
+ function refresh(){
+  const p=engine.paperPatterns?.[exam.value],full=scope.value==="full_exam";
+  stageLabel.style.display=full&&p?"block":"none";
+  info.style.display=full?"block":"none";
+  if(!full){info.textContent="";return;}
+  if(!p){info.textContent="इस भर्ती का सटीक पेपर पैटर्न पद और नवीनतम आधिकारिक विज्ञापन के अनुसार तय होगा। अनुमानित पूर्णांक नहीं दिखाए जाएंगे।";return;}
+  const sel=stageLabel.querySelector("select"),old=Number(sel.value||0);
+  sel.innerHTML=p.papers.map((x,i)=>'<option value="'+i+'">'+x.name+'</option>').join("");
+  sel.value=String(Math.min(old,p.papers.length-1));
+  const paper=p.papers[Number(sel.value)];
+  info.textContent=paper.questions+" प्रश्न · "+paper.marks+" पूर्णांक · "+paper.minutes+" मिनट · नेगेटिव मार्किंग: "+(paper.negative===0?"नहीं":paper.negative===null?"अधिसूचना अनुसार":paper.negative+" अंक");
+ }
+ exam.addEventListener("change",refresh);scope.addEventListener("change",refresh);
+ stageLabel.addEventListener("change",refresh);refresh();
+})();
+
 $("instantGenerate").addEventListener("click", async () => {
- const catalog=GYANSETU_SUBJECT_CATALOG,scope=$("instantScope").value,selected=catalog.find(x=>x.id===$("instantSubject").value),chapter=$("instantChapter").value.trim(),subtopic=$("instantSubtopic").value.trim(),count=Number($("instantCount").value),examType=$("instantExam").value,profile=window.EXAM_ASTRA_EXAM_PROFILES?.[examType],examName=profile?.label||$("instantExam").selectedOptions[0]?.textContent||"चयनित परीक्षा",btn=$("instantGenerate");
+ const catalog=GYANSETU_SUBJECT_CATALOG,scope=$("instantScope").value,selected=catalog.find(x=>x.id===$("instantSubject").value),chapter=$("instantChapter").value.trim(),subtopic=$("instantSubtopic").value.trim(),examType=$("instantExam").value,profile=window.EXAM_ASTRA_EXAM_PROFILES?.[examType],examName=profile?.label||$("instantExam").selectedOptions[0]?.textContent||"चयनित परीक्षा",btn=$("instantGenerate");
  if(scope!=="full_exam"&&!selected){$("instantStatus").textContent="पहले विषय चुनें।";return;}
  if(["chapter_mix","subtopic"].includes(scope)&&!chapter){$("instantStatus").textContent="अब उस विषय का अध्याय चुनें।";return;}
  if(scope==="subtopic"&&!subtopic){$("instantStatus").textContent="अध्याय के अंदर प्रश्न प्रकार चुनें।";return;}
  const subjectName=selected?.name||"",chapterList=(selected?.chapters||[]).map(x=>Array.isArray(x)?x.join(" / "):String(x)).filter(Boolean);
  const topic=({subtopic:subjectName+" — "+chapter+" — "+subtopic,chapter_mix:subjectName+" — "+chapter+" — अध्याय मिक्स टेस्ट",subject_mix:subjectName+" — सभी अध्यायों का मिक्स टेस्ट",full_exam:examName+" — सभी विषयों का फुल मॉक टेस्ट"})[scope];
+ const paperIndex=Number($("astraPaperStage")?.value||0),paperPattern=scope==="full_exam"?window.EXAM_ASTRA_PATTERN_ENGINE?.getPaperPattern(examType,paperIndex):null,count=scope==="full_exam"&&paperPattern?.available?paperPattern.paper.questions:Number($("instantCount").value);
  const scopeInstructions=({subtopic:"केवल चुने हुए सब-टॉपिक/प्रश्न-प्रकार से प्रश्न बनाएं।",chapter_mix:"उसी अध्याय के सभी सब-टॉपिक और प्रश्न-प्रकारों से सवाल मिलाएं।",subject_mix:"चुने हुए विषय के सभी अध्यायों से सवाल मिलाएं।",full_exam:"चयनित परीक्षा के सभी लागू विषयों और अध्यायों से वास्तविक पेपर जैसा संतुलित मिक्स मॉक बनाएं।"})[scope];
  btn.disabled=true;$("instantStatus").textContent="EXAM ASTRA AI चुनी गई परीक्षा के पैटर्न के अनुसार प्रश्न तैयार कर रहा है…";
  try {
   if(!db)throw new Error("Supabase उपलब्ध नहीं है।");
-  const payload={action:"generate_test",topic,count,exam_type:examType,test_scope:scope,scope_instructions:scopeInstructions,scope_subject_name:subjectName,scope_chapter_title:chapter,scope_subtopic_title:subtopic,scope_chapters:chapterList,scope_all_subjects:scope==="full_exam"?catalog.map(x=>({name:x.name,chapters:(x.chapters||[]).map(c=>Array.isArray(c)?c.join(" / "):String(c))})):[],subject_key:selected?.id||"",chapter_title:chapter||topic,subtopic_title:scope==="subtopic"?subtopic:scopeInstructions,exam_profile:profile?.focus||"",exam_rules:window.EXAM_ASTRA_PATTERN_ENGINE?.getRules(examType,selected?.id||"",chapter||"",scopeInstructions,count)||{},app_name:"EXAM ASTRA AI",syllabus_version:"2026-12-19-v1"};
+  const payload={action:"generate_test",topic,count,exam_type:examType,test_scope:scope,scope_instructions:scopeInstructions,scope_subject_name:subjectName,scope_chapter_title:chapter,scope_subtopic_title:subtopic,scope_chapters:chapterList,scope_all_subjects:scope==="full_exam"?catalog.map(x=>({name:x.name,chapters:(x.chapters||[]).map(c=>Array.isArray(c)?c.join(" / "):String(c))})):[],subject_key:selected?.id||"",chapter_title:chapter||topic,subtopic_title:scope==="subtopic"?subtopic:scopeInstructions,exam_profile:profile?.focus||"",paper_pattern:paperPattern?.available?paperPattern.paper:null,exam_rules:window.EXAM_ASTRA_PATTERN_ENGINE?.getRules(examType,selected?.id||"",chapter||"",scopeInstructions,count)||{},app_name:"EXAM ASTRA AI",syllabus_version:"2026-12-19-v1"};
   const invokeExamAstra=async()=>{
    const result=await db.functions.invoke("exam-astra-ai",{body:payload});
    if(result.error){
@@ -707,7 +734,7 @@ $("instantGenerate").addEventListener("click", async () => {
   }
   const generated=normalizeQuestions(data?.questions||[]);
   if(generated.length!==count)throw new Error("AI से पूरे प्रश्न नहीं मिले। फिर से कोशिश करें।");
-  const instant={id:"astra-"+Date.now(),title:examName+" — "+topic+" — AI Live Test",subject:topic,subject_key:selected?.id||"",chapter_title:chapter||topic,subtopic_title:scopeInstructions,test_scope:scope,exam_type:examName,duration_minutes:Math.max(5,Math.ceil(count*1.2)),questions:generated,is_instant:true};
+  const instant={id:"astra-"+Date.now(),title:examName+" — "+topic+" — AI Live Test",subject:topic,subject_key:selected?.id||"",chapter_title:chapter||topic,subtopic_title:scopeInstructions,test_scope:scope,exam_type:examName,duration_minutes:paperPattern?.available?paperPattern.paper.minutes:Math.max(5,Math.ceil(count*1.2)),total_marks:paperPattern?.available?paperPattern.paper.marks:count*2,negative_marks:paperPattern?.available?paperPattern.paper.negative:0.5,section_distribution:paperPattern?.available?paperPattern.paper.sections:[],paper_name:paperPattern?.available?paperPattern.paper.name:"",questions:generated,is_instant:true};
   tests.unshift(instant);saveLocalAITests();renderTests();
   $("instantStatus").textContent=generated.length+" प्रश्न तैयार हैं। आपका CBT टेस्ट शुरू हो रहा है…";
   await startTest(instant.id);
