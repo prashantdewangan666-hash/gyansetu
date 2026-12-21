@@ -679,6 +679,7 @@ async function finish(auto=false){
  const exam=$("instantExam"),scope=$("instantScope"),engine=window.EXAM_ASTRA_PATTERN_ENGINE;
  if(!exam||!engine)return;
  const stageLabel=document.createElement("label");
+ const stageStyle=document.createElement("style");stageStyle.textContent="#astraPaperStageWrap select{display:block!important;width:100%!important}";document.head.appendChild(stageStyle);
  stageLabel.id="astraPaperStageWrap";
  stageLabel.style.cssText="display:none;flex:1;min-width:190px;font-weight:700;font-size:13px";
  stageLabel.innerHTML='<span style="display:block;font-size:15px;font-weight:900;color:#4c1d95">पेपर / चरण चुनें</span><select id="astraPaperStage" style="display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#172554"></select>';
