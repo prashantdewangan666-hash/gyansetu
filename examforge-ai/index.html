@@ -632,7 +632,7 @@ async function finish(auto=false){
   }else{
    if(!qs.every(q=>Number.isInteger(q.answer)&&q.answer>=0&&q.answer<=3))throw new Error("इस टेस्ट की उत्तर-कुंजी उपलब्ध नहीं है; परिणाम सुरक्षित रूप से नहीं निकाला जा सकता।");
    qs.forEach((q,i)=>{if(answers[i]===-1)skip++;else if(answers[i]===q.answer)correct++;else wrong++;});
-   score=correct*2-wrong*.5;maxScore=qs.length*2;
+   const perQuestion=Number(activeTest.total_marks||qs.length*2)/Math.max(1,qs.length);const penalty=activeTest.negative_marks===null?0:Number(activeTest.negative_marks??0.5);score=correct*perQuestion-wrong*penalty;maxScore=Number(activeTest.total_marks||qs.length*2);
   }
   done=true;clearInterval(clock);if(activeTest?.is_published_to_practice){activeTest.is_test_session_finished=true;tests=tests.filter(t=>String(t.id)!==String(activeTest.id));saveLocalAITests();renderTests();}
   const accuracy=correct+wrong?((correct/(correct+wrong))*100):0;
