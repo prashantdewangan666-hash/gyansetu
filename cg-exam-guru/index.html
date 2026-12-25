@@ -39,7 +39,7 @@
 <button class="tile" data-test="subject"><div class="emoji">📖</div><b>Subject-wise Test</b><small>चुने हुए विषय के पूरे सिलेबस से अभ्यास।</small></button>
 <button class="tile" data-test="topic"><div class="emoji">🎯</div><b>Topic-wise Test</b><small>चुने हुए टॉपिक / सब-टॉपिक से अभ्यास।</small></button>
 <button class="tile" data-test="pyq"><div class="emoji">🕰️</div><b>Previous Year Paper</b><small>सत्यापित पुराने प्रश्नपत्रों से अभ्यास।</small></button></div>
-<div id="summary" class="selection hidden"></div><p style="margin:14px 0 0"><button id="start" class="primary" disabled>AI टेस्ट जनरेट करें</button></p></section>
+<div id="summary" class="selection hidden"></div><p style="margin:14px 0 0"><button id="startLegacy" class="primary" disabled>AI टेस्ट जनरेट करें</button></p></section>
 </section>
 <div class="foot">CG EXAM GURU • सिलेबस आधारित तैयारी</div></main>
 <script>
@@ -199,7 +199,7 @@ $("start").addEventListener("click",async()=>{
  $("selectionNotice").textContent="AI सेवा से संपर्क किया जा रहा है। कृपया इस पेज को बंद न करें।";
  try{
   const response=await fetch("https://wxbwqjvhosjjdigyhmxa.supabase.co/functions/v1/exam-astra-ai",{
-   method:"POST",headers:{"Content-Type":"application/json","apikey":"sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk","Authorization":"Bearer sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk"},
+   method:"POST",headers:{"Content-Type":"application/json","apikey":"sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk"},
    body:JSON.stringify({action:"generate_test",exam_type:examType,topic:topicLabel,count,language:"hi",test_scope:scope,scope_instructions:"चुने हुए छत्तीसगढ़ राज्य परीक्षा बोर्ड और चुने गए पद/परीक्षा के अनुरूप ही प्रश्न बनाएं। विषय: "+subject+"। टॉपिक: "+topic+"। सामान्य या असंबंधित विषय न जोड़ें। सटीक आधिकारिक PYQ होने का दावा न करें; यह परीक्षा-शैली अभ्यास है।",exam_rules:{evidence:"practice-aligned; exact post syllabus and shift pattern not verified",construction:"प्रश्न केवल चुने गए विषय और टॉपिक से हों। चार स्पष्ट विकल्प, एक सही उत्तर और उपयोगी हिंदी व्याख्या दें। छत्तीसगढ़-विशिष्ट विषय में तथ्यात्मक शुद्धता प्राथमिक रखें।",cautions:"वास्तविक PYQ होने का दावा न करें। आधिकारिक अधिसूचना से सत्यापन के बिना प्रश्न संख्या, अंक या नेगेटिव मार्किंग का दावा न करें।",difficulty:{moderate:40,hard:40,very_hard:20}}})
   });
   const data=await response.json();
