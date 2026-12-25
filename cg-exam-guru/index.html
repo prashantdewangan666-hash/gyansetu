@@ -14,22 +14,37 @@
 <section class="panel" id="boardIntro" style="margin-top:16px"><button type="button" class="primary" id="backBoards" style="margin-bottom:12px">← सभी बोर्ड</button><div class="pill" id="activeBoardPill">चयनित बोर्ड</div><h2 id="workspaceHeading">बोर्ड इंटरफेस</h2><p class="hint">इस बोर्ड की भर्ती, प्रवेश और पात्रता परीक्षाएँ यहीं चुनें।</p></section>
 <section class="panel hidden" id="examPanel"><h2 id="examHeading">2. अपनी परीक्षा चुनें</h2><p class="hint">यह सूची चुने हुए बोर्ड के अनुसार है। भर्ती सूची को आधिकारिक नोटिफिकेशन के साथ सत्यापित और अपडेट किया जाएगा।</p><select id="examType" aria-label="परीक्षा का प्रकार"><option value="all">सभी प्रकार की परीक्षाएँ</option><option value="recruitment">भर्ती / पद आधारित परीक्षा</option><option value="entrance">प्रवेश परीक्षा</option><option value="eligibility">पात्रता परीक्षा</option></select><div style="height:9px"></div><select id="exam"><option value="">पहले बोर्ड चुनें</option></select><p class="hint" id="examCount" style="margin-top:9px"></p></section>
 <section class="panel hidden" id="examDashboard">
-<button type="button" class="primary" id="backExamList" style="margin-bottom:12px">← परीक्षा सूची</button><h2 id="selectedExamTitle">परीक्षा डैशबोर्ड</h2><p class="hint">इस परीक्षा के लिए पेपर, विषय और उसी विषय के उपलब्ध टॉपिक चुनें।</p>
-<div class="panel" style="margin:12px 0 0;background:#fff8e8">
-<label for="paperName"><b>1. पेपर / टियर</b></label>
+<button type="button" class="primary" id="backExamList" style="margin-bottom:12px">← परीक्षा सूची</button>
+<h2 id="selectedExamTitle">परीक्षा डैशबोर्ड</h2>
+<p class="hint">अपनी तैयारी का तरीका चुनें।</p>
+<div class="grid" style="margin-top:14px">
+<button type="button" class="tile" id="fullMockChoice"><div class="emoji">📝</div><b>Full Mock Test</b><small>पूरी परीक्षा के सभी विषयों से मॉक टेस्ट।</small></button>
+<button type="button" class="tile" id="subjectWiseChoice"><div class="emoji">📚</div><b>Subject-wise Test</b><small>पहले विषय, फिर उसका टॉपिक चुनें।</small></button>
+</div>
+<div class="panel" style="margin-top:14px;background:#fff8e8">
+<label for="paperName"><b>पेपर / टियर (यदि लागू हो)</b></label>
 <input id="paperName" type="text" placeholder="जैसे: Prelims Paper-I / Tier-I / पद का पेपर" style="width:100%;padding:12px;margin:7px 0 13px;border:1px solid var(--line);border-radius:10px;font:inherit">
-<label for="questionCount"><b>2. प्रश्नों की संख्या</b></label>
-<select id="questionCount" style="margin:7px 0 13px"><option value="10">10 प्रश्न (ट्रायल)</option><option value="25" selected>25 प्रश्न</option><option value="50">50 प्रश्न</option><option value="100">100 प्रश्न</option></select>
-<label for="subjectPick"><b>3. विषय चुनें</b></label>
-<select id="subjectPick" style="margin:7px 0 13px"><option value="">विषय चुनें</option></select>
-<label for="topicPick"><b>4. टॉपिक / सब-टॉपिक</b></label>
-<select id="topicPick" style="margin:7px 0 13px" disabled><option value="">पहले विषय चुनें</option></select>
-<label for="testPick"><b>5. टेस्ट का प्रकार</b></label>
-<select id="testPick" style="margin:7px 0 13px"><option value="">टेस्ट चुनें</option><option value="full">Full Mock Test</option><option value="subject">Subject-wise Test</option><option value="topic">Topic-wise Test</option><option value="pyq">PYQ Pattern Practice</option></select>
-<div id="selectionNotice" class="notice">पेपर, विषय, टॉपिक और टेस्ट चुनने के बाद AI टेस्ट जनरेट करें बटन सक्रिय होगा। परीक्षा का वास्तविक पैटर्न आधिकारिक स्रोत से सत्यापित होने पर ही लागू किया जाएगा।</div>
-<p style="margin:14px 0 0"><button id="start" class="primary" disabled>✨ AI टेस्ट जनरेट करें</button></p>
+<label for="questionCount"><b>प्रश्नों की संख्या</b></label>
+<select id="questionCount" style="margin:7px 0 13px"><option value="25">25 प्रश्न</option><option value="50">50 प्रश्न</option><option value="100">100 प्रश्न</option></select>
+<div id="fullMockNotice" class="notice">Full Mock Test चुनने पर पूरी परीक्षा के लिए प्रश्न तैयार होंगे।</div>
+<button id="fullMockGenerate" type="button" class="primary" style="width:100%;margin-top:10px">✨ Full Mock Test Generate करें</button>
 </div></section>
-<section class="panel hidden" id="aiTestView"><h2 id="aiTestTitle">AI टेस्ट</h2><p class="hint" id="aiTestMeta"></p><div id="aiQuestions"></div><button type="button" class="primary" id="submitAiTest">टेस्ट सबमिट करें</button><div id="aiResult" class="selection hidden"></div></section>
+<section class="panel hidden" id="subjectStepView">
+<button type="button" class="primary" data-stepback="dashboard">← परीक्षा डैशबोर्ड</button>
+<h2 style="margin-top:14px">विषय चुनें</h2><p class="hint">जिस विषय का अभ्यास करना है, उस पर टैप करें।</p>
+<div id="subjectCards" class="grid"></div>
+</section>
+<section class="panel hidden" id="topicStepView">
+<button type="button" class="primary" data-stepback="subjects">← विषय सूची</button>
+<h2 id="topicStepTitle" style="margin-top:14px">टॉपिक चुनें</h2><p class="hint">इस विषय के किसी टॉपिक पर टैप करके टेस्ट तैयार करें।</p>
+<div id="topicCards" class="grid"></div>
+<div class="panel" style="background:#fff8e8;margin-top:14px">
+<label for="topicQuestionCount"><b>प्रश्नों की संख्या</b></label>
+<select id="topicQuestionCount"><option value="10">10 प्रश्न</option><option value="25" selected>25 प्रश्न</option><option value="50">50 प्रश्न</option><option value="100">100 प्रश्न</option></select>
+<div id="topicSelectionNotice" class="notice">टॉपिक चुनने के बाद AI टेस्ट जनरेट करें।</div>
+<button id="start" class="primary" disabled style="width:100%">✨ AI टेस्ट जनरेट करें</button>
+</div>
+</section><section class="panel hidden" id="aiTestView"><h2 id="aiTestTitle">AI टेस्ट</h2><p class="hint" id="aiTestMeta"></p><div id="aiQuestions"></div><button type="button" class="primary" id="submitAiTest">टेस्ट सबमिट करें</button><div id="aiResult" class="selection hidden"></div></section>
 <section class="panel hidden" id="papersView"><button class="primary" data-back="dashboard">← परीक्षा डैशबोर्ड</button><h2 style="margin-top:14px">इस परीक्षा के सभी पेपर</h2><div id="papersContent" class="notice">इस परीक्षा के आधिकारिक पेपर विवरण की पुष्टि होने पर यहाँ सभी पेपर एक ही सूची में दिखेंगे। पेपरों को अलग-अलग सेक्शन में नहीं बाँटा जाएगा।</div></section>
 <section class="panel hidden" id="syllabusView"><button class="primary" data-back="dashboard">← परीक्षा डैशबोर्ड</button><h2 style="margin-top:14px">पूरा सिलेबस</h2><p class="hint">पहले विषय चुनें। उसके बाद उसी विषय के टॉपिक खुलेंगे।</p><div id="syllabusContent" class="grid"></div><div id="syllabusNotice" class="notice">इस परीक्षा का आधिकारिक सिलेबस सत्यापित होने के बाद विषय यहाँ जोड़े जाएँगे। गलत या सामान्य सिलेबस नहीं दिखाया जाएगा।</div></section>
 <section class="panel hidden" id="topicsView"><button class="primary" data-back="syllabus">← सिलेबस के विषय</button><h2 id="topicViewTitle" style="margin-top:14px">टॉपिक</h2><div id="topicContent" class="grid"></div><div id="topicNotice" class="notice">इस विषय के आधिकारिक टॉपिक सत्यापन के बाद यहाँ दिखेंगे।</div></section>
@@ -169,7 +184,7 @@ const $=id=>document.getElementById(id);
 const reveal=id=>$(id).classList.remove("hidden");
 const goTo=id=>setTimeout(() => $(id).scrollIntoView({behavior:"smooth",block:"start"}), 80);
 const hide=id=>$(id).classList.add("hidden");
-function resetFrom(id){const ids=["examPanel","examDashboard","aiTestView","papersView","syllabusView","topicsView","patternView","testPanel"];const at=ids.indexOf(id);if(at>=0)ids.slice(at).forEach(hide);$("start").disabled=true;hide("summary")}
+function resetFrom(id){const ids=["examPanel","examDashboard","subjectStepView","topicStepView","aiTestView","papersView","syllabusView","topicsView","patternView","testPanel"];const at=ids.indexOf(id);if(at>=0)ids.slice(at).forEach(hide);$("start").disabled=true;hide("summary")}
 function mark(parent,selector,attr,value){parent.querySelectorAll(selector).forEach(el=>el.classList.toggle("active",el.getAttribute(attr)===value))}
 function examKind(name){if(/प्रवेश|PPT|PET|PPHT|MCA|नर्सिंग|B\.Ed|D\.El\.Ed|PAT \/ PVPT/i.test(name))return "entrance";if(/पात्रता|TET|SET/i.test(name))return "eligibility";return "recruitment"}
 function renderExamOptions(){const kind=$("examType").value;const s=$("exam");s.innerHTML='<option value="">परीक्षा चुनें</option>';const groups=[["recruitment","भर्ती / पद आधारित परीक्षाएँ"],["entrance","प्रवेश परीक्षाएँ"],["eligibility","पात्रता परीक्षाएँ"]];let count=0;groups.forEach(([k,label])=>{if(kind!=="all"&&kind!==k)return;const list=examList.filter(v=>examKind(v)===k);if(!list.length)return;const g=document.createElement("optgroup");g.label=label;list.forEach(v=>{g.append(new Option(v,v));count++});s.append(g)});$("examCount").textContent=count+" परीक्षाएँ दिखाई जा रही हैं • सूची में भर्ती विज्ञापन और प्रवेश कैलेंडर के अनुसार बदलाव हो सकता है.";}
@@ -177,26 +192,29 @@ function openBoard(selectedBoard){board=selectedBoard;exam=subject=topic=test=""
 $("boards").addEventListener("click",e=>{const b=e.target.closest("[data-board]");if(!b)return;openBoard(b.dataset.board)});
 $("backBoards").addEventListener("click",()=>{board=exam=subject=topic=test="";resetFrom("examPanel");hide("boardWorkspace");reveal("boardPanel");goTo("boardPanel")});
 $("examType").addEventListener("change",()=>{renderExamOptions();exam="";resetFrom("subjectPanel")});
-const hideExamViews=()=>["examDashboard","aiTestView","papersView","syllabusView","topicsView","patternView","testPanel"].forEach(hide);
-$("exam").addEventListener("change",e=>{exam=e.target.value;subject=topic=test="";hideExamViews();$("start").disabled=true;if(!exam)return;$("selectedExamTitle").textContent=exam+" — परीक्षा डैशबोर्ड";$("paperName").value="";$("subjectPick").innerHTML='<option value="">विषय चुनें</option>'+subjects.map(x=>'<option>'+x+'</option>').join("");$("topicPick").innerHTML='<option value="">पहले विषय चुनें</option>';$("topicPick").disabled=true;$("testPick").value="";$("selectionNotice").textContent="नीचे दिए गए विषय चुनने पर उसी विषय के उपलब्ध टॉपिक खुलेंगे। हर परीक्षा का अंतिम सिलेबस आधिकारिक अधिसूचना से मिलान करके सत्यापित करना आवश्यक है।";hide("examPanel");hide("boardIntro");reveal("examDashboard");goTo("examDashboard")});
+const hideExamViews=()=>["examDashboard","subjectStepView","topicStepView","aiTestView","papersView","syllabusView","topicsView","patternView","testPanel"].forEach(hide);
+$("exam").addEventListener("change",e=>{exam=e.target.value;subject=topic=test="";hideExamViews();$("start").disabled=true;if(!exam)return;$("selectedExamTitle").textContent=exam+" — परीक्षा डैशबोर्ड";$("paperName").value="";$("selectionNotice").textContent="नीचे दिए गए विषय चुनने पर उसी विषय के उपलब्ध टॉपिक खुलेंगे। हर परीक्षा का अंतिम सिलेबस आधिकारिक अधिसूचना से मिलान करके सत्यापित करना आवश्यक है।";hide("examPanel");hide("boardIntro");reveal("examDashboard");goTo("examDashboard")});
 $("backExamList").addEventListener("click",()=>{hideExamViews();reveal("boardIntro");reveal("examPanel");goTo("examPanel")});
-$("subjectPick").addEventListener("change",()=>{subject=$("subjectPick").value;const list=topics[subject]||[];$("topicPick").innerHTML='<option value="">टॉपिक / सब-टॉपिक चुनें</option>'+list.map(x=>'<option>'+x+'</option>').join("");$("topicPick").disabled=!list.length;topic="";updateGenerator();});
-$("topicPick").addEventListener("change",()=>{topic=$("topicPick").value;updateGenerator();});
-function updateGenerator(){subject=$("subjectPick").value;topic=$("topicPick").value.trim();test=$("testPick").value;const ready=!!(exam&&$("paperName").value.trim()&&subject&&topic&&test);$("start").disabled=!ready;$("selectionNotice").textContent=ready?"आपका चयन तैयार है। AI जनरेशन सेवा से कनेक्शन अभी सत्यापित किया जाना बाकी है।":"पेपर, विषय, टॉपिक और टेस्ट चुनने के बाद AI टेस्ट जनरेट करें बटन सक्रिय होगा।";}
-["paperName","testPick","questionCount"].forEach(id=>$(id).addEventListener("change",updateGenerator)); $("paperName").addEventListener("input",updateGenerator);
-const examActions=$("examActions"); if(examActions) examActions.addEventListener("click",e=>{const b=e.target.closest("[data-view]");if(!b)return;hideExamViews();const v=b.dataset.view;if(v==="papers"){reveal("papersView");goTo("papersView")}if(v==="syllabus"){reveal("syllabusView");goTo("syllabusView")}if(v==="pattern"){reveal("patternView");goTo("patternView")}if(v==="tests"){reveal("testPanel");goTo("testPanel")}});
+let activeMode="full";
+function resetMode(){subject=topic="";test="";$("start").disabled=true;$("topicSelectionNotice").textContent="टॉपिक चुनने के बाद AI टेस्ट जनरेट करें।"}
+$("fullMockChoice").addEventListener("click",()=>{activeMode="full";test="full";subject=topic="";hideExamViews();reveal("examDashboard");$("fullMockNotice").textContent=exam+" के पूरे परीक्षा-स्तर के लिए मॉक टेस्ट तैयार होगा।";goTo("examDashboard")});
+$("subjectWiseChoice").addEventListener("click",()=>{activeMode="subject";test="subject";subject=topic="";$("subjectCards").innerHTML=subjects.map((x,i)=>'<button type="button" class="tile" data-subject-index="'+i+'"><div class="emoji">📘</div><b>'+x+'</b><small>इस विषय के टॉपिक देखें</small></button>').join("");hideExamViews();reveal("subjectStepView");goTo("subjectStepView")});
+$("subjectCards").addEventListener("click",e=>{const card=e.target.closest("[data-subject-index]");if(!card)return;subject=subjects[Number(card.dataset.subjectIndex)];topic="";$("topicStepTitle").textContent=subject+" — टॉपिक चुनें";const list=topics[subject]||[];$("topicCards").innerHTML=list.map((x,i)=>'<button type="button" class="tile" data-topic-index="'+i+'"><div class="emoji">🎯</div><b>'+x+'</b><small>इस टॉपिक से टेस्ट बनाएँ</small></button>').join("");resetMode();hideExamViews();reveal("topicStepView");goTo("topicStepView")});
+$("topicCards").addEventListener("click",e=>{const card=e.target.closest("[data-topic-index]");if(!card)return;topic=(topics[subject]||[])[Number(card.dataset.topicIndex)];test="topic";$("topicSelectionNotice").textContent="चयनित: "+subject+" → "+topic+"। अब AI टेस्ट जनरेट करें।";$("start").disabled=false;});
+document.querySelectorAll("[data-stepback]").forEach(btn=>btn.addEventListener("click",()=>{hideExamViews();if(btn.dataset.stepback==="subjects")reveal("subjectStepView");else reveal("examDashboard");goTo(btn.dataset.stepback==="subjects"?"subjectStepView":"examDashboard")}));
+$("paperName").addEventListener("input",()=>{});
 $("syllabusContent").addEventListener("click",e=>{const b=e.target.closest("[data-syllabus-subject]");if(!b)return;subject=b.dataset.syllabusSubject;$("topicViewTitle").textContent=subject+" — टॉपिक";$("topicContent").innerHTML="";$("topicNotice").textContent="इस विषय के टॉपिक आधिकारिक सिलेबस से सत्यापित होने के बाद यहाँ खुलेंगे।";hide("syllabusView");reveal("topicsView");goTo("topicsView")});
 document.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",()=>{["papersView","syllabusView","topicsView","patternView","testPanel"].forEach(hide);const target=b.dataset.back==="syllabus"?"syllabusView":"examDashboard";reveal(target);goTo(target)}));
 $("tests").addEventListener("click",e=>{const b=e.target.closest("[data-test]");if(!b)return;test=b.dataset.test;mark($("tests"),"[data-test]","data-test",test);$("start").disabled=false;reveal("summary");const labels={full:"Full Mock Test",subject:"Subject-wise Test",topic:"Topic-wise Test",pyq:"Previous Year Paper"};$("summary").innerHTML='<b>आपका चयन:</b><br>'+board+' → '+exam+'<br>विषय: '+subject+'<br>टॉपिक: '+topic+'<br>टेस्ट: '+labels[test]+'<br><br><span class="pill">अगला चरण</span><br>इस परीक्षा की आधिकारिक प्रश्न संख्या, समय, अंक-वितरण और नेगेटिव मार्किंग सत्यापित करके टेस्ट इंजन से जोड़ी जाएगी।'});
 let activeAiQuestions=[];
-$("start").addEventListener("click",async()=>{
- const btn=$("start"); if(btn.disabled)return;
- const count=Number($("questionCount").value||25);
+async function generateAiTest(){
+ const btn=test==="full"?$("fullMockGenerate"):$("start"); if(btn.disabled)return;
+ const count=Number(test==="full"?$("questionCount").value:$("topicQuestionCount").value)||25;
  const examType=board==="CGPSC"?"cg_state":board==="CG SSB"?"cg_ssb":"cg_vyapam";
- const scope=test==="full"?"full_exam":test==="subject"?"subject_mix":test==="pyq"?"chapter_mix":"subtopic";
- const topicLabel=topic+" ("+subject+")";
+ const scope=test==="full"?"full_exam":"subtopic";
+ const topicLabel=test==="full"?"पूरी परीक्षा के सभी विषय":topic+" ("+subject+")";
  btn.disabled=true;btn.textContent="प्रश्न तैयार हो रहे हैं…";
- $("selectionNotice").textContent="AI सेवा से संपर्क किया जा रहा है। कृपया इस पेज को बंद न करें।";
+ $("topicSelectionNotice").textContent="AI सेवा से संपर्क किया जा रहा है। कृपया प्रतीक्षा करें।";
  try{
   const response=await fetch("https://wxbwqjvhosjjdigyhmxa.supabase.co/functions/v1/exam-astra-ai",{
    method:"POST",headers:{"Content-Type":"application/json","apikey":"sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk"},
@@ -209,9 +227,11 @@ $("start").addEventListener("click",async()=>{
   $("aiTestMeta").textContent=activeAiQuestions.length+" प्रश्न • अभ्यास टेस्ट • प्रत्येक प्रश्न के लिए एक विकल्प चुनें";
   $("aiQuestions").innerHTML=activeAiQuestions.map((q,i)=>'<article class="panel" style="margin:12px 0"><b>प्रश्न '+(i+1)+'. '+q.question+'</b><div style="display:grid;gap:8px;margin-top:12px">'+q.options.map((o,j)=>'<label style="display:flex;gap:9px;align-items:flex-start;padding:9px;border:1px solid var(--line);border-radius:9px"><input type="radio" name="aiq'+i+'" value="'+j+'" style="width:auto;margin-top:4px"><span>'+String.fromCharCode(65+j)+'. '+o+'</span></label>').join("")+'</div><div id="explain'+i+'" class="notice hidden" style="margin-top:10px"></div></article>').join("");
  $("aiResult").classList.add("hidden");hide("examDashboard");reveal("aiTestView");goTo("aiTestView");
- }catch(err){$("selectionNotice").textContent="टेस्ट जनरेट नहीं हुआ: "+(err.message||"कनेक्शन में समस्या")+". दोबारा कोशिश करें।";}
- finally{btn.disabled=false;btn.textContent="✨ AI टेस्ट जनरेट करें";updateGenerator();}
-});
+ }catch(err){$("topicSelectionNotice").textContent="टेस्ट जनरेट नहीं हुआ: "+(err.message||"कनेक्शन में समस्या")+". दोबारा कोशिश करें।";}
+ finally{btn.disabled=false;btn.textContent="✨ AI टेस्ट जनरेट करें";}
+}
+$("start").addEventListener("click",generateAiTest);
+$("fullMockGenerate").addEventListener("click",()=>{test="full";subject=topic="";generateAiTest()});
 $("submitAiTest").addEventListener("click",()=>{
  let score=0,answered=0;
  activeAiQuestions.forEach((q,i)=>{const chosen=document.querySelector('input[name="aiq'+i+'"]:checked');if(chosen){answered++;if(Number(chosen.value)===q.answer)score++;}
