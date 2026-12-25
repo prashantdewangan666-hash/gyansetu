@@ -15,11 +15,17 @@
 <section class="panel hidden" id="examPanel"><h2 id="examHeading">2. अपनी परीक्षा चुनें</h2><p class="hint">यह सूची चुने हुए बोर्ड के अनुसार है। भर्ती सूची को आधिकारिक नोटिफिकेशन के साथ सत्यापित और अपडेट किया जाएगा।</p><select id="examType" aria-label="परीक्षा का प्रकार"><option value="all">सभी प्रकार की परीक्षाएँ</option><option value="recruitment">भर्ती / पद आधारित परीक्षा</option><option value="entrance">प्रवेश परीक्षा</option><option value="eligibility">पात्रता परीक्षा</option></select><div style="height:9px"></div><select id="exam"><option value="">पहले बोर्ड चुनें</option></select><p class="hint" id="examCount" style="margin-top:9px"></p></section>
 <section class="panel hidden" id="examDashboard">
 <h2 id="selectedExamTitle">परीक्षा डैशबोर्ड</h2><p class="hint">अपना पेपर चुनें, फिर विषय और टॉपिक के अनुसार AI टेस्ट शुरू करें।</p>
-<div class="grid" id="examActions">
-
-
-
-
+<div class="panel" style="margin:12px 0 0;background:#fff8e8">
+<label for="paperName"><b>1. पेपर / टियर</b></label>
+<input id="paperName" type="text" placeholder="जैसे: Prelims Paper-I / Tier-I / पद का पेपर" style="width:100%;padding:12px;margin:7px 0 13px;border:1px solid var(--line);border-radius:10px;font:inherit">
+<label for="subjectPick"><b>2. विषय चुनें</b></label>
+<select id="subjectPick" style="margin:7px 0 13px"><option value="">विषय चुनें</option><option>छत्तीसगढ़ सामान्य ज्ञान</option><option>सामान्य अध्ययन</option><option>इतिहास</option><option>भूगोल</option><option>भारतीय संविधान एवं राजनीति</option><option>अर्थव्यवस्था</option><option>सामान्य विज्ञान</option><option>गणित</option><option>रीजनिंग</option><option>हिंदी</option><option>अंग्रेज़ी</option><option>कंप्यूटर</option><option>विषय-विशेष</option></select>
+<label for="topicPick"><b>3. टॉपिक / सब-टॉपिक</b></label>
+<input id="topicPick" type="text" placeholder="टॉपिक का नाम लिखें" style="width:100%;padding:12px;margin:7px 0 13px;border:1px solid var(--line);border-radius:10px;font:inherit">
+<label for="testPick"><b>4. टेस्ट का प्रकार</b></label>
+<select id="testPick" style="margin:7px 0 13px"><option value="">टेस्ट चुनें</option><option value="full">Full Mock Test</option><option value="subject">Subject-wise Test</option><option value="topic">Topic-wise Test</option><option value="pyq">PYQ Pattern Practice</option></select>
+<div id="selectionNotice" class="notice">पेपर, विषय, टॉपिक और टेस्ट चुनने के बाद AI टेस्ट जनरेट करें बटन सक्रिय होगा। परीक्षा का वास्तविक पैटर्न आधिकारिक स्रोत से सत्यापित होने पर ही लागू किया जाएगा।</div>
+<p style="margin:14px 0 0"><button id="start" class="primary" disabled>✨ AI टेस्ट जनरेट करें</button></p>
 </div></section>
 <section class="panel hidden" id="papersView"><button class="primary" data-back="dashboard">← परीक्षा डैशबोर्ड</button><h2 style="margin-top:14px">इस परीक्षा के सभी पेपर</h2><div id="papersContent" class="notice">इस परीक्षा के आधिकारिक पेपर विवरण की पुष्टि होने पर यहाँ सभी पेपर एक ही सूची में दिखेंगे। पेपरों को अलग-अलग सेक्शन में नहीं बाँटा जाएगा।</div></section>
 <section class="panel hidden" id="syllabusView"><button class="primary" data-back="dashboard">← परीक्षा डैशबोर्ड</button><h2 style="margin-top:14px">पूरा सिलेबस</h2><p class="hint">पहले विषय चुनें। उसके बाद उसी विषय के टॉपिक खुलेंगे।</p><div id="syllabusContent" class="grid"></div><div id="syllabusNotice" class="notice">इस परीक्षा का आधिकारिक सिलेबस सत्यापित होने के बाद विषय यहाँ जोड़े जाएँगे। गलत या सामान्य सिलेबस नहीं दिखाया जाएगा।</div></section>
@@ -137,7 +143,9 @@ $("boards").addEventListener("click",e=>{const b=e.target.closest("[data-board]"
 $("backBoards").addEventListener("click",()=>{board=exam=subject=topic=test="";resetFrom("examPanel");hide("boardWorkspace");reveal("boardPanel");goTo("boardPanel")});
 $("examType").addEventListener("change",()=>{renderExamOptions();exam="";resetFrom("subjectPanel")});
 const hideExamViews=()=>["examDashboard","papersView","syllabusView","topicsView","patternView","testPanel"].forEach(hide);
-$("exam").addEventListener("change",e=>{exam=e.target.value;subject=topic=test="";hideExamViews();hide("summary");$("start").disabled=true;if(!exam)return;$("selectedExamTitle").textContent=exam+" — डैशबोर्ड";reveal("examDashboard");goTo("examDashboard")});
+$("exam").addEventListener("change",e=>{exam=e.target.value;subject=topic=test="";hideExamViews();$("start").disabled=true;if(!exam)return;$("selectedExamTitle").textContent=exam+" — परीक्षा डैशबोर्ड";$("paperName").value="";$("subjectPick").value="";$("topicPick").value="";$("testPick").value="";$("selectionNotice").textContent="पेपर, विषय, टॉपिक और टेस्ट चुनें। आधिकारिक परीक्षा पैटर्न सत्यापित होने पर ही उसी के अनुसार टेस्ट बनेगा।";reveal("examDashboard");goTo("examDashboard")});
+function updateGenerator(){subject=$("subjectPick").value;topic=$("topicPick").value.trim();test=$("testPick").value;const ready=!!(exam&&$("paperName").value.trim()&&subject&&topic&&test);$("start").disabled=!ready;$("selectionNotice").textContent=ready?"आपका चयन तैयार है। AI जनरेशन सेवा से कनेक्शन अभी सत्यापित किया जाना बाकी है।":"पेपर, विषय, टॉपिक और टेस्ट चुनने के बाद AI टेस्ट जनरेट करें बटन सक्रिय होगा।";}
+["paperName","subjectPick","topicPick","testPick"].forEach(id=>$(id).addEventListener("input",updateGenerator));
 $("examActions").addEventListener("click",e=>{const b=e.target.closest("[data-view]");if(!b)return;hideExamViews();const v=b.dataset.view;if(v==="papers"){reveal("papersView");goTo("papersView")}if(v==="syllabus"){reveal("syllabusView");goTo("syllabusView")}if(v==="pattern"){reveal("patternView");goTo("patternView")}if(v==="tests"){reveal("testPanel");goTo("testPanel")}});
 $("syllabusContent").addEventListener("click",e=>{const b=e.target.closest("[data-syllabus-subject]");if(!b)return;subject=b.dataset.syllabusSubject;$("topicViewTitle").textContent=subject+" — टॉपिक";$("topicContent").innerHTML="";$("topicNotice").textContent="इस विषय के टॉपिक आधिकारिक सिलेबस से सत्यापित होने के बाद यहाँ खुलेंगे।";hide("syllabusView");reveal("topicsView");goTo("topicsView")});
 document.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",()=>{["papersView","syllabusView","topicsView","patternView","testPanel"].forEach(hide);const target=b.dataset.back==="syllabus"?"syllabusView":"examDashboard";reveal(target);goTo(target)}));
