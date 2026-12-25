@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#8f2020"><title>CG Exam Guru | सीजी एग्जाम गुरु</title>
+<style>
+:root{--red:#8f2020;--red2:#681717;--gold:#f2c45b;--ink:#241f1b;--muted:#756d63;--bg:#f7f3eb;--card:#fffefa;--line:#eadfca}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}header{background:linear-gradient(120deg,var(--red2),var(--red));color:#fff;padding:18px max(16px,calc((100% - 1080px)/2));border-bottom:5px solid var(--gold)}.brand{font-weight:900;font-size:24px;letter-spacing:.4px}.brand span{color:#ffdb78}.tagline{font-size:12px;color:#ffeac1;margin-top:4px}main{max-width:1080px;margin:22px auto;padding:0 15px 45px}.hero{background:linear-gradient(135deg,#fffdf7,#fff2d2);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 10px 28px #40220d0b}.eyebrow{font-size:11px;font-weight:900;letter-spacing:1.4px;color:var(--red)}h1{font-size:clamp(25px,5vw,38px);margin:8px 0}.hero p{color:var(--muted);line-height:1.65;margin:0}.flow{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}.flow span{font-size:11px;font-weight:800;background:#ffedbd;border:1px solid #efd48a;border-radius:30px;padding:7px 10px}.panel{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:0 5px 18px #40220d08}.panel h2{font-size:19px;margin:0 0 4px}.hint{font-size:13px;color:var(--muted);margin:0 0 14px;line-height:1.6}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:11px}.tile{border:1px solid var(--line);border-radius:13px;background:#fff;padding:15px;text-align:left;cursor:pointer;color:var(--ink);min-height:92px;transition:.15s}.tile:hover,.tile.active{border:2px solid var(--red);background:#fff8e8;transform:translateY(-1px)}.tile b{display:block;font-size:15px}.tile small{display:block;color:var(--muted);font-size:12px;line-height:1.45;margin-top:5px}.emoji{font-size:22px;margin-bottom:7px}.hidden{display:none!important}select{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:white;font:inherit}.notice{background:#fff6dc;border:1px solid #f0d891;border-radius:12px;padding:12px;font-size:12px;color:#5e4a20;line-height:1.6}.primary{border:0;border-radius:10px;background:var(--red);color:#fff;padding:13px 19px;font:700 14px system-ui;cursor:pointer}.primary:disabled{opacity:.4;cursor:not-allowed}.selection{margin-top:13px;background:#fff8e8;border:1px dashed #d5b25a;padding:12px;border-radius:11px;font-size:13px;line-height:1.7}.pill{display:inline-block;background:#f8e8b8;color:#674800;padding:4px 9px;border-radius:30px;font-size:11px;font-weight:800;margin-bottom:8px}.foot{text-align:center;color:var(--muted);font-size:11px;padding:22px 0}@media(max-width:600px){main{margin-top:13px}.hero{padding:18px}.panel{padding:15px}.brand{font-size:21px}}
+</style></head><body>
+<header><div class="brand"><span>CG</span> EXAM GURU</div><div class="tagline">छत्तीसगढ़ प्रतियोगी परीक्षाओं की स्मार्ट तैयारी</div></header>
+<main><section class="hero"><div class="eyebrow">CHHATTISGARH • EXAM PREPARATION</div><h1>अपनी परीक्षा चुनें, तैयारी शुरू करें</h1><p>बोर्ड से परीक्षा, विषय और टॉपिक तक व्यवस्थित तैयारी। हर भर्ती का सिलेबस और पेपर पैटर्न उसकी आधिकारिक अधिसूचना के अनुसार अलग रखा जाएगा।</p><div class="flow"><span>01 बोर्ड</span><span>02 परीक्षा</span><span>03 विषय</span><span>04 टॉपिक</span><span>05 टेस्ट</span></div></section>
+<section class="panel"><h2>1. परीक्षा बोर्ड चुनें</h2><p class="hint">अपनी भर्ती परीक्षा आयोजित करने वाले बोर्ड / श्रेणी का चयन करें।</p><div class="grid" id="boards">
+<button class="tile" data-board="CGPSC"><div class="emoji">🏛️</div><b>CGPSC</b><small>राज्य सेवा एवं आयोग की अधिसूचित परीक्षाएँ</small></button>
+<button class="tile" data-board="CG व्यापम"><div class="emoji">📚</div><b>CG व्यापम</b><small>व्यापम द्वारा आयोजित भर्ती / प्रवेश परीक्षाएँ</small></button>
+<button class="tile" data-board="CG SSB"><div class="emoji">🗂️</div><b>CG SSB</b><small>चयन बोर्ड की अधिसूचित परीक्षाएँ</small></button>
+<button class="tile" data-board="अन्य CG परीक्षाएँ"><div class="emoji">📋</div><b>अन्य CG परीक्षाएँ</b><small>अन्य विभागीय एवं राज्य स्तरीय भर्तियाँ</small></button></div></section>
+<section class="panel hidden" id="examPanel"><h2>2. परीक्षा / भर्ती चुनें</h2><p class="hint">यह सूची चुने हुए बोर्ड के अनुसार है। भर्ती सूची को आधिकारिक नोटिफिकेशन के साथ सत्यापित और अपडेट किया जाएगा।</p><select id="exam"><option value="">परीक्षा चुनें</option></select></section>
+<section class="panel hidden" id="subjectPanel"><h2>3. विषय चुनें</h2><p class="hint">चयनित परीक्षा के सिलेबस के अनुसार विषय चुनें।</p><div class="grid" id="subjects"></div></section>
+<section class="panel hidden" id="topicPanel"><h2>4. टॉपिक / सब-टॉपिक चुनें</h2><p class="hint">विषय के अंदर जिस टॉपिक का अभ्यास करना है, उसे चुनें।</p><div class="grid" id="topics"></div></section>
+<section class="panel hidden" id="testPanel"><h2>5. टेस्ट कैटेगरी चुनें</h2><p class="hint">अपनी तैयारी के अनुसार टेस्ट का प्रकार चुनें।</p><div class="grid" id="tests">
+<button class="tile" data-test="full"><div class="emoji">📝</div><b>Full Mock Test</b><small>असली पेपर के प्रश्न, अंक, समय और नेगेटिव मार्किंग के अनुसार।</small></button>
+<button class="tile" data-test="subject"><div class="emoji">📖</div><b>Subject-wise Test</b><small>चुने हुए विषय के पूरे सिलेबस से अभ्यास।</small></button>
+<button class="tile" data-test="topic"><div class="emoji">🎯</div><b>Topic-wise Test</b><small>चुने हुए टॉपिक / सब-टॉपिक से अभ्यास।</small></button>
+<button class="tile" data-test="pyq"><div class="emoji">🕰️</div><b>Previous Year Paper</b><small>सत्यापित पुराने प्रश्नपत्रों से अभ्यास।</small></button></div>
+<div id="summary" class="selection hidden"></div><p style="margin:14px 0 0"><button id="start" class="primary" disabled>टेस्ट चयन की पुष्टि करें</button></p></section>
+<div class="foot">CG EXAM GURU • सिलेबस आधारित तैयारी</div></main>
+<script>
+const exams={
+"CGPSC":["राज्य सेवा परीक्षा","राज्य वन सेवा परीक्षा","CGPSC की अन्य अधिसूचित भर्ती परीक्षाएँ"],
+"CG व्यापम":["शिक्षक पात्रता परीक्षा (TET)","शिक्षक भर्ती / सहायक शिक्षक (अधिसूचना अनुसार)","पटवारी भर्ती (अधिसूचना अनुसार)","छात्रावास अधीक्षक भर्ती (अधिसूचना अनुसार)","ADEO भर्ती (अधिसूचना अनुसार)","प्रयोगशाला / तकनीकी पदों की भर्ती","अन्य व्यापम परीक्षाएँ"],
+"CG SSB":["बोर्ड द्वारा अधिसूचित भर्ती परीक्षा","अन्य अधिसूचित परीक्षाएँ"],
+"अन्य CG परीक्षाएँ":["पुलिस भर्ती (संबंधित भर्ती प्राधिकरण)","वन विभाग भर्ती","स्वास्थ्य विभाग भर्ती","विद्युत विभाग भर्ती","अन्य विभागीय भर्ती"]
+};
+const subjects=["छत्तीसगढ़ सामान्य अध्ययन","भारत का इतिहास","भारत एवं विश्व का भूगोल","भारतीय संविधान एवं राजव्यवस्था","भारतीय अर्थव्यवस्था","सामान्य विज्ञान एवं प्रौद्योगिकी","पर्यावरण एवं पारिस्थितिकी","समसामयिकी","गणित एवं तार्किक योग्यता","हिंदी","अंग्रेज़ी"];
+const topics={
+"छत्तीसगढ़ सामान्य अध्ययन":["छत्तीसगढ़ का प्राचीन एवं मध्यकालीन इतिहास","छत्तीसगढ़ का आधुनिक इतिहास","छत्तीसगढ़ का भूगोल","नदियाँ, जलप्रपात एवं प्राकृतिक संसाधन","जनजातियाँ एवं जनजातीय जीवन","लोककला, लोकनृत्य एवं संस्कृति","छत्तीसगढ़ की अर्थव्यवस्था","प्रशासन एवं स्थानीय शासन","योजनाएँ एवं कार्यक्रम","छत्तीसगढ़ करेंट अफेयर्स"],
+"भारत का इतिहास":["प्राचीन भारत","मध्यकालीन भारत","आधुनिक भारत","राष्ट्रीय आंदोलन"],
+"भारत एवं विश्व का भूगोल":["भौतिक भूगोल","भारत का भूगोल","विश्व का भूगोल","मानचित्र एवं संसाधन"],
+"भारतीय संविधान एवं राजव्यवस्था":["संविधान की विशेषताएँ","मौलिक अधिकार एवं कर्तव्य","संसद एवं राज्य विधानमंडल","कार्यपालिका एवं न्यायपालिका","स्थानीय स्वशासन"],
+"भारतीय अर्थव्यवस्था":["आर्थिक नियोजन","राष्ट्रीय आय","बैंकिंग एवं वित्त","कृषि एवं उद्योग"],
+"सामान्य विज्ञान एवं प्रौद्योगिकी":["भौतिक विज्ञान","रसायन विज्ञान","जीव विज्ञान","दैनिक जीवन में विज्ञान"],
+"पर्यावरण एवं पारिस्थितिकी":["पारिस्थितिकी तंत्र","जैव विविधता","प्रदूषण","जलवायु परिवर्तन"],
+"समसामयिकी":["राष्ट्रीय घटनाक्रम","छत्तीसगढ़ समसामयिकी","योजनाएँ एवं पुरस्कार"],
+"गणित एवं तार्किक योग्यता":["संख्या पद्धति","प्रतिशत एवं अनुपात","औसत एवं लाभ-हानि","श्रृंखला एवं वर्गीकरण"],
+"हिंदी":["व्याकरण","शब्द-ज्ञान","वाक्य शुद्धि","अपठित गद्यांश"],
+"अंग्रेज़ी":["Grammar","Vocabulary","Sentence Correction","Comprehension"]
+};
+let board="",exam="",subject="",topic="",test="";
+const $=id=>document.getElementById(id);
+const reveal=id=>$(id).classList.remove("hidden");
+const hide=id=>$(id).classList.add("hidden");
+function resetFrom(id){const ids=["examPanel","subjectPanel","topicPanel","testPanel"];ids.slice(ids.indexOf(id)).forEach(hide);$("start").disabled=true;hide("summary")}
+function mark(parent,selector,attr,value){parent.querySelectorAll(selector).forEach(el=>el.classList.toggle("active",el.getAttribute(attr)===value))}
+$("boards").addEventListener("click",e=>{const b=e.target.closest("[data-board]");if(!b)return;board=b.dataset.board;exam=subject=topic=test="";mark($("boards"),"[data-board]","data-board",board);const s=$("exam");s.innerHTML='<option value="">परीक्षा चुनें</option>';exams[board].forEach(v=>s.add(new Option(v,v)));resetFrom("examPanel");reveal("examPanel")});
+$("exam").addEventListener("change",e=>{exam=e.target.value;subject=topic=test="";resetFrom("subjectPanel");if(!exam)return;const box=$("subjects");box.innerHTML="";subjects.forEach(v=>{const b=document.createElement("button");b.className="tile";b.dataset.subject=v;b.innerHTML='<div class="emoji">📘</div><b>'+v+'</b><small>विषय के टॉपिक देखने के लिए चुनें</small>';box.append(b)});reveal("subjectPanel")});
+$("subjects").addEventListener("click",e=>{const b=e.target.closest("[data-subject]");if(!b)return;subject=b.dataset.subject;topic=test="";mark($("subjects"),"[data-subject]","data-subject",subject);const box=$("topics");box.innerHTML="";(topics[subject]||["आधिकारिक सिलेबस के अनुसार टॉपिक जोड़े जाएँगे"]).forEach(v=>{const t=document.createElement("button");t.className="tile";t.dataset.topic=v;t.innerHTML='<div class="emoji">📌</div><b>'+v+'</b><small>टॉपिक चुनें</small>';box.append(t)});resetFrom("topicPanel");reveal("topicPanel")});
+$("topics").addEventListener("click",e=>{const b=e.target.closest("[data-topic]");if(!b)return;topic=b.dataset.topic;test="";mark($("topics"),"[data-topic]","data-topic",topic);resetFrom("testPanel");reveal("testPanel")});
+$("tests").addEventListener("click",e=>{const b=e.target.closest("[data-test]");if(!b)return;test=b.dataset.test;mark($("tests"),"[data-test]","data-test",test);$("start").disabled=false;reveal("summary");const labels={full:"Full Mock Test",subject:"Subject-wise Test",topic:"Topic-wise Test",pyq:"Previous Year Paper"};$("summary").innerHTML='<b>आपका चयन:</b><br>'+board+' → '+exam+'<br>विषय: '+subject+'<br>टॉपिक: '+topic+'<br>टेस्ट: '+labels[test]+'<br><br><span class="pill">अगला चरण</span><br>इस परीक्षा की आधिकारिक प्रश्न संख्या, समय, अंक-वितरण और नेगेटिव मार्किंग सत्यापित करके टेस्ट इंजन से जोड़ी जाएगी।'});
+$("start").addEventListener("click",()=>alert("CG Exam Guru का चयन सिस्टम तैयार है। वास्तविक AI प्रश्न और CBT शुरू करने के लिए सत्यापित सिलेबस, परीक्षा पैटर्न और AI सेवा को जोड़ना अगला चरण है।"));
+</script></body></html>
