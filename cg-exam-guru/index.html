@@ -284,7 +284,7 @@ $("fullMockGenerate").addEventListener("click",()=>{test="full";subject=topic=""
 $("submitAiTest").addEventListener("click",()=>{
  let score=0,answered=0;
  activeAiQuestions.forEach((q,i)=>{const chosen=answers[i];if(chosen!==null&&chosen!==undefined){answered++;if(Number(chosen)===q.answer)score++;}
- const el=$("explain"+i);el.classList.remove("hidden");el.innerHTML="<b>"+(Number(chosen)===q.answer?"सही उत्तर":"सही उत्तर: "+String.fromCharCode(65+q.answer))+"</b><br>"+(q.explanation||"");});
+ const el=$("explain"+i);if(el){el.classList.remove("hidden");el.innerHTML="<b>"+(Number(chosen)===q.answer?"सही उत्तर":"सही उत्तर: "+String.fromCharCode(65+q.answer))+"</b><br>"+(q.explanation||"");}});
  if(elapsedTimer)clearInterval(elapsedTimer);$("aiResult").classList.remove("hidden");$("aiResult").innerHTML="<b>आपका परिणाम</b><br>कुल प्रश्न: "+activeAiQuestions.length+"<br>हल किए: "+answered+"<br>सही उत्तर: "+score+"<br>गलत / छोड़े: "+(activeAiQuestions.length-score)+"<br><b>स्कोर: "+score+" / "+activeAiQuestions.length+"</b>";$("submitAiTest").disabled=true;goTo("aiResult");
 });
 </script></body></html>
