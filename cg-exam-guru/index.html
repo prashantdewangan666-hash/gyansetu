@@ -197,7 +197,7 @@ document.querySelectorAll("#boards [data-board]").forEach(btn=>btn.addEventListe
 $("backBoards").addEventListener("click",()=>{board=exam=subject=topic=test="";resetFrom("examPanel");hide("boardWorkspace");reveal("boardPanel");goTo("boardPanel")});
 
 const hideExamViews=()=>["examDashboard","fullMockStepView","subjectStepView","topicStepView","aiTestView","papersView","syllabusView","topicsView","patternView","testPanel"].forEach(hide);
-$("exam").addEventListener("change",e=>{exam=e.target.value;subject=topic=test="";hideExamViews();$("start").disabled=true;if(!exam)return;$("selectedExamTitle").textContent=exam+" — परीक्षा डैशबोर्ड";$("paperName").value="";// Dashboard navigation: removed reference to a nonexistent selectionNotice element.hide("examPanel");hide("boardIntro");reveal("examDashboard");goTo("examDashboard")});
+$("exam").addEventListener("change",e=>{exam=e.target.value;subject=topic=test="";hideExamViews();$("start").disabled=true;if(!exam)return;$("selectedExamTitle").textContent=exam+" — परीक्षा डैशबोर्ड";$("paperName").value="";hide("examPanel");hide("boardIntro");reveal("examDashboard");goTo("examDashboard")});
 $("backExamList").addEventListener("click",()=>{hideExamViews();reveal("boardIntro");reveal("examPanel");goTo("examPanel")});
 let activeMode="full";
 function resetMode(){subject=topic="";test="";$("start").disabled=true;$("topicSelectionNotice").textContent="टॉपिक चुनने के बाद AI टेस्ट जनरेट करें।"}
