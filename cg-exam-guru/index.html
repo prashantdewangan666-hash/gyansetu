@@ -267,7 +267,24 @@ let subjects=[];
 let board="",exam="",subject="",topic="",test="",examList=[];
 const $=id=>document.getElementById(id);
 const reveal=id=>$(id).classList.remove("hidden");
-const goTo=id=>setTimeout(() => $(id).scrollIntoView({behavior:"smooth",block:"start"}), 80);
+const navScreens=["boardPanel","boardWorkspace","examPanel","prelimsPaperStep","examDashboard","fullMockStepView","subjectStepView","topicStepView","aiTestView","papersView","syllabusView","topicsView","patternView","testPanel"];
+function saveScreenHistory(){
+ const snapshot={screens:navScreens.filter(id=>$(id)&&!$(id).classList.contains("hidden")),board,exam,subject,topic,test,scroll:window.scrollY};
+ if(history.state&&history.state.cgExamGuru&&JSON.stringify(history.state.snapshot)===JSON.stringify(snapshot))return;
+ history.pushState({cgExamGuru:true,snapshot},"","#cg-"+(snapshot.screens[snapshot.screens.length-1]||"home"));
+}
+function restoreScreenHistory(snapshot){
+ if(!snapshot)return;
+ navScreens.forEach(id=>{if($(id))hide(id)});
+ snapshot.screens.forEach(id=>{if($(id))reveal(id)});
+ board=snapshot.board||"";exam=snapshot.exam||"";subject=snapshot.subject||"";topic=snapshot.topic||"";test=snapshot.test||"";
+ window.scrollTo({top:snapshot.scroll||0,behavior:"auto"});
+}
+window.addEventListener("popstate",event=>{
+ if(event.state&&event.state.cgExamGuru)restoreScreenHistory(event.state.snapshot);
+ else {navScreens.forEach(id=>{if($(id))hide(id)});reveal("boardPanel");window.scrollTo({top:0,behavior:"auto"});}
+});
+const goTo=id=>{saveScreenHistory();setTimeout(() => $(id).scrollIntoView({behavior:"smooth",block:"start"}), 80);};
 const hide=id=>$(id).classList.add("hidden");
 function resetFrom(id){const ids=["examPanel","prelimsPaperStep","examDashboard","fullMockStepView","subjectStepView","topicStepView","aiTestView","papersView","syllabusView","topicsView","patternView","testPanel"];const at=ids.indexOf(id);if(at>=0)ids.slice(at).forEach(hide);$("start").disabled=true;hide("summary")}
 function mark(parent,selector,attr,value){parent.querySelectorAll(selector).forEach(el=>el.classList.toggle("active",el.getAttribute(attr)===value))}
