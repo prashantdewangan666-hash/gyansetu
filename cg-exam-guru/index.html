@@ -291,6 +291,7 @@ function getSubjectsForExam(){
 let subjects=[];
 let board="",exam="",subject="",topic="",test="",examList=[];
 const $=id=>document.getElementById(id);
+const setElementDisabled=(id,value)=>{const el=$(id);if(el)el.disabled=!!value;};
 const reveal=id=>$(id).classList.remove("hidden");
 const navScreens=["boardPanel","boardWorkspace","examPanel","prelimsPaperStep","examDashboard","fullMockStepView","subjectStepView","topicStepView","aiTestView","papersView","syllabusView","topicsView","patternView","testPanel"];
 function saveScreenHistory(){
@@ -311,7 +312,7 @@ window.addEventListener("popstate",event=>{
 });
 const goTo=id=>{saveScreenHistory();setTimeout(() => $(id).scrollIntoView({behavior:"smooth",block:"start"}), 80);};
 const hide=id=>$(id).classList.add("hidden");
-function resetFrom(id){const ids=["examPanel","prelimsPaperStep","examDashboard","fullMockStepView","subjectStepView","topicStepView","aiTestView","papersView","syllabusView","topicsView","patternView","testPanel"];const at=ids.indexOf(id);if(at>=0)ids.slice(at).forEach(hide);$("start").disabled=true;hide("summary")}
+function resetFrom(id){const ids=["examPanel","prelimsPaperStep","examDashboard","fullMockStepView","subjectStepView","topicStepView","aiTestView","papersView","syllabusView","topicsView","patternView","testPanel"];const at=ids.indexOf(id);if(at>=0)ids.slice(at).forEach(hide);setElementDisabled("start",true);hide("summary")}
 function mark(parent,selector,attr,value){parent.querySelectorAll(selector).forEach(el=>el.classList.toggle("active",el.getAttribute(attr)===value))}
 function examKind(name){if(/प्रवेश|PPT|PET|PPHT|MCA|नर्सिंग|B\.Ed|D\.El\.Ed|PAT \/ PVPT/i.test(name))return "entrance";if(/पात्रता|TET|SET/i.test(name))return "eligibility";return "recruitment"}
 function renderExamOptions(){const s=$("exam");s.innerHTML='<option value="">अपनी परीक्षा / पद चुनें</option>';const groups=[["recruitment","भर्ती / पद आधारित परीक्षाएँ"],["entrance","प्रवेश परीक्षाएँ"],["eligibility","पात्रता परीक्षाएँ"]];let count=0;groups.forEach(([k,label])=>{const list=examList.filter(v=>examKind(v)===k);if(!list.length)return;const g=document.createElement("optgroup");g.label=label;list.forEach(v=>{g.append(new Option(v,v));count++});s.append(g)});$("examCount").textContent=count+" परीक्षाएँ उपलब्ध हैं। नीचे सीधे अपनी परीक्षा / पद चुनें.";}
@@ -320,22 +321,22 @@ document.querySelectorAll("#boards [data-board]").forEach(btn=>btn.addEventListe
 $("backBoards").addEventListener("click",()=>{board=exam=subject=topic=test="";resetFrom("examPanel");hide("boardWorkspace");reveal("boardPanel");goTo("boardPanel")});
 
 const hideExamViews=()=>["prelimsPaperStep","examDashboard","fullMockStepView","subjectStepView","topicStepView","aiTestView","papersView","syllabusView","topicsView","patternView","testPanel"].forEach(hide);
-$("exam").addEventListener("change",e=>{exam=e.target.value;subject=topic=test="";hideExamViews();$("start").disabled=true;if(!exam)return;$("selectedExamTitle").textContent=exam+" — परीक्षा डैशबोर्ड";$("paperName").innerHTML='<option value="सम्पूर्ण परीक्षा">सम्पूर्ण परीक्षा</option>'+(board==="CGPSC"&&/राज्य सेवा परीक्षा/.test(exam)?'<option value="Tier-I — Prelims Paper-I (General Studies)">Tier-I — Prelims Paper-I</option><option value="Tier-II — Prelims Paper-II (Aptitude Test)">Tier-II — Prelims Paper-II</option><option value="दोनों पेपर — Full Prelims">दोनों पेपर — Full Prelims</option>':"");hide("examPanel");hide("boardIntro");if(board==="CGPSC"&&/राज्य सेवा परीक्षा/.test(exam)){reveal("prelimsPaperStep");goTo("prelimsPaperStep");return;}subjects=getSubjectsForExam();reveal("examDashboard");goTo("examDashboard")});
+$("exam").addEventListener("change",e=>{exam=e.target.value;subject=topic=test="";hideExamViews();setElementDisabled("start",true);if(!exam)return;$("selectedExamTitle").textContent=exam+" — परीक्षा डैशबोर्ड";$("paperName").innerHTML='<option value="सम्पूर्ण परीक्षा">सम्पूर्ण परीक्षा</option>'+(board==="CGPSC"&&/राज्य सेवा परीक्षा/.test(exam)?'<option value="Tier-I — Prelims Paper-I (General Studies)">Tier-I — Prelims Paper-I</option><option value="Tier-II — Prelims Paper-II (Aptitude Test)">Tier-II — Prelims Paper-II</option><option value="दोनों पेपर — Full Prelims">दोनों पेपर — Full Prelims</option>':"");hide("examPanel");hide("boardIntro");if(board==="CGPSC"&&/राज्य सेवा परीक्षा/.test(exam)){reveal("prelimsPaperStep");goTo("prelimsPaperStep");return;}subjects=getSubjectsForExam();reveal("examDashboard");goTo("examDashboard")});
 $("prelimsPaperCards").addEventListener("click",e=>{const card=e.target.closest("[data-prelims-paper]");if(!card)return;const paper=card.dataset.prelimsPaper;$("paperName").innerHTML="";$("paperName").append(new Option(paper,paper));$("paperName").append(new Option("दोनों पेपर — Full Prelims","दोनों पेपर — Full Prelims"));$("selectedExamTitle").textContent=exam+" — "+paper;subjects=getSubjectsForExam();hide("prelimsPaperStep");reveal("examDashboard");goTo("examDashboard")});
 $("backPrelimsExam").addEventListener("click",()=>{hide("prelimsPaperStep");reveal("examPanel");reveal("boardIntro");goTo("examPanel")});
 $("backExamList").addEventListener("click",()=>{hideExamViews();reveal("boardIntro");reveal("examPanel");goTo("examPanel")});
 let activeMode="full";
-function resetMode(){subject=topic="";test="";$("start").disabled=true;$("topicSelectionNotice").textContent="टॉपिक चुनने के बाद AI टेस्ट जनरेट करें।"}
+function resetMode(){subject=topic="";test="";setElementDisabled("start",true);$("topicSelectionNotice").textContent="टॉपिक चुनने के बाद AI टेस्ट जनरेट करें।"}
 $("fullMockChoice").addEventListener("click",()=>{activeMode="full";test="full";subject=topic="";subjects=getSubjectsForExam();hideExamViews();reveal("fullMockStepView");$("fullMockNotice").textContent=exam+" के पूरे परीक्षा-स्तर के लिए मॉक टेस्ट तैयार होगा।";goTo("fullMockStepView")});
 let selectedSubjects=[],selectedTopics=[];
 function refreshSubjectSelection(){
  $("subjectSelectedCount").textContent=selectedSubjects.length+" विषय चयनित";
- $("continueSubjects").disabled=selectedSubjects.length===0;
+ setElementDisabled("continueSubjects",selectedSubjects.length===0);
  $("subjectCards").querySelectorAll("[data-subject-choice]").forEach(el=>{const v=el.dataset.subjectChoice;el.querySelector("input").checked=selectedSubjects.includes(v);el.classList.toggle("active",selectedSubjects.includes(v));});
 }
 function refreshTopicSelection(){
  $("topicSelectedCount").textContent=selectedTopics.length+" टॉपिक चयनित";
- $("start").disabled=selectedTopics.length===0;
+ setElementDisabled("start",selectedTopics.length===0);
  $("topicCards").querySelectorAll("[data-topic-choice]").forEach(el=>{const v=el.dataset.topicChoice;el.querySelector("input").checked=selectedTopics.includes(v);el.classList.toggle("active",selectedTopics.includes(v));});
  $("topicSelectionNotice").textContent=selectedTopics.length?("चयनित विषय: "+selectedSubjects.join(", ")+"। चयनित टॉपिक: "+selectedTopics.join(", ")+". अब "+$("topicQuestionCount").value+" प्रश्नों का टेस्ट जनरेट करें।"):"कम से कम एक टॉपिक चुनें।";
 }
@@ -352,7 +353,7 @@ document.querySelectorAll("[data-stepback]").forEach(btn=>btn.addEventListener("
 $("paperName").addEventListener("change",()=>{$("fullMockCountInfo").textContent=$("paperName").value.includes("दोनों पेपर")?"दोनों पेपर चुने गए हैं। आधिकारिक पैटर्न के अनुसार प्रत्येक पेपर की प्रश्न संख्या और अवधि लागू की जानी चाहिए।":"चुना गया पेपर: "+$("paperName").value+"। आधिकारिक संख्या/अवधि सत्यापित न होने पर बनने वाला सेट केवल अभ्यास मॉक होगा।"});
 $("syllabusContent").addEventListener("click",e=>{const b=e.target.closest("[data-syllabus-subject]");if(!b)return;subject=b.dataset.syllabusSubject;$("topicViewTitle").textContent=subject+" — टॉपिक";$("topicContent").innerHTML="";$("topicNotice").textContent="इस विषय के टॉपिक आधिकारिक सिलेबस से सत्यापित होने के बाद यहाँ खुलेंगे।";hide("syllabusView");reveal("topicsView");goTo("topicsView")});
 document.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",()=>{["papersView","syllabusView","topicsView","patternView","testPanel"].forEach(hide);const target=b.dataset.back==="syllabus"?"syllabusView":"examDashboard";reveal(target);goTo(target)}));
-$("tests").addEventListener("click",e=>{const b=e.target.closest("[data-test]");if(!b)return;test=b.dataset.test;mark($("tests"),"[data-test]","data-test",test);$("start").disabled=false;reveal("summary");const labels={full:"Full Mock Test",subject:"Subject-wise Test",topic:"Topic-wise Test",pyq:"Previous Year Paper"};$("summary").innerHTML='<b>आपका चयन:</b><br>'+board+' → '+exam+'<br>विषय: '+subject+'<br>टॉपिक: '+topic+'<br>टेस्ट: '+labels[test]+'<br><br><span class="pill">अगला चरण</span><br>इस परीक्षा की आधिकारिक प्रश्न संख्या, समय, अंक-वितरण और नेगेटिव मार्किंग सत्यापित करके टेस्ट इंजन से जोड़ी जाएगी।'});
+$("tests").addEventListener("click",e=>{const b=e.target.closest("[data-test]");if(!b)return;test=b.dataset.test;mark($("tests"),"[data-test]","data-test",test);setElementDisabled("start",false);reveal("summary");const labels={full:"Full Mock Test",subject:"Subject-wise Test",topic:"Topic-wise Test",pyq:"Previous Year Paper"};$("summary").innerHTML='<b>आपका चयन:</b><br>'+board+' → '+exam+'<br>विषय: '+subject+'<br>टॉपिक: '+topic+'<br>टेस्ट: '+labels[test]+'<br><br><span class="pill">अगला चरण</span><br>इस परीक्षा की आधिकारिक प्रश्न संख्या, समय, अंक-वितरण और नेगेटिव मार्किंग सत्यापित करके टेस्ट इंजन से जोड़ी जाएगी।'});
 let activeAiQuestions=[],answers=[],reviewFlags=[],elapsedTimer=null,remainingSeconds=0,currentQuestion=0,testStartedAt=0,testSubmitted=false,paperMode=false;
 function correctAnswerIndex(q){
  const a=q.answer??q.correct_answer??q.correctAnswer;
@@ -373,7 +374,7 @@ function renderQuestion(){
  $("aiQuestions").innerHTML='<article class="question-card"><div class="difficulty-tag">प्रश्न '+(currentQuestion+1)+'</div><h3>'+escapeExamHtml(q.question)+'</h3><div>'+((q.options||[]).map((o,j)=>'<label class="cbt-option '+(answers[currentQuestion]===j?'selected':'')+'"><input type="radio" name="activeQuestion" value="'+j+'" '+(answers[currentQuestion]===j?'checked':'')+'><span><b>'+String.fromCharCode(65+j)+'.</b> '+escapeExamHtml(o)+'</span></label>').join(""))+'</div>'+(testSubmitted?'<div class="notice explanation"><b>सही उत्तर: '+String.fromCharCode(65+correctAnswerIndex(q))+'</b><br>'+escapeExamHtml(q.explanation||"इस प्रश्न की विस्तृत व्याख्या उपलब्ध नहीं है।")+'</div>':"")+'</article>';
  $("aiQuestions").querySelectorAll('input[type="radio"]').forEach(el=>el.addEventListener("change",()=>{answers[currentQuestion]=Number(el.value);renderQuestion();updateExamStatus();}));
  $("markReview").textContent=reviewFlags[currentQuestion]?"★ रिव्यू हटाएँ":"☆ Mark for Review";
- $("prevQuestion").disabled=currentQuestion===0;$("nextQuestion").textContent=currentQuestion===activeAiQuestions.length-1?"प्रश्न सूची के अंत में":"अगला प्रश्न →";
+ setElementDisabled("prevQuestion",currentQuestion===0);$("nextQuestion").textContent=currentQuestion===activeAiQuestions.length-1?"प्रश्न सूची के अंत में":"अगला प्रश्न →";
  updateExamStatus();
 }
 function renderPalette(){
@@ -410,7 +411,7 @@ function submitExam(auto=false){
  const groups={};activeAiQuestions.forEach((q,i)=>{const key=q.subject||q.topic||"समग्र टेस्ट";if(!groups[key])groups[key]={total:0,correct:0,attempted:0};groups[key].total++;if(answers[i]!==null&&answers[i]!==undefined){groups[key].attempted++;if(answers[i]===correctAnswerIndex(q))groups[key].correct++;}});
  const rows=Object.entries(groups).map(([k,v])=>'<tr><td>'+escapeExamHtml(k)+'</td><td>'+v.total+'</td><td>'+v.correct+'</td><td>'+ (v.attempted-v.correct)+'</td><td>'+Math.round(v.correct/Math.max(1,v.attempted)*100)+'%</td></tr>').join("");
  $("aiResult").innerHTML='<h3 style="margin:0">टेस्ट परिणाम '+(auto?'— समय समाप्त':'')+'</h3><div class="result-grid"><div class="result-stat"><strong>'+correct+'</strong><small>सही</small></div><div class="result-stat"><strong>'+wrong+'</strong><small>गलत</small></div><div class="result-stat"><strong>'+skipped+'</strong><small>छोड़े</small></div><div class="result-stat"><strong>'+accuracy+'%</strong><small>Accuracy</small></div></div><p><b>कुल प्रश्न:</b> '+activeAiQuestions.length+' &nbsp; <b>हल किए:</b> '+attempted+' &nbsp; <b>समय:</b> '+fmt(elapsed)+'</p><h4>विषयवार प्रदर्शन</h4><table class="topic-analysis"><thead><tr><th>विषय</th><th>कुल</th><th>सही</th><th>गलत</th><th>Accuracy</th></tr></thead><tbody>'+rows+'</tbody></table><p class="hint">नीचे प्रश्न सूची से प्रत्येक प्रश्न का सही उत्तर और व्याख्या देखें।</p><div class="result-actions"><button type="button" class="primary" id="reviewWrong">गलत / छोड़े प्रश्न देखें</button><button type="button" class="secondary-action" id="backToQuestions">सभी प्रश्न देखें</button></div>';
- $("aiResult").classList.remove("hidden");$("submitAiTest").disabled=true;
+ $("aiResult").classList.remove("hidden");setElementDisabled("submitAiTest",true);
  $("aiQuestions").innerHTML=activeAiQuestions.map((q,i)=>{const a=correctAnswerIndex(q),chosen=answers[i];return '<article class="offline-question"><b>प्रश्न '+(i+1)+'. '+escapeExamHtml(q.question)+'</b><div style="display:grid;gap:7px;margin-top:8px">'+(q.options||[]).map((o,j)=>'<div class="cbt-option" style="'+(j===a?'border-color:#37834a;background:#e9f7ec;':'')+(j===chosen&&j!==a?'border-color:#b52b2b;background:#fff0ed;':'')+'">'+String.fromCharCode(65+j)+'. '+escapeExamHtml(o)+(j===a?' ✓ सही उत्तर':'')+(j===chosen&&j!==a?' — आपका उत्तर':'')+'</div>').join("")+'</div><div class="notice" style="margin-top:8px"><b>'+(chosen===null||chosen===undefined?'अनुत्तरित':chosen===a?'आपका उत्तर सही':'आपका उत्तर गलत')+'</b><br>'+escapeExamHtml(q.explanation||"व्याख्या उपलब्ध नहीं है।")+'</div></article>';}).join("");
  $("reviewWrong").addEventListener("click",()=>{document.querySelectorAll("#aiQuestions .offline-question").forEach((el,i)=>el.classList.toggle("hidden",answers[i]!==null&&answers[i]!==undefined&&answers[i]===correctAnswerIndex(activeAiQuestions[i])));});
  $("backToQuestions").addEventListener("click",()=>{document.querySelectorAll("#aiQuestions .offline-question").forEach(el=>el.classList.remove("hidden"));});
@@ -442,7 +443,7 @@ async function generateAiTest(){
   activeAiQuestions=allQuestions;answers=Array(activeAiQuestions.length).fill(null);reviewFlags=Array(activeAiQuestions.length).fill(false);testSubmitted=false;
   $("aiTestTitle").textContent=test==="full"?exam+" — "+paperName+" • Full Mock Test":exam+" — Subject-wise / Topic-wise Test";
   $("aiTestMeta").textContent=activeAiQuestions.length+" प्रश्न • चयनित विषय: "+(test==="full"?"सभी विषय":selectedSubjects.join(", "))+" • चयनित टॉपिक: "+(test==="full"?"पूरा परीक्षा सिलेबस":selectedTopics.join(", "))+" • अभ्यास पेपर";
-  $("submitAiTest").disabled=false;$("aiResult").classList.add("hidden");
+  setElementDisabled("submitAiTest",false);$("aiResult").classList.add("hidden");
   hide("examDashboard");hide("fullMockStepView");hide("topicStepView");reveal("aiTestView");renderOffline();startExamTimer();goTo("aiTestView");
  }catch(err){notice.textContent="प्रश्नपत्र तैयार नहीं हो पाया: "+(err.message||"कनेक्शन में समस्या")+". आपका चयन सुरक्षित है—फिर से Generate करें।";}
  finally{btn.disabled=false;btn.textContent=test==="full"?"✨ Full Mock Test Generate करें":"✨ AI टेस्ट जनरेट करें";}
