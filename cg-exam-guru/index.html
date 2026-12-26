@@ -442,7 +442,7 @@ async function generateAiTest(){
   activeAiQuestions=allQuestions;answers=Array(activeAiQuestions.length).fill(null);reviewFlags=Array(activeAiQuestions.length).fill(false);testSubmitted=false;
   $("aiTestTitle").textContent=test==="full"?exam+" — "+paperName+" • Full Mock Test":exam+" — Subject-wise / Topic-wise Test";
   $("aiTestMeta").textContent=activeAiQuestions.length+" प्रश्न • चयनित विषय: "+(test==="full"?"सभी विषय":selectedSubjects.join(", "))+" • चयनित टॉपिक: "+(test==="full"?"पूरा परीक्षा सिलेबस":selectedTopics.join(", "))+" • अभ्यास पेपर";
-  $("submitAiTest").disabled=false;$("markReview").disabled=false;$("clearResponse").disabled=false;$("nextQuestion").disabled=false;$("prevQuestion").disabled=false;$("aiResult").classList.add("hidden");
+  $("submitAiTest").disabled=false;$("aiResult").classList.add("hidden");
   hide("examDashboard");hide("fullMockStepView");hide("topicStepView");reveal("aiTestView");renderOffline();startExamTimer();goTo("aiTestView");
  }catch(err){notice.textContent="प्रश्नपत्र तैयार नहीं हो पाया: "+(err.message||"कनेक्शन में समस्या")+". आपका चयन सुरक्षित है—फिर से Generate करें।";}
  finally{btn.disabled=false;btn.textContent=test==="full"?"✨ Full Mock Test Generate करें":"✨ AI टेस्ट जनरेट करें";}
