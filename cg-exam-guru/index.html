@@ -54,6 +54,9 @@
 <label for="paperName"><b>पेपर / टियर चुनें</b></label>
 <select id="paperName" style="margin:7px 0 13px"><option value="सम्पूर्ण परीक्षा">सम्पूर्ण परीक्षा</option></select>
 <div id="fullMockCountInfo" class="notice" style="margin-bottom:12px">पैटर्न सत्यापित न होने पर 100 प्रश्नों का अभ्यास सेट बनेगा।</div>
+<label for="fullMockSubjectCards"><b>मॉक टेस्ट के विषय चुनें (वैकल्पिक)</b></label>
+<p class="hint" style="margin:5px 0 9px">विषय चुनेंगे तो पेपर उन्हीं से बनेगा। खाली छोड़ने पर चयनित पेपर के पूरे सिलेबस से प्रश्न बनेंगे।</p>
+<div id="fullMockSubjectCards" class="grid" style="margin-bottom:12px"></div>
 <div id="fullMockNotice" class="notice">पूरी परीक्षा के सभी विषयों को शामिल करके अभ्यास टेस्ट तैयार होगा।</div>
 <button id="fullMockGenerate" type="button" class="primary" style="width:100%;margin-top:10px">✨ Full Mock Test Generate करें</button>
 </div></section>
@@ -206,8 +209,58 @@ const topics={
 "English Vocabulary":["Synonyms and Antonyms","One Word Substitution","Idioms and Phrases","Spelling and Confusing Words"],
 "English Comprehension":["Reading Comprehension","Cloze Test","Para Jumbles","Sentence Rearrangement"]
 };
-const subjects=Object.keys(topics);
-let board="",exam="",subject="",topic="",test="",examList=[];
+
+const deepTopicAdditions={
+"छत्तीसगढ़ का प्राचीन इतिहास":["सिंहावा, मल्हार, ताला एवं आरंग के पुरातात्विक साक्ष्य","दक्षिण कोसल के प्रमुख शासक एवं राजधानियाँ","मंदिर स्थापत्य, अभिलेख एवं ताम्रपत्र"],
+"छत्तीसगढ़ का मध्यकालीन इतिहास":["कलचुरी शासकों का क्रम एवं उपलब्धियाँ","रतनपुर, रायपुर एवं खल्लारी के ऐतिहासिक केंद्र","मराठा-भोंसले प्रशासन एवं रियासतों का एकीकरण"],
+"छत्तीसगढ़ का आधुनिक इतिहास":["ब्रिटिश प्रशासन एवं भूमि-राजस्व व्यवस्था","कंडेल नहर सत्याग्रह एवं किसान आंदोलन","वन सत्याग्रह एवं आदिवासी प्रतिरोध","ठाकुर प्यारेलाल एवं सुंदरलाल शर्मा का योगदान"],
+"छत्तीसगढ़ का भूगोल":["मैकल, बस्तर एवं सरगुजा पठार","महानदी बेसिन एवं नदी अपवाह तंत्र","मिट्टियों का वितरण एवं कृषि-जलवायु क्षेत्र","खनिजों का क्षेत्रवार वितरण"],
+"छत्तीसगढ़ की नदियाँ एवं जल संसाधन":["उद्गम, सहायक नदियाँ एवं संगम","नदी घाटियाँ एवं जल-विभाजक","बहुउद्देशीय परियोजनाएँ एवं सिंचाई","जलप्रपातों का जिला-वार स्थान"],
+"छत्तीसगढ़ की जनजातियाँ":["गोंड, बैगा, हल्बा, भतरा एवं उरांव","PVTG: अबूझमाड़िया, पहाड़ी कोरवा, बिरहोर, बैगा, कमार एवं पण्डो","गोत्र, विवाह, पारंपरिक पंचायत एवं घोटुल","PESA, वनाधिकार एवं संवैधानिक संरक्षण"],
+"छत्तीसगढ़ की कला एवं संस्कृति":["पंथी, राउत नाचा, सुआ, करमा, गेड़ी एवं गौर","पंडवानी, नाचा, भरथरी एवं लोकगाथाएँ","ढोकरा, बेलमेटल, कोसा एवं बाँस शिल्प","हरेली, तीजा, पोला, छेरछेरा एवं बस्तर दशहरा"],
+"छत्तीसगढ़ का पंचायती राज एवं प्रशासन":["73वाँ एवं 74वाँ संविधान संशोधन","ग्राम सभा की शक्तियाँ एवं PESA क्षेत्र","पंचायत आरक्षण, कार्यकाल एवं वित्त","कलेक्टर, तहसील, SDM एवं जिला प्रशासन"],
+"छत्तीसगढ़ की अर्थव्यवस्था":["धान उत्पादन, फसल चक्र एवं कृषि विपणन","लघु वनोपज एवं तेंदूपत्ता अर्थव्यवस्था","खनिज आधारित उद्योग एवं औद्योगिक क्षेत्र","GSDP, प्रति व्यक्ति आय, बजट एवं आर्थिक सर्वेक्षण"],
+"प्राचीन भारतीय इतिहास":["हड़प्पा: नगर योजना, अर्थव्यवस्था एवं पतन","वैदिक समाज, सभा-समिति एवं धर्म","महाजनपद, मगध एवं नंद वंश","मौर्य प्रशासन, अशोक के अभिलेख एवं धम्म","गुप्तकालीन प्रशासन, विज्ञान एवं कला","चोल, पल्लव, चालुक्य एवं राष्ट्रकूट"],
+"मध्यकालीन भारतीय इतिहास":["अरब, गजनवी एवं गौरी आक्रमण","दिल्ली सल्तनत के वंश एवं प्रशासन","मुगल शासक, मनसबदारी एवं जागीरदारी","विजयनगर एवं बहमनी राज्य","भक्ति-सूफी आंदोलन एवं संत","शिवाजी, अष्टप्रधान एवं मराठा विस्तार"],
+"आधुनिक भारतीय इतिहास":["यूरोपीय कंपनियाँ एवं कर्नाटक युद्ध","प्लासी, बक्सर एवं ब्रिटिश विस्तार","स्थायी बंदोबस्त, रैयतवाड़ी एवं महालवाड़ी","1857 के केंद्र, नेता एवं परिणाम","कांग्रेस अधिवेशन एवं क्रांतिकारी आंदोलन","गांधी युग: चंपारण से भारत छोड़ो","कैबिनेट मिशन एवं संविधान सभा"],
+"भारतीय संविधान का निर्माण एवं विशेषताएँ":["संविधान सभा की समितियाँ एवं सदस्य","उद्देशिका, नागरिकता एवं संघ-राज्य संबंध","भाग, अनुच्छेद, अनुसूचियाँ एवं संशोधन","आपातकाल एवं मूल संरचना सिद्धांत"],
+"मौलिक अधिकार, कर्तव्य एवं नीति निदेशक तत्व":["अनुच्छेद 12-35 एवं प्रमुख निर्णय","समानता, स्वतंत्रता एवं शोषण के विरुद्ध अधिकार","धार्मिक, सांस्कृतिक एवं शैक्षिक अधिकार","अनुच्छेद 32 एवं संवैधानिक रिट"],
+"केंद्र सरकार एवं संसद":["राष्ट्रपति निर्वाचन, वीटो एवं अध्यादेश","प्रधानमंत्री एवं मंत्रिपरिषद","संसदीय सत्र, प्रश्नकाल एवं विधेयक","धन विधेयक, वित्त विधेयक एवं बजट"],
+"गणित":["भिन्न, दशमलव, वर्गमूल एवं घनमूल","मिश्रण, साझेदारी एवं पाइप-टंकी","कार्य-दक्षता एवं संयुक्त कार्य","रेलगाड़ी, नाव-धारा एवं सापेक्ष गति","त्रिभुज, वृत्त एवं ठोस आकृतियाँ","बार ग्राफ, पाई चार्ट एवं केसलेट DI"],
+"तार्किक क्षमता":["वर्णमाला परीक्षण एवं शब्द निर्माण","असमानता, वेन आरेख एवं पहेली","कैलेंडर, घड़ी एवं क्रमचय","डेटा पर्याप्तता एवं निर्णय क्षमता","आकृति श्रृंखला, दर्पण एवं जल प्रतिबिंब"],
+"भौतिक विज्ञान":["दाब, उत्प्लावन, घर्षण एवं गुरुत्व","तरंग, आवृत्ति, अनुनाद एवं ध्वनि","दर्पण, लेंस, अपवर्तन एवं मानव नेत्र","ओम का नियम, परिपथ एवं विद्युत शक्ति"],
+"रसायन विज्ञान":["रासायनिक अभिक्रियाएँ एवं समीकरण","आवर्त सारणी एवं रासायनिक बंध","कार्बन यौगिक एवं बहुलक","ऑक्सीकरण-अपचयन एवं विद्युत रसायन"],
+"जीव विज्ञान":["पाचन, श्वसन, परिसंचरण एवं उत्सर्जन","तंत्रिका एवं अंतःस्रावी तंत्र","रक्त, प्रतिरक्षा, विटामिन एवं पोषण","प्रकाश संश्लेषण एवं पादप हार्मोन","रोगजनक, संक्रामक रोग एवं टीकाकरण"],
+"कंप्यूटर एवं सूचना प्रौद्योगिकी":["CPU, मेमोरी एवं नंबर सिस्टम","Windows, फाइल प्रबंधन एवं शॉर्टकट","Word, Excel, PowerPoint एवं डेटाबेस","नेटवर्क, IP, इंटरनेट एवं क्लाउड","मैलवेयर, फिशिंग एवं साइबर सुरक्षा"]
+};
+Object.keys(deepTopicAdditions).forEach(k=>{if(topics[k])topics[k]=[...topics[k],...deepTopicAdditions[k]];});
+const profileKeys={
+cg:["छत्तीसगढ़ का प्राचीन इतिहास","छत्तीसगढ़ का मध्यकालीन इतिहास","छत्तीसगढ़ का आधुनिक इतिहास","छत्तीसगढ़ जिला परिचय","छत्तीसगढ़ का भूगोल","छत्तीसगढ़ की नदियाँ एवं जल संसाधन","छत्तीसगढ़ की जनजातियाँ","छत्तीसगढ़ की कला एवं संस्कृति","छत्तीसगढ़ का पंचायती राज एवं प्रशासन","छत्तीसगढ़ की अर्थव्यवस्था","छत्तीसगढ़ की सरकारी योजनाएँ","छत्तीसगढ़ के वन्यजीव एवं पर्यावरण","छत्तीसगढ़ के महत्वपूर्ण संस्थान एवं व्यक्तित्व","छत्तीसगढ़ समसामयिकी"],
+india:["प्राचीन भारतीय इतिहास","मध्यकालीन भारतीय इतिहास","आधुनिक भारतीय इतिहास","भारत का भूगोल","भारतीय संविधान का निर्माण एवं विशेषताएँ","मौलिक अधिकार, कर्तव्य एवं नीति निदेशक तत्व","केंद्र सरकार एवं संसद","राज्य सरकार एवं न्यायपालिका","स्थानीय स्वशासन एवं संवैधानिक निकाय","भारतीय अर्थव्यवस्था की मूल अवधारणाएँ","बैंकिंग एवं वित्तीय व्यवस्था","कृषि, उद्योग एवं बजट","राष्ट्रीय समसामयिकी","अंतरराष्ट्रीय समसामयिकी"],
+science:["भौतिक विज्ञान","रसायन विज्ञान","जीव विज्ञान","पारिस्थितिकी एवं जैव विविधता","प्रदूषण एवं जलवायु परिवर्तन"],
+apt:["गणित","तार्किक क्षमता","English Grammar","English Vocabulary","English Comprehension"]
+};
+function getSubjectsForExam(){
+ const n=(exam+" "+board).toLowerCase(),p=$("paperName")?.value||"";
+ if(board==="CGPSC"&&/राज्य सेवा परीक्षा/.test(exam)){
+  if(/Tier-I|Paper-I|General Studies/.test(p))return [...profileKeys.cg,...profileKeys.india,...profileKeys.science,"विश्व इतिहास","विश्व का भूगोल"];
+  if(/Tier-II|Paper-II|Aptitude/.test(p))return [...profileKeys.apt,"मानसिक योग्यता एवं निर्णय क्षमता","सामान्य हिंदी बोध"];
+  return [...profileKeys.cg,...profileKeys.india,...profileKeys.science,...profileKeys.apt];
+ }
+ if(/PET|प्री-इंजीनियरिंग/.test(n))return ["गणित","भौतिक विज्ञान","रसायन विज्ञान"];
+ if(/PPT|पॉलीटेक्निक/.test(n))return ["गणित","भौतिक विज्ञान","रसायन विज्ञान","English Comprehension"];
+ if(/PPHT|फार्मेसी/.test(n))return ["भौतिक विज्ञान","रसायन विज्ञान","जीव विज्ञान","गणित"];
+ if(/नर्सिंग/.test(n))return ["जीव विज्ञान","रसायन विज्ञान","भौतिक विज्ञान","English Comprehension","तार्किक क्षमता"];
+ if(/B\\.Ed|D\\.El\\.Ed|शिक्षक पात्रता|TET/.test(n))return [...profileKeys.cg.slice(0,2),"भारतीय संविधान का निर्माण एवं विशेषताएँ","गणित","तार्किक क्षमता","हिंदी व्याकरण","English Grammar","English Comprehension","विज्ञान एवं पर्यावरण"];
+ if(/MCA/.test(n))return ["गणित","तार्किक क्षमता","कंप्यूटर एवं सूचना प्रौद्योगिकी","English Comprehension"];
+ if(/SET/.test(n))return [...profileKeys.cg.slice(0,3),...profileKeys.india,"शिक्षा एवं शोध अभिरुचि"];
+ if(/फार्मासिस्ट|OT टेक्नीशियन|लैब|प्रयोगशाला|नमूना सहायक/.test(n))return ["जीव विज्ञान","रसायन विज्ञान","भौतिक विज्ञान","कंप्यूटर एवं सूचना प्रौद्योगिकी","गणित","तार्किक क्षमता","हिंदी व्याकरण","English Grammar"];
+ if(/विद्युत|इंजीनियर|अनुरेखक|सिविल/.test(n))return ["गणित","भौतिक विज्ञान","रसायन विज्ञान","कंप्यूटर एवं सूचना प्रौद्योगिकी","तार्किक क्षमता","छत्तीसगढ़ का भूगोल","हिंदी व्याकरण"];
+ if(/डाटा एंट्री|सहायक ग्रेड|लिपिक|स्टेनो|स्टेनोग्राफर|आरक्षक|वनरक्षक|अंकेक्षक|स्टोरकीपर|फायरमैन|परिवहन/.test(n)||board==="CG SSB"||board==="अन्य CG परीक्षाएँ")return [...profileKeys.cg,"भारतीय संविधान का निर्माण एवं विशेषताएँ","मौलिक अधिकार, कर्तव्य एवं नीति निदेशक तत्व","भारत का भूगोल",...profileKeys.science,"कंप्यूटर एवं सूचना प्रौद्योगिकी",...profileKeys.apt,"हिंदी व्याकरण","हिंदी शब्द ज्ञान एवं बोध","राष्ट्रीय समसामयिकी"];
+ return [...profileKeys.cg,...profileKeys.india,...profileKeys.science,...profileKeys.apt];
+}
+let subjects=[];
+let board="",exam="",subject="",topic="",test="",examList=[],selectedMockSubjects=[];
 const $=id=>document.getElementById(id);
 const reveal=id=>$(id).classList.remove("hidden");
 const goTo=id=>setTimeout(() => $(id).scrollIntoView({behavior:"smooth",block:"start"}), 80);
@@ -216,19 +269,21 @@ function resetFrom(id){const ids=["examPanel","prelimsPaperStep","examDashboard"
 function mark(parent,selector,attr,value){parent.querySelectorAll(selector).forEach(el=>el.classList.toggle("active",el.getAttribute(attr)===value))}
 function examKind(name){if(/प्रवेश|PPT|PET|PPHT|MCA|नर्सिंग|B\.Ed|D\.El\.Ed|PAT \/ PVPT/i.test(name))return "entrance";if(/पात्रता|TET|SET/i.test(name))return "eligibility";return "recruitment"}
 function renderExamOptions(){const s=$("exam");s.innerHTML='<option value="">अपनी परीक्षा / पद चुनें</option>';const groups=[["recruitment","भर्ती / पद आधारित परीक्षाएँ"],["entrance","प्रवेश परीक्षाएँ"],["eligibility","पात्रता परीक्षाएँ"]];let count=0;groups.forEach(([k,label])=>{const list=examList.filter(v=>examKind(v)===k);if(!list.length)return;const g=document.createElement("optgroup");g.label=label;list.forEach(v=>{g.append(new Option(v,v));count++});s.append(g)});$("examCount").textContent=count+" परीक्षाएँ उपलब्ध हैं। नीचे सीधे अपनी परीक्षा / पद चुनें.";}
-function openBoard(selectedBoard){board=selectedBoard;exam=subject=topic=test="";mark($("boards"),"[data-board]","data-board",board);examList=exams[board]||[];$("exam").value="";renderExamOptions();$("examHeading").textContent="अपनी परीक्षा चुनें";$("workspaceHeading").textContent=board+" — परीक्षा डैशबोर्ड";$("activeBoardPill").textContent="चयनित बोर्ड: "+board;resetFrom("examPanel");hide("boardPanel");reveal("boardWorkspace");reveal("examPanel");goTo("boardWorkspace")}
+function openBoard(selectedBoard){board=selectedBoard;exam=subject=topic=test="";subjects=[];mark($("boards"),"[data-board]","data-board",board);examList=exams[board]||[];$("exam").value="";renderExamOptions();$("examHeading").textContent="अपनी परीक्षा चुनें";$("workspaceHeading").textContent=board+" — परीक्षा डैशबोर्ड";$("activeBoardPill").textContent="चयनित बोर्ड: "+board;resetFrom("examPanel");hide("boardPanel");reveal("boardWorkspace");reveal("examPanel");goTo("boardWorkspace")}
 document.querySelectorAll("#boards [data-board]").forEach(btn=>btn.addEventListener("click",()=>openBoard(btn.dataset.board)));
 $("backBoards").addEventListener("click",()=>{board=exam=subject=topic=test="";resetFrom("examPanel");hide("boardWorkspace");reveal("boardPanel");goTo("boardPanel")});
 
 const hideExamViews=()=>["prelimsPaperStep","examDashboard","fullMockStepView","subjectStepView","topicStepView","aiTestView","papersView","syllabusView","topicsView","patternView","testPanel"].forEach(hide);
-$("exam").addEventListener("change",e=>{exam=e.target.value;subject=topic=test="";hideExamViews();$("start").disabled=true;if(!exam)return;$("selectedExamTitle").textContent=exam+" — परीक्षा डैशबोर्ड";$("paperName").innerHTML='<option value="सम्पूर्ण परीक्षा">सम्पूर्ण परीक्षा</option>';hide("examPanel");hide("boardIntro");if(board==="CGPSC"&&/राज्य सेवा परीक्षा/.test(exam)){reveal("prelimsPaperStep");goTo("prelimsPaperStep");return;}reveal("examDashboard");goTo("examDashboard")});
-$("prelimsPaperCards").addEventListener("click",e=>{const card=e.target.closest("[data-prelims-paper]");if(!card)return;const paper=card.dataset.prelimsPaper;$("paperName").innerHTML="";$("paperName").append(new Option(paper,paper));$("paperName").append(new Option("दोनों पेपर — Full Prelims","दोनों पेपर — Full Prelims"));$("selectedExamTitle").textContent=exam+" — "+paper;hide("prelimsPaperStep");reveal("examDashboard");goTo("examDashboard")});
+$("exam").addEventListener("change",e=>{exam=e.target.value;subject=topic=test="";hideExamViews();$("start").disabled=true;if(!exam)return;$("selectedExamTitle").textContent=exam+" — परीक्षा डैशबोर्ड";$("paperName").innerHTML='<option value="सम्पूर्ण परीक्षा">सम्पूर्ण परीक्षा</option>'+(board==="CGPSC"&&/राज्य सेवा परीक्षा/.test(exam)?'<option value="Tier-I — Prelims Paper-I (General Studies)">Tier-I — Prelims Paper-I</option><option value="Tier-II — Prelims Paper-II (Aptitude Test)">Tier-II — Prelims Paper-II</option><option value="दोनों पेपर — Full Prelims">दोनों पेपर — Full Prelims</option>':"");hide("examPanel");hide("boardIntro");if(board==="CGPSC"&&/राज्य सेवा परीक्षा/.test(exam)){reveal("prelimsPaperStep");goTo("prelimsPaperStep");return;}subjects=getSubjectsForExam();reveal("examDashboard");goTo("examDashboard")});
+$("prelimsPaperCards").addEventListener("click",e=>{const card=e.target.closest("[data-prelims-paper]");if(!card)return;const paper=card.dataset.prelimsPaper;$("paperName").innerHTML="";$("paperName").append(new Option(paper,paper));$("paperName").append(new Option("दोनों पेपर — Full Prelims","दोनों पेपर — Full Prelims"));$("selectedExamTitle").textContent=exam+" — "+paper;subjects=getSubjectsForExam();hide("prelimsPaperStep");reveal("examDashboard");goTo("examDashboard")});
 $("backPrelimsExam").addEventListener("click",()=>{hide("prelimsPaperStep");reveal("examPanel");reveal("boardIntro");goTo("examPanel")});
 $("backExamList").addEventListener("click",()=>{hideExamViews();reveal("boardIntro");reveal("examPanel");goTo("examPanel")});
 let activeMode="full";
 function resetMode(){subject=topic="";test="";$("start").disabled=true;$("topicSelectionNotice").textContent="टॉपिक चुनने के बाद AI टेस्ट जनरेट करें।"}
-$("fullMockChoice").addEventListener("click",()=>{activeMode="full";test="full";subject=topic="";hideExamViews();reveal("fullMockStepView");$("fullMockNotice").textContent=exam+" के पूरे परीक्षा-स्तर के लिए मॉक टेस्ट तैयार होगा।";goTo("fullMockStepView")});
-$("subjectWiseChoice").addEventListener("click",()=>{activeMode="subject";test="subject";subject=topic="";$("subjectCards").innerHTML=subjects.map((x,i)=>'<button type="button" class="tile" data-subject-index="'+i+'"><div class="emoji">📘</div><b>'+x+'</b><small>इस विषय के टॉपिक देखें</small></button>').join("");hideExamViews();reveal("subjectStepView");goTo("subjectStepView")});
+function renderFullMockSubjects(){const box=$("fullMockSubjectCards");subjects=getSubjectsForExam();box.innerHTML=subjects.map(x=>'<label class="tile" style="display:flex;align-items:center;gap:9px;min-height:54px;padding:10px"><input type="checkbox" value="'+x.replace(/"/g,"&quot;")+'" style="width:auto" '+(selectedMockSubjects.includes(x)?"checked":"")+'><span>'+x+'</span></label>').join("");}
+$("fullMockChoice").addEventListener("click",()=>{activeMode="full";test="full";subject=topic="";selectedMockSubjects=[];renderFullMockSubjects();hideExamViews();reveal("fullMockStepView");$("fullMockNotice").textContent=exam+" के पूरे परीक्षा-स्तर के लिए मॉक टेस्ट तैयार होगा।";goTo("fullMockStepView")});
+$("fullMockSubjectCards").addEventListener("change",()=>{selectedMockSubjects=[...$("fullMockSubjectCards").querySelectorAll('input[type="checkbox"]:checked')].map(x=>x.value);});
+$("subjectWiseChoice").addEventListener("click",()=>{activeMode="subject";test="subject";subject=topic="";subjects=getSubjectsForExam();$("subjectCards").innerHTML=subjects.map((x,i)=>'<button type="button" class="tile" data-subject-index="'+i+'"><div class="emoji">📘</div><b>'+x+'</b><small>इस विषय के टॉपिक देखें</small></button>').join("");hideExamViews();reveal("subjectStepView");goTo("subjectStepView")});
 $("subjectCards").addEventListener("click",e=>{const card=e.target.closest("[data-subject-index]");if(!card)return;subject=subjects[Number(card.dataset.subjectIndex)];topic="";$("topicStepTitle").textContent=subject+" — टॉपिक चुनें";const list=topics[subject]||[];$("topicCards").innerHTML=list.map((x,i)=>'<button type="button" class="tile" data-topic-index="'+i+'"><div class="emoji">🎯</div><b>'+x+'</b><small>इस टॉपिक से टेस्ट बनाएँ</small></button>').join("");resetMode();hideExamViews();reveal("topicStepView");goTo("topicStepView")});
 $("topicCards").addEventListener("click",e=>{const card=e.target.closest("[data-topic-index]");if(!card)return;topic=(topics[subject]||[])[Number(card.dataset.topicIndex)];test="topic";$("topicSelectionNotice").textContent="चयनित: "+subject+" → "+topic+"। अब AI टेस्ट जनरेट करें।";$("start").disabled=false;});
 document.querySelectorAll("[data-stepback]").forEach(btn=>btn.addEventListener("click",()=>{hideExamViews();if(btn.dataset.stepback==="subjects")reveal("subjectStepView");else reveal("examDashboard");goTo(btn.dataset.stepback==="subjects"?"subjectStepView":"examDashboard")}));
@@ -249,7 +304,8 @@ async function generateAiTest(){
  const batchSize=25, totalBatches=Math.ceil(count/batchSize), testMode="offline";
  const examType=board==="CGPSC"?"cg_state":board==="CG SSB"?"cg_ssb":"cg_vyapam";
  const scope=test==="full"?"full_exam":"subtopic";
- const topicLabel=test==="full"?(paperName+" — "+exam+" का पूर्ण पेपर"):(topic+" ("+subject+")");
+ const mockSubjects=selectedMockSubjects.length?selectedMockSubjects:subjects;
+ const topicLabel=test==="full"?(paperName+" — "+exam+" का पूर्ण पेपर"+(selectedMockSubjects.length?" — चुने हुए विषय: "+selectedMockSubjects.join(", "):" — विस्तृत परीक्षा सिलेबस")):(topic+" ("+subject+")");
  btn.disabled=true;btn.textContent="प्रश्नपत्र तैयार हो रहा है…";
  const notice=$(test==="full"?"fullMockNotice":"topicSelectionNotice");
  notice.textContent="AI सेवा से संपर्क किया जा रहा है। प्रश्नपत्र छोटे भागों में तैयार होगा ताकि लंबा अनुरोध विफल न हो।";
@@ -260,7 +316,7 @@ async function generateAiTest(){
    notice.textContent="प्रश्नपत्र तैयार हो रहा है… भाग "+(batch+1)+" / "+totalBatches+" ("+allQuestions.length+" / "+count+" प्रश्न तैयार)";
    const response=await fetch("https://wxbwqjvhosjjdigyhmxa.supabase.co/functions/v1/exam-astra-ai",{
     method:"POST",headers:{"Content-Type":"application/json","apikey":"sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk"},
-    body:JSON.stringify({action:"generate_test",exam_type:examType,topic:topicLabel,count:batchCount,language:"hi",test_scope:scope,paper_name:paperName,display_mode:testMode,scope_instructions:"चुने हुए छत्तीसगढ़ राज्य परीक्षा बोर्ड और चुने गए पद/परीक्षा के अनुरूप ही प्रश्न बनाएं। विषय: "+subject+"। टॉपिक: "+topic+"। सामान्य या असंबंधित विषय न जोड़ें। सटीक आधिकारिक PYQ होने का दावा न करें; यह परीक्षा-शैली अभ्यास है। यह प्रश्नपत्र का भाग "+(batch+1)+" / "+totalBatches+" है। पिछले भागों में पूछे गए प्रश्न न दोहराएँ।",exam_rules:{evidence:"practice-aligned; exact post syllabus and shift pattern not verified",construction:"प्रश्न केवल चुने हुए परीक्षा, विषय और टॉपिक के अनुरूप हों। चार स्पष्ट विकल्प, एक सही उत्तर और उपयोगी हिंदी व्याख्या दें। छत्तीसगढ़-विशिष्ट विषय में तथ्यात्मक शुद्धता प्राथमिक रखें।",cautions:"वास्तविक PYQ होने का दावा न करें। आधिकारिक अधिसूचना से सत्यापन के बिना प्रश्न संख्या, अंक या नेगेटिव मार्किंग का दावा न करें।",difficulty:{moderate:40,hard:40,very_hard:20}}})
+    body:JSON.stringify({action:"generate_test",exam_type:examType,topic:topicLabel,count:batchCount,language:"hi",test_scope:scope,paper_name:paperName,display_mode:testMode,scope_instructions:"परीक्षा बोर्ड: "+board+"। सटीक परीक्षा/पद: "+exam+"। पेपर: "+paperName+"। केवल परीक्षा-विशिष्ट सिलेबस के अनुरूप प्रश्न बनाएं। शामिल विषय: "+(test==="full"?(selectedMockSubjects.length?selectedMockSubjects:mockSubjects).join(", "):subject)+"। चयनित टॉपिक: "+topic+"। विषयों के उपविषय, अवधारणाएँ, तथ्य एवं अनुप्रयोग का संतुलित कवरेज दें। CG परीक्षाओं में छत्तीसगढ़ इतिहास, भूगोल, जनजाति, संस्कृति, प्रशासन, अर्थव्यवस्था एवं योजनाओं को परीक्षा के अनुरूप शामिल करें। सामान्य/असंबंधित प्रश्न न जोड़ें। सटीक PYQ होने का दावा न करें; यह syllabus-aligned practice mock है। यह भाग "+(batch+1)+" / "+totalBatches+" है; प्रश्न न दोहराएँ।",exam_rules:{evidence:"practice-aligned; exact post syllabus and shift pattern not verified",construction:"प्रश्न केवल चुने हुए परीक्षा, विषय और टॉपिक के अनुरूप हों। चार स्पष्ट विकल्प, एक सही उत्तर और उपयोगी हिंदी व्याख्या दें। छत्तीसगढ़-विशिष्ट विषय में तथ्यात्मक शुद्धता प्राथमिक रखें।",cautions:"वास्तविक PYQ होने का दावा न करें। आधिकारिक अधिसूचना से सत्यापन के बिना प्रश्न संख्या, अंक या नेगेटिव मार्किंग का दावा न करें।",difficulty:{moderate:40,hard:40,very_hard:20}}})
    });
    let data={};
    try{data=await response.json()}catch{throw new Error("AI सेवा से सही जवाब नहीं मिला (HTTP "+response.status+")");}
@@ -277,7 +333,7 @@ async function generateAiTest(){
  }catch(err){notice.textContent="प्रश्नपत्र तैयार नहीं हो पाया: "+(err.message||"कनेक्शन में समस्या")+". आपका चयन सुरक्षित है—फिर से Generate करें।";}
  finally{btn.disabled=false;btn.textContent=test==="full"?"✨ Full Mock Test Generate करें":"✨ AI टेस्ट जनरेट करें";}
 }
-$("exitAiTest").addEventListener("click",()=>{if(elapsedTimer)clearInterval(elapsedTimer);hide("aiTestView");reveal("examDashboard");goTo("examDashboard")});
+$("exitAiTest").addEventListener("click",()=>{if(elapsedTimer)clearInterval(elapsedTimer);hide("aiTestView");reveal(test==="full"?"fullMockStepView":"topicStepView");goTo(test==="full"?"fullMockStepView":"topicStepView")});
 $("start").addEventListener("click",generateAiTest);
 $("fullMockGenerate").addEventListener("click",()=>{test="full";subject=topic="";generateAiTest()});
 $("submitAiTest").addEventListener("click",()=>{
