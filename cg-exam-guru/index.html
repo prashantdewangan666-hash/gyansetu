@@ -53,7 +53,7 @@
 <div class="panel" style="background:#fff8e8">
 <label for="paperName"><b>पेपर / टियर चुनें</b></label>
 <select id="paperName" style="margin:7px 0 13px"><option value="सम्पूर्ण परीक्षा">सम्पूर्ण परीक्षा</option></select>
-<div id="fullMockCountInfo" class="notice" style="margin-bottom:12px">पैटर्न सत्यापित न होने पर 100 प्रश्नों का अभ्यास सेट बनेगा।</div>
+<div id="fullMockCountInfo" class="notice" style="margin-bottom:12px">आधिकारिक प्रश्न संख्या, समय, अंक और नेगेटिव मार्किंग तभी लागू होंगे जब चुनी हुई परीक्षा / पद का नवीनतम आधिकारिक पैटर्न सत्यापित हो। अन्यथा इसे अभ्यास मॉक के रूप में स्पष्ट दिखाया जाएगा।</div>
 <div id="fullMockNotice" class="notice">पूरी परीक्षा के सभी विषयों को शामिल करके अभ्यास टेस्ट तैयार होगा।</div>
 <button id="fullMockGenerate" type="button" class="primary" style="width:100%;margin-top:10px">✨ Full Mock Test Generate करें</button>
 </div></section>
@@ -334,7 +334,7 @@ $("selectAllTopics").addEventListener("click",()=>{selectedTopics=[...new Set(se
 $("clearTopics").addEventListener("click",()=>{selectedTopics=[];topic="";refreshTopicSelection();});
 $("topicQuestionCount").addEventListener("change",refreshTopicSelection);
 document.querySelectorAll("[data-stepback]").forEach(btn=>btn.addEventListener("click",()=>{hideExamViews();if(btn.dataset.stepback==="subjects")reveal("subjectStepView");else reveal("examDashboard");goTo(btn.dataset.stepback==="subjects"?"subjectStepView":"examDashboard")}));
-$("paperName").addEventListener("change",()=>{$("fullMockCountInfo").textContent=$("paperName").value.includes("दोनों पेपर")?"दोनों पेपर के लिए 200 प्रश्नों का अभ्यास सेट (100 + 100)।":"चुने हुए पेपर के लिए 100 प्रश्नों का अभ्यास सेट; आधिकारिक पैटर्न की पुष्टि होने पर वास्तविक संख्या लागू होगी।"});
+$("paperName").addEventListener("change",()=>{$("fullMockCountInfo").textContent=$("paperName").value.includes("दोनों पेपर")?"दोनों पेपर चुने गए हैं। आधिकारिक पैटर्न के अनुसार प्रत्येक पेपर की प्रश्न संख्या और अवधि लागू की जानी चाहिए।":"चुना गया पेपर: "+$("paperName").value+"। आधिकारिक संख्या/अवधि सत्यापित न होने पर बनने वाला सेट केवल अभ्यास मॉक होगा।"});
 $("syllabusContent").addEventListener("click",e=>{const b=e.target.closest("[data-syllabus-subject]");if(!b)return;subject=b.dataset.syllabusSubject;$("topicViewTitle").textContent=subject+" — टॉपिक";$("topicContent").innerHTML="";$("topicNotice").textContent="इस विषय के टॉपिक आधिकारिक सिलेबस से सत्यापित होने के बाद यहाँ खुलेंगे।";hide("syllabusView");reveal("topicsView");goTo("topicsView")});
 document.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",()=>{["papersView","syllabusView","topicsView","patternView","testPanel"].forEach(hide);const target=b.dataset.back==="syllabus"?"syllabusView":"examDashboard";reveal(target);goTo(target)}));
 $("tests").addEventListener("click",e=>{const b=e.target.closest("[data-test]");if(!b)return;test=b.dataset.test;mark($("tests"),"[data-test]","data-test",test);$("start").disabled=false;reveal("summary");const labels={full:"Full Mock Test",subject:"Subject-wise Test",topic:"Topic-wise Test",pyq:"Previous Year Paper"};$("summary").innerHTML='<b>आपका चयन:</b><br>'+board+' → '+exam+'<br>विषय: '+subject+'<br>टॉपिक: '+topic+'<br>टेस्ट: '+labels[test]+'<br><br><span class="pill">अगला चरण</span><br>इस परीक्षा की आधिकारिक प्रश्न संख्या, समय, अंक-वितरण और नेगेटिव मार्किंग सत्यापित करके टेस्ट इंजन से जोड़ी जाएगी।'});
