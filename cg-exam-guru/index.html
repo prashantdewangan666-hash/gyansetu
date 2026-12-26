@@ -244,29 +244,37 @@ function renderOffline(){
 }
 async function generateAiTest(){
  const btn=test==="full"?$("fullMockGenerate"):$("start"); if(btn.disabled)return;
- const paperName=test==="full"?$("paperName").value:""; const count=test==="full"?(paperName.includes("दोनों पेपर")?200:100):(Number($("topicQuestionCount").value)||25); const testMode="offline";
+ const paperName=test==="full"?$("paperName").value:"";
+ const count=test==="full"?(paperName.includes("दोनों पेपर")?200:100):(Number($("topicQuestionCount").value)||25);
+ const batchSize=25, totalBatches=Math.ceil(count/batchSize), testMode="offline";
  const examType=board==="CGPSC"?"cg_state":board==="CG SSB"?"cg_ssb":"cg_vyapam";
  const scope=test==="full"?"full_exam":"subtopic";
  const topicLabel=test==="full"?(paperName+" — "+exam+" का पूर्ण पेपर"):(topic+" ("+subject+")");
- btn.disabled=true;btn.textContent="प्रश्न तैयार हो रहे हैं…";
+ btn.disabled=true;btn.textContent="प्रश्नपत्र तैयार हो रहा है…";
  const notice=$(test==="full"?"fullMockNotice":"topicSelectionNotice");
- notice.textContent="AI सेवा से संपर्क किया जा रहा है। कृपया प्रतीक्षा करें।";
+ notice.textContent="AI सेवा से संपर्क किया जा रहा है। प्रश्नपत्र छोटे भागों में तैयार होगा ताकि लंबा अनुरोध विफल न हो।";
  try{
-  const response=await fetch("https://wxbwqjvhosjjdigyhmxa.supabase.co/functions/v1/exam-astra-ai",{
-   method:"POST",headers:{"Content-Type":"application/json","apikey":"sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk"},
-   body:JSON.stringify({action:"generate_test",exam_type:examType,topic:topicLabel,count,language:"hi",test_scope:scope,paper_name:paperName,display_mode:testMode,scope_instructions:"चुने हुए छत्तीसगढ़ राज्य परीक्षा बोर्ड और चुने गए पद/परीक्षा के अनुरूप ही प्रश्न बनाएं। विषय: "+subject+"। टॉपिक: "+topic+"। सामान्य या असंबंधित विषय न जोड़ें। सटीक आधिकारिक PYQ होने का दावा न करें; यह परीक्षा-शैली अभ्यास है।",exam_rules:{evidence:"practice-aligned; exact post syllabus and shift pattern not verified",construction:"प्रश्न केवल चुने गए विषय और टॉपिक से हों। चार स्पष्ट विकल्प, एक सही उत्तर और उपयोगी हिंदी व्याख्या दें। छत्तीसगढ़-विशिष्ट विषय में तथ्यात्मक शुद्धता प्राथमिक रखें।",cautions:"वास्तविक PYQ होने का दावा न करें। आधिकारिक अधिसूचना से सत्यापन के बिना प्रश्न संख्या, अंक या नेगेटिव मार्किंग का दावा न करें।",difficulty:{moderate:40,hard:40,very_hard:20}}})
-  });
-  const data=await response.json();
-  if(!response.ok||!Array.isArray(data.questions)||!data.questions.length)throw new Error(data.error||"AI से प्रश्न प्राप्त नहीं हुए।");
-  activeAiQuestions=data.questions;
-  $("aiTestTitle").textContent=test==="full"?exam+" — Full Mock Test":exam+" — "+subject+" / "+topic+" टेस्ट";
-  $("aiTestMeta").textContent=activeAiQuestions.length+" प्रश्न • अभ्यास टेस्ट • प्रत्येक प्रश्न के लिए एक विकल्प चुनें";
-  answers=Array(activeAiQuestions.length).fill(null);
+  const allQuestions=[];
+  for(let batch=0;batch<totalBatches;batch++){
+   const batchCount=Math.min(batchSize,count-allQuestions.length);
+   notice.textContent="प्रश्नपत्र तैयार हो रहा है… भाग "+(batch+1)+" / "+totalBatches+" ("+allQuestions.length+" / "+count+" प्रश्न तैयार)";
+   const response=await fetch("https://wxbwqjvhosjjdigyhmxa.supabase.co/functions/v1/exam-astra-ai",{
+    method:"POST",headers:{"Content-Type":"application/json","apikey":"sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk"},
+    body:JSON.stringify({action:"generate_test",exam_type:examType,topic:topicLabel,count:batchCount,language:"hi",test_scope:scope,paper_name:paperName,display_mode:testMode,scope_instructions:"चुने हुए छत्तीसगढ़ राज्य परीक्षा बोर्ड और चुने गए पद/परीक्षा के अनुरूप ही प्रश्न बनाएं। विषय: "+subject+"। टॉपिक: "+topic+"। सामान्य या असंबंधित विषय न जोड़ें। सटीक आधिकारिक PYQ होने का दावा न करें; यह परीक्षा-शैली अभ्यास है। यह प्रश्नपत्र का भाग "+(batch+1)+" / "+totalBatches+" है। पिछले भागों में पूछे गए प्रश्न न दोहराएँ।",exam_rules:{evidence:"practice-aligned; exact post syllabus and shift pattern not verified",construction:"प्रश्न केवल चुने हुए परीक्षा, विषय और टॉपिक के अनुरूप हों। चार स्पष्ट विकल्प, एक सही उत्तर और उपयोगी हिंदी व्याख्या दें। छत्तीसगढ़-विशिष्ट विषय में तथ्यात्मक शुद्धता प्राथमिक रखें।",cautions:"वास्तविक PYQ होने का दावा न करें। आधिकारिक अधिसूचना से सत्यापन के बिना प्रश्न संख्या, अंक या नेगेटिव मार्किंग का दावा न करें।",difficulty:{moderate:40,hard:40,very_hard:20}}})
+   });
+   let data={};
+   try{data=await response.json()}catch{throw new Error("AI सेवा से सही जवाब नहीं मिला (HTTP "+response.status+")");}
+   if(!response.ok||!Array.isArray(data.questions)||data.questions.length!==batchCount)throw new Error(data.error||("भाग "+(batch+1)+" में पूरे प्रश्न नहीं मिले। कृपया दोबारा कोशिश करें।"));
+   allQuestions.push(...data.questions);
+  }
+  activeAiQuestions=allQuestions;
+  $("aiTestTitle").textContent=test==="full"?exam+" — "+paperName+" • Offline Full Mock Test":exam+" — "+subject+" / "+topic+" टेस्ट";
   $("aiTestMeta").textContent=activeAiQuestions.length+" प्रश्न • प्रश्नपत्र प्रारूप • अभ्यास टेस्ट";
+  answers=Array(activeAiQuestions.length).fill(null);
   $("submitAiTest").disabled=false;
   renderOffline();
- $("aiResult").classList.add("hidden");hide("examDashboard");hide("fullMockStepView");hide("topicStepView");reveal("aiTestView");goTo("aiTestView");
- }catch(err){notice.textContent="टेस्ट जनरेट नहीं हुआ: "+(err.message||"कनेक्शन में समस्या")+". दोबारा कोशिश करें।";}
+  $("aiResult").classList.add("hidden");hide("examDashboard");hide("fullMockStepView");hide("topicStepView");reveal("aiTestView");goTo("aiTestView");
+ }catch(err){notice.textContent="प्रश्नपत्र तैयार नहीं हो पाया: "+(err.message||"कनेक्शन में समस्या")+". आपका चयन सुरक्षित है—फिर से Generate करें।";}
  finally{btn.disabled=false;btn.textContent=test==="full"?"✨ Full Mock Test Generate करें":"✨ AI टेस्ट जनरेट करें";}
 }
 $("exitAiTest").addEventListener("click",()=>{if(elapsedTimer)clearInterval(elapsedTimer);hide("aiTestView");reveal("examDashboard");goTo("examDashboard")});
