@@ -87,7 +87,7 @@
 .topic-pick.active .topic-pick-mark{background:#922323;color:#fff}
 #subjectStepView,#topicStepView{padding-bottom:14px}
 @media(max-width:600px){.bottom-actionbar{position:sticky;bottom:7px;margin-left:-3px;margin-right:-3px}.topic-actionbar{gap:7px}.topic-actionbar label{font-size:12px}}
-</style></head><body>
+</style><style>.subtopic-heading{font-size:14px;margin:14px 0 6px;color:#8b2727;padding-top:8px;border-top:1px solid #eee2cf}.subtopic-pick{font-size:13px;font-weight:550}</style></head><body>
 <header><div class="brand"><span>CG</span> EXAM GURU</div><div class="tagline">छत्तीसगढ़ प्रतियोगी परीक्षाओं की स्मार्ट तैयारी</div></header>
 <main><section class="panel" id="boardPanel"><h2>1. परीक्षा बोर्ड चुनें</h2><p class="hint">अपनी भर्ती परीक्षा आयोजित करने वाले बोर्ड / श्रेणी का चयन करें।</p><div class="grid" id="boards">
 <button type="button" class="tile" data-board="CGPSC"><div class="emoji">🏛️</div><b>CGPSC</b><small>राज्य सेवा एवं आयोग की अधिसूचित परीक्षाएँ</small></button>
@@ -132,9 +132,15 @@
  <div class="bottom-actionbar"><button type="button" class="primary" id="continueToTopics" disabled>टॉपिक चुनें →</button></div>
 </section>
 <section class="panel hidden syllabus-builder" id="topicStepView">
- <div class="builder-head"><button type="button" class="secondary-action" id="backToSubjectList">← विषय बदलें</button><h2>टॉपिक चुनें</h2><p id="topicStepTitle">चुने हुए विषयों के टॉपिक नीचे हैं। एक से अधिक टॉपिक चुन सकते हैं।</p></div>
+ <div class="builder-head"><button type="button" class="secondary-action" id="backToSubjectList">← विषय बदलें</button><h2>टॉपिक चुनें</h2><p id="topicStepTitle">चुने हुए विषयों के टॉपिक नीचे हैं। एक या अधिक टॉपिक चुनें।</p></div>
  <div id="topicChoiceList" class="topic-builder-groups"></div>
  <div id="topicSelectionNotice" class="notice">कम से कम एक टॉपिक चुनें।</div>
+ <div class="bottom-actionbar"><button id="continueToSubtopics" class="primary" disabled>सबटॉपिक चुनें →</button></div>
+</section>
+<section class="panel hidden syllabus-builder" id="subtopicStepView">
+ <div class="builder-head"><button type="button" class="secondary-action" id="backToTopicList">← टॉपिक बदलें</button><h2>सबटॉपिक चुनें</h2><p id="subtopicStepTitle">चुने हुए टॉपिक के अंदर से प्रश्न चुनें।</p></div>
+ <div id="subtopicChoiceList" class="topic-builder-groups"></div>
+ <div id="subtopicSelectionNotice" class="notice">कम से कम एक सबटॉपिक चुनें।</div>
  <div class="bottom-actionbar topic-actionbar"><label>प्रश्न संख्या<select id="topicQuestionCount"><option value="10">10</option><option value="25" selected>25</option><option value="50">50</option><option value="75">75</option><option value="100">100</option></select></label><button id="start" class="primary" disabled>टेस्ट जनरेट करें</button></div>
 </section>
 <section class="panel hidden" id="aiTestView">
@@ -631,7 +637,7 @@ $("backExamList").addEventListener("click",()=>{hideExamViews();reveal("boardInt
 let activeMode="full";
 function resetMode(){subject=topic="";test="";setElementDisabled("start",true);$("topicSelectionNotice").textContent="टॉपिक चुनने के बाद AI टेस्ट जनरेट करें।"}
 $("fullMockChoice").addEventListener("click",()=>{activeMode="full";test="full";subject=topic="";hideExamViews();reveal("examPanel");$("examHeading").textContent=board+" — Full Mock Test के लिए परीक्षा चुनें";$("examCount").textContent="परीक्षा चुनने के बाद उसी के सत्यापित विषय और पेपर पैटर्न के अनुसार मॉक टेस्ट खुलेगा।";goTo("examPanel")});
-let selectedSubjects=[],selectedTopics=[];
+let selectedSubjects=[],selectedTopics=[],selectedParentTopics=[];
 function topicId(subjectName,parent,child){return subjectName+"|||"+parent+"|||"+child}
 function getSubjectTopicMap(name){const parents=getTopicsForSubject(name);return parents.map(parent=>{const source=Object.values(topicSubtopics).map(group=>group&&group[parent]).find(Boolean);return {parent,children:(topicSubtopics[name]&&topicSubtopics[name][parent])||(topicSubtopics[parent]&&Object.values(topicSubtopics[parent]).flat())||source||[parent]}})}
 let currentSubject="",currentTopic="";
@@ -654,12 +660,11 @@ function renderTopicChoices(){
   const group=document.createElement("section");group.className="topic-subject-group";
   const heading=document.createElement("h3");heading.textContent=name;group.append(heading);
   getSubjectTopicMap(name).forEach(({parent})=>{
-   const id=topicId(name,parent,parent),chosen=selectedTopics.includes(id);
+   const id=topicId(name,parent,parent),chosen=selectedParentTopics.includes(id);
    const b=document.createElement("button");b.type="button";b.className="topic-pick"+(chosen?" active":"");
    const mark=document.createElement("span");mark.className="topic-pick-mark";mark.textContent=chosen?"✓":"＋";
-   const label=document.createElement("span");label.textContent=parent;
-   b.append(mark,label);
-   b.addEventListener("click",()=>{selectedTopics=selectedTopics.includes(id)?selectedTopics.filter(x=>x!==id):[...selectedTopics,id];topic=selectedTopics.join(", ");renderTopicChoices();refreshTopicNotice()});
+   const label=document.createElement("span");label.textContent=parent;b.append(mark,label);
+   b.addEventListener("click",()=>{selectedParentTopics=selectedParentTopics.includes(id)?selectedParentTopics.filter(x=>x!==id):[...selectedParentTopics,id];renderTopicChoices();refreshTopicNotice()});
    group.append(b);
   });
   host.append(group);
@@ -667,17 +672,47 @@ function renderTopicChoices(){
  refreshTopicNotice();
 }
 function refreshTopicNotice(){
- const n=selectedTopics.length;
+ const n=selectedParentTopics.length;
  $("topicSelectionNotice").textContent=n?n+" टॉपिक चुने गए • "+selectedSubjects.length+" विषय":"कम से कम एक टॉपिक चुनें।";
+ setElementDisabled("continueToSubtopics",n===0);
+}
+function renderSubtopicChoices(){
+ const host=$("subtopicChoiceList");host.replaceChildren();
+ selectedSubjects.forEach(name=>{
+  const chosenParents=selectedParentTopics.map(id=>id.split("|||")).filter(p=>p[0]===name);
+  if(!chosenParents.length)return;
+  const group=document.createElement("section");group.className="topic-subject-group";
+  const heading=document.createElement("h3");heading.textContent=name;group.append(heading);
+  chosenParents.forEach(([,parent])=>{
+   const entry=getSubjectTopicMap(name).find(x=>x.parent===parent);if(!entry)return;
+   const subhead=document.createElement("h4");subhead.textContent=parent;subhead.className="subtopic-heading";group.append(subhead);
+   entry.children.forEach(child=>{
+    const id=topicId(name,parent,child),chosen=selectedTopics.includes(id);
+    const b=document.createElement("button");b.type="button";b.className="topic-pick subtopic-pick"+(chosen?" active":"");
+    const mark=document.createElement("span");mark.className="topic-pick-mark";mark.textContent=chosen?"✓":"＋";
+    const label=document.createElement("span");label.textContent=child;b.append(mark,label);
+    b.addEventListener("click",()=>{selectedTopics=selectedTopics.includes(id)?selectedTopics.filter(x=>x!==id):[...selectedTopics,id];topic=selectedTopics.join(", ");b.classList.toggle("active",selectedTopics.includes(id));mark.textContent=selectedTopics.includes(id)?"✓":"＋";refreshSubtopicNotice()});
+    group.append(b);
+   });
+  });
+  host.append(group);
+ });
+ refreshSubtopicNotice();
+}
+function refreshSubtopicNotice(){
+ const n=selectedTopics.length;
+ $("subtopicSelectionNotice").textContent=n?n+" सबटॉपिक चुने गए • "+selectedSubjects.length+" विषय":"कम से कम एक सबटॉपिक चुनें।";
  setElementDisabled("start",n===0);
 }
 $("subjectWiseChoice").addEventListener("click",()=>{
- activeMode="subject";test="topic";exam="";subject=topic="";selectedSubjects=[];selectedTopics=[];
+ activeMode="subject";test="topic";exam="";subject=topic="";selectedSubjects=[];selectedTopics=[];selectedParentTopics=[];
  subjects=getSubjectsForBoard(board);renderSubjectChoices();hideExamViews();reveal("subjectStepView");goTo("subjectStepView");
 });
-$("continueToTopics").addEventListener("click",()=>{if(!selectedSubjects.length)return;subject=selectedSubjects.join(", ");selectedTopics=[];topic="";$("topicStepTitle").textContent="चुने हुए विषय: "+subject;renderTopicChoices();hideExamViews();reveal("topicStepView");goTo("topicStepView")});
+$("continueToTopics").addEventListener("click",()=>{if(!selectedSubjects.length)return;subject=selectedSubjects.join(", ");selectedTopics=[];selectedParentTopics=[];topic="";$("topicStepTitle").textContent="चुने हुए विषय: "+subject;renderTopicChoices();hideExamViews();reveal("topicStepView");goTo("topicStepView")});
 $("backToSubjectList").addEventListener("click",()=>{renderSubjectChoices();hideExamViews();reveal("subjectStepView");goTo("subjectStepView")});
-$("topicQuestionCount").addEventListener("change",refreshTopicNotice);
+$("continueToSubtopics").addEventListener("click",()=>{if(!selectedParentTopics.length)return;selectedTopics=[];topic="";$("subtopicStepTitle").textContent="चुने हुए टॉपिक के सबटॉपिक चुनें";renderSubtopicChoices();hideExamViews();reveal("subtopicStepView");goTo("subtopicStepView")});
+$("backToTopicList").addEventListener("click",()=>{renderTopicChoices();hideExamViews();reveal("topicStepView");goTo("topicStepView")});
+$("topicQuestionCount").addEventListener("change",refreshSubtopicNotice);
 document.querySelectorAll("[data-stepback]").forEach(btn=>btn.addEventListener("click",()=>{hideExamViews();const target=btn.dataset.stepback==="dashboard"?"boardModeChoice":"subjectStepView";reveal(target);goTo(target)}));
 $("paperName").addEventListener("change",()=>{$("fullMockCountInfo").textContent=$("paperName").value.includes("दोनों पेपर")?"दोनों पेपर चुने गए हैं। आधिकारिक पैटर्न के अनुसार प्रत्येक पेपर की प्रश्न संख्या और अवधि लागू की जानी चाहिए।":"चुना गया पेपर: "+$("paperName").value+"। आधिकारिक संख्या/अवधि सत्यापित न होने पर बनने वाला सेट केवल अभ्यास मॉक होगा।"});
 $("syllabusContent").addEventListener("click",e=>{const b=e.target.closest("[data-syllabus-subject]");if(!b)return;subject=b.dataset.syllabusSubject;$("topicViewTitle").textContent=subject+" — टॉपिक";$("topicContent").innerHTML="";$("topicNotice").textContent="इस विषय के टॉपिक आधिकारिक सिलेबस से सत्यापित होने के बाद यहाँ खुलेंगे।";hide("syllabusView");reveal("topicsView");goTo("topicsView")});
@@ -802,7 +837,7 @@ async function generateAiTest(){
  finally{btn.disabled=false;btn.textContent=test==="full"?"✨ Full Mock Test Generate करें":"✨ AI टेस्ट जनरेट करें";}
 }
 if($("submitAiTest"))$("submitAiTest").addEventListener("click",()=>submitExam(false));
-$("exitAiTest").addEventListener("click",()=>{if(elapsedTimer)clearInterval(elapsedTimer);hide("aiTestView");const target=test==="full"?"fullMockStepView":"topicStepView";reveal(target);goTo(target)});
+$("exitAiTest").addEventListener("click",()=>{if(elapsedTimer)clearInterval(elapsedTimer);hide("aiTestView");const target=test==="full"?"fullMockStepView":"subtopicStepView";reveal(target);goTo(target)});
 $("start").addEventListener("click",generateAiTest);
 $("fullMockGenerate").addEventListener("click",e=>{e.preventDefault();if($("fullMockGenerate").dataset.busy==="1")return;test="full";activeMode="full";subject=topic="";setElementDisabled("fullMockGenerate",false);generateAiTest()});
 
