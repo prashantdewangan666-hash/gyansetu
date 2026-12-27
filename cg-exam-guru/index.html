@@ -814,7 +814,7 @@ async function generateAiTest(){
  const selectedTopicMap=selectedSubjects.map(name=>({subject:name,topics:selectedTopics.filter(id=>id.startsWith(name+"|||")).map(id=>{const p=id.split("|||");return p[1]+" → "+p[2]})})).filter(x=>x.topics.length);
  const topicLabel=test==="full"?(paperName+" — "+exam+" का पूर्ण पेपर — बोर्ड "+board+" — परीक्षा-विशिष्ट विषय: "+mockSubjects.join(", ")+" — आधिकारिक सिलेबस और उपलब्ध अंक-विभाजन के अनुसार संतुलित प्रश्न वितरण"):("चयनित विषय-टॉपिक मैप: "+selectedTopicMap.map(x=>x.subject+": "+x.topics.join(", ")).join(" | "));
  btn.disabled=true;btn.textContent="प्रश्नपत्र तैयार हो रहा है…";
- const notice=$(test==="full"?"fullMockNotice":"topicSelectionNotice");
+ const notice=$(test==="full"?"fullMockNotice":"subtopicSelectionNotice");
  notice.textContent="AI सेवा से संपर्क किया जा रहा है। प्रश्नपत्र छोटे भागों में तैयार होगा ताकि लंबा अनुरोध विफल न हो।";
  try{
   const allQuestions=[];
