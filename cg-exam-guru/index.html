@@ -138,13 +138,7 @@
  <div id="topicSelectionNotice" class="notice">कम से कम एक टॉपिक चुनें।</div>
  <div class="bottom-actionbar topic-actionbar"><label>प्रश्न संख्या<select id="topicQuestionCount"><option value="10">10</option><option value="25" selected>25</option><option value="50">50</option><option value="75">75</option><option value="100">100</option></select></label><button id="start" class="primary" disabled>टेस्ट जनरेट करें</button></div>
 </section>
-<section class="panel hidden syllabus-builder" id="subtopicStepView">
- <div class="builder-head"><button type="button" class="secondary-action" id="backToTopicList">← टॉपिक</button><h2 id="subtopicStepTitle">सबटॉपिक चुनें</h2><p>एक या अधिक सबटॉपिक चुनें। फिर टेस्ट जनरेट करें।</p></div>
- <div class="selection-tools"><button type="button" class="secondary-action" id="selectAllSubtopics">सभी सबटॉपिक चुनें</button><button type="button" class="secondary-action" id="clearSubtopics">चयन हटाएँ</button></div>
- <div id="subtopicChoiceList" class="topic-builder-groups"></div>
- <div id="subtopicSelectionNotice" class="notice">कम से कम एक सबटॉपिक चुनें।</div>
- <button id="start" class="primary" disabled style="position:sticky;bottom:10px;width:100%;margin-top:14px;z-index:5">✨ टेस्ट जनरेट करें</button>
-</section><section class="panel hidden" id="aiTestView">
+<section class="panel hidden" id="aiTestView">
 <div id="examToolbar" class="paper-toolbar"><div class="paper-menu-wrap"><button type="button" class="secondary-action paper-menu-button" id="paperQuestionMenu" aria-label="मेन्यू खोलें">⋮</button></div><div id="paperTopTimer" class="paper-top-timer">⏱ <b id="sideTimerValue">--:--</b></div></div><div id="paperQuestionDrawer" class="paper-question-drawer hidden"><div class="drawer-head"><b>पेपर मेन्यू</b><button type="button" class="secondary-action" id="closeQuestionDrawer">बंद करें ✕</button></div><div class="drawer-actions"><button type="button" class="secondary-action" id="showQuestionNumbers">प्रश्न संख्या</button><button type="button" class="secondary-action" id="zoomOut">A− छोटा</button><button type="button" class="secondary-action" id="zoomIn">A+ बड़ा</button><button type="button" class="secondary-action" id="exitAiTest">डैशबोर्ड</button></div><div id="paperQuestionNumbers" class="paper-number-grid hidden"></div><p class="hint">हरे नंबरों के उत्तर चुने जा चुके हैं। किसी नंबर को छूकर उस प्रश्न वाले पेज पर जाएँ।</p></div>
 <h2 id="aiTestTitle" style="margin-top:14px">AI टेस्ट</h2><p class="hint" id="aiTestMeta"></p>
 <div id="aiQuestions" class="a4-paper"></div>
@@ -588,7 +582,7 @@ function getTopicsForSubject(name){
  };
  return [...new Set(aliases[name]||topics[name]||[])];
 }
-function getSubjectsForBoard(b){if(b==="CGPSC")return [...profileKeys.cg,...profileKeys.india,...profileKeys.science,...profileKeys.apt,"विश्व इतिहास","विश्व का भूगोल","भारतीय दर्शन, कला एवं संस्कृति","छत्तीसगढ़ी भाषा एवं साहित्य"];if(b==="CG SSB")return ["कम्प्यूटर की सामान्य जानकारी","सामान्य अध्ययन","छत्तीसगढ़ सामान्य ज्ञान","सामान्य मानसिक योग्यता","सामान्य गणित","सामान्य हिन्दी","General English"];return [...profileKeys.cg,...profileKeys.india,...profileKeys.science,...profileKeys.apt,"कम्प्यूटर एवं सूचना प्रौद्योगिकी","हिंदी व्याकरण","हिंदी शब्द ज्ञान एवं बोध","English Comprehension","भौतिक विज्ञान","रसायन विज्ञान","जीव विज्ञान"]}
+function getSubjectsForBoard(b){const cgCore=["छत्तीसगढ़ का प्राचीन इतिहास","छत्तीसगढ़ का मध्यकालीन इतिहास","छत्तीसगढ़ का आधुनिक इतिहास","छत्तीसगढ़ का भूगोल","छत्तीसगढ़ की जनजातियाँ","छत्तीसगढ़ की कला एवं संस्कृति","छत्तीसगढ़ की अर्थव्यवस्था","छत्तीसगढ़ समसामयिकी"];const common=[...profileKeys.india,...profileKeys.science,...profileKeys.apt];if(b==="CGPSC")return [...cgCore,...common,"विश्व इतिहास","विश्व का भूगोल","भारतीय दर्शन, कला एवं संस्कृति","छत्तीसगढ़ी भाषा एवं साहित्य"];if(b==="CG SSB")return [...cgCore,"कम्प्यूटर की सामान्य जानकारी","सामान्य अध्ययन","सामान्य मानसिक योग्यता","सामान्य गणित","सामान्य हिन्दी","General English"];return [...cgCore,...common,"कम्प्यूटर एवं सूचना प्रौद्योगिकी","हिंदी व्याकरण","हिंदी शब्द ज्ञान एवं बोध","English Comprehension"]}
 let subjects=[];
 let board=window.__cgSelectedBoard||"",exam="",subject="",topic="",test="",examList=[];
 const $=id=>document.getElementById(id);
