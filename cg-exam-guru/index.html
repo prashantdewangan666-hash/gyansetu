@@ -121,7 +121,18 @@ main{margin:18px auto 0;padding:0 16px 45px}
 .topic-pick.active .topic-pick-mark{background:#922323;color:#fff}
 #subjectStepView,#topicStepView{padding-bottom:14px}
 @media(max-width:600px){.bottom-actionbar{position:sticky;bottom:7px;margin-left:-3px;margin-right:-3px}.topic-actionbar{gap:7px}.topic-actionbar label{font-size:12px}}
-</style><style>.subtopic-heading{font-size:14px;margin:14px 0 6px;color:#8b2727;padding-top:8px;border-top:1px solid #eee2cf}.subtopic-pick{font-size:13px;font-weight:550}</style></head><body>
+</style><style>.subtopic-heading{font-size:14px;margin:14px 0 6px;color:#8b2727;padding-top:8px;border-top:1px solid #eee2cf}.subtopic-pick{font-size:13px;font-weight:550}</style></head><body><style>
+#cgSplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;background:radial-gradient(circle at 50% 35%,#a83a2c 0%,#7e1d1d 48%,#401012 100%);color:#fff;opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
+#cgSplash.cgSplash-hide{opacity:0;visibility:hidden;pointer-events:none}
+#cgSplash .cg-splash-mark{width:76px;height:76px;display:grid;place-items:center;border:2px solid #f5d27c;border-radius:23px;background:linear-gradient(145deg,#fff0c5,#e9b84d);color:#7d1b1b;font-size:27px;font-weight:1000;box-shadow:0 10px 30px #16050655;margin-bottom:20px}
+#cgSplash .cg-splash-title{font-size:clamp(27px,8vw,38px);font-weight:950;letter-spacing:1px;text-shadow:0 3px 12px #2b080855}
+#cgSplash .cg-splash-title span{color:#ffdc83}
+#cgSplash .cg-splash-sub{font-size:13px;color:#ffe9c6;margin-top:8px;letter-spacing:.4px}
+#cgSplash .cg-splash-owner{position:absolute;bottom:max(34px,env(safe-area-inset-bottom));font-size:13px;color:#ffe6b0;letter-spacing:.5px}
+#cgSplash .cg-splash-line{width:42px;height:3px;border-radius:9px;background:#f3cb67;margin-top:22px;animation:cgSplashPulse .9s ease-in-out infinite alternate}
+@keyframes cgSplashPulse{from{transform:scaleX(.55);opacity:.55}to{transform:scaleX(1.35);opacity:1}}
+@media(prefers-reduced-motion:reduce){#cgSplash,#cgSplash .cg-splash-line{animation:none;transition:none}}
+</style><div id="cgSplash" aria-label="CG Exam Guru loading"><div class="cg-splash-mark">CG</div><div class="cg-splash-title"><span>CG</span> EXAM GURU</div><div class="cg-splash-sub">छत्तीसगढ़ प्रतियोगी परीक्षाओं की स्मार्ट तैयारी</div><div class="cg-splash-line"></div><div class="cg-splash-owner">Owner: प्रशांत देवांगन</div></div>
 <header><div class="brand"><span>CG</span> EXAM GURU</div><div class="tagline">छत्तीसगढ़ प्रतियोगी परीक्षाओं की स्मार्ट तैयारी</div></header>
 <main><section id="boardPanel"><section class="welcome-hero"><div class="welcome-kicker"><span class="welcome-spark">✦</span> YOUR EXAM • YOUR SUCCESS</div><h1>CG Exam Guru में आपका स्वागत है!</h1><p>अपनी तैयारी को परखें, अपनी अगली परीक्षा के लिए आत्मविश्वास बढ़ाएँ।</p><div class="welcome-ribbon"><span>🎯</span> अपनी परीक्षा चुनें</div></section><section class="panel board-home"><div class="board-heading"><div><span class="section-overline">CHOOSE YOUR EXAM</span><h2>अपनी परीक्षा चुनें</h2><p class="hint">शुरू करने के लिए नीचे किसी एक विकल्प को टैप करें।</p></div><span class="board-heading-mark">✦</span></div><div class="grid board-grid" id="boards">
 <button type="button" class="tile board-tile" data-board="CGPSC"><span class="board-icon icon-cgpsc">🏛️</span><span class="board-copy"><b>CGPSC</b><small>राज्य सेवा एवं आयोग परीक्षाएँ</small></span><span class="board-arrow">↗</span></button>
@@ -891,4 +902,12 @@ $("exitAiTest").addEventListener("click",()=>{if(elapsedTimer)clearInterval(elap
 $("start").addEventListener("click",generateAiTest);
 $("fullMockGenerate").addEventListener("click",e=>{e.preventDefault();if($("fullMockGenerate").dataset.busy==="1")return;test="full";activeMode="full";subject=topic="";setElementDisabled("fullMockGenerate",false);generateAiTest()});
 
+</script><script>
+(function(){
+ const splash=document.getElementById("cgSplash");
+ if(!splash)return;
+ const hide=()=>splash.classList.add("cgSplash-hide");
+ window.addEventListener("load",()=>setTimeout(hide,1500),{once:true});
+ setTimeout(hide,3500);
+})();
 </script></body></html>
