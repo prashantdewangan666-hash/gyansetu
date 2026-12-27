@@ -158,6 +158,23 @@ body>header .tagline{color:#d5e8df;letter-spacing:.35px}
  .printed-options{column-gap:4px!important;margin-left:14px!important}
  .printed-option{font-size:clamp(7px,2.1vw,9px)!important;line-height:1.3!important}
 }
+
+/* Notification quick-access hub */
+#notificationQuickAccess{margin:14px 0 18px}
+#notificationQuickAccess .notify-launch{width:100%;display:flex;align-items:center;gap:13px;text-align:left;padding:15px 17px;border:1px solid #d7c18e;border-radius:16px;background:linear-gradient(110deg,#fffdf6,#f5ebd2);box-shadow:0 7px 20px #173d3010;color:#203d33;cursor:pointer}
+#notificationQuickAccess .notify-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#f6df9f,#e7c36e);font-size:23px;flex:0 0 44px}
+#notificationQuickAccess .notify-copy{flex:1;min-width:0}#notificationQuickAccess .notify-copy b{display:block;font-size:15px}#notificationQuickAccess .notify-copy small{display:block;color:#766b57;font-size:11px;margin-top:4px;line-height:1.5}
+#notificationQuickAccess .notify-arrow{font-size:24px;color:#8f2020}
+#notificationPanel{margin-top:12px;border:1px solid #d8c69e;border-radius:17px;background:#fffefa;padding:16px;box-shadow:0 8px 24px #173d3010}
+#notificationPanel .notify-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+#notificationPanel h2{margin:0;color:#174b3d;font-size:19px}#notificationPanel .notify-intro{font-size:12px;line-height:1.65;color:#716657;margin:6px 0 13px}
+#notificationPanel .notify-live-link{display:flex;align-items:center;gap:10px;padding:13px;border-radius:12px;background:#edf6ee;border:1px solid #c8dfcc;color:#174b3d;text-decoration:none;font-weight:800;font-size:13px;margin:10px 0}
+#notificationPanel .notify-sources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#notificationPanel .notify-source{display:block;text-decoration:none;border:1px solid #e8dfcb;border-radius:11px;padding:11px;background:#fff;color:#2d3028;min-width:0}
+#notificationPanel .notify-source b{display:block;font-size:13px}#notificationPanel .notify-source small{display:block;color:#7b7162;font-size:10px;line-height:1.45;margin-top:4px}
+#notificationPanel .notify-note{font-size:11px;line-height:1.6;color:#685c47;background:#fff7e4;border:1px solid #eedcae;border-radius:10px;padding:10px;margin-top:12px}
+#notificationPanel .notify-close{border:1px solid #ddcfb3;background:#fff8e9;border-radius:9px;padding:7px 11px;color:#643326;font-weight:800;cursor:pointer}
+@media(max-width:520px){#notificationPanel .notify-sources{grid-template-columns:1fr}#notificationQuickAccess .notify-launch{padding:13px}}
 </style><style>
 .bottom-actionbar{position:sticky;bottom:8px;z-index:20;display:flex;align-items:center;gap:10px;margin:16px -5px -5px;padding:10px;background:rgba(255,252,244,.97);border:1px solid #e7d8b6;border-radius:15px;box-shadow:0 5px 22px rgba(50,30,10,.14);backdrop-filter:blur(8px)}
 .bottom-actionbar>.primary{flex:1;min-height:48px}
@@ -544,6 +561,26 @@ main{max-width:1120px}
 <button type="button" class="tile board-tile" data-board="CG व्यापम"><span class="board-icon icon-vyapam">📚</span><span class="board-copy"><b>CG व्यापम</b><small>भर्ती और प्रवेश परीक्षाएँ</small></span><span class="board-arrow">↗</span></button>
 <button type="button" class="tile board-tile" data-board="CG SSB"><span class="board-icon icon-ssb">⚖️</span><span class="board-copy"><b>CGSSB</b><small>चयन मंडल की परीक्षाएँ</small></span><span class="board-arrow">↗</span></button>
 <button type="button" class="tile board-tile" data-board="अन्य CG परीक्षाएँ"><span class="board-icon icon-other">📋</span><span class="board-copy"><b>अन्य CG परीक्षाएँ</b><small>विभागीय एवं राज्य स्तरीय भर्तियाँ</small></span><span class="board-arrow">↗</span></button></div><div class="home-footnote"><span>🔒</span> सरल चयन • सिलेबस आधारित तैयारी • अभ्यास टेस्ट</div></section></section>
+<section id="notificationQuickAccess" aria-label="Quick Access">
+<button type="button" class="notify-launch" id="openNotifications"><span class="notify-icon">🔔</span><span class="notify-copy"><b>नोटिफिकेशन</b><small>छत्तीसगढ़ की सरकारी भर्ती, आवेदन तिथि और परीक्षा अपडेट</small></span><span class="notify-arrow">›</span></button>
+<div id="notificationPanel" class="hidden">
+<div class="notify-top"><div><h2>🔔 भर्ती एवं परीक्षा नोटिफिकेशन</h2><p class="notify-intro">नई भर्तियों और आवेदन की तारीखों के लिए नीचे दिए गए अपडेट स्रोत और संबंधित आधिकारिक पोर्टल देखें।</p></div><button type="button" class="notify-close" id="closeNotifications">बंद करें ✕</button></div>
+<a class="notify-live-link" href="https://jobsinraipur.in/cg-vacancy/" target="_blank" rel="noopener noreferrer">🟢 छत्तीसगढ़ की नवीनतम भर्ती सूची खोलें <span style="margin-left:auto">↗</span></a>
+<div class="notify-sources">
+<a class="notify-source" href="https://psc.cg.gov.in/" target="_blank" rel="noopener noreferrer"><b>🏛️ CGPSC</b><small>राज्य सेवा, विज्ञापन, परीक्षा एवं आवेदन सूचना</small></a>
+<a class="notify-source" href="https://cgssb.cgstate.gov.in/" target="_blank" rel="noopener noreferrer"><b>⚖️ CGSSB / व्यापम</b><small>भर्ती विज्ञापन, परीक्षा कैलेंडर, प्रवेश पत्र एवं परिणाम</small></a>
+<a class="notify-source" href="https://vyapamcg.cgstate.gov.in/" target="_blank" rel="noopener noreferrer"><b>📚 CG व्यापम पोर्टल</b><small>प्रवेश एवं भर्ती परीक्षाओं की आधिकारिक सूचनाएँ</small></a>
+<a class="notify-source" href="https://erojgar.cg.gov.in/" target="_blank" rel="noopener noreferrer"><b>💼 रोजगार विभाग</b><small>रोजगार पंजीयन और रोजगार संबंधी सूचनाएँ</small></a>
+<a class="notify-source" href="https://cgpolice.gov.in/" target="_blank" rel="noopener noreferrer"><b>🚔 छत्तीसगढ़ पुलिस</b><small>पुलिस विभाग की भर्ती और विभागीय अपडेट</small></a>
+<a class="notify-source" href="https://cghealth.nic.in/" target="_blank" rel="noopener noreferrer"><b>🏥 स्वास्थ्य विभाग</b><small>स्वास्थ्य विभाग एवं संबंधित भर्ती सूचनाएँ</small></a>
+<a class="notify-source" href="https://cgstate.gov.in/" target="_blank" rel="noopener noreferrer"><b>🏢 छत्तीसगढ़ शासन</b><small>राज्य शासन और विभागीय पोर्टल</small></a>
+<a class="notify-source" href="https://www.aiimsraipur.edu.in/" target="_blank" rel="noopener noreferrer"><b>🩺 AIIMS रायपुर</b><small>संस्थान की भर्ती और नियुक्ति सूचनाएँ</small></a>
+<a class="notify-source" href="https://highcourt.cg.gov.in/" target="_blank" rel="noopener noreferrer"><b>⚖️ छत्तीसगढ़ उच्च न्यायालय</b><small>न्यायालय की भर्ती और परीक्षा सूचनाएँ</small></a>
+<a class="notify-source" href="https://jobsinraipur.in/feed.xml" target="_blank" rel="noopener noreferrer"><b>📡 भर्ती अपडेट RSS</b><small>नवीनतम भर्ती पोस्ट की फीड</small></a>
+</div>
+<div class="notify-note"><b>तारीखों की पुष्टि जरूरी:</b> आवेदन शुरू होने और अंतिम तिथि की सही जानकारी संबंधित भर्ती के आधिकारिक PDF/वेबसाइट से ही मानें। बाहरी भर्ती-सूची एक सहायक स्रोत है; CGSSB/व्यापम की सूचनाएँ उसके पेज पर पूरी तरह सूचीबद्ध होने की गारंटी नहीं है। अभी यह पैनल आधिकारिक पोर्टलों और अपडेट सूची के शॉर्टकट देता है; साइट के अंदर स्वतः सिंक होकर तारीखों वाले भर्ती कार्ड दिखाने वाला बैकएंड अभी जोड़ा नहीं गया है।</div>
+</div>
+</section>
 <section id="boardWorkspace" class="hidden">
 <section class="panel" id="boardIntro" style="margin-top:16px;padding:10px 14px"><button type="button" class="primary" id="backBoards">← सभी बोर्ड</button><span id="activeBoardPill" class="hidden">चयनित बोर्ड</span></section>
 <section class="panel hidden" id="boardModeChoice"><h2 id="workspaceHeading">बोर्ड डैशबोर्ड</h2><p class="hint">तैयारी का तरीका चुनें।</p><div class="grid"><button type="button" class="tile" id="fullMockChoice"><div class="emoji">📝</div><b>Full Mock Test</b><small>पहले इसी बोर्ड की परीक्षा चुनें, फिर उसी पैटर्न पर पूरा पेपर दें।</small></button><button type="button" class="tile" id="subjectWiseChoice"><div class="emoji">📚</div><b>Subject-wise / Topic-wise तैयारी</b><small>बोर्ड के विषयों में से अपनी पसंद के विषय और टॉपिक चुनें।</small></button></div></section>
@@ -1350,6 +1387,12 @@ if($("submitAiTest"))$("submitAiTest").addEventListener("click",()=>submitExam(f
 $("exitAiTest").addEventListener("click",()=>{if(elapsedTimer)clearInterval(elapsedTimer);hide("aiTestView");const target=test==="full"?"fullMockStepView":"subtopicStepView";reveal(target);goTo(target)});
 $("start").addEventListener("click",generateAiTest);
 $("fullMockGenerate").addEventListener("click",e=>{e.preventDefault();if($("fullMockGenerate").dataset.busy==="1")return;test="full";activeMode="full";subject=topic="";setElementDisabled("fullMockGenerate",false);generateAiTest()});
+const notificationOpen=document.getElementById("openNotifications");
+const notificationClose=document.getElementById("closeNotifications");
+const notificationPanel=document.getElementById("notificationPanel");
+if(notificationOpen&&notificationPanel){notificationOpen.addEventListener("click",()=>{notificationPanel.classList.toggle("hidden");if(!notificationPanel.classList.contains("hidden"))notificationPanel.scrollIntoView({behavior:"smooth",block:"start"});});}
+if(notificationClose&&notificationPanel){notificationClose.addEventListener("click",()=>{notificationPanel.classList.add("hidden");notificationOpen?.focus();});}
+
 
 </script><script>
 (function(){
