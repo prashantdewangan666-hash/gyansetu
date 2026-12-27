@@ -61,7 +61,7 @@
 #aiResult.result-screen .result-review-list{background:#fff;border:1px solid #eadfca;border-radius:12px;padding:14px;margin-top:14px}
 #aiResult.result-screen .offline-question{background:#fff;border:1px solid #eadfca;border-radius:10px;margin:10px 0;padding:14px}
 @media(max-width:600px){#examToolbar.paper-toolbar{min-height:58px;padding:6px 10px}.paper-top-timer{font-size:15px;padding:7px 12px}.paper-top-timer b{font-size:18px}.printed-a4-page{padding-top:14px!important}}
-</style></head><body>
+/* refreshed subject-wise dashboard styling */#subjectStepView{border:1px solid #e7d6b5;border-top:5px solid var(--red);padding:clamp(15px,3vw,28px);background:linear-gradient(180deg,#fffefa,#fff9ed)}#subjectStepView>h2{font-size:clamp(23px,4vw,30px);color:#70201d;margin-top:18px}#subjectStepView .selection-tools{background:#fff7e5;border:1px solid #eee0c1;border-radius:13px;padding:10px}#subjectCards{grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}#subjectCards .choice-tile{background:#fff;border:1px solid #e8dcc6;border-radius:15px;min-height:76px!important;box-shadow:0 3px 10px #44220b08}#subjectCards .choice-tile.active{background:#fff4d9;border:1.5px solid #a52c28;box-shadow:0 5px 15px #8f202018}#topicStepView{border:1px solid #e7d6b5;border-top:5px solid var(--gold);padding:clamp(15px,3vw,28px);background:linear-gradient(180deg,#fffefa,#fff9ed)}#topicCards .choice-tile{border-radius:13px;background:#fffdf8}#topicCards .choice-tile.active{background:#fff1d1;border-color:#a52c28}@media(max-width:600px){#subjectCards,#topicCards{grid-template-columns:1fr}#subjectStepView,#topicStepView{padding:14px}}</style></head><body>
 <header><div class="brand"><span>CG</span> EXAM GURU</div><div class="tagline">छत्तीसगढ़ प्रतियोगी परीक्षाओं की स्मार्ट तैयारी</div></header>
 <main><section class="panel" id="boardPanel"><h2>1. परीक्षा बोर्ड चुनें</h2><p class="hint">अपनी भर्ती परीक्षा आयोजित करने वाले बोर्ड / श्रेणी का चयन करें।</p><div class="grid" id="boards">
 <button type="button" class="tile" data-board="CGPSC"><div class="emoji">🏛️</div><b>CGPSC</b><small>राज्य सेवा एवं आयोग की अधिसूचित परीक्षाएँ</small></button>
@@ -301,7 +301,22 @@ function getSubjectsForExam(){
   if(/Tier-II|Paper-II|Aptitude/.test(p))return ["अंतरवैयक्तिक एवं संचार कौशल","तार्किक एवं विश्लेषणात्मक क्षमता","निर्णय क्षमता एवं समस्या समाधान","सामान्य मानसिक योग्यता","मूलभूत संख्यात्मक योग्यता","आँकड़ों का विश्लेषण एवं व्याख्या","सामान्य हिन्दी बोध","छत्तीसगढ़ी भाषा"];
   return [...profileKeys.cg,...profileKeys.india,...profileKeys.science,...profileKeys.apt];
  }
- function getTopicsForSubject(name){
+ 
+
+if(/PET|प्री-इंजीनियरिंग/.test(n))return ["गणित","भौतिक विज्ञान","रसायन विज्ञान"];
+ if(/PPT|पॉलीटेक्निक/.test(n))return ["गणित","भौतिक विज्ञान","रसायन विज्ञान","English Comprehension"];
+ if(/PPHT|फार्मेसी/.test(n))return ["भौतिक विज्ञान","रसायन विज्ञान","जीव विज्ञान","गणित"];
+ if(/नर्सिंग/.test(n))return ["जीव विज्ञान","रसायन विज्ञान","भौतिक विज्ञान","English Comprehension","तार्किक क्षमता"];
+ if(/B\\.Ed|D\\.El\\.Ed|शिक्षक पात्रता|TET/.test(n))return [...profileKeys.cg.slice(0,2),"भारतीय संविधान का निर्माण एवं विशेषताएँ","गणित","तार्किक क्षमता","हिंदी व्याकरण","English Grammar","English Comprehension","विज्ञान एवं पर्यावरण"];
+ if(/MCA/.test(n))return ["गणित","तार्किक क्षमता","कंप्यूटर एवं सूचना प्रौद्योगिकी","English Comprehension"];
+ if(/SET/.test(n))return [...profileKeys.cg.slice(0,3),...profileKeys.india,"शिक्षा एवं शोध अभिरुचि"];
+ if(/फार्मासिस्ट|OT टेक्नीशियन|लैब|प्रयोगशाला|नमूना सहायक/.test(n))return ["जीव विज्ञान","रसायन विज्ञान","भौतिक विज्ञान","कंप्यूटर एवं सूचना प्रौद्योगिकी","गणित","तार्किक क्षमता","हिंदी व्याकरण","English Grammar"];
+ if(/विद्युत|इंजीनियर|अनुरेखक|सिविल/.test(n))return ["गणित","भौतिक विज्ञान","रसायन विज्ञान","कंप्यूटर एवं सूचना प्रौद्योगिकी","तार्किक क्षमता","छत्तीसगढ़ का भूगोल","हिंदी व्याकरण"];
+ if(/डाटा एंट्री|सहायक ग्रेड|लिपिक|स्टेनो|स्टेनोग्राफर|आरक्षक|वनरक्षक|अंकेक्षक|स्टोरकीपर|फायरमैन|परिवहन/.test(n)||board==="CG SSB"||board==="अन्य CG परीक्षाएँ")return [...profileKeys.cg,"भारतीय संविधान का निर्माण एवं विशेषताएँ","मौलिक अधिकार, कर्तव्य एवं नीति निदेशक तत्व","भारत का भूगोल",...profileKeys.science,"कंप्यूटर एवं सूचना प्रौद्योगिकी",...profileKeys.apt,"हिंदी व्याकरण","हिंदी शब्द ज्ञान एवं बोध","राष्ट्रीय समसामयिकी"];
+ return [...profileKeys.cg,...profileKeys.india,...profileKeys.science,...profileKeys.apt];
+}
+
+function getTopicsForSubject(name){
  const aliases={
  "कम्प्यूटर की सामान्य जानकारी":["कंप्यूटर एवं सूचना प्रौद्योगिकी"],
  "सामान्य अध्ययन":[...topics["प्राचीन भारतीय इतिहास"],...topics["मध्यकालीन भारतीय इतिहास"],...topics["आधुनिक भारतीय इतिहास"],...topics["भारत का भूगोल"],...topics["भारतीय राजव्यवस्था एवं संविधान"],...topics["भारतीय अर्थव्यवस्था"],...topics["भौतिक विज्ञान"],...topics["रसायन विज्ञान"],...topics["जीव विज्ञान"]],
@@ -318,18 +333,6 @@ function getSubjectsForExam(){
  return [...new Set(aliases[name]||topics[name]||[])];
 }
 function getSubjectsForBoard(b){if(b==="CGPSC")return [...profileKeys.cg,...profileKeys.india,...profileKeys.science,...profileKeys.apt,"विश्व इतिहास","विश्व का भूगोल","भारतीय दर्शन, कला एवं संस्कृति","छत्तीसगढ़ी भाषा एवं साहित्य"];if(b==="CG SSB")return ["कम्प्यूटर की सामान्य जानकारी","सामान्य अध्ययन","छत्तीसगढ़ सामान्य ज्ञान","सामान्य मानसिक योग्यता","सामान्य गणित","सामान्य हिन्दी","General English"];return [...profileKeys.cg,...profileKeys.india,...profileKeys.science,...profileKeys.apt,"कम्प्यूटर एवं सूचना प्रौद्योगिकी","हिंदी व्याकरण","हिंदी शब्द ज्ञान एवं बोध","English Comprehension","भौतिक विज्ञान","रसायन विज्ञान","जीव विज्ञान"]}
-if(/PET|प्री-इंजीनियरिंग/.test(n))return ["गणित","भौतिक विज्ञान","रसायन विज्ञान"];
- if(/PPT|पॉलीटेक्निक/.test(n))return ["गणित","भौतिक विज्ञान","रसायन विज्ञान","English Comprehension"];
- if(/PPHT|फार्मेसी/.test(n))return ["भौतिक विज्ञान","रसायन विज्ञान","जीव विज्ञान","गणित"];
- if(/नर्सिंग/.test(n))return ["जीव विज्ञान","रसायन विज्ञान","भौतिक विज्ञान","English Comprehension","तार्किक क्षमता"];
- if(/B\\.Ed|D\\.El\\.Ed|शिक्षक पात्रता|TET/.test(n))return [...profileKeys.cg.slice(0,2),"भारतीय संविधान का निर्माण एवं विशेषताएँ","गणित","तार्किक क्षमता","हिंदी व्याकरण","English Grammar","English Comprehension","विज्ञान एवं पर्यावरण"];
- if(/MCA/.test(n))return ["गणित","तार्किक क्षमता","कंप्यूटर एवं सूचना प्रौद्योगिकी","English Comprehension"];
- if(/SET/.test(n))return [...profileKeys.cg.slice(0,3),...profileKeys.india,"शिक्षा एवं शोध अभिरुचि"];
- if(/फार्मासिस्ट|OT टेक्नीशियन|लैब|प्रयोगशाला|नमूना सहायक/.test(n))return ["जीव विज्ञान","रसायन विज्ञान","भौतिक विज्ञान","कंप्यूटर एवं सूचना प्रौद्योगिकी","गणित","तार्किक क्षमता","हिंदी व्याकरण","English Grammar"];
- if(/विद्युत|इंजीनियर|अनुरेखक|सिविल/.test(n))return ["गणित","भौतिक विज्ञान","रसायन विज्ञान","कंप्यूटर एवं सूचना प्रौद्योगिकी","तार्किक क्षमता","छत्तीसगढ़ का भूगोल","हिंदी व्याकरण"];
- if(/डाटा एंट्री|सहायक ग्रेड|लिपिक|स्टेनो|स्टेनोग्राफर|आरक्षक|वनरक्षक|अंकेक्षक|स्टोरकीपर|फायरमैन|परिवहन/.test(n)||board==="CG SSB"||board==="अन्य CG परीक्षाएँ")return [...profileKeys.cg,"भारतीय संविधान का निर्माण एवं विशेषताएँ","मौलिक अधिकार, कर्तव्य एवं नीति निदेशक तत्व","भारत का भूगोल",...profileKeys.science,"कंप्यूटर एवं सूचना प्रौद्योगिकी",...profileKeys.apt,"हिंदी व्याकरण","हिंदी शब्द ज्ञान एवं बोध","राष्ट्रीय समसामयिकी"];
- return [...profileKeys.cg,...profileKeys.india,...profileKeys.science,...profileKeys.apt];
-}
 let subjects=[];
 let board="",exam="",subject="",topic="",test="",examList=[];
 const $=id=>document.getElementById(id);
@@ -522,7 +525,7 @@ async function generateAiTest(){
  const count=test==="full"?(board==="CG SSB"&&/समूह 02.*उपसमूह 02|समूह-2.*उप समूह.?02/i.test(exam)?100:paperName.includes("दोनों पेपर")?200:100):(Number($("topicQuestionCount").value)||25);
  const batchSize=25,totalBatches=Math.ceil(count/batchSize),testMode="offline";
  const examType=board==="CGPSC"?"cg_state":board==="CG SSB"?"cg_ssb":"cg_vyapam",scope=test==="full"?"full_exam":"subtopic",mockSubjects=subjects;
- const selectedTopicMap=selectedSubjects.map(name=>({subject:name,topics:(topics[name]||[]).filter(t=>selectedTopics.includes(t))})).filter(x=>x.topics.length);
+ const selectedTopicMap=selectedSubjects.map(name=>({subject:name,topics:getTopicsForSubject(name).filter(t=>selectedTopics.includes(t))})).filter(x=>x.topics.length);
  const topicLabel=test==="full"?(paperName+" — "+exam+" का पूर्ण पेपर — बोर्ड "+board+" — परीक्षा-विशिष्ट विषय: "+mockSubjects.join(", ")+" — आधिकारिक सिलेबस और उपलब्ध अंक-विभाजन के अनुसार संतुलित प्रश्न वितरण"):("चयनित विषय-टॉपिक मैप: "+selectedTopicMap.map(x=>x.subject+": "+x.topics.join(", ")).join(" | "));
  btn.disabled=true;btn.textContent="प्रश्नपत्र तैयार हो रहा है…";
  const notice=$(test==="full"?"fullMockNotice":"topicSelectionNotice");
