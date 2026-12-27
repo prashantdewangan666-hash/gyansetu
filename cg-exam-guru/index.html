@@ -574,7 +574,7 @@ let subjects=[];
 let board=window.__cgSelectedBoard||"",exam="",subject="",topic="",test="",examList=[];
 const $=id=>document.getElementById(id);
 const setElementDisabled=(id,value)=>{const el=$(id);if(el)el.disabled=!!value;};
-const reveal=id=>$(id).classList.remove("hidden");
+const reveal=id=>{const el=$(id);if(el)el.classList.remove("hidden");};
 const navScreens=["boardPanel","boardWorkspace","boardModeChoice","examPanel","prelimsPaperStep","examDashboard","fullMockStepView","subjectStepView","topicStepView","aiTestView","papersView","syllabusView","topicsView","patternView","testPanel"];
 function saveScreenHistory(){
  const snapshot={screens:navScreens.filter(id=>$(id)&&!$(id).classList.contains("hidden")),board,exam,subject,topic,test,scroll:window.scrollY};
@@ -593,7 +593,7 @@ window.addEventListener("popstate",event=>{
  else {navScreens.forEach(id=>{if($(id))hide(id)});reveal("boardPanel");window.scrollTo({top:0,behavior:"auto"});}
 });
 const goTo=id=>{try{saveScreenHistory()}catch(err){console.warn("Navigation history unavailable:",err)};setTimeout(()=>{const el=$(id);if(el&&typeof el.scrollIntoView==="function")el.scrollIntoView({behavior:"smooth",block:"start"});},80);};
-const hide=id=>$(id).classList.add("hidden");
+const hide=id=>{const el=$(id);if(el)el.classList.add("hidden");};
 function resetFrom(id){const ids=["examPanel","prelimsPaperStep","examDashboard","fullMockStepView","subjectStepView","topicStepView","aiTestView","papersView","syllabusView","topicsView","patternView","testPanel"];const at=ids.indexOf(id);if(at>=0)ids.slice(at).forEach(hide);setElementDisabled("start",true);hide("summary")}
 function mark(parent,selector,attr,value){parent.querySelectorAll(selector).forEach(el=>el.classList.toggle("active",el.getAttribute(attr)===value))}
 function examKind(name){if(/प्रवेश|PPT|PET|PPHT|MCA|नर्सिंग|B\.Ed|D\.El\.Ed|PAT \/ PVPT/i.test(name))return "entrance";if(/पात्रता|TET|SET/i.test(name))return "eligibility";return "recruitment"}
