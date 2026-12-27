@@ -74,6 +74,17 @@
 .topic-subject-group{margin:10px 0}
 #subjectStepView .builder-head p,#subjectStepView .builder-section-title small{font-size:12px;line-height:1.4}
 #subjectStepView .builder-section-title{margin-top:14px}
+
+/* A4 viewport fit: exactly four questions per complete visible sheet */
+.printed-a4-page{width:min(210mm,calc(100vw - 20px),calc((100dvh - 78px)*210 / 297))!important;height:auto!important;aspect-ratio:210 / 297!important;min-height:0!important;overflow:hidden!important;box-sizing:border-box!important;padding:clamp(7px,2.2vw,14px)!important}
+.printed-paper-questions{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) minmax(0,1fr)!important;gap:0 7px!important;flex:1 1 auto!important;min-height:0!important;overflow:hidden!important}
+.printed-question{min-width:0!important;min-height:0!important;overflow:hidden!important;padding:5px 4px!important;font-size:calc(clamp(8px,2.45vw,10px)*var(--paper-fit-scale,1))!important;line-height:1.28!important;box-sizing:border-box!important}
+.printed-question:nth-child(odd){border-right:1px solid #ddd!important;padding-right:6px!important}.printed-question:nth-child(even){padding-left:6px!important}
+.printed-q-line{gap:3px!important}.printed-q-no{flex:0 0 16px!important}
+.printed-options{grid-template-columns:1fr 1fr!important;gap:2px 5px!important;margin:4px 0 0 16px!important}
+.printed-option{font-size:calc(clamp(7px,2.15vw,9px)*var(--paper-fit-scale,1))!important;line-height:1.2!important;gap:2px!important}
+.printed-option input{width:10px!important;height:10px!important;flex-basis:10px!important;margin-top:1px!important}
+@media(max-width:600px){.printed-a4-page{width:min(calc(100vw - 16px),calc((100dvh - 76px)*210 / 297))!important;padding:7px!important;margin:5px auto 8px!important}.printed-question{padding:4px 3px!important}.printed-options{margin-left:13px!important;gap:2px 3px!important}}
 </style><style>
 .bottom-actionbar{position:sticky;bottom:8px;z-index:20;display:flex;align-items:center;gap:10px;margin:16px -5px -5px;padding:10px;background:rgba(255,252,244,.97);border:1px solid #e7d8b6;border-radius:15px;box-shadow:0 5px 22px rgba(50,30,10,.14);backdrop-filter:blur(8px)}
 .bottom-actionbar>.primary{flex:1;min-height:48px}
@@ -762,6 +773,14 @@ function renderPaperView(){
  const pageLabel='पृष्ठ '+(paperPageIndex+1)+' / '+pageCount;
  const page=$("aiQuestions");
  page.innerHTML='<section class="printed-a4-page" aria-label="प्रश्नपत्र पृष्ठ '+(paperPageIndex+1)+'"><div class="printed-paper-questions">'+pageQuestions.map((q,local)=>{const i=start+local;return '<article class="printed-question"><div class="printed-q-line"><b class="printed-q-no">'+(i+1)+'.</b><span>'+escapeExamHtml(q.question)+'</span></div><div class="printed-options">'+((q.options||[]).map((o,j)=>'<label class="printed-option '+(answers[i]===j?'selected':'')+'"><input type="radio" name="paperq'+i+'" value="'+j+'" '+(answers[i]===j?'checked':'')+'><span class="printed-option-letter">('+String.fromCharCode(65+j)+')</span><span>'+escapeExamHtml(o)+'</span></label>').join(""))+'</div></article>';}).join("")+'</div></section>'+(paperPageIndex===pageCount-1?'<div class="paper-submit-end"><button type="button" class="primary" id="submitPaperAtEnd">पेपर सबमिट करें</button></div>':'');
+ const fitPage=()=>{
+  const sheet=page.querySelector(".printed-a4-page"),cards=page.querySelectorAll(".printed-question");
+  if(!sheet||!cards.length)return;
+  let scale=1;
+  cards.forEach(card=>{const available=card.clientHeight,needed=card.scrollHeight;if(available>0&&needed>available)scale=Math.min(scale,Math.max(.68,available/needed*.96));});
+  sheet.style.setProperty("--paper-fit-scale",scale.toFixed(3));
+ };
+ requestAnimationFrame(()=>requestAnimationFrame(fitPage));
  page.onchange=e=>{const input=e.target.closest('input[name^="paperq"]');if(!input)return;const idx=Number(input.name.slice(6));answers[idx]=Number(input.value);input.closest(".printed-option").classList.add("selected");updateExamStatus();renderQuestionNumberGrid();};
  const submitEnd=$("submitPaperAtEnd");if(submitEnd)submitEnd.addEventListener("click",()=>submitExam(false));
  updateExamStatus();renderQuestionNumberGrid();
