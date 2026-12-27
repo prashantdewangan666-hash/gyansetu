@@ -1214,7 +1214,7 @@ const PAPER_PAGE_SIZE=4;
 let paperPageIndex=0,paperTouchStartX=0,paperTouchStartY=0,paperSwipeLocked=false;
 
 function normalizeQuestionForDuplicateCheck(value){
- return String(value||"").normalize("NFKC").toLocaleLowerCase("hi").replace(/[\\s\\p{P}\\p{S}]+/gu,"").trim();
+ return String(value||"").normalize("NFKC").toLocaleLowerCase("hi").replace(/[\s\p{P}\p{S}]+/gu,"").trim();
 }
 function getSavedQuestionHistory(){
  try{return JSON.parse(localStorage.getItem("cgExamGuruUsedQuestionStems")||"[]").filter(x=>typeof x==="string");}
