@@ -148,28 +148,7 @@
 <div id="summary" class="selection hidden"></div><p style="margin:14px 0 0"><button id="startLegacy" class="primary" disabled>AI टेस्ट जनरेट करें</button></p></section>
 </section>
 <div class="foot">CG EXAM GURU • सिलेबस आधारित तैयारी</div></main>
-<script>
-(function(){
- const root=document.getElementById("boards");
- if(!root)return;
- root.addEventListener("click",function(event){
-  const button=event.target.closest("[data-board]");
-  if(!button)return;
-  event.preventDefault();
-  event.stopImmediatePropagation();
-  const selected=button.getAttribute("data-board")||"";
-  window.__cgSelectedBoard=selected;
-  const panel=document.getElementById("boardPanel"),workspace=document.getElementById("boardWorkspace"),intro=document.getElementById("boardIntro"),mode=document.getElementById("boardModeChoice");
-  if(panel)panel.classList.add("hidden");
-  if(workspace)workspace.classList.remove("hidden");
-  if(intro)intro.classList.remove("hidden");
-  if(mode)mode.classList.remove("hidden");
-  const heading=document.getElementById("workspaceHeading");if(heading)heading.textContent=selected+" — तैयारी";
-  const pill=document.getElementById("activeBoardPill");if(pill)pill.textContent="चयनित बोर्ड: "+selected;
-  if(workspace)workspace.scrollIntoView({behavior:"auto",block:"start"});
- },true);
-})();
-</script>
+
 <script>
 const exams={
 "CGPSC":[
