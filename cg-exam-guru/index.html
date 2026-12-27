@@ -742,11 +742,12 @@ function updateExamStatus(){
  $("answeredCount").textContent=answered;$("totalCount").textContent=total;
 }
 
+function getOptionLabel(q,index){return q&&q.question_type==="match_the_following"?["J","K","L","M"][index]||String(index+1):String.fromCharCode(65+index)}
 function renderQuestion(){
  const q=activeAiQuestions[currentQuestion];if(!q)return;
  $("currentQuestionLabel").textContent="प्रश्न "+(currentQuestion+1)+" / "+activeAiQuestions.length;
  $("currentQuestionStatus").textContent=answers[currentQuestion]===null?"अनुत्तरित":"उत्तर चुना गया";
- $("aiQuestions").innerHTML='<article class="question-card"><div class="difficulty-tag">प्रश्न '+(currentQuestion+1)+'</div><h3>'+escapeExamHtml(q.question)+'</h3><div>'+((q.options||[]).map((o,j)=>'<label class="cbt-option '+(answers[currentQuestion]===j?'selected':'')+'"><input type="radio" name="activeQuestion" value="'+j+'" '+(answers[currentQuestion]===j?'checked':'')+'><span><b>'+String.fromCharCode(65+j)+'.</b> '+escapeExamHtml(o)+'</span></label>').join(""))+'</div>'+(testSubmitted?'<div class="notice explanation"><b>सही उत्तर: '+String.fromCharCode(65+correctAnswerIndex(q))+'</b><br>'+escapeExamHtml(q.explanation||"इस प्रश्न की विस्तृत व्याख्या उपलब्ध नहीं है।")+'</div>':"")+'</article>';
+ $("aiQuestions").innerHTML='<article class="question-card"><div class="difficulty-tag">प्रश्न '+(currentQuestion+1)+'</div><h3>'+escapeExamHtml(q.question)+'</h3><div>'+((q.options||[]).map((o,j)=>'<label class="cbt-option '+(answers[currentQuestion]===j?'selected':'')+'"><input type="radio" name="activeQuestion" value="'+j+'" '+(answers[currentQuestion]===j?'checked':'')+'><span><b>'+getOptionLabel(q,j)+'.</b> '+escapeExamHtml(o)+'</span></label>').join(""))+'</div>'+(testSubmitted?'<div class="notice explanation"><b>सही उत्तर: '+String.fromCharCode(65+correctAnswerIndex(q))+'</b><br>'+escapeExamHtml(q.explanation||"इस प्रश्न की विस्तृत व्याख्या उपलब्ध नहीं है।")+'</div>':"")+'</article>';
  $("aiQuestions").querySelectorAll('input[type="radio"]').forEach(el=>el.addEventListener("change",()=>{answers[currentQuestion]=Number(el.value);renderQuestion();updateExamStatus();}));
  $("markReview").textContent=reviewFlags[currentQuestion]?"★ रिव्यू हटाएँ":"☆ Mark for Review";
  setElementDisabled("prevQuestion",currentQuestion===0);$("nextQuestion").textContent=currentQuestion===activeAiQuestions.length-1?"प्रश्न सूची के अंत में":"अगला प्रश्न →";
