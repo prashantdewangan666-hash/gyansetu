@@ -129,7 +129,7 @@
  <div class="builder-head"><button type="button" class="secondary-action" data-stepback="dashboard">← बोर्ड विकल्प</button><h2>विषय चुनें</h2><p>एक या एक से अधिक विषय चुनें। फिर टॉपिक पेज पर जाएँ।</p></div>
  <div class="selection-tools"><button type="button" class="secondary-action" id="selectAllSubjects">सभी चुनें</button><button type="button" class="secondary-action" id="clearSubjects">चयन हटाएँ</button></div>
  <div id="subjectSelectedCount" class="notice">0 विषय चुने गए</div><div id="subjectCards" class="grid subject-builder-grid"></div>
- <div id="topicCards" class="hidden"></div><div id="selectAllTopics" class="hidden"></div><div id="clearTopics" class="hidden"></div><div id="topicSelectedCount" class="hidden"></div><div id="topicSelectionNotice" class="hidden"></div>
+ <div id="topicCards" class="hidden"></div><div id="selectAllTopics" class="hidden"></div><div id="clearTopics" class="hidden"></div><div id="topicSelectedCount" class="hidden"></div>
  <div class="bottom-actionbar"><button type="button" class="primary" id="continueToTopics" disabled>टॉपिक चुनें →</button></div>
 </section>
 <section class="panel hidden syllabus-builder" id="topicStepView">
@@ -805,7 +805,7 @@ async function generateAiTest(){
  finally{btn.disabled=false;btn.textContent=test==="full"?"✨ Full Mock Test Generate करें":"✨ AI टेस्ट जनरेट करें";}
 }
 if($("submitAiTest"))$("submitAiTest").addEventListener("click",()=>submitExam(false));
-$("exitAiTest").addEventListener("click",()=>{if(elapsedTimer)clearInterval(elapsedTimer);hide("aiTestView");reveal(test==="full"?"fullMockStepView":"subjectStepView");goTo(test==="full"?"fullMockStepView":"subjectStepView")});
+$("exitAiTest").addEventListener("click",()=>{if(elapsedTimer)clearInterval(elapsedTimer);hide("aiTestView");const target=test==="full"?"fullMockStepView":"topicStepView";reveal(target);goTo(target)});
 $("start").addEventListener("click",generateAiTest);
 $("fullMockGenerate").addEventListener("click",e=>{e.preventDefault();if($("fullMockGenerate").dataset.busy==="1")return;test="full";activeMode="full";subject=topic="";setElementDisabled("fullMockGenerate",false);generateAiTest()});
 
