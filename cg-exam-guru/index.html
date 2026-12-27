@@ -391,7 +391,31 @@ function refreshTopicSelection(){
  $("topicCards").querySelectorAll("[data-topic-choice]").forEach(el=>{const v=el.dataset.topicChoice;el.querySelector("input").checked=selectedTopics.includes(v);el.classList.toggle("active",selectedTopics.includes(v));});
  $("topicSelectionNotice").textContent=selectedTopics.length?("चयनित विषय: "+selectedSubjects.join(", ")+"। चयनित टॉपिक: "+selectedTopics.join(", ")+". अब "+$("topicQuestionCount").value+" प्रश्नों का टेस्ट जनरेट करें।"):"कम से कम एक टॉपिक चुनें।";
 }
-$("subjectWiseChoice").addEventListener("click",()=>{activeMode="subject";test="subject";exam="";subject=topic="";selectedSubjects=[];selectedTopics=[];subjects=getSubjectsForBoard(board);$("subjectCards").innerHTML=subjects.map((x,i)=>'<label class="tile choice-tile" data-subject-choice="'+escapeExamHtml(x)+'"><input type="checkbox"><span class="choice-copy"><b>'+escapeExamHtml(x)+'</b><small>इस विषय के टॉपिक चुनने के लिए शामिल करें</small></span></label>').join("");refreshSubjectSelection();hideExamViews();reveal("subjectStepView");goTo("subjectStepView")});
+$("subjectWiseChoice").addEventListener("click",()=>{
+ try{
+  activeMode="subject";test="subject";exam="";subject=topic="";
+  selectedSubjects=[];selectedTopics=[];
+  const list=getSubjectsForBoard(board);
+  if(!Array.isArray(list)||!list.length)throw new Error("इस बोर्ड के विषय उपलब्ध नहीं हैं।");
+  subjects=list;
+  const host=$("subjectCards");host.replaceChildren();
+  list.forEach(name=>{
+   const label=document.createElement("label");label.className="tile choice-tile";label.dataset.subjectChoice=name;
+   const input=document.createElement("input");input.type="checkbox";
+   const copy=document.createElement("span");copy.className="choice-copy";
+   const title=document.createElement("b");title.textContent=name;
+   const hint=document.createElement("small");hint.textContent="इस विषय के टॉपिक चुनने के लिए शामिल करें";
+   copy.append(title,hint);label.append(input,copy);host.append(label);
+  });
+  refreshSubjectSelection();
+  hideExamViews();reveal("subjectStepView");goTo("subjectStepView");
+ }catch(err){
+  console.error("Subject-wise open error:",err);
+  const view=$("subjectStepView");view.classList.remove("hidden");
+  let msg=$("subjectOpenError");if(!msg){msg=document.createElement("p");msg.id="subjectOpenError";msg.className="notice";view.append(msg);}
+  msg.textContent="विषय सूची खोलने में समस्या: "+(err.message||"कृपया फिर प्रयास करें।");
+ }
+});
 $("subjectCards").addEventListener("change",e=>{const card=e.target.closest("[data-subject-choice]");if(!card)return;const v=card.dataset.subjectChoice;selectedSubjects=e.target.checked?[...selectedSubjects,v]:selectedSubjects.filter(x=>x!==v);refreshSubjectSelection();});
 $("selectAllSubjects").addEventListener("click",()=>{selectedSubjects=[...subjects];refreshSubjectSelection();});
 $("clearSubjects").addEventListener("click",()=>{selectedSubjects=[];refreshSubjectSelection();});
