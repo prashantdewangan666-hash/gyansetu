@@ -239,6 +239,14 @@ body>header .tagline{color:#d5e8df;letter-spacing:.35px}
 #notificationPanel .notify-close{flex:0 0 auto;background:#fff6e4;border-color:#d8bd82}
 body.notification-screen-open{overflow:hidden!important}
 @media(max-width:600px){#notificationPanel:not(.hidden){padding-left:12px!important;padding-right:12px!important}#notificationPanel .notify-dashboard-head{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}#notificationPanel .notify-metrics{gap:8px}#notificationPanel .notify-controlbar{grid-template-columns:1fr 1fr}#notificationPanel .notify-controlbar input{grid-column:1/-1}#notificationPanel .notify-card-grid{grid-template-columns:1fr}}
+
+/* Final mobile exam toolbar + standalone notification screen overrides */
+#aiTestView #aiTestTitle,#aiTestView #aiTestMeta,#aiTestView .ai-test-title-row{display:none!important}
+#examToolbar.paper-toolbar{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;min-height:60px!important;width:100%!important;box-sizing:border-box!important;padding:7px 10px!important}
+#examToolbar #paperQuestionMenu{order:1!important;flex:0 0 44px!important}
+#examToolbar #downloadTestPaper{order:2!important;display:inline-flex!important;visibility:visible!important;opacity:1!important;position:static!important;flex:0 0 auto!important;margin:0 auto 0 8px!important}
+#examToolbar #paperTopTimer{order:3!important;display:flex!important;align-items:center!important;justify-content:center!important;visibility:visible!important;opacity:1!important;position:static!important;flex:0 0 auto!important;margin-left:auto!important;min-width:96px!important}
+#notificationPanel:not(.hidden){position:fixed!important;inset:0!important;z-index:100000!important;width:100vw!important;height:100dvh!important;max-height:100dvh!important;overflow-y:auto!important;overflow-x:hidden!important;margin:0!important;border:0!important;border-radius:0!important;box-sizing:border-box!important;padding:calc(16px + env(safe-area-inset-top)) 12px calc(22px + env(safe-area-inset-bottom))!important}
 </style><style>
 .bottom-actionbar{position:sticky;bottom:8px;z-index:20;display:flex;align-items:center;gap:10px;margin:16px -5px -5px;padding:10px;background:rgba(255,252,244,.97);border:1px solid #e7d8b6;border-radius:15px;box-shadow:0 5px 22px rgba(50,30,10,.14);backdrop-filter:blur(8px)}
 .bottom-actionbar>.primary{flex:1;min-height:48px}
@@ -1471,78 +1479,6 @@ if($("submitAiTest"))$("submitAiTest").addEventListener("click",()=>submitExam(f
 $("exitAiTest").addEventListener("click",()=>{if(elapsedTimer)clearInterval(elapsedTimer);hide("aiTestView");const target=test==="full"?"fullMockStepView":"subtopicStepView";reveal(target);goTo(target)});
 $("start").addEventListener("click",generateAiTest);
 $("fullMockGenerate").addEventListener("click",e=>{e.preventDefault();if($("fullMockGenerate").dataset.busy==="1")return;test="full";activeMode="full";subject=topic="";setElementDisabled("fullMockGenerate",false);generateAiTest()});
-const notificationOpen=document.getElementById("openNotifications");
-const notificationClose=document.getElementById("closeNotifications");
-const notificationPanel=document.getElementById("notificationPanel");
-const notificationApi="https://wxbwqjvhosjjdigyhmxa.supabase.co/functions/v1/cg-job-notifications";
-let cgNotificationRows=[];
-let cgNotificationFilter="all";
-let cgNotificationLoaded=false;
-function notifyEscape(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
-function notifyDate(value,fallback="आधिकारिक नोटिस देखें"){if(!value)return fallback;const d=new Date(value+"T00:00:00");if(Number.isNaN(d.getTime()))return"पुष्टि बाकी";return d.toLocaleDateString("hi-IN",{day:"2-digit",month:"short",year:"numeric"});}
-function notifyDateTime(value){if(!value)return"अभी तक कोई सफल ऑटो-अपडेट दर्ज नहीं";const d=new Date(value);return"अंतिम सफल अपडेट: "+d.toLocaleString("hi-IN",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});}
-function notifyKind(row){const s=String(row.status||"");if(s.includes("जल्द"))return"upcoming";if(s.includes("जारी"))return"open";return"verify";}
-function notifyRender(){
- const rows=cgNotificationRows.filter(r=>!r.application_end_date||r.application_end_date>=new Date().toISOString().slice(0,10));
- const open=rows.filter(r=>notifyKind(r)==="open").length;
- const upcoming=rows.filter(r=>notifyKind(r)==="upcoming").length;
- const today=new Date();today.setHours(0,0,0,0);
- const urgent=rows.filter(r=>r.application_end_date&&((new Date(r.application_end_date+"T00:00:00")-today)/86400000)>=0&&((new Date(r.application_end_date+"T00:00:00")-today)/86400000)<=7).length;
- document.getElementById("notifyTotal").textContent=rows.length;
- document.getElementById("notifyOpen").textContent=open;
- document.getElementById("notifyUpcoming").textContent=upcoming;
- document.getElementById("notifyUrgent").textContent=urgent;
- const q=(document.getElementById("notifySearch").value||"").trim().toLowerCase();
- const org=document.getElementById("notifyBoardFilter").value;
- const filtered=rows.filter(r=>{
-  const kind=notifyKind(r);
-  const text=[r.title,r.organization,r.vacancy_count].join(" ").toLowerCase();
-  return (cgNotificationFilter==="all"||kind===cgNotificationFilter)&&(!q||text.includes(q))&&(!org||r.organization===org);
- }).sort((a,b)=>(a.application_end_date||"9999-12-31").localeCompare(b.application_end_date||"9999-12-31")||(b.notification_date||"").localeCompare(a.notification_date||""));
- const target=document.getElementById("notifyCards");
- if(!filtered.length){target.innerHTML='<div class="notify-empty">इस फ़िल्टर में अभी कोई सक्रिय भर्ती नहीं मिली।<br>नई सूचना आने पर ऑटो-अपडेट के बाद यहाँ दिखाई देगी।</div>';return;}
- target.innerHTML=filtered.map(r=>{
-  const kind=notifyKind(r),status=notifyEscape(r.status||"तिथि की पुष्टि करें");
-  const official=r.official_notification_url;
-  const officialLabel=official&&/\.pdf(?:$|[?#])/i.test(official)?"नोटिफिकेशन PDF":"आधिकारिक पोर्टल";
-  const deadlineClass=r.application_end_date&&((new Date(r.application_end_date+"T00:00:00")-today)/86400000)<=7?"deadline":"";
-  const links=[
-   official?'<a class="notify-link" href="'+notifyEscape(official)+'" target="_blank" rel="noopener noreferrer">📄 '+officialLabel+'</a>':"",
-   r.apply_url?'<a class="notify-link secondary" href="'+notifyEscape(r.apply_url)+'" target="_blank" rel="noopener noreferrer">✍️ ऑनलाइन आवेदन</a>':"",
-   r.source_page_url?'<a class="notify-link secondary" href="'+notifyEscape(r.source_page_url)+'" target="_blank" rel="noopener noreferrer">विवरण ↗</a>':""
-  ].join("");
-  return '<article class="notify-job-card"><div class="notify-job-head"><div><div class="notify-job-title">'+notifyEscape(r.title)+'</div><div class="notify-org">'+notifyEscape(r.organization||"विभाग की पुष्टि बाकी")+'</div></div><span class="notify-status '+kind+'">'+status+'</span></div><div class="notify-fields"><div class="notify-field"><span>नोटिफिकेशन तिथि</span><b>'+notifyDate(r.notification_date,"—")+'</b></div><div class="notify-field"><span>कुल पद</span><b>'+notifyEscape(r.vacancy_count||"विवरण देखें")+'</b></div><div class="notify-field"><span>आवेदन शुरू</span><b>'+notifyDate(r.application_start_date,"नोटिस में देखें")+'</b></div><div class="notify-field '+deadlineClass+'"><span>आवेदन की अंतिम तिथि</span><b>'+notifyDate(r.application_end_date,"आधिकारिक PDF में देखें")+'</b></div><div class="notify-field"><span>परीक्षा तिथि</span><b>'+notifyDate(r.exam_date,"अभी घोषित नहीं")+'</b></div><div class="notify-field"><span>डेटा स्थिति</span><b>'+(r.application_end_date?"तारीख उपलब्ध":"आधिकारिक नोटिस से पुष्टि करें")+'</b></div></div><div class="notify-links">'+links+'</div><div class="notify-source-tag">स्रोत: '+notifyEscape(r.source_name||"भर्ती अपडेट")+' • अंतिम जाँच: '+notifyDate(r.last_seen_at?.slice(0,10),"—")+'</div></article>';
- }).join("");
-}
-async function loadCgJobNotifications(force=false){
- if(!notificationPanel||notificationPanel.classList.contains("hidden"))return;
- const target=document.getElementById("notifyCards");
- if(!cgNotificationLoaded||force)target.innerHTML='<div class="notify-loading">🔄 नवीनतम भर्ती अपडेट जाँचे जा रहे हैं…</div>';
- try{
-  const response=await fetch(notificationApi,{method:"GET",cache:"no-store",headers:{"Accept":"application/json"}});
-  if(!response.ok)throw new Error("HTTP "+response.status);
-  const data=await response.json();
-  cgNotificationRows=Array.isArray(data.notifications)?data.notifications:[];
-  const filter=document.getElementById("notifyBoardFilter"),selected=filter.value;
-  const orgs=[...new Set(cgNotificationRows.map(r=>r.organization).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
-  filter.innerHTML='<option value="">सभी बोर्ड / विभाग</option>'+orgs.map(o=>'<option value="'+notifyEscape(o)+'">'+notifyEscape(o)+'</option>').join("");
-  if(orgs.includes(selected))filter.value=selected;
-  document.getElementById("notifyUpdated").textContent=notifyDateTime(data.lastUpdated)+" • बैकग्राउंड जाँच लगभग हर 6 घंटे में";
-  if(data.lastError)document.getElementById("notifyUpdated").textContent+=" • पिछली जाँच में स्रोत त्रुटि मिली";
-  cgNotificationLoaded=true;notifyRender();
- }catch(error){
-  if(!cgNotificationLoaded)target.innerHTML='<div class="notify-empty">नोटिफिकेशन सेवा अभी लोड नहीं हो पाई।<br>कृपया थोड़ी देर बाद “अपडेट देखें” दबाएँ।</div>';
-  document.getElementById("notifyUpdated").textContent="लाइव अपडेट लोड नहीं हुआ • "+String(error).slice(0,80);
- }
-}
-
-document.getElementById("refreshNotifications")?.addEventListener("click",()=>loadCgJobNotifications(true));
-document.getElementById("notifySearch")?.addEventListener("input",notifyRender);
-document.getElementById("notifyBoardFilter")?.addEventListener("change",notifyRender);
-document.getElementById("notifyTabs")?.addEventListener("click",e=>{const btn=e.target.closest("[data-notify-filter]");if(!btn)return;cgNotificationFilter=btn.dataset.notifyFilter;document.querySelectorAll("#notifyTabs .notify-tab").forEach(x=>x.classList.toggle("active",x===btn));notifyRender();});
-setInterval(()=>{if(notificationPanel&&!notificationPanel.classList.contains("hidden"))loadCgJobNotifications(true);},15*60*1000);
-
-
 </script><script>
 /* Independent notification panel controller */
 (function(){
@@ -1574,7 +1510,7 @@ setInterval(()=>{if(notificationPanel&&!notificationPanel.classList.contains("hi
   }catch(e){cards.innerHTML='<div class="notify-empty">नोटिफिकेशन सूची लोड नहीं हुई। इंटरनेट जाँचकर “सूची रीफ्रेश” दबाएँ।</div>';document.getElementById("notifyUpdated").textContent="लोड त्रुटि: "+String(e).slice(0,70);}
  }
  const closePanel=()=>{panel.classList.add("hidden");document.body.classList.remove("notification-screen-open");document.body.style.overflow="";open.focus();};
- open.addEventListener("click",()=>{panel.classList.remove("hidden");document.body.classList.add("notification-screen-open");document.body.style.overflow="hidden";panel.scrollTop=0;load();close?.focus();});
+ open.addEventListener("click",()=>{if(panel.parentElement!==document.body)document.body.appendChild(panel);panel.classList.remove("hidden");panel.style.setProperty("position","fixed","important");panel.style.setProperty("inset","0","important");panel.style.setProperty("z-index","100000","important");panel.style.setProperty("width","100vw","important");panel.style.setProperty("height","100dvh","important");panel.style.setProperty("max-height","100dvh","important");panel.style.setProperty("overflow-y","auto","important");panel.style.setProperty("margin","0","important");document.body.classList.add("notification-screen-open");document.body.style.overflow="hidden";panel.scrollTop=0;load();close?.focus();});
  close?.addEventListener("click",closePanel);
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.classList.contains("hidden"))closePanel();});
  document.getElementById("refreshNotifications")?.addEventListener("click",load);
