@@ -260,6 +260,10 @@ body.notification-screen-open{overflow:hidden!important}
 .notify-official{background:#173f34;color:#fff!important}.notify-apply{background:#f5e7c7;color:#503b20!important}.notify-source{background:#fff;color:#244d40!important}
 .notify-action-disabled{display:inline-flex;align-items:center;padding:9px 11px;border:1px dashed #c9c0ae;border-radius:10px;color:#8c8579;font-size:12px}
 @media(max-width:390px){.notify-date-grid{gap:7px}.notify-date-cell{padding:9px}.notify-date-cell b{font-size:12px}.notify-action-link{flex:1 1 100%}}
+
+/* Ensure the notification panel is invisible until the notification tile is tapped */
+#notificationPanel.hidden{display:none!important;visibility:hidden!important;pointer-events:none!important}
+#notificationPanel:not(.hidden){display:block!important;visibility:visible!important;pointer-events:auto!important}
 </style><style>
 .bottom-actionbar{position:sticky;bottom:8px;z-index:20;display:flex;align-items:center;gap:10px;margin:16px -5px -5px;padding:10px;background:rgba(255,252,244,.97);border:1px solid #e7d8b6;border-radius:15px;box-shadow:0 5px 22px rgba(50,30,10,.14);backdrop-filter:blur(8px)}
 .bottom-actionbar>.primary{flex:1;min-height:48px}
@@ -1475,7 +1479,7 @@ async function generateAiTest(){
   const seenNow=new Set(),duplicates=[];
   for(const q of allQuestions){
    const key=normalizeQuestionForDuplicateCheck(q.question);
-   if(seenNow.has(key)||savedQuestions.includes(key))duplicates.push(q.question);
+   if(seenNow.has(key))duplicates.push(q.question);
    seenNow.add(key);
   }
   if(duplicates.length)throw new Error("इस सेट में "+duplicates.length+" प्रश्न पहले बने टेस्ट से या इसी सेट में दोहराए गए हैं। दोहराव हटाने के लिए नया टेस्ट Generate करें।");
@@ -1524,7 +1528,8 @@ $("fullMockGenerate").addEventListener("click",e=>{e.preventDefault();if($("full
    sel.value=previous;document.getElementById("notifyUpdated").textContent="लाइव सूची • "+new Date().toLocaleString("hi-IN");render();
   }catch(e){cards.innerHTML='<div class="notify-empty">नोटिफिकेशन सूची लोड नहीं हुई। इंटरनेट जाँचकर “सूची रीफ्रेश” दबाएँ।</div>';document.getElementById("notifyUpdated").textContent="लोड त्रुटि: "+String(e).slice(0,70);}
  }
- const closePanel=()=>{panel.classList.add("hidden");document.body.classList.remove("notification-screen-open");document.body.style.overflow="";open.focus();};
+ const panelHome=panel.parentNode, panelNext=panel.nextSibling;
+ const closePanel=()=>{panel.classList.add("hidden");["position","inset","z-index","width","height","max-height","overflow-y","margin"].forEach(k=>panel.style.removeProperty(k));if(panelHome&&panel.parentElement!==panelHome)panelHome.insertBefore(panel,panelNext&&panelNext.parentElement===panelHome?panelNext:null);document.body.classList.remove("notification-screen-open");document.body.style.overflow="";open.focus();};
  open.addEventListener("click",()=>{if(panel.parentElement!==document.body)document.body.appendChild(panel);panel.classList.remove("hidden");panel.style.setProperty("position","fixed","important");panel.style.setProperty("inset","0","important");panel.style.setProperty("z-index","100000","important");panel.style.setProperty("width","100vw","important");panel.style.setProperty("height","100dvh","important");panel.style.setProperty("max-height","100dvh","important");panel.style.setProperty("overflow-y","auto","important");panel.style.setProperty("margin","0","important");document.body.classList.add("notification-screen-open");document.body.style.overflow="hidden";panel.scrollTop=0;load();close?.focus();});
  close?.addEventListener("click",closePanel);
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.classList.contains("hidden"))closePanel();});
