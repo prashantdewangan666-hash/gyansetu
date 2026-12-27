@@ -1292,7 +1292,7 @@ async function generateAiTest(){
    if(!response.ok||!Array.isArray(data.questions)||data.questions.length!==batchCount)throw new Error(data.error||("भाग "+(batch+1)+" में पूरे प्रश्न नहीं मिले। कृपया दोबारा कोशिश करें।"));
    const invalid=data.questions.findIndex(q=>{
     if(!q||typeof q.question!=="string"||!q.question.trim()||!Array.isArray(q.options)||q.options.length!==4||q.options.some(o=>typeof o!=="string"||!o.trim())||correctAnswerIndex(q)<0)return true;
-    const normalized=q.options.map(o=>o.normalize("NFKC").toLocaleLowerCase("hi").replace(/[\\s\\p{P}\\p{S}]+/gu,""));
+    const normalized=q.options.map(o=>o.normalize("NFKC").toLocaleLowerCase("hi").replace(/[\s\p{P}\p{S}]+/gu,""));
     if(new Set(normalized).size!==4)return true;
     if(typeof q.explanation!=="string"||q.explanation.trim().length<12)return true;
     return false;
