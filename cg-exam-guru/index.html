@@ -1275,3 +1275,22 @@ $("fullMockGenerate").addEventListener("click",e=>{e.preventDefault();if($("full
  setTimeout(hide,3500);
 })();
 </script></body></html>
+
+/* FIX: keep the A4 question paper and its right-column options inside narrow mobile screens */
+#aiTestView,#aiQuestions{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
+.printed-a4-page{width:min(210mm,calc(100% - 22px),calc((100dvh - 78px)*210 / 297))!important;max-width:calc(100% - 22px)!important;box-sizing:border-box!important;overflow-x:hidden!important}
+.printed-paper-questions{width:100%;min-width:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+.printed-question,.printed-q-line,.printed-q-line>span,.printed-options,.printed-option{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+.printed-options{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.printed-option{display:flex!important;align-items:flex-start;gap:2px!important;overflow:hidden}
+.printed-option span:last-child{flex:1 1 0;min-width:0!important;overflow-wrap:anywhere;word-break:normal}
+.printed-option-letter{flex:0 0 auto;white-space:nowrap}
+@media(max-width:600px){
+ #aiQuestions{padding-left:0!important;padding-right:0!important}
+ .printed-a4-page{width:calc(100% - 18px)!important;max-width:calc(100% - 18px)!important;margin:7px auto 16px!important;padding-left:8px!important;padding-right:8px!important}
+ .printed-paper-questions{column-gap:5px!important}
+ .printed-question:nth-child(odd){padding-right:4px!important}
+ .printed-question:nth-child(even){padding-left:4px!important}
+ .printed-options{column-gap:4px!important;margin-left:14px!important}
+ .printed-option{font-size:clamp(7px,2.1vw,9px)!important;line-height:1.3!important}
+}
