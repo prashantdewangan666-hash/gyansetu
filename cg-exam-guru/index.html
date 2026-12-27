@@ -358,8 +358,17 @@ function resetFrom(id){const ids=["examPanel","prelimsPaperStep","examDashboard"
 function mark(parent,selector,attr,value){parent.querySelectorAll(selector).forEach(el=>el.classList.toggle("active",el.getAttribute(attr)===value))}
 function examKind(name){if(/प्रवेश|PPT|PET|PPHT|MCA|नर्सिंग|B\.Ed|D\.El\.Ed|PAT \/ PVPT/i.test(name))return "entrance";if(/पात्रता|TET|SET/i.test(name))return "eligibility";return "recruitment"}
 function renderExamOptions(){const s=$("exam");s.innerHTML='<option value="">अपनी परीक्षा / पद चुनें</option>';const groups=[["recruitment","भर्ती / पद आधारित परीक्षाएँ"],["entrance","प्रवेश परीक्षाएँ"],["eligibility","पात्रता परीक्षाएँ"]];let count=0;groups.forEach(([k,label])=>{const list=examList.filter(v=>examKind(v)===k);if(!list.length)return;const g=document.createElement("optgroup");g.label=label;list.forEach(v=>{g.append(new Option(v,v));count++});s.append(g)});$("examCount").textContent=count+" परीक्षाएँ उपलब्ध हैं। नीचे सीधे अपनी परीक्षा / पद चुनें.";}
-function openBoard(selectedBoard){board=selectedBoard;exam=subject=topic=test="";subjects=getSubjectsForBoard(board);mark($("boards"),"[data-board]","data-board",board);examList=exams[board]||[];$("exam").value="";renderExamOptions();$("workspaceHeading").textContent=board+" — तैयारी";$("activeBoardPill").textContent="चयनित बोर्ड: "+board;resetFrom("examPanel");hide("boardPanel");reveal("boardWorkspace");reveal("boardModeChoice");goTo("boardWorkspace")}
-document.querySelectorAll("#boards [data-board]").forEach(btn=>btn.addEventListener("click",()=>openBoard(btn.dataset.board)));
+function openBoard(selectedBoard){
+ board=selectedBoard;exam=subject=topic=test="";
+ hide("boardPanel");reveal("boardWorkspace");hideExamViews();reveal("boardModeChoice");
+ $("workspaceHeading").textContent=board+" — तैयारी";
+ $("activeBoardPill").textContent="चयनित बोर्ड: "+board;
+ try{subjects=getSubjectsForBoard(board);examList=exams[board]||[];$("exam").value="";renderExamOptions();}
+ catch(err){console.error("Board setup error:",err);examList=exams[board]||[];try{renderExamOptions()}catch(e){console.error(e)}}
+ goTo("boardWorkspace");
+}
+$("boards").addEventListener("click",e=>{const btn=e.target.closest("[data-board]");if(!btn)return;e.preventDefault();openBoard(btn.dataset.board);});
+$("boards").querySelectorAll("[data-board]").forEach(btn=>{btn.style.pointerEvents="auto";btn.style.position="relative";btn.style.zIndex="2";});
 $("backBoards").addEventListener("click",()=>{board=exam=subject=topic=test="";resetFrom("examPanel");hide("boardWorkspace");reveal("boardPanel");goTo("boardPanel")});
 
 const hideExamViews=()=>["examPanel","boardModeChoice","prelimsPaperStep","examDashboard","fullMockStepView","subjectStepView","topicStepView","aiTestView","papersView","syllabusView","topicsView","patternView","testPanel"].forEach(hide);
