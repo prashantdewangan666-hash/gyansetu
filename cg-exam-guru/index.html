@@ -619,7 +619,7 @@ main{max-width:1120px}
 <div class="notify-controlbar">
 <input id="notifySearch" type="search" placeholder="🔎 भर्ती / पद / विभाग खोजें">
 <select id="notifyBoardFilter"><option value="">सभी बोर्ड / विभाग</option></select>
-<button type="button" class="notify-refresh" id="refreshNotifications">↻ अपडेट देखें</button>
+<button type="button" class="notify-refresh" id="refreshNotifications">↻ सूची रीफ्रेश</button>
 </div>
 <div class="notify-tabs" id="notifyTabs">
 <button type="button" class="notify-tab active" data-notify-filter="all">सभी सक्रिय</button>
@@ -1463,7 +1463,7 @@ let cgNotificationRows=[];
 let cgNotificationFilter="all";
 let cgNotificationLoaded=false;
 function notifyEscape(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
-function notifyDate(value){if(!value)return"अभी घोषित नहीं";const d=new Date(value+"T00:00:00");if(Number.isNaN(d.getTime()))return"पुष्टि बाकी";return d.toLocaleDateString("hi-IN",{day:"2-digit",month:"short",year:"numeric"});}
+function notifyDate(value,fallback="आधिकारिक नोटिस देखें"){if(!value)return fallback;const d=new Date(value+"T00:00:00");if(Number.isNaN(d.getTime()))return"पुष्टि बाकी";return d.toLocaleDateString("hi-IN",{day:"2-digit",month:"short",year:"numeric"});}
 function notifyDateTime(value){if(!value)return"अभी तक कोई सफल ऑटो-अपडेट दर्ज नहीं";const d=new Date(value);return"अंतिम सफल अपडेट: "+d.toLocaleString("hi-IN",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});}
 function notifyKind(row){const s=String(row.status||"");if(s.includes("जल्द"))return"upcoming";if(s.includes("जारी"))return"open";return"verify";}
 function notifyRender(){
@@ -1495,7 +1495,7 @@ function notifyRender(){
    r.apply_url?'<a class="notify-link secondary" href="'+notifyEscape(r.apply_url)+'" target="_blank" rel="noopener noreferrer">✍️ ऑनलाइन आवेदन</a>':"",
    r.source_page_url?'<a class="notify-link secondary" href="'+notifyEscape(r.source_page_url)+'" target="_blank" rel="noopener noreferrer">विवरण ↗</a>':""
   ].join("");
-  return '<article class="notify-job-card"><div class="notify-job-head"><div><div class="notify-job-title">'+notifyEscape(r.title)+'</div><div class="notify-org">'+notifyEscape(r.organization||"विभाग की पुष्टि बाकी")+'</div></div><span class="notify-status '+kind+'">'+status+'</span></div><div class="notify-fields"><div class="notify-field"><span>नोटिफिकेशन तिथि</span><b>'+notifyDate(r.notification_date)+'</b></div><div class="notify-field"><span>कुल पद</span><b>'+notifyEscape(r.vacancy_count||"विवरण देखें")+'</b></div><div class="notify-field"><span>आवेदन शुरू</span><b>'+notifyDate(r.application_start_date)+'</b></div><div class="notify-field '+deadlineClass+'"><span>आवेदन की अंतिम तिथि</span><b>'+notifyDate(r.application_end_date)+'</b></div><div class="notify-field"><span>परीक्षा तिथि</span><b>'+notifyDate(r.exam_date)+'</b></div><div class="notify-field"><span>डेटा स्थिति</span><b>'+(r.application_end_date?"तारीख उपलब्ध":"आधिकारिक नोटिस से पुष्टि करें")+'</b></div></div><div class="notify-links">'+links+'</div><div class="notify-source-tag">स्रोत: '+notifyEscape(r.source_name||"भर्ती अपडेट")+' • अंतिम जाँच: '+notifyDate(r.last_seen_at?.slice(0,10))+'</div></article>';
+  return '<article class="notify-job-card"><div class="notify-job-head"><div><div class="notify-job-title">'+notifyEscape(r.title)+'</div><div class="notify-org">'+notifyEscape(r.organization||"विभाग की पुष्टि बाकी")+'</div></div><span class="notify-status '+kind+'">'+status+'</span></div><div class="notify-fields"><div class="notify-field"><span>नोटिफिकेशन तिथि</span><b>'+notifyDate(r.notification_date,"—")+'</b></div><div class="notify-field"><span>कुल पद</span><b>'+notifyEscape(r.vacancy_count||"विवरण देखें")+'</b></div><div class="notify-field"><span>आवेदन शुरू</span><b>'+notifyDate(r.application_start_date,"नोटिस में देखें")+'</b></div><div class="notify-field '+deadlineClass+'"><span>आवेदन की अंतिम तिथि</span><b>'+notifyDate(r.application_end_date,"आधिकारिक PDF में देखें")+'</b></div><div class="notify-field"><span>परीक्षा तिथि</span><b>'+notifyDate(r.exam_date,"अभी घोषित नहीं")+'</b></div><div class="notify-field"><span>डेटा स्थिति</span><b>'+(r.application_end_date?"तारीख उपलब्ध":"आधिकारिक नोटिस से पुष्टि करें")+'</b></div></div><div class="notify-links">'+links+'</div><div class="notify-source-tag">स्रोत: '+notifyEscape(r.source_name||"भर्ती अपडेट")+' • अंतिम जाँच: '+notifyDate(r.last_seen_at?.slice(0,10),"—")+'</div></article>';
  }).join("");
 }
 async function loadCgJobNotifications(force=false){
