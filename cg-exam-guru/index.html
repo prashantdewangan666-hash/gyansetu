@@ -742,7 +742,7 @@ function updateExamStatus(){
  $("answeredCount").textContent=answered;$("totalCount").textContent=total;
 }
 
-function getOptionLabel(q,index){return q&&q.question_type==="match_the_following"?["J","K","L","M"][index]||String(index+1):String.fromCharCode(65+index)}
+function getOptionLabel(q,index){return String.fromCharCode(65+index)}
 function renderQuestion(){
  const q=activeAiQuestions[currentQuestion];if(!q)return;
  $("currentQuestionLabel").textContent="प्रश्न "+(currentQuestion+1)+" / "+activeAiQuestions.length;
