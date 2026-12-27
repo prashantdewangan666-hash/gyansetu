@@ -297,11 +297,27 @@ function getSubjectsForExam(){
  const n=(exam+" "+board).toLowerCase(),p=$("paperName")?.value||"";
  if(board==="CG SSB"&&/समूह 02.*उपसमूह 02|समूह-2.*उप समूह.?02/i.test(exam))return ["कम्प्यूटर की सामान्य जानकारी","सामान्य अध्ययन","छत्तीसगढ़ सामान्य ज्ञान","सामान्य मानसिक योग्यता","सामान्य गणित","सामान्य हिन्दी","General English"];
  if(board==="CGPSC"&&/राज्य सेवा परीक्षा/.test(exam)){
-  if(/Tier-I|Paper-I|General Studies/.test(p))return [...profileKeys.cg,...profileKeys.india,...profileKeys.science,"विश्व इतिहास","विश्व का भूगोल"];
-  if(/Tier-II|Paper-II|Aptitude/.test(p))return [...profileKeys.apt,"मानसिक योग्यता एवं निर्णय क्षमता","सामान्य हिंदी बोध"];
+  if(/Tier-I|Paper-I|General Studies/.test(p))return [...profileKeys.india.slice(0,7),"भारतीय दर्शन, कला, साहित्य एवं संस्कृति","पर्यावरण एवं पारिस्थितिकी",...profileKeys.cg,"छत्तीसगढ़ी साहित्य एवं भाषा"];
+  if(/Tier-II|Paper-II|Aptitude/.test(p))return ["अंतरवैयक्तिक एवं संचार कौशल","तार्किक एवं विश्लेषणात्मक क्षमता","निर्णय क्षमता एवं समस्या समाधान","सामान्य मानसिक योग्यता","मूलभूत संख्यात्मक योग्यता","आँकड़ों का विश्लेषण एवं व्याख्या","सामान्य हिन्दी बोध","छत्तीसगढ़ी भाषा"];
   return [...profileKeys.cg,...profileKeys.india,...profileKeys.science,...profileKeys.apt];
  }
- function getSubjectsForBoard(b){if(b==="CGPSC")return [...profileKeys.cg,...profileKeys.india,...profileKeys.science,...profileKeys.apt,"विश्व इतिहास","विश्व का भूगोल","भारतीय दर्शन, कला एवं संस्कृति","छत्तीसगढ़ी भाषा एवं साहित्य"];if(b==="CG SSB")return ["कम्प्यूटर की सामान्य जानकारी","सामान्य अध्ययन","छत्तीसगढ़ सामान्य ज्ञान","सामान्य मानसिक योग्यता","सामान्य गणित","सामान्य हिन्दी","General English"];return [...profileKeys.cg,...profileKeys.india,...profileKeys.science,...profileKeys.apt,"कम्प्यूटर एवं सूचना प्रौद्योगिकी","हिंदी व्याकरण","हिंदी शब्द ज्ञान एवं बोध","English Comprehension","भौतिक विज्ञान","रसायन विज्ञान","जीव विज्ञान"]}
+ function getTopicsForSubject(name){
+ const aliases={
+ "कम्प्यूटर की सामान्य जानकारी":["कंप्यूटर एवं सूचना प्रौद्योगिकी"],
+ "सामान्य अध्ययन":[...topics["प्राचीन भारतीय इतिहास"],...topics["मध्यकालीन भारतीय इतिहास"],...topics["आधुनिक भारतीय इतिहास"],...topics["भारत का भूगोल"],...topics["भारतीय राजव्यवस्था एवं संविधान"],...topics["भारतीय अर्थव्यवस्था"],...topics["भौतिक विज्ञान"],...topics["रसायन विज्ञान"],...topics["जीव विज्ञान"]],
+ "छत्तीसगढ़ सामान्य ज्ञान":[...profileKeys.cg.flatMap(k=>topics[k]||[])],
+ "सामान्य मानसिक योग्यता":["तार्किक क्षमता"],
+ "सामान्य गणित":["गणित"],
+ "सामान्य हिन्दी":["हिंदी व्याकरण","हिंदी शब्द ज्ञान एवं बोध"],
+ "General English":["English Grammar","English Vocabulary","English Comprehension"],
+ "मूलभूत संख्यात्मक योग्यता":["गणित"],
+ "आँकड़ों का विश्लेषण एवं व्याख्या":["गणित"],
+ "निर्णय क्षमता एवं समस्या समाधान":["तार्किक क्षमता"],
+ "अंतरवैयक्तिक एवं संचार कौशल":["सामान्य हिंदी बोध"]
+ };
+ return [...new Set(aliases[name]||topics[name]||[])];
+}
+function getSubjectsForBoard(b){if(b==="CGPSC")return [...profileKeys.cg,...profileKeys.india,...profileKeys.science,...profileKeys.apt,"विश्व इतिहास","विश्व का भूगोल","भारतीय दर्शन, कला एवं संस्कृति","छत्तीसगढ़ी भाषा एवं साहित्य"];if(b==="CG SSB")return ["कम्प्यूटर की सामान्य जानकारी","सामान्य अध्ययन","छत्तीसगढ़ सामान्य ज्ञान","सामान्य मानसिक योग्यता","सामान्य गणित","सामान्य हिन्दी","General English"];return [...profileKeys.cg,...profileKeys.india,...profileKeys.science,...profileKeys.apt,"कम्प्यूटर एवं सूचना प्रौद्योगिकी","हिंदी व्याकरण","हिंदी शब्द ज्ञान एवं बोध","English Comprehension","भौतिक विज्ञान","रसायन विज्ञान","जीव विज्ञान"]}
 if(/PET|प्री-इंजीनियरिंग/.test(n))return ["गणित","भौतिक विज्ञान","रसायन विज्ञान"];
  if(/PPT|पॉलीटेक्निक/.test(n))return ["गणित","भौतिक विज्ञान","रसायन विज्ञान","English Comprehension"];
  if(/PPHT|फार्मेसी/.test(n))return ["भौतिक विज्ञान","रसायन विज्ञान","जीव विज्ञान","गणित"];
@@ -370,9 +386,9 @@ $("subjectWiseChoice").addEventListener("click",()=>{activeMode="subject";test="
 $("subjectCards").addEventListener("change",e=>{const card=e.target.closest("[data-subject-choice]");if(!card)return;const v=card.dataset.subjectChoice;selectedSubjects=e.target.checked?[...selectedSubjects,v]:selectedSubjects.filter(x=>x!==v);refreshSubjectSelection();});
 $("selectAllSubjects").addEventListener("click",()=>{selectedSubjects=[...subjects];refreshSubjectSelection();});
 $("clearSubjects").addEventListener("click",()=>{selectedSubjects=[];refreshSubjectSelection();});
-$("continueSubjects").addEventListener("click",()=>{if(!selectedSubjects.length)return;selectedTopics=[];subject=selectedSubjects.join(", ");const all=[...new Set(selectedSubjects.flatMap(x=>topics[x]||[]))];$("topicStepTitle").textContent=selectedSubjects.length===1?selectedSubjects[0]+" — टॉपिक चुनें":"चयनित विषय — टॉपिक चुनें";$("topicCards").innerHTML=all.map((x,i)=>'<label class="tile choice-tile" data-topic-choice="'+escapeExamHtml(x)+'"><input type="checkbox"><span class="choice-copy"><b>'+escapeExamHtml(x)+'</b><small>संबंधित विषय: '+escapeExamHtml(selectedSubjects.find(k=>(topics[k]||[]).includes(x))||"")+'</small></span></label>').join("");refreshTopicSelection();hideExamViews();reveal("topicStepView");goTo("topicStepView");});
+$("continueSubjects").addEventListener("click",()=>{if(!selectedSubjects.length)return;selectedTopics=[];subject=selectedSubjects.join(", ");const all=[...new Set(selectedSubjects.flatMap(x=>getTopicsForSubject(x)))];$("topicStepTitle").textContent=selectedSubjects.length===1?selectedSubjects[0]+" — टॉपिक चुनें":"चयनित विषय — टॉपिक चुनें";$("topicCards").innerHTML=all.map((x,i)=>'<label class="tile choice-tile" data-topic-choice="'+escapeExamHtml(x)+'"><input type="checkbox"><span class="choice-copy"><b>'+escapeExamHtml(x)+'</b><small>संबंधित विषय: '+escapeExamHtml(selectedSubjects.find(k=>(topics[k]||[]).includes(x))||"")+'</small></span></label>').join("");refreshTopicSelection();hideExamViews();reveal("topicStepView");goTo("topicStepView");});
 $("topicCards").addEventListener("change",e=>{const card=e.target.closest("[data-topic-choice]");if(!card)return;const v=card.dataset.topicChoice;selectedTopics=e.target.checked?[...selectedTopics,v]:selectedTopics.filter(x=>x!==v);topic=selectedTopics.join(", ");test="topic";refreshTopicSelection();});
-$("selectAllTopics").addEventListener("click",()=>{selectedTopics=[...new Set(selectedSubjects.flatMap(x=>topics[x]||[]))];topic=selectedTopics.join(", ");test="topic";refreshTopicSelection();});
+$("selectAllTopics").addEventListener("click",()=>{selectedTopics=[...new Set(selectedSubjects.flatMap(x=>getTopicsForSubject(x)))];topic=selectedTopics.join(", ");test="topic";refreshTopicSelection();});
 $("clearTopics").addEventListener("click",()=>{selectedTopics=[];topic="";refreshTopicSelection();});
 $("topicQuestionCount").addEventListener("change",refreshTopicSelection);
 document.querySelectorAll("[data-stepback]").forEach(btn=>btn.addEventListener("click",()=>{hideExamViews();const target=btn.dataset.stepback==="subjects"?"subjectStepView":"examPanel";reveal(target);goTo(target)}));
