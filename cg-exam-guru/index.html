@@ -422,7 +422,6 @@ function renderPaperView(){
  const pageLabel='पृष्ठ '+(paperPageIndex+1)+' / '+pageCount;
  const page=$("aiQuestions");
  page.innerHTML='<section class="printed-a4-page" aria-label="प्रश्नपत्र पृष्ठ '+(paperPageIndex+1)+'"><div class="printed-paper-questions">'+pageQuestions.map((q,local)=>{const i=start+local;return '<article class="printed-question"><div class="printed-q-line"><b class="printed-q-no">'+(i+1)+'.</b><span>'+escapeExamHtml(q.question)+'</span></div><div class="printed-options">'+((q.options||[]).map((o,j)=>'<label class="printed-option '+(answers[i]===j?'selected':'')+'"><input type="radio" name="paperq'+i+'" value="'+j+'" '+(answers[i]===j?'checked':'')+'><span class="printed-option-letter">('+String.fromCharCode(65+j)+')</span><span>'+escapeExamHtml(o)+'</span></label>').join(""))+'</div></article>';}).join("")+'</div></section>'+(paperPageIndex===pageCount-1?'<div class="paper-submit-end"><button type="button" class="primary" id="submitPaperAtEnd">पेपर सबमिट करें</button></div>':'');
- const submitEnd=$("aiQuestions").querySelector("#submitPaperAtEnd");
  page.onchange=e=>{const input=e.target.closest('input[name^="paperq"]');if(!input)return;const idx=Number(input.name.slice(6));answers[idx]=Number(input.value);input.closest(".printed-option").classList.add("selected");updateExamStatus();renderQuestionNumberGrid();};
  const submitEnd=$("submitPaperAtEnd");if(submitEnd)submitEnd.addEventListener("click",()=>submitExam(false));
  updateExamStatus();renderQuestionNumberGrid();
