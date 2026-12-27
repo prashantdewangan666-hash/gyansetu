@@ -595,7 +595,7 @@ main{max-width:1120px}
 </section>
 <section class="panel hidden" id="aiTestView">
 <div id="examToolbar" class="paper-toolbar"><div class="paper-menu-wrap"><button type="button" class="secondary-action paper-menu-button" id="paperQuestionMenu" aria-label="मेन्यू खोलें">⋮</button></div><div id="paperTopTimer" class="paper-top-timer">⏱ <b id="sideTimerValue">--:--</b></div></div><div id="paperQuestionDrawer" class="paper-question-drawer hidden"><div class="drawer-head"><b>पेपर मेन्यू</b><button type="button" class="secondary-action" id="closeQuestionDrawer">बंद करें ✕</button></div><div class="drawer-actions"><button type="button" class="secondary-action" id="showQuestionNumbers">प्रश्न संख्या</button><button type="button" class="secondary-action" id="zoomOut">A− छोटा</button><button type="button" class="secondary-action" id="zoomIn">A+ बड़ा</button><button type="button" class="secondary-action" id="exitAiTest">डैशबोर्ड</button></div><div id="paperQuestionNumbers" class="paper-number-grid hidden"></div><p class="hint">हरे नंबरों के उत्तर चुने जा चुके हैं। किसी नंबर को छूकर उस प्रश्न वाले पेज पर जाएँ।</p></div>
-<h2 id="aiTestTitle" style="margin-top:14px">AI टेस्ट</h2><p class="hint" id="aiTestMeta"></p>
+<div class="ai-test-title-row"><div><h2 id="aiTestTitle" style="margin-top:14px">AI टेस्ट</h2><p class="hint" id="aiTestMeta"></p></div><button type="button" id="downloadTestPaper" class="mini-download-btn" title="पूरा प्रश्नपत्र डाउनलोड करें" aria-label="पूरा प्रश्नपत्र डाउनलोड करें">↓ डाउनलोड</button></div>
 <div id="aiQuestions" class="a4-paper"></div>
 <div id="aiResult" class="selection hidden"></div></section>
 <section class="panel hidden" id="papersView"><button class="primary" data-back="dashboard">← परीक्षा डैशबोर्ड</button><h2 style="margin-top:14px">इस परीक्षा के सभी पेपर</h2><div id="papersContent" class="notice">इस परीक्षा के आधिकारिक पेपर विवरण की पुष्टि होने पर यहाँ सभी पेपर एक ही सूची में दिखेंगे। पेपरों को अलग-अलग सेक्शन में नहीं बाँटा जाएगा।</div></section>
@@ -1212,6 +1212,35 @@ function startExamTimer(){
 }
 const PAPER_PAGE_SIZE=4;
 let paperPageIndex=0,paperTouchStartX=0,paperTouchStartY=0,paperSwipeLocked=false;
+
+function normalizeQuestionForDuplicateCheck(value){
+ return String(value||"").normalize("NFKC").toLocaleLowerCase("hi").replace(/[\\s\\p{P}\\p{S}]+/gu,"").trim();
+}
+function getSavedQuestionHistory(){
+ try{return JSON.parse(localStorage.getItem("cgExamGuruUsedQuestionStems")||"[]").filter(x=>typeof x==="string");}
+ catch(_){return [];}
+}
+function saveQuestionHistory(questions){
+ try{
+  const old=getSavedQuestionHistory(),merged=[...new Set([...old,...questions.map(q=>normalizeQuestionForDuplicateCheck(q.question))])];
+  localStorage.setItem("cgExamGuruUsedQuestionStems",JSON.stringify(merged.slice(-5000)));
+ }catch(err){console.warn("Question history could not be saved",err);}
+}
+function downloadCompleteTestPaper(){
+ if(!activeAiQuestions.length)return;
+ const title=$("aiTestTitle").textContent||"CG Exam Guru प्रश्नपत्र";
+ const rows=activeAiQuestions.map((q,i)=>'<article class="q"><div class="question"><b>'+(i+1)+'.</b> '+escapeExamHtml(q.question)+'</div><div class="opts">'+(q.options||[]).map((o,j)=>'<div class="opt">('+String.fromCharCode(65+j)+') '+escapeExamHtml(o)+'</div>').join("")+'</div></article>').join("");
+ const doc='<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeExamHtml(title)+'</title><style>*{box-sizing:border-box}body{font-family:"Noto Sans Devanagari",Arial,sans-serif;color:#171717;margin:0;background:#eee}.toolbar{position:sticky;top:0;background:#123f32;color:white;padding:12px;text-align:center}.toolbar button{border:0;border-radius:7px;padding:9px 16px;font-weight:700}.paper{width:210mm;min-height:297mm;margin:12px auto;padding:14mm;background:white;box-shadow:0 1px 8px #999}.head{text-align:center;border-bottom:1px solid #999;padding-bottom:8px;margin-bottom:14px}.q{margin:0 0 15px;break-inside:avoid}.question{font-size:14px;line-height:1.65;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere}.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin:7px 0 0 22px}.opt{font-size:13px;line-height:1.55;overflow-wrap:anywhere}.foot{margin-top:22px;text-align:center;font-size:10px;color:#555}@page{size:A4;margin:0}@media print{body{background:white}.toolbar{display:none}.paper{width:210mm;min-height:297mm;margin:0;box-shadow:none;padding:13mm;break-after:page}.q{break-inside:avoid}}@media(max-width:700px){.paper{width:100%;min-height:0;margin:0;padding:18px;box-shadow:none}.opts{grid-template-columns:1fr}}
+.ai-test-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+.ai-test-title-row>div{min-width:0;flex:1}
+.mini-download-btn{flex:0 0 auto;border:1px solid #b88a36;background:#fff8e8;color:#234c3e;border-radius:8px;padding:6px 9px;font-size:11px;font-weight:800;line-height:1.2;white-space:nowrap;box-shadow:0 2px 6px rgba(25,55,42,.10)}
+.mini-download-btn:active{transform:scale(.97)}
+@media(max-width:420px){.mini-download-btn{padding:5px 7px;font-size:10px}}
+</style></head><body><div class="toolbar"><button onclick="window.print()">प्रिंट / PDF में सेव करें</button></div><main class="paper"><header class="head"><h2>CG EXAM GURU</h2><b>'+escapeExamHtml(title)+'</b><div>'+activeAiQuestions.length+' प्रश्न</div></header>'+rows+'<div class="foot">अभ्यास हेतु प्रश्नपत्र • CG Exam Guru</div></main></body></html>';
+ const blob=new Blob([doc],{type:"text/html;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="CG-Exam-Guru-Prashnapatra.html";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+$("downloadTestPaper").addEventListener("click",downloadCompleteTestPaper);
 function renderPaperView(){
  const pageCount=Math.ceil(activeAiQuestions.length/PAPER_PAGE_SIZE);
  paperPageIndex=Math.max(0,Math.min(paperPageIndex,Math.max(0,pageCount-1)));
@@ -1300,6 +1329,15 @@ async function generateAiTest(){
    if(invalid!==-1)throw new Error("भाग "+(batch+1)+" में प्रश्न "+(invalid+1)+" में दोहराए विकल्प, अधूरा उत्तर या पर्याप्त व्याख्या नहीं मिली। कृपया दोबारा Generate करें।");
    allQuestions.push(...data.questions);
   }
+  const savedQuestions=getSavedQuestionHistory();
+  const seenNow=new Set(),duplicates=[];
+  for(const q of allQuestions){
+   const key=normalizeQuestionForDuplicateCheck(q.question);
+   if(seenNow.has(key)||savedQuestions.includes(key))duplicates.push(q.question);
+   seenNow.add(key);
+  }
+  if(duplicates.length)throw new Error("इस सेट में "+duplicates.length+" प्रश्न पहले बने टेस्ट से या इसी सेट में दोहराए गए हैं। दोहराव हटाने के लिए नया टेस्ट Generate करें।");
+  saveQuestionHistory(allQuestions);
   activeAiQuestions=allQuestions;answers=Array(activeAiQuestions.length).fill(null);reviewFlags=Array(activeAiQuestions.length).fill(false);testSubmitted=false;
   $("aiTestTitle").textContent=test==="full"?exam+" — "+paperName+" • Full Mock Test":exam+" — Subject-wise / Topic-wise Test";
   $("aiTestMeta").textContent=activeAiQuestions.length+" प्रश्न • चयनित विषय: "+(test==="full"?"सभी विषय":selectedSubjects.join(", "))+" • चयनित टॉपिक: "+(test==="full"?"पूरा परीक्षा सिलेबस":selectedTopics.join(", "))+" • अभ्यास पेपर";
