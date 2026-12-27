@@ -108,7 +108,38 @@ main{margin:18px auto 0;padding:0 16px 45px}
 .home-footnote{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:13px;padding-top:11px;border-top:1px solid #f0e7d9;color:#8a7b68;font-size:10px;font-weight:700;text-align:center}
 @media(max-width:380px){main{padding-left:11px;padding-right:11px}.welcome-hero{padding:19px 16px}.board-home{padding:15px 11px 12px}.board-grid{gap:8px}.board-grid .board-tile{min-height:133px;padding:12px 10px}.board-icon{width:44px;height:44px;font-size:22px}.board-copy b{font-size:14px}.board-copy small{font-size:9px}}
 @media(min-width:700px){.welcome-hero{padding:30px 34px}.board-home{padding:24px}.board-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.board-grid .board-tile{min-height:160px;padding:18px}}
-.question-card h3{white-space:pre-line!important}.cbt-option span{white-space:pre-line!important}.printed-q-line>span{white-space:pre-line!important}.printed-option span{white-space:pre-line!important}</style><style>
+.question-card h3{white-space:pre-line!important}.cbt-option span{white-space:pre-line!important}.printed-q-line>span{white-space:pre-line!important}.printed-option span{white-space:pre-line!important}
+/* Premium home refresh — separate visual identity from the splash screen */
+body{background:#f2f5f1;color:#172c27}
+body>header{background:linear-gradient(115deg,#102f2a 0%,#176052 58%,#287763 100%);border-bottom:4px solid #c99a52;box-shadow:0 7px 24px #102f2a22}
+body>header .brand{font-family:Georgia,"Noto Serif Devanagari",serif;font-size:25px;letter-spacing:1.1px;text-shadow:0 3px 12px #061b16aa}
+body>header .brand span{color:#e8c47b}
+body>header .tagline{color:#d5e8df;letter-spacing:.35px}
+#boardPanel .welcome-hero{background:radial-gradient(circle at 90% 8%,#ffffff1b 0 2px,transparent 3px),linear-gradient(125deg,#102f2a 0%,#176052 56%,#397c64 100%);border:1px solid #b9d3c2;border-radius:25px;padding:25px 22px 21px;box-shadow:0 16px 34px #153c3026}
+#boardPanel .welcome-hero:before{width:230px;height:230px;right:-80px;top:-130px;border:1px solid #e9d19a55;box-shadow:0 0 0 18px #ffffff08,0 0 0 42px #ffffff07,0 0 0 68px #ffffff05}
+#boardPanel .welcome-hero:after{width:100px;height:100px;right:35px;bottom:-70px;border-color:#e9d19a66;box-shadow:0 0 0 15px #ffffff08}
+#boardPanel .welcome-kicker{color:#e8c47b;letter-spacing:2.3px}
+#boardPanel .welcome-hero h1{font-family:Georgia,"Noto Serif Devanagari",serif;font-weight:900;letter-spacing:.1px;text-shadow:0 3px 14px #071e18aa}
+#boardPanel .welcome-hero p{color:#e0eee6}
+#boardPanel .welcome-ribbon{background:linear-gradient(100deg,#e7c47d,#f5e4bd);border:1px solid #ffefce;color:#183b31;box-shadow:0 5px 15px #061b1640}
+#boardPanel .board-home{background:linear-gradient(155deg,#ffffff 0%,#f7faf5 100%);border:1px solid #d9e4d8;border-radius:23px;box-shadow:0 12px 30px #173d2e10}
+#boardPanel .section-overline{color:#9a7134}
+#boardPanel .board-heading h2{color:#173d32;font-family:Georgia,"Noto Serif Devanagari",serif;font-weight:900}
+#boardPanel .board-heading-mark{background:linear-gradient(145deg,#e8d3a4,#f8edcf);color:#725222;box-shadow:inset 0 1px #fff}
+#boardPanel .board-grid .board-tile{background:linear-gradient(145deg,#fff 0%,#f4f8f2 100%);border:1px solid #dce7dc;border-radius:19px;box-shadow:0 6px 16px #153c3010;min-height:148px}
+#boardPanel .board-grid .board-tile:hover,#boardPanel .board-grid .board-tile:focus-visible{border-color:#b58a4b;background:linear-gradient(145deg,#fffdf7,#f3f7ee);box-shadow:0 12px 24px #153c3020}
+#boardPanel .board-icon{border-radius:17px;box-shadow:inset 0 1px #ffffffcc,0 5px 12px #153c3010}
+#boardPanel .icon-cgpsc{background:linear-gradient(145deg,#f6e8c7,#dfc18a)}
+#boardPanel .icon-vyapam{background:linear-gradient(145deg,#d8eee4,#acd8c5)}
+#boardPanel .icon-ssb{background:linear-gradient(145deg,#e3e8f6,#c2cfe8)}
+#boardPanel .icon-other{background:linear-gradient(145deg,#f3e5d5,#e5c9a7)}
+#boardPanel .board-copy b{color:#173d32;font-size:16px}
+#boardPanel .board-copy small{color:#687d72}
+#boardPanel .board-arrow{color:#a77b38}
+#boardPanel .home-footnote{border-color:#e2e9df;color:#718177}
+@media(max-width:380px){#boardPanel .welcome-hero{padding:21px 17px}#boardPanel .board-grid .board-tile{min-height:137px}}
+
+</style><style>
 .bottom-actionbar{position:sticky;bottom:8px;z-index:20;display:flex;align-items:center;gap:10px;margin:16px -5px -5px;padding:10px;background:rgba(255,252,244,.97);border:1px solid #e7d8b6;border-radius:15px;box-shadow:0 5px 22px rgba(50,30,10,.14);backdrop-filter:blur(8px)}
 .bottom-actionbar>.primary{flex:1;min-height:48px}
 .topic-actionbar label{display:flex;align-items:center;gap:8px;white-space:nowrap;font-weight:800;font-size:13px}
