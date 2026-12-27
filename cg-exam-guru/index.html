@@ -124,6 +124,26 @@
 </section>
 <div class="foot">CG EXAM GURU • सिलेबस आधारित तैयारी</div></main>
 <script>
+(function(){
+ const root=document.getElementById("boards");
+ if(!root)return;
+ root.addEventListener("click",function(event){
+  const button=event.target.closest("[data-board]");
+  if(!button)return;
+  const selected=button.getAttribute("data-board")||"";
+  window.__cgSelectedBoard=selected;
+  const panel=document.getElementById("boardPanel"),workspace=document.getElementById("boardWorkspace"),intro=document.getElementById("boardIntro"),mode=document.getElementById("boardModeChoice");
+  if(panel)panel.classList.add("hidden");
+  if(workspace)workspace.classList.remove("hidden");
+  if(intro)intro.classList.remove("hidden");
+  if(mode)mode.classList.remove("hidden");
+  const heading=document.getElementById("workspaceHeading");if(heading)heading.textContent=selected+" — तैयारी";
+  const pill=document.getElementById("activeBoardPill");if(pill)pill.textContent="चयनित बोर्ड: "+selected;
+  if(workspace)workspace.scrollIntoView({behavior:"auto",block:"start"});
+ },true);
+})();
+</script>
+<script>
 const exams={
 "CGPSC":[
 "राज्य सेवा परीक्षा (Prelims / Mains / Interview)",
@@ -551,7 +571,7 @@ function getTopicsForSubject(name){
 }
 function getSubjectsForBoard(b){if(b==="CGPSC")return [...profileKeys.cg,...profileKeys.india,...profileKeys.science,...profileKeys.apt,"विश्व इतिहास","विश्व का भूगोल","भारतीय दर्शन, कला एवं संस्कृति","छत्तीसगढ़ी भाषा एवं साहित्य"];if(b==="CG SSB")return ["कम्प्यूटर की सामान्य जानकारी","सामान्य अध्ययन","छत्तीसगढ़ सामान्य ज्ञान","सामान्य मानसिक योग्यता","सामान्य गणित","सामान्य हिन्दी","General English"];return [...profileKeys.cg,...profileKeys.india,...profileKeys.science,...profileKeys.apt,"कम्प्यूटर एवं सूचना प्रौद्योगिकी","हिंदी व्याकरण","हिंदी शब्द ज्ञान एवं बोध","English Comprehension","भौतिक विज्ञान","रसायन विज्ञान","जीव विज्ञान"]}
 let subjects=[];
-let board="",exam="",subject="",topic="",test="",examList=[];
+let board=window.__cgSelectedBoard||"",exam="",subject="",topic="",test="",examList=[];
 const $=id=>document.getElementById(id);
 const setElementDisabled=(id,value)=>{const el=$(id);if(el)el.disabled=!!value;};
 const reveal=id=>$(id).classList.remove("hidden");
