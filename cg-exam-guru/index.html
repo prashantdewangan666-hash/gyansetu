@@ -613,7 +613,6 @@ $("subjectWiseChoice").addEventListener("click",()=>{try{activeMode="subject";te
 $("subjectCards").addEventListener("change",e=>{const card=e.target.closest("[data-subject-choice]");if(!card)return;const name=card.dataset.subjectChoice;selectedSubjects=e.target.checked?[...selectedSubjects,name]:selectedSubjects.filter(x=>x!==name);const allowed=new Set(selectedSubjects.flatMap(n=>getSubjectTopicMap(n).flatMap(x=>x.children.map(c=>topicId(n,x.parent,c)))));selectedTopics=selectedTopics.filter(id=>allowed.has(id));subject=selectedSubjects.join(", ");topic=selectedTopics.join(", ");refreshSubjectSelection()});
 $("selectAllSubjects").addEventListener("click",()=>{selectedSubjects=[...subjects];refreshSubjectSelection()});
 $("clearSubjects").addEventListener("click",()=>{selectedSubjects=[];selectedTopics=[];subject=topic="";refreshSubjectSelection()});
-$("continueSubjects").addEventListener("click",()=>{renderTopicGroups();refreshTopicSelection()});
 $("selectAllTopics").addEventListener("click",()=>{selectedTopics=[...new Set(selectedSubjects.flatMap(name=>getSubjectTopicMap(name).flatMap(x=>x.children.map(c=>topicId(name,x.parent,c)))))];topic=selectedTopics.join(", ");renderTopicGroups();refreshTopicSelection()});
 $("clearTopics").addEventListener("click",()=>{selectedTopics=[];topic="";renderTopicGroups();refreshTopicSelection()});
 $("topicQuestionCount").addEventListener("change",refreshTopicSelection);
