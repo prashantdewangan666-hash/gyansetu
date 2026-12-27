@@ -167,7 +167,191 @@ body>header .tagline{color:#d5e8df;letter-spacing:.35px}
 #cgSplash .cg-splash-line{width:58px;height:4px;border-radius:9px;background:linear-gradient(90deg,#e9b84d,#fff0ad,#e9b84d);margin-top:23px;box-shadow:0 0 18px #f5cf6b99;animation:cgSplashPulse .9s ease-in-out infinite alternate}
 #cgSplash .cg-splash-owner{position:absolute;bottom:max(34px,env(safe-area-inset-bottom));padding:10px 19px;border:1px solid #d9b85d66;border-radius:30px;background:#ffffff0b;color:#ffdf91;font-size:13px;font-weight:700;letter-spacing:.6px;box-shadow:0 5px 20px #0003}
 @keyframes cgSplashPulse{from{transform:scaleX(.65);opacity:.65}to{transform:scaleX(1.25);opacity:1}}
-@media(prefers-reduced-motion:reduce){#cgSplash,#cgSplash .cg-splash-line{animation:none;transition:none}}</style><div id="cgSplash" aria-label="CG Exam Guru loading"><div class="cg-splash-mark" aria-hidden="true">CG</div><div class="cg-splash-title"><span>CG</span> EXAM GURU</div><div class="cg-splash-sub">छत्तीसगढ़ प्रतियोगी परीक्षाओं की स्मार्ट तैयारी</div><div class="cg-splash-line"></div><div class="cg-splash-owner">Owner: प्रशांत देवांगन</div></div>
+@media(prefers-reduced-motion:reduce){#cgSplash,#cgSplash .cg-splash-line{animation:none;transition:none}}
+
+/* CG EXAM GURU — unified premium inner-workspace UI refresh */
+:root{
+ --cg-forest:#123b32;--cg-emerald:#176653;--cg-mint:#eaf4ee;
+ --cg-gold:#c99a52;--cg-gold-soft:#f8edcf;--cg-ink:#20342d;
+ --cg-muted:#718078;--cg-line:#dce7de;--cg-paper:#fffefa;
+}
+body{background:radial-gradient(ellipse at 4% 8%,#e4f0e7 0,transparent 38%),#f2f5f1;color:var(--cg-ink)}
+main{max-width:1120px}
+.panel:not(#aiTestView){
+ background:linear-gradient(155deg,#fff 0%,#f8fbf7 100%);
+ border:1px solid var(--cg-line);border-radius:22px;
+ box-shadow:0 10px 30px #173e3010;padding:clamp(16px,3vw,28px);
+}
+.panel:not(#aiTestView)>h2,.panel:not(#aiTestView) h2{
+ color:var(--cg-forest);font-weight:900;letter-spacing:-.25px;
+}
+.panel:not(#aiTestView)>.hint,.panel:not(#aiTestView) p.hint{
+ color:var(--cg-muted);line-height:1.65;
+}
+.panel:not(#aiTestView) [data-back],.panel:not(#aiTestView) button.secondary-action{
+ border:1px solid #d4e3d8;background:#f5faf6;color:#245447;
+ border-radius:12px;font-weight:800;box-shadow:0 2px 7px #173e3008;
+}
+.panel:not(#aiTestView) button.primary,.panel:not(#aiTestView) .bottom-actionbar button{
+ background:linear-gradient(115deg,#164d40,#20735d);color:#fff;
+ border:1px solid #cba15f;border-radius:13px;font-weight:900;
+ box-shadow:0 6px 16px #164d4028;min-height:46px;
+}
+.panel:not(#aiTestView) button:focus-visible,.panel:not(#aiTestView) [role=button]:focus-visible{
+ outline:3px solid #d7b46e;outline-offset:3px;
+}
+#boardWorkspace,#examPanel,#examDashboard,#fullMockStepView,#subjectStepView,
+#topicStepView,#subtopicStepView,#papersView,#syllabusView,#topicsView,
+#patternView,#testPanel{
+ border-top:4px solid var(--cg-gold);
+}
+#boardWorkspace .board-intro,#boardIntro,.board-intro{
+ background:linear-gradient(120deg,#123b32,#1b6b56);
+ color:#fff;border:1px solid #c7a15f;border-radius:18px;
+ padding:17px 18px;box-shadow:0 8px 22px #123b3220;
+}
+#boardWorkspace .board-intro h2,#boardIntro h2,.board-intro h2{color:#fff}
+#activeBoardPill,.active-board-pill{
+ display:inline-flex;align-items:center;gap:7px;border-radius:30px;
+ background:var(--cg-gold-soft);color:#68491c;border:1px solid #e4cb91;
+ padding:7px 12px;font-weight:900;font-size:12px;
+}
+#examPanel .tile,#examPanel .choice-tile,#examDashboard .tile,
+#fullMockStepView .tile,#subjectStepView .tile,#topicStepView .tile,
+#subtopicStepView .tile,#papersContent .tile,#syllabusContent .tile,
+#topicContent .tile,#tests .tile{
+ position:relative;text-align:left;min-width:0;
+ border:1px solid #dce7de!important;border-radius:16px!important;
+ background:linear-gradient(145deg,#fff,#f7faf6)!important;
+ color:var(--cg-ink)!important;padding:15px!important;
+ box-shadow:0 4px 13px #183e3010!important;
+ transition:transform .18s,border-color .18s,box-shadow .18s;
+}
+#examPanel .tile:hover,#examPanel .choice-tile:hover,#examDashboard .tile:hover,
+#fullMockStepView .tile:hover,#subjectStepView .tile:hover,#topicStepView .tile:hover,
+#subtopicStepView .tile:hover,#papersContent .tile:hover,#syllabusContent .tile:hover,
+#topicContent .tile:hover,#tests .tile:hover{
+ transform:translateY(-2px);border-color:#c99a52!important;
+ box-shadow:0 9px 20px #173e3018!important;
+}
+#examPanel .tile b,#examDashboard .tile b,#tests .tile b,
+#syllabusContent .tile b,#topicContent .tile b{color:#174b3e;font-size:15px}
+#examPanel .tile small,#examDashboard .tile small,#tests .tile small,
+#syllabusContent .tile small,#topicContent .tile small{color:#75847b;line-height:1.5}
+#examPanel .emoji,#examDashboard .emoji,#tests .emoji{
+ display:grid;place-items:center;width:43px;height:43px;
+ border-radius:13px;background:linear-gradient(145deg,#f8edcf,#f0d99e);
+ box-shadow:inset 0 1px #fff;color:#75531f;font-size:22px;margin-bottom:10px;
+}
+#boardModeChoice,#fullMockChoice,#subjectWiseChoice{
+ gap:13px;
+}
+#boardModeChoice .tile,#fullMockChoice .tile,#subjectWiseChoice .tile{
+ min-height:125px;padding:17px!important;
+}
+#examDashboard .dashboard-card,#examDashboard .tile{
+ border-radius:17px;
+}
+#subjectStepView,#topicStepView,#subtopicStepView,#fullMockStepView{
+ background:linear-gradient(160deg,#fff 0%,#f4f9f5 100%);
+ border:1px solid #d9e6dc;border-top:5px solid var(--cg-emerald);
+ border-radius:22px;box-shadow:0 10px 28px #173e3010;
+}
+#subjectStepView>h2,#topicStepView>h2,#subtopicStepView>h2,#fullMockStepView>h2{
+ font-size:clamp(22px,4vw,29px);margin-bottom:8px;
+}
+#subjectCards,#topicCards,#topicChoiceList,#subtopicChoiceList,
+.subject-builder-grid,.topic-subject-group,.topic-parent{
+ gap:10px;
+}
+#subjectCards .choice-tile,#topicCards .choice-tile,
+.subject-builder-grid .choice-tile{
+ border:1px solid #dce7de!important;border-radius:15px!important;
+ background:#fff!important;box-shadow:0 3px 11px #173e300a!important;
+ color:#24483d!important;font-weight:800;
+}
+#subjectCards .choice-tile.active,#topicCards .choice-tile.active,
+.subject-builder-grid .choice-tile.active{
+ border:1.5px solid #b68a43!important;
+ background:linear-gradient(120deg,#f8edcf,#fffaf0)!important;
+ box-shadow:0 5px 15px #98712b20!important;color:#60451e!important;
+}
+#subjectStepView .selection-tools,.selection-tools{
+ border:1px solid #e6d6ad;background:#fff9e9;border-radius:14px;
+}
+.builder-head{border-bottom:1px solid #dce7de}
+.builder-head h2{color:var(--cg-forest)!important}
+.builder-tag{color:#9b742f}
+.builder-section-title>span{background:linear-gradient(145deg,#164d40,#23745e);box-shadow:0 3px 8px #164d4028}
+.builder-section-title b{color:#24483d}
+.builder-section-title>strong{background:#f8edcf;color:#73521d;border:1px solid #e9d5a6}
+.topic-subject-group,.topic-parent{
+ border:1px solid #dce7de!important;border-radius:14px!important;background:#fff!important;
+ box-shadow:0 3px 10px #173e3008;
+}
+.topic-subject-heading{color:#185544}
+.topic-parent-title{color:#274b3f}
+.subtopic-option{border:1px solid #e2eae3;border-radius:11px;background:#fbfdfb}
+.subtopic-option:has(input:checked){background:#f8edcf;border-color:#c99a52}
+.topic-parent-title input,.subtopic-option input{accent-color:#176653}
+.builder-config{background:linear-gradient(130deg,#f8edcf,#fffdf7);border:1px solid #e5cf99;border-radius:16px}
+.builder-config-grid select{border:1px solid #d9e3d9;border-radius:11px;background:#fff;color:#24483d;min-height:43px}
+.bottom-actionbar{
+ background:#fffdf7;border:1px solid #e6d8b8;border-radius:17px;
+ box-shadow:0 8px 24px #173e3018;padding:12px;
+}
+.bottom-actionbar label{color:#5a6b61;font-weight:800}
+#start,#fullMockGenerate,#continueToTopics,#continueToSubtopics{
+ letter-spacing:.1px;
+}
+#syllabusView,#topicsView,#papersView,#patternView{
+ border-radius:22px;
+}
+#syllabusContent,#topicContent,#papersContent{
+ gap:11px;
+}
+#syllabusContent .tile,#topicContent .tile,#papersContent .tile{
+ min-height:78px;display:flex;align-items:center;gap:12px;
+}
+#syllabusContent .tile:before,#topicContent .tile:before{
+ content:"✦";display:grid;place-items:center;flex:0 0 34px;height:34px;
+ border-radius:11px;background:#f8edcf;color:#956d2d;font-size:16px;
+}
+#syllabusNotice,#topicNotice,#patternContent,#papersContent.notice{
+ border:1px dashed #d7c79f;background:#fffaf0;color:#766344;
+ border-radius:14px;padding:14px;line-height:1.65;
+}
+#summary,.selection:not(#aiResult){
+ border:1px solid #dce7de;border-radius:15px;background:#f7fbf7;
+}
+#aiResult.result-screen{background:#f3f7f3!important;color:#20342d}
+#aiResult .result-stat{border:1px solid #d9e6dc;border-radius:14px;background:#fff;box-shadow:0 4px 12px #173e300b}
+#aiResult .result-stat strong{color:#176653}
+#aiResult h3,#aiResult h4{color:#174b3e}
+#aiResult .topic-analysis{border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:12px;background:#fff}
+#aiResult .topic-analysis th{background:#164d40;color:#fff}
+#aiResult .topic-analysis td{border-bottom:1px solid #e5ece6}
+#aiResult .offline-question{border:1px solid #dce7de!important;box-shadow:0 3px 10px #173e3008}
+#paperQuestionDrawer{border:1px solid #c99a52;background:#fffdf7;border-radius:17px}
+#paperQuestionDrawer .drawer-head b{color:#174b3e}
+#paperQuestionDrawer .paper-number{border-radius:9px;border-color:#dce7de}
+#paperQuestionDrawer .paper-number.done{background:#e2f1e6;border-color:#7bb18b;color:#18583d}
+#examToolbar.paper-toolbar{background:#123b32!important;border-bottom:3px solid #c99a52!important}
+#examToolbar .paper-toolbar-label{color:#fff}
+#examToolbar .paper-menu-button{background:#ffffff16;color:#fff;border:1px solid #ffffff38}
+#examToolbar .paper-top-timer{background:#f8edcf;border-color:#c99a52;color:#5f431d}
+@media(max-width:600px){
+ main{padding-left:11px;padding-right:11px}
+ .panel:not(#aiTestView){padding:14px;border-radius:18px}
+ #subjectStepView:not(.hidden) #start{border-radius:14px}
+ #examPanel .tile,#examDashboard .tile,#tests .tile{padding:13px!important}
+ #subjectCards .choice-tile,#topicCards .choice-tile{min-height:66px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .panel:not(#aiTestView) *,#examPanel .tile,#examDashboard .tile{transition:none!important}
+}
+
+</style><div id="cgSplash" aria-label="CG Exam Guru loading"><div class="cg-splash-mark" aria-hidden="true">CG</div><div class="cg-splash-title"><span>CG</span> EXAM GURU</div><div class="cg-splash-sub">छत्तीसगढ़ प्रतियोगी परीक्षाओं की स्मार्ट तैयारी</div><div class="cg-splash-line"></div><div class="cg-splash-owner">Owner: प्रशांत देवांगन</div></div>
 <header><div class="brand"><span>CG</span> EXAM GURU</div><div class="tagline">छत्तीसगढ़ प्रतियोगी परीक्षाओं की स्मार्ट तैयारी</div></header>
 <main><section id="boardPanel"><section class="welcome-hero"><div class="welcome-kicker"><span class="welcome-spark">✦</span> YOUR EXAM • YOUR SUCCESS</div><h1>CG Exam Guru में आपका स्वागत है!</h1><p>अपनी तैयारी को परखें, अपनी अगली परीक्षा के लिए आत्मविश्वास बढ़ाएँ।</p><div class="welcome-ribbon"><span>🎯</span> अपनी परीक्षा चुनें</div></section><section class="panel board-home"><div class="board-heading"><div><span class="section-overline">CHOOSE YOUR EXAM</span><h2>अपनी परीक्षा चुनें</h2><p class="hint">शुरू करने के लिए नीचे किसी एक विकल्प को टैप करें।</p></div><span class="board-heading-mark">✦</span></div><div class="grid board-grid" id="boards">
 <button type="button" class="tile board-tile" data-board="CGPSC"><span class="board-icon icon-cgpsc">🏛️</span><span class="board-copy"><b>CGPSC</b><small>राज्य सेवा एवं आयोग परीक्षाएँ</small></span><span class="board-arrow">↗</span></button>
