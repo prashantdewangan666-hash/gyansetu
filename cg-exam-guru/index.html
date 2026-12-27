@@ -130,6 +130,8 @@
  root.addEventListener("click",function(event){
   const button=event.target.closest("[data-board]");
   if(!button)return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
   const selected=button.getAttribute("data-board")||"";
   window.__cgSelectedBoard=selected;
   const panel=document.getElementById("boardPanel"),workspace=document.getElementById("boardWorkspace"),intro=document.getElementById("boardIntro"),mode=document.getElementById("boardModeChoice");
