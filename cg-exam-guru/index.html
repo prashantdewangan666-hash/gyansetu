@@ -223,6 +223,14 @@ body>header .tagline{color:#d5e8df;letter-spacing:.35px}
 .mini-download-btn:active{transform:scale(.97)}
 @media(max-width:420px){.mini-download-btn{padding:5px 7px;font-size:10px}}
 
+
+/* Compact test header: only menu, download and visible timer */
+#examToolbar.paper-toolbar{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;min-height:62px!important;padding:7px 12px!important}
+#examToolbar .toolbar-download-btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 14px;font-size:12px}
+#examToolbar .paper-menu-wrap{flex:0 0 auto}
+#examToolbar .paper-top-timer{flex:0 0 auto;margin-left:auto;min-width:104px}
+#aiTestView .ai-test-title-row,#aiTestView #aiTestTitle,#aiTestView #aiTestMeta{display:none!important}
+@media(max-width:420px){#examToolbar.paper-toolbar{gap:7px!important;padding:6px 9px!important}#examToolbar .toolbar-download-btn{padding:7px 9px;font-size:11px}#examToolbar .paper-top-timer{min-width:91px;padding:7px 8px}}
 </style><style>
 .bottom-actionbar{position:sticky;bottom:8px;z-index:20;display:flex;align-items:center;gap:10px;margin:16px -5px -5px;padding:10px;background:rgba(255,252,244,.97);border:1px solid #e7d8b6;border-radius:15px;box-shadow:0 5px 22px rgba(50,30,10,.14);backdrop-filter:blur(8px)}
 .bottom-actionbar>.primary{flex:1;min-height:48px}
@@ -705,8 +713,8 @@ main{max-width:1120px}
  <div class="bottom-actionbar topic-actionbar"><label>प्रश्न संख्या<select id="topicQuestionCount"><option value="10">10</option><option value="25" selected>25</option><option value="50">50</option><option value="75">75</option><option value="100">100</option></select></label><button id="start" class="primary" disabled>टेस्ट जनरेट करें</button></div>
 </section>
 <section class="panel hidden" id="aiTestView">
-<div id="examToolbar" class="paper-toolbar"><div class="paper-menu-wrap"><button type="button" class="secondary-action paper-menu-button" id="paperQuestionMenu" aria-label="मेन्यू खोलें">⋮</button></div><div id="paperTopTimer" class="paper-top-timer">⏱ <b id="sideTimerValue">--:--</b></div></div><div id="paperQuestionDrawer" class="paper-question-drawer hidden"><div class="drawer-head"><b>पेपर मेन्यू</b><button type="button" class="secondary-action" id="closeQuestionDrawer">बंद करें ✕</button></div><div class="drawer-actions"><button type="button" class="secondary-action" id="showQuestionNumbers">प्रश्न संख्या</button><button type="button" class="secondary-action" id="zoomOut">A− छोटा</button><button type="button" class="secondary-action" id="zoomIn">A+ बड़ा</button><button type="button" class="secondary-action" id="exitAiTest">डैशबोर्ड</button></div><div id="paperQuestionNumbers" class="paper-number-grid hidden"></div><p class="hint">हरे नंबरों के उत्तर चुने जा चुके हैं। किसी नंबर को छूकर उस प्रश्न वाले पेज पर जाएँ।</p></div>
-<div class="ai-test-title-row"><div><h2 id="aiTestTitle" style="margin-top:14px">AI टेस्ट</h2><p class="hint" id="aiTestMeta"></p></div><button type="button" id="downloadTestPaper" class="mini-download-btn" title="पूरा प्रश्नपत्र डाउनलोड करें" aria-label="पूरा प्रश्नपत्र डाउनलोड करें">↓ डाउनलोड</button></div>
+<div id="examToolbar" class="paper-toolbar"><div class="paper-menu-wrap"><button type="button" class="secondary-action paper-menu-button" id="paperQuestionMenu" aria-label="मेन्यू खोलें">⋮</button></div><button type="button" id="downloadTestPaper" class="mini-download-btn toolbar-download-btn" title="पूरा प्रश्नपत्र डाउनलोड करें" aria-label="पूरा प्रश्नपत्र डाउनलोड करें">↓ डाउनलोड</button><div id="paperTopTimer" class="paper-top-timer">⏱ <b id="sideTimerValue">--:--</b></div></div><div id="paperQuestionDrawer" class="paper-question-drawer hidden"><div class="drawer-head"><b>पेपर मेन्यू</b><button type="button" class="secondary-action" id="closeQuestionDrawer">बंद करें ✕</button></div><div class="drawer-actions"><button type="button" class="secondary-action" id="showQuestionNumbers">प्रश्न संख्या</button><button type="button" class="secondary-action" id="zoomOut">A− छोटा</button><button type="button" class="secondary-action" id="zoomIn">A+ बड़ा</button><button type="button" class="secondary-action" id="exitAiTest">डैशबोर्ड</button></div><div id="paperQuestionNumbers" class="paper-number-grid hidden"></div><p class="hint">हरे नंबरों के उत्तर चुने जा चुके हैं। किसी नंबर को छूकर उस प्रश्न वाले पेज पर जाएँ।</p></div>
+
 <div id="aiQuestions" class="a4-paper"></div>
 <div id="aiResult" class="selection hidden"></div></section>
 <section class="panel hidden" id="papersView"><button class="primary" data-back="dashboard">← परीक्षा डैशबोर्ड</button><h2 style="margin-top:14px">इस परीक्षा के सभी पेपर</h2><div id="papersContent" class="notice">इस परीक्षा के आधिकारिक पेपर विवरण की पुष्टि होने पर यहाँ सभी पेपर एक ही सूची में दिखेंगे। पेपरों को अलग-अलग सेक्शन में नहीं बाँटा जाएगा।</div></section>
