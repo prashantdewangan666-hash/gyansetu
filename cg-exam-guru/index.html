@@ -1341,7 +1341,7 @@ function correctAnswerIndex(q){
 function escapeExamHtml(value){return String(value??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 function updateExamStatus(){
  const answered=answers.filter(v=>v!==null&&v!==undefined).length,total=activeAiQuestions.length;
- $("answeredCount").textContent=answered;$("totalCount").textContent=total;
+ const answeredEl=$("answeredCount"),totalEl=$("totalCount");if(answeredEl)answeredEl.textContent=answered;if(totalEl)totalEl.textContent=total;
 }
 
 function getOptionLabel(q,index){return String.fromCharCode(65+index)}
