@@ -515,6 +515,28 @@ main{max-width:1120px}
 #prelimsPaperStep:not(.hidden),#examDashboard:not(.hidden),#fullMockStepView:not(.hidden),
 #subjectStepView:not(.hidden),#topicStepView:not(.hidden),#subtopicStepView:not(.hidden){animation:none}}
 
+
+/* Responsive A4 question sheet: prevent long Hindi text/options from widening the page */
+#aiTestView,#aiQuestions,.printed-a4-page,.printed-paper-questions,.printed-question,
+.printed-q-line,.printed-options,.printed-option{box-sizing:border-box;min-width:0;max-width:100%}
+#aiQuestions{overflow-x:hidden}
+.printed-a4-page{width:min(210mm,calc(100% - 20px));max-width:100%;overflow-x:hidden}
+.printed-q-line>span{min-width:0;flex:1 1 auto;overflow-wrap:anywhere;word-break:normal}
+.printed-options{grid-template-columns:repeat(2,minmax(0,1fr));width:calc(100% - 19px)}
+.printed-option{min-width:0;width:100%;overflow-wrap:anywhere;word-break:normal}
+.printed-option>span:last-child{min-width:0;flex:1 1 auto;overflow-wrap:anywhere}
+@media(max-width:600px){
+ .printed-a4-page{width:calc(100% - 16px);max-width:calc(100% - 16px);margin-left:auto;margin-right:auto;padding-left:10px;padding-right:10px}
+ .printed-options{grid-template-columns:minmax(0,1fr);width:calc(100% - 18px);margin-left:18px}
+ .printed-option{font-size:10px;line-height:1.4}
+ .printed-q-line>span,.printed-option>span:last-child{overflow-wrap:anywhere}
+}
+@media print{
+ .printed-a4-page{width:210mm!important;max-width:none!important;height:297mm!important;min-height:297mm!important;aspect-ratio:auto!important;margin:0!important;padding:12mm!important;overflow:hidden!important;border:0!important;box-shadow:none!important;break-after:page}
+ .printed-paper-questions{overflow:visible!important}
+ .printed-options{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .printed-question,.printed-option{break-inside:avoid}
+}
 </style><div id="cgSplash" aria-label="CG Exam Guru loading"><div class="cg-splash-mark" aria-hidden="true">CG</div><div class="cg-splash-title"><span>CG</span> EXAM GURU</div><div class="cg-splash-sub">छत्तीसगढ़ प्रतियोगी परीक्षाओं की स्मार्ट तैयारी</div><div class="cg-splash-line"></div><div class="cg-splash-owner">Owner: प्रशांत देवांगन</div></div>
 <header><div class="brand"><span>CG</span> EXAM GURU</div><div class="tagline">छत्तीसगढ़ प्रतियोगी परीक्षाओं की स्मार्ट तैयारी</div></header>
 <main><section id="boardPanel"><section class="welcome-hero"><div class="welcome-kicker"><span class="welcome-spark">✦</span> YOUR EXAM • YOUR SUCCESS</div><h1>CG Exam Guru में आपका स्वागत है!</h1><p>अपनी तैयारी को परखें, अपनी अगली परीक्षा के लिए आत्मविश्वास बढ़ाएँ।</p><div class="welcome-ribbon"><span>🎯</span> अपनी परीक्षा चुनें</div></section><section class="panel board-home"><div class="board-heading"><div><span class="section-overline">CHOOSE YOUR EXAM</span><h2>अपनी परीक्षा चुनें</h2><p class="hint">शुरू करने के लिए नीचे किसी एक विकल्प को टैप करें।</p></div><span class="board-heading-mark">✦</span></div><div class="grid board-grid" id="boards">
