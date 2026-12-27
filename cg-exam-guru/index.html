@@ -231,6 +231,14 @@ body>header .tagline{color:#d5e8df;letter-spacing:.35px}
 #examToolbar .paper-top-timer{flex:0 0 auto;margin-left:auto;min-width:104px}
 #aiTestView .ai-test-title-row,#aiTestView #aiTestTitle,#aiTestView #aiTestMeta{display:none!important}
 @media(max-width:420px){#examToolbar.paper-toolbar{gap:7px!important;padding:6px 9px!important}#examToolbar .toolbar-download-btn{padding:7px 9px;font-size:11px}#examToolbar .paper-top-timer{min-width:91px;padding:7px 8px}}
+
+/* Notification opens as a dedicated full-screen dashboard */
+#notificationPanel:not(.hidden){position:fixed!important;inset:0!important;z-index:100000!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-height:100dvh!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;box-sizing:border-box!important;margin:0!important;padding:calc(18px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))!important;border:0!important;border-radius:0!important;background:linear-gradient(160deg,#f7f4e9 0%,#edf4ee 100%)!important;box-shadow:none!important}
+#notificationPanel .notify-dashboard-head{position:sticky;top:calc(-18px - env(safe-area-inset-top));z-index:3;margin:calc(-18px - env(safe-area-inset-top)) -16px 12px;padding:calc(18px + env(safe-area-inset-top)) 16px 13px;background:linear-gradient(115deg,#123b32,#1d6652);border-bottom:3px solid #c99a52;color:#fff}
+#notificationPanel .notify-dashboard-head h2,#notificationPanel .notify-dashboard-head p{color:#fff}
+#notificationPanel .notify-close{flex:0 0 auto;background:#fff6e4;border-color:#d8bd82}
+body.notification-screen-open{overflow:hidden!important}
+@media(max-width:600px){#notificationPanel:not(.hidden){padding-left:12px!important;padding-right:12px!important}#notificationPanel .notify-dashboard-head{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}#notificationPanel .notify-metrics{gap:8px}#notificationPanel .notify-controlbar{grid-template-columns:1fr 1fr}#notificationPanel .notify-controlbar input{grid-column:1/-1}#notificationPanel .notify-card-grid{grid-template-columns:1fr}}
 </style><style>
 .bottom-actionbar{position:sticky;bottom:8px;z-index:20;display:flex;align-items:center;gap:10px;margin:16px -5px -5px;padding:10px;background:rgba(255,252,244,.97);border:1px solid #e7d8b6;border-radius:15px;box-shadow:0 5px 22px rgba(50,30,10,.14);backdrop-filter:blur(8px)}
 .bottom-actionbar>.primary{flex:1;min-height:48px}
@@ -1565,8 +1573,10 @@ setInterval(()=>{if(notificationPanel&&!notificationPanel.classList.contains("hi
    sel.value=previous;document.getElementById("notifyUpdated").textContent="लाइव सूची • "+new Date().toLocaleString("hi-IN");render();
   }catch(e){cards.innerHTML='<div class="notify-empty">नोटिफिकेशन सूची लोड नहीं हुई। इंटरनेट जाँचकर “सूची रीफ्रेश” दबाएँ।</div>';document.getElementById("notifyUpdated").textContent="लोड त्रुटि: "+String(e).slice(0,70);}
  }
- open.addEventListener("click",()=>{panel.classList.remove("hidden");panel.scrollIntoView({behavior:"smooth",block:"start"});load();});
- close?.addEventListener("click",()=>{panel.classList.add("hidden");open.focus();});
+ const closePanel=()=>{panel.classList.add("hidden");document.body.classList.remove("notification-screen-open");document.body.style.overflow="";open.focus();};
+ open.addEventListener("click",()=>{panel.classList.remove("hidden");document.body.classList.add("notification-screen-open");document.body.style.overflow="hidden";panel.scrollTop=0;load();close?.focus();});
+ close?.addEventListener("click",closePanel);
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.classList.contains("hidden"))closePanel();});
  document.getElementById("refreshNotifications")?.addEventListener("click",load);
  document.getElementById("notifySearch")?.addEventListener("input",render);
  document.getElementById("notifyBoardFilter")?.addEventListener("change",render);
