@@ -351,6 +351,151 @@ main{max-width:1120px}
  .panel:not(#aiTestView) *,#examPanel .tile,#examDashboard .tile{transition:none!important}
 }
 
+
+
+/* Deep-section polish: every opened step, dropdown, accordion and nested selection */
+#boardWorkspace .panel:not(.hidden),#examPanel:not(.hidden),#prelimsPaperStep:not(.hidden),
+#examDashboard:not(.hidden),#fullMockStepView:not(.hidden),#subjectStepView:not(.hidden),
+#topicStepView:not(.hidden),#subtopicStepView:not(.hidden),#papersView:not(.hidden),
+#syllabusView:not(.hidden),#topicsView:not(.hidden),#patternView:not(.hidden){
+ animation:cgSectionReveal .28s ease-out both;
+}
+@keyframes cgSectionReveal{from{opacity:.72;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+#boardWorkspace .panel:not(.hidden),#examPanel:not(.hidden),#prelimsPaperStep:not(.hidden),
+#examDashboard:not(.hidden),#fullMockStepView:not(.hidden),#subjectStepView:not(.hidden),
+#topicStepView:not(.hidden),#subtopicStepView:not(.hidden),#papersView:not(.hidden),
+#syllabusView:not(.hidden),#topicsView:not(.hidden),#patternView:not(.hidden){
+ position:relative;overflow:hidden;
+}
+#boardWorkspace .panel:not(.hidden):before,#examPanel:not(.hidden):before,
+#prelimsPaperStep:not(.hidden):before,#examDashboard:not(.hidden):before,
+#fullMockStepView:not(.hidden):before,#subjectStepView:not(.hidden):before,
+#topicStepView:not(.hidden):before,#subtopicStepView:not(.hidden):before{
+ content:"";position:absolute;top:0;right:0;width:125px;height:125px;
+ pointer-events:none;background:radial-gradient(circle at 100% 0%,#d6eadb88,transparent 70%);
+}
+#examPanel select,#fullMockStepView select,#subtopicStepView select,
+.builder-config-grid select{
+ appearance:none;-webkit-appearance:none;width:100%;min-height:49px;
+ padding:12px 42px 12px 14px!important;border:1px solid #cbded0!important;
+ border-radius:13px!important;color:#1b4d40!important;font-weight:750;
+ background-color:#fff!important;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23176653' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")!important;
+ background-repeat:no-repeat!important;background-position:right 14px center!important;
+ box-shadow:0 3px 10px #173e3009!important;
+}
+#examPanel select:focus,#fullMockStepView select:focus,#subtopicStepView select:focus,
+.builder-config-grid select:focus{outline:3px solid #c99a5244!important;border-color:#b78a45!important}
+#examCount{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;
+ background:#edf6ef;border:1px solid #d4e6d8;border-radius:30px;color:#32624d!important;font-weight:800}
+#prelimsPaperCards .tile,#examPanel .tile,#examDashboard .tile,
+#boardModeChoice .tile,#fullMockChoice,#subjectWiseChoice,
+#legacyFullMockChoice,#legacySubjectWiseChoice{
+ overflow:hidden;isolation:isolate;min-height:130px;
+}
+#prelimsPaperCards .tile:after,#examDashboard .tile:after,
+#boardModeChoice .tile:after,#fullMockChoice:after,#subjectWiseChoice:after,
+#legacyFullMockChoice:after,#legacySubjectWiseChoice:after{
+ content:"";position:absolute;right:-23px;bottom:-36px;width:100px;height:100px;
+ border:1px solid #c99a523d;border-radius:50%;box-shadow:0 0 0 12px #c99a5210,0 0 0 25px #c99a5208;
+ z-index:-1;
+}
+#prelimsPaperCards .tile:active,#examDashboard .tile:active,
+#boardModeChoice .tile:active,#subjectCards .choice-tile:active,
+#topicCards .choice-tile:active{transform:scale(.985)}
+#subjectCards .choice-tile,#topicCards .choice-tile,
+#topicChoiceList .topic-parent,#subtopicChoiceList .topic-parent{
+ position:relative;overflow:hidden;
+}
+#subjectCards .choice-tile.active:before,#topicCards .choice-tile.active:before{
+ content:"✓";display:grid;place-items:center;position:absolute;right:9px;top:8px;
+ width:22px;height:22px;border-radius:50%;background:#176653;color:#fff;font-size:12px;font-weight:900;
+}
+#topicChoiceList .topic-subject-group,#subtopicChoiceList .topic-subject-group{
+ padding:14px;border:1px solid #d9e6dc!important;border-radius:17px!important;
+ background:linear-gradient(145deg,#fff,#f7fbf7)!important;
+ box-shadow:0 5px 16px #173e300b;
+}
+#topicChoiceList .topic-subject-heading,#subtopicChoiceList .topic-subject-heading{
+ display:flex;align-items:center;gap:9px;padding:8px 10px;margin:-2px -2px 10px;
+ border-radius:11px;background:#edf5ee;color:#174e40;
+}
+#topicChoiceList .topic-subject-heading:before,#subtopicChoiceList .topic-subject-heading:before{
+ content:"▦";display:grid;place-items:center;width:28px;height:28px;
+ border-radius:9px;background:#d9ebdd;color:#176653;
+}
+#topicChoiceList .topic-parent,#subtopicChoiceList .topic-parent{
+ margin:8px 0!important;border:1px solid #e0e9e1!important;
+ border-radius:13px!important;background:#fff!important;padding:0!important;
+}
+#topicChoiceList .topic-parent[open],#subtopicChoiceList .topic-parent[open]{
+ border-color:#c5d9c9!important;box-shadow:0 5px 14px #173e300d;
+}
+#topicChoiceList .topic-parent-title,#subtopicChoiceList .topic-parent-title{
+ min-height:49px;padding:12px 13px!important;gap:10px;
+}
+#topicChoiceList .topic-parent-title:after,#subtopicChoiceList .topic-parent-title:after{
+ content:"⌄";font-size:20px;line-height:1;color:#9a762f;font-weight:900;
+ transition:transform .2s;
+}
+#topicChoiceList .topic-parent[open] .topic-parent-title:after,
+#subtopicChoiceList .topic-parent[open] .topic-parent-title:after{transform:rotate(180deg)}
+#topicChoiceList .topic-parent-title input,#subtopicChoiceList .topic-parent-title input{
+ width:19px;height:19px;accent-color:#176653;
+}
+#topicChoiceList .subtopic-list,#subtopicChoiceList .subtopic-list{
+ padding:7px 11px 13px!important;gap:8px!important;
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))!important;
+}
+#topicChoiceList .subtopic-option,#subtopicChoiceList .subtopic-option{
+ display:flex;align-items:flex-start;min-height:44px;padding:10px 11px!important;
+ border-radius:11px!important;background:#fbfdfb!important;
+ color:#3b5548;font-weight:650;
+}
+#topicChoiceList .subtopic-option:has(input:checked),
+#subtopicChoiceList .subtopic-option:has(input:checked){
+ background:#f8edcf!important;border-color:#c99a52!important;color:#5d451e;
+ box-shadow:0 3px 9px #c99a521c;
+}
+#topicChoiceList .subtopic-option input,#subtopicChoiceList .subtopic-option input{
+ width:18px;height:18px;accent-color:#176653;margin-top:1px;
+}
+#subjectSelectedCount,#topicSelectionNotice,#subtopicSelectionNotice{
+ display:flex;align-items:center;gap:8px;border-radius:12px;
+ background:#edf6ef;border:1px solid #d6e6d8;color:#32604b;
+ font-weight:800;padding:11px 13px;
+}
+#fullMockStepView>div.panel{
+ border:1px solid #e4d4ad!important;border-radius:17px!important;
+ background:linear-gradient(145deg,#fffdf6,#f8f1df)!important;
+ box-shadow:0 5px 17px #70521b0d;padding:16px!important;
+}
+#fullMockCountInfo,#fullMockNotice{
+ border-radius:12px;border:1px solid #e8dbbd;background:#fffaf0;color:#725d37;
+ line-height:1.6;padding:11px 12px;
+}
+#paperQuestionDrawer:not(.hidden){
+ animation:cgDrawerOpen .2s ease-out both;
+}
+@keyframes cgDrawerOpen{from{opacity:0;transform:translateY(-7px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+#paperQuestionDrawer .drawer-actions button{
+ border-radius:11px;background:#f3f8f3;border:1px solid #d9e6dc;color:#225443;font-weight:800;
+}
+#paperQuestionNumbers .paper-number{
+ min-height:42px;border-radius:11px;font-weight:900;
+}
+#paperQuestionNumbers .paper-number:not(.done){background:#fff;border-color:#dce7de;color:#486256}
+#paperQuestionNumbers .paper-number.done{background:#e1f1e5;border-color:#83b693;color:#18583d}
+#aiResult .result-actions button{border-radius:12px;min-height:45px}
+@media(max-width:600px){
+ #topicChoiceList .topic-subject-group,#subtopicChoiceList .topic-subject-group{padding:10px}
+ #topicChoiceList .subtopic-list,#subtopicChoiceList .subtopic-list{grid-template-columns:1fr!important;padding:6px 8px 10px!important}
+ #examPanel select,#fullMockStepView select,#subtopicStepView select{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){#boardWorkspace .panel:not(.hidden),#examPanel:not(.hidden),
+#prelimsPaperStep:not(.hidden),#examDashboard:not(.hidden),#fullMockStepView:not(.hidden),
+#subjectStepView:not(.hidden),#topicStepView:not(.hidden),#subtopicStepView:not(.hidden){animation:none}}
+
 </style><div id="cgSplash" aria-label="CG Exam Guru loading"><div class="cg-splash-mark" aria-hidden="true">CG</div><div class="cg-splash-title"><span>CG</span> EXAM GURU</div><div class="cg-splash-sub">छत्तीसगढ़ प्रतियोगी परीक्षाओं की स्मार्ट तैयारी</div><div class="cg-splash-line"></div><div class="cg-splash-owner">Owner: प्रशांत देवांगन</div></div>
 <header><div class="brand"><span>CG</span> EXAM GURU</div><div class="tagline">छत्तीसगढ़ प्रतियोगी परीक्षाओं की स्मार्ट तैयारी</div></header>
 <main><section id="boardPanel"><section class="welcome-hero"><div class="welcome-kicker"><span class="welcome-spark">✦</span> YOUR EXAM • YOUR SUCCESS</div><h1>CG Exam Guru में आपका स्वागत है!</h1><p>अपनी तैयारी को परखें, अपनी अगली परीक्षा के लिए आत्मविश्वास बढ़ाएँ।</p><div class="welcome-ribbon"><span>🎯</span> अपनी परीक्षा चुनें</div></section><section class="panel board-home"><div class="board-heading"><div><span class="section-overline">CHOOSE YOUR EXAM</span><h2>अपनी परीक्षा चुनें</h2><p class="hint">शुरू करने के लिए नीचे किसी एक विकल्प को टैप करें।</p></div><span class="board-heading-mark">✦</span></div><div class="grid board-grid" id="boards">
