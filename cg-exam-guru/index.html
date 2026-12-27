@@ -523,7 +523,7 @@ async function generateAiTest(){
  }catch(err){notice.textContent="प्रश्नपत्र तैयार नहीं हो पाया: "+(err.message||"कनेक्शन में समस्या")+". आपका चयन सुरक्षित है—फिर से Generate करें।";}
  finally{btn.disabled=false;btn.textContent=test==="full"?"✨ Full Mock Test Generate करें":"✨ AI टेस्ट जनरेट करें";}
 }
-$("submitAiTest").addEventListener("click",()=>submitExam(false));
+if($("submitAiTest"))$("submitAiTest").addEventListener("click",()=>submitExam(false));
 $("exitAiTest").addEventListener("click",()=>{if(elapsedTimer)clearInterval(elapsedTimer);hide("aiTestView");reveal(test==="full"?"fullMockStepView":"topicStepView");goTo(test==="full"?"fullMockStepView":"topicStepView")});
 $("start").addEventListener("click",generateAiTest);
 $("fullMockGenerate").addEventListener("click",e=>{e.preventDefault();if($("fullMockGenerate").dataset.busy==="1")return;test="full";activeMode="full";subject=topic="";setElementDisabled("fullMockGenerate",false);generateAiTest()});
