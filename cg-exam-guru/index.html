@@ -63,14 +63,13 @@
 @media(max-width:600px){#examToolbar.paper-toolbar{min-height:58px;padding:6px 10px}.paper-top-timer{font-size:15px;padding:7px 12px}.paper-top-timer b{font-size:18px}.printed-a4-page{padding-top:14px!important}}
 </style></head><body>
 <header><div class="brand"><span>CG</span> EXAM GURU</div><div class="tagline">छत्तीसगढ़ प्रतियोगी परीक्षाओं की स्मार्ट तैयारी</div></header>
-<main><section class="hero"><div class="eyebrow">CHHATTISGARH • EXAM PREPARATION</div><h1>अपनी परीक्षा चुनें, तैयारी शुरू करें</h1><p>बोर्ड से परीक्षा, विषय और टॉपिक तक व्यवस्थित तैयारी। हर भर्ती का सिलेबस और पेपर पैटर्न उसकी आधिकारिक अधिसूचना के अनुसार अलग रखा जाएगा।</p><div class="flow"><span>01 बोर्ड</span><span>02 परीक्षा</span><span>03 पेपर</span><span>04 Full Mock Test</span></div></section>
-<section class="panel" id="boardPanel"><h2>1. परीक्षा बोर्ड चुनें</h2><p class="hint">अपनी भर्ती परीक्षा आयोजित करने वाले बोर्ड / श्रेणी का चयन करें।</p><div class="grid" id="boards">
+<main><section class="panel" id="boardPanel"><h2>1. परीक्षा बोर्ड चुनें</h2><p class="hint">अपनी भर्ती परीक्षा आयोजित करने वाले बोर्ड / श्रेणी का चयन करें।</p><div class="grid" id="boards">
 <button type="button" class="tile" data-board="CGPSC"><div class="emoji">🏛️</div><b>CGPSC</b><small>राज्य सेवा एवं आयोग की अधिसूचित परीक्षाएँ</small></button>
 <button type="button" class="tile" data-board="CG व्यापम"><div class="emoji">📚</div><b>CG व्यापम</b><small>व्यापम द्वारा आयोजित भर्ती / प्रवेश परीक्षाएँ</small></button>
 <button type="button" class="tile" data-board="CG SSB"><div class="emoji">🗂️</div><b>CGSSB</b><small>चयन बोर्ड की अधिसूचित परीक्षाएँ</small></button>
 <button type="button" class="tile" data-board="अन्य CG परीक्षाएँ"><div class="emoji">📋</div><b>अन्य CG परीक्षाएँ</b><small>अन्य विभागीय एवं राज्य स्तरीय भर्तियाँ</small></button></div></section>
 <section id="boardWorkspace" class="hidden">
-<section class="panel" id="boardIntro" style="margin-top:16px"><button type="button" class="primary" id="backBoards" style="margin-bottom:12px">← सभी बोर्ड</button><div class="pill" id="activeBoardPill">चयनित बोर्ड</div><h2 id="workspaceHeading">बोर्ड इंटरफेस</h2><p class="hint">इस बोर्ड की भर्ती, प्रवेश और पात्रता परीक्षाएँ यहीं चुनें।</p></section>
+<section class="panel" id="boardIntro" style="margin-top:16px;padding:10px 14px"><button type="button" class="primary" id="backBoards">← सभी बोर्ड</button><span id="activeBoardPill" class="hidden">चयनित बोर्ड</span><h2 id="workspaceHeading" class="hidden">बोर्ड इंटरफेस</h2></section>
 <section class="panel hidden" id="examPanel"><h2 id="examHeading">2. अपनी परीक्षा चुनें</h2><p class="hint">यह सूची चुने हुए बोर्ड के अनुसार है। भर्ती सूची को आधिकारिक नोटिफिकेशन के साथ सत्यापित और अपडेट किया जाएगा।</p><select id="exam"><option value="">पहले बोर्ड चुनें</option></select><p class="hint" id="examCount" style="margin-top:9px"></p></section>
 <section class="panel hidden" id="prelimsPaperStep">
 <button type="button" class="primary" id="backPrelimsExam" style="margin-bottom:12px">← परीक्षा सूची</button>
@@ -499,6 +498,6 @@ async function generateAiTest(){
 $("submitAiTest").addEventListener("click",()=>submitExam(false));
 $("exitAiTest").addEventListener("click",()=>{if(elapsedTimer)clearInterval(elapsedTimer);hide("aiTestView");reveal(test==="full"?"fullMockStepView":"topicStepView");goTo(test==="full"?"fullMockStepView":"topicStepView")});
 $("start").addEventListener("click",generateAiTest);
-$("fullMockGenerate").addEventListener("click",()=>{test="full";subject=topic="";generateAiTest()});
+$("fullMockGenerate").addEventListener("click",e=>{e.preventDefault();if($("fullMockGenerate").dataset.busy==="1")return;test="full";activeMode="full";subject=topic="";setElementDisabled("fullMockGenerate",false);generateAiTest()});
 
 </script></body></html>
