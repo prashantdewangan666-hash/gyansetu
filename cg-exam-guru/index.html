@@ -572,7 +572,7 @@ window.addEventListener("popstate",event=>{
  if(event.state&&event.state.cgExamGuru)restoreScreenHistory(event.state.snapshot);
  else {navScreens.forEach(id=>{if($(id))hide(id)});reveal("boardPanel");window.scrollTo({top:0,behavior:"auto"});}
 });
-const goTo=id=>{saveScreenHistory();setTimeout(() => $(id).scrollIntoView({behavior:"smooth",block:"start"}), 80);};
+const goTo=id=>{try{saveScreenHistory()}catch(err){console.warn("Navigation history unavailable:",err)};setTimeout(()=>{const el=$(id);if(el&&typeof el.scrollIntoView==="function")el.scrollIntoView({behavior:"smooth",block:"start"});},80);};
 const hide=id=>$(id).classList.add("hidden");
 function resetFrom(id){const ids=["examPanel","prelimsPaperStep","examDashboard","fullMockStepView","subjectStepView","topicStepView","aiTestView","papersView","syllabusView","topicsView","patternView","testPanel"];const at=ids.indexOf(id);if(at>=0)ids.slice(at).forEach(hide);setElementDisabled("start",true);hide("summary")}
 function mark(parent,selector,attr,value){parent.querySelectorAll(selector).forEach(el=>el.classList.toggle("active",el.getAttribute(attr)===value))}
@@ -587,7 +587,7 @@ function openBoard(selectedBoard){
  catch(err){console.error("Board setup error:",err);examList=exams[board]||[];try{renderExamOptions()}catch(e){console.error(e)}}
  goTo("boardWorkspace");
 }
-$("boards").addEventListener("click",e=>{const btn=e.target.closest("[data-board]");if(!btn)return;e.preventDefault();openBoard(btn.dataset.board);});
+$("boards").addEventListener("click",e=>{const btn=e.target.closest("[data-board]");if(!btn)return;e.preventDefault();try{openBoard(btn.dataset.board)}catch(err){console.error("Board open failed:",err);board=btn.dataset.board;hide("boardPanel");reveal("boardWorkspace");hideExamViews();reveal("boardModeChoice");$("workspaceHeading").textContent=board+" — तैयारी";const note=$("boardOpenError")||document.createElement("p");note.id="boardOpenError";note.className="notice";note.textContent="बोर्ड खुल गया है। सूची लोड करने में समस्या आई: "+(err.message||"कृपया पुनः प्रयास करें।");$("boardModeChoice").append(note);$("boardWorkspace").scrollIntoView({behavior:"auto",block:"start"});}});
 $("boards").querySelectorAll("[data-board]").forEach(btn=>{btn.style.pointerEvents="auto";btn.style.position="relative";btn.style.zIndex="2";});
 $("backBoards").addEventListener("click",()=>{board=exam=subject=topic=test="";resetFrom("examPanel");hide("boardWorkspace");reveal("boardPanel");goTo("boardPanel")});
 
