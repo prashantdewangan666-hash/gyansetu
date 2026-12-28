@@ -1875,36 +1875,36 @@ window.__cgExamGuruActions={
 
 
 <style id="normal-paper-radio-size-fix">
-/* Keep answer radio controls compact inside the question paper only. */
-#aiTestView .printed-option input[type="radio"],
+/* Small, consistent answer circles; the label remains easy to tap. */
 #aiTestView .cbt-option input[type="radio"],
-#aiTestView .offline-question .cbt-option input[type="radio"],
-#aiTestView .a4-paper .cbt-option input[type="radio"]{
-  appearance:auto!important;
-  -webkit-appearance:radio!important;
+#aiTestView .printed-option input[type="radio"]{
+  appearance:none!important;
+  -webkit-appearance:none!important;
+  box-sizing:border-box!important;
   display:inline-block!important;
-  width:14px!important;
-  min-width:14px!important;
-  max-width:14px!important;
-  height:14px!important;
-  min-height:14px!important;
-  max-height:14px!important;
+  width:12px!important;
+  min-width:12px!important;
+  max-width:12px!important;
+  height:12px!important;
+  min-height:12px!important;
+  max-height:12px!important;
   padding:0!important;
-  margin:2px 4px 0 0!important;
-  border:initial!important;
+  margin:3px 5px 0 0!important;
+  border:1.5px solid #555!important;
   border-radius:50%!important;
+  background:#fff!important;
   box-shadow:none!important;
-  flex:0 0 14px!important;
+  flex:0 0 12px!important;
   transform:none!important;
   vertical-align:middle!important;
+  outline:0!important;
 }
-@media(max-width:600px){
- #aiTestView .printed-option input[type="radio"]{
-  width:12px!important;min-width:12px!important;max-width:12px!important;
-  height:12px!important;min-height:12px!important;max-height:12px!important;
-  flex-basis:12px!important;margin-top:2px!important;
- }
+#aiTestView .cbt-option input[type="radio"]:checked,
+#aiTestView .printed-option input[type="radio"]:checked{
+  border:3.5px solid #8f2020!important;
+  background:#fff!important;
 }
+#aiTestView .cbt-option,#aiTestView .printed-option{cursor:pointer}
 </style>
 
 </body></html>
