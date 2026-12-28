@@ -63,10 +63,16 @@ jobs:
         working-directory: cg-exam-guru-android/android
         run: ./gradlew assembleDebug
 
-      - name: Upload CG Exam Guru APK
+      - name: Rename APK for official distribution
+        working-directory: cg-exam-guru-android
+        run: |
+          mkdir -p dist
+          cp android/app/build/outputs/apk/debug/app-debug.apk "dist/CG Exam Guru Official.apk"
+
+      - name: Upload CG Exam Guru Official APK
         uses: actions/upload-artifact@v4
         with:
-          name: CG-Exam-Guru-Android-APK
-          path: cg-exam-guru-android/android/app/build/outputs/apk/debug/app-debug.apk
+          name: CG-Exam-Guru-Official
+          path: cg-exam-guru-android/dist/CG Exam Guru Official.apk
           if-no-files-found: error
           retention-days: 30
