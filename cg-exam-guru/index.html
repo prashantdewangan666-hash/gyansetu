@@ -344,7 +344,38 @@ button,.primary,.secondary-action,.notify-action-link{touch-action:manipulation}
  .notify-job-card{padding:12px!important}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
-</style></head><body><style>
+</style><style>
+#notificationPanel:not(.hidden){background:radial-gradient(circle at 92% 0%,#fff0c9 0,transparent 32%),#fbf7ef!important;color:#2d211b!important}
+#notificationPanel .notify-dashboard-head{background:linear-gradient(120deg,#581519,#92272b)!important;border-bottom:4px solid #e8b94f!important;padding-top:calc(20px + env(safe-area-inset-top))!important}
+#notificationPanel .notify-eyebrow{font-size:9px;letter-spacing:1.7px;font-weight:900;color:#f3d88d;margin-bottom:6px}
+#notificationPanel .notify-dashboard-head h2{font-size:clamp(21px,5vw,27px)!important;color:#fff!important;font-weight:950}
+#notificationPanel .notify-dashboard-head p{color:#ffe9c0!important;font-size:11px!important}
+#notificationPanel .notify-close{border:1px solid #e9ca80!important;background:#fff3d5!important;color:#652126!important;border-radius:10px!important;font-weight:900;padding:9px 12px!important}
+#notificationPanel .notify-search-row{display:flex;align-items:center;gap:9px;margin:17px 0 9px;padding:0 13px;border:1px solid #e2d2b4;border-radius:13px;background:#fff;box-shadow:0 5px 16px #4b2b130a}
+#notificationPanel .notify-search-icon{font-size:24px;color:#8d2529}
+#notificationPanel .notify-search-row input{width:100%;min-width:0;border:0!important;outline:0!important;background:transparent!important;padding:14px 0!important;font:inherit!important;font-size:13px!important;color:#30231e!important}
+#notificationPanel .notify-live-caption{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:11px;color:#75634f;font-weight:750;margin:11px 2px}
+#notificationPanel .notify-live-dot{width:8px;height:8px;border-radius:50%;background:#258449;box-shadow:0 0 0 4px #25844920}
+#notificationPanel .notify-live-count{margin-left:auto;color:#842329;font-weight:950}
+#notificationPanel .notify-updated{font-size:10px;color:#96836b;margin:8px 2px 12px}
+#notificationPanel .notify-card-grid{display:grid;grid-template-columns:1fr;gap:11px}
+#notificationPanel .notify-job-card{background:linear-gradient(145deg,#fffefa,#fff8e9)!important;border:1px solid #e8d9ba!important;border-radius:16px!important;padding:15px!important;box-shadow:0 7px 20px #542c140c!important;gap:12px!important}
+#notificationPanel .notify-job-title{font-size:15px!important;font-weight:950!important;color:#5b1a20!important;line-height:1.45!important}
+#notificationPanel .notify-org{font-size:11px!important;color:#786a57!important}
+#notificationPanel .notify-status.open{background:#e8f4e8!important;border-color:#c8e1c6!important;color:#21653b!important;padding:6px 9px!important}
+#notificationPanel .notify-date-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#notificationPanel .notify-date-cell{border:1px solid #eee2ce!important;border-radius:11px!important;background:#fff!important;padding:10px!important;min-width:0}
+#notificationPanel .notify-date-cell span{font-size:10px!important;color:#89785f!important}
+#notificationPanel .notify-date-cell b{font-size:12px!important;color:#33251f!important}
+#notificationPanel .notify-deadline-cell{background:#fff4e5!important;border-color:#edcf9e!important}
+#notificationPanel .notify-deadline-cell small{display:inline-block;margin-top:6px;padding:4px 8px;border-radius:20px;background:#8e2025;color:#fff;font-size:10px;font-weight:900}
+#notificationPanel .notify-links{padding-top:0!important}
+#notificationPanel .notify-action-link.notify-official{display:flex!important;width:100%;justify-content:center!important;padding:12px!important;border-radius:10px!important;background:linear-gradient(110deg,#8e2025,#5b171b)!important;color:#fff!important;font-size:12px!important;font-weight:900!important}
+#notificationPanel .notify-empty{border:1px dashed #d9c69a!important;border-radius:14px!important;background:#fffefa!important;padding:24px 16px!important;color:#796a54!important}
+#notificationPanel .notify-note{background:#fff5df!important;border:1px solid #ead7a8!important;color:#786344!important;border-radius:11px!important}
+@media(max-width:420px){#notificationPanel .notify-date-grid{gap:7px}#notificationPanel .notify-job-card{padding:12px!important}#notificationPanel .notify-dashboard-head{gap:8px}#notificationPanel .notify-close{padding:8px 9px!important}}
+</style>
+</head><body><style>
 #cgSplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#263d68 0%,#111d3b 48%,#080e20 100%);color:#fff;opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
 #cgSplash:before,#cgSplash:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #d8b75b35;border-radius:50%;pointer-events:none}
 #cgSplash:before{top:-125px;right:-105px;box-shadow:0 0 0 22px #d8b75b0a,0 0 0 48px #d8b75b08}
@@ -721,45 +752,13 @@ main{max-width:1120px}
 <button type="button" class="notify-launch" id="openNotifications"><span class="notify-icon">🔔</span><span class="notify-copy"><b>नोटिफिकेशन</b><small>छत्तीसगढ़ की सरकारी भर्ती, आवेदन तिथि और परीक्षा अपडेट</small></span><span class="notify-arrow">›</span></button>
 <div id="notificationPanel" class="hidden">
 <div class="notify-dashboard-head">
-<div><h2>🔔 छत्तीसगढ़ भर्ती एवं परीक्षा नोटिफिकेशन</h2><p>नई भर्तियाँ अपने-आप जुड़ेंगी। आवेदन की अंतिम तारीख निकलने पर सक्रिय सूची से हटकर आर्काइव होंगी।</p></div>
+<div><div class="notify-eyebrow">CG EXAM GURU • LIVE UPDATES</div><h2>🔔 अभी आवेदन खुले हैं</h2><p>सरकारी भर्ती • आवेदन की तारीख • अंतिम दिन • आधिकारिक लिंक</p></div>
 <button type="button" class="notify-close" id="closeNotifications">बंद करें ✕</button>
 </div>
-<div class="notify-metrics" id="notifyMetrics">
-<div class="notify-metric"><b id="notifyTotal">—</b><span>सक्रिय भर्तियाँ</span></div>
-<div class="notify-metric"><b id="notifyOpen">—</b><span>आवेदन जारी</span></div>
-<div class="notify-metric"><b id="notifyUpcoming">—</b><span>जल्द शुरू</span></div>
-<div class="notify-metric"><b id="notifyUrgent">—</b><span>7 दिन में अंतिम तारीख</span></div>
-</div>
-<div class="notify-controlbar">
-<input id="notifySearch" type="search" placeholder="🔎 भर्ती / पद / विभाग खोजें">
-<select id="notifyBoardFilter"><option value="">सभी बोर्ड / विभाग</option></select>
-<button type="button" class="notify-refresh" id="refreshNotifications">↻ सूची रीफ्रेश</button>
-</div>
-<div class="notify-tabs" id="notifyTabs">
-<button type="button" class="notify-tab active" data-notify-filter="all">सभी सक्रिय</button>
-<button type="button" class="notify-tab" data-notify-filter="open">आवेदन जारी</button>
-<button type="button" class="notify-tab" data-notify-filter="upcoming">जल्द शुरू</button>
-<button type="button" class="notify-tab" data-notify-filter="verify">तिथि पुष्टि बाकी</button>
-</div>
-<div class="notify-updated" id="notifyUpdated">अपडेट समय प्राप्त किया जा रहा है…</div>
-<div class="notify-card-grid" id="notifyCards"><div class="notify-loading">भर्ती नोटिफिकेशन लोड हो रहे हैं…</div></div>
-<details class="notify-directory">
-<summary>सभी आधिकारिक भर्ती पोर्टल देखें</summary>
-<div class="notify-sources">
-<a class="notify-source" href="https://psc.cg.gov.in/" target="_blank" rel="noopener noreferrer"><b>🏛️ CGPSC</b><small>राज्य सेवा, विज्ञापन, परीक्षा एवं आवेदन सूचना</small></a>
-<a class="notify-source" href="https://cgssb.cgstate.gov.in/" target="_blank" rel="noopener noreferrer"><b>⚖️ CGSSB</b><small>कर्मचारी चयन मंडल की भर्ती एवं परीक्षा सूचनाएँ</small></a>
-<a class="notify-source" href="https://vyapamcg.cgstate.gov.in/" target="_blank" rel="noopener noreferrer"><b>📚 CG व्यापम पोर्टल</b><small>भर्ती, प्रवेश परीक्षा एवं आवेदन</small></a>
-<a class="notify-source" href="https://erojgar.cg.gov.in/" target="_blank" rel="noopener noreferrer"><b>💼 रोजगार विभाग</b><small>रोजगार पंजीयन और रोजगार सूचनाएँ</small></a>
-<a class="notify-source" href="https://cgpolice.gov.in/" target="_blank" rel="noopener noreferrer"><b>🚔 छत्तीसगढ़ पुलिस</b><small>पुलिस विभाग की भर्ती</small></a>
-<a class="notify-source" href="https://cghealth.nic.in/" target="_blank" rel="noopener noreferrer"><b>🏥 स्वास्थ्य विभाग</b><small>स्वास्थ्य विभाग एवं CMHO भर्ती</small></a>
-<a class="notify-source" href="https://forest.cg.gov.in/" target="_blank" rel="noopener noreferrer"><b>🌳 वन विभाग</b><small>वन विभाग की भर्ती और सूचनाएँ</small></a>
-<a class="notify-source" href="https://cgwcd.gov.in/" target="_blank" rel="noopener noreferrer"><b>👩‍👧 महिला एवं बाल विकास</b><small>आंगनबाड़ी और विभागीय भर्ती</small></a>
-<a class="notify-source" href="https://highcourt.cg.gov.in/" target="_blank" rel="noopener noreferrer"><b>⚖️ छत्तीसगढ़ उच्च न्यायालय</b><small>न्यायालय की भर्ती एवं परीक्षा सूचना</small></a>
-<a class="notify-source" href="https://www.aiimsraipur.edu.in/" target="_blank" rel="noopener noreferrer"><b>🩺 AIIMS रायपुर</b><small>संस्थान की भर्ती और नियुक्ति सूचना</small></a>
-<a class="notify-source" href="https://cgssb.in/recruitment/" target="_blank" rel="noopener noreferrer"><b>📰 CGSSB.in भर्ती सूची</b><small>तृतीय-पक्ष अपडेट सूची; मूल सरकारी लिंक कार्ड में दिए जाएँगे</small></a>
-<a class="notify-source" href="https://cgpscprep.in/exam-updates" target="_blank" rel="noopener noreferrer"><b>📰 CG Exam Updates</b><small>तृतीय-पक्ष अपडेट सूची; आधिकारिक नोटिस से पुष्टि करें</small></a>
-</div>
-</details>
+<div class="notify-search-row"><span class="notify-search-icon">⌕</span><input id="notifySearch" type="search" placeholder="भर्ती या पद का नाम टाइप करके खोजें…" autocomplete="off"></div>
+<div class="notify-live-caption"><span class="notify-live-dot"></span><span>केवल वे भर्तियाँ जिनके आवेदन अभी खुले हैं</span><span class="notify-live-count" id="notifyLiveCount">लोड हो रहा है…</span></div>
+<div class="notify-updated" id="notifyUpdated">आधिकारिक भर्ती अपडेट जाँचे जा रहे हैं…</div>
+<div class="notify-card-grid" id="notifyCards"><div class="notify-loading">लाइव भर्तियाँ लोड हो रही हैं…</div></div>
 <div class="notify-note"><b>डेटा और तारीख की विश्वसनीयता:</b> भर्ती सूची अलग-अलग अपडेट स्रोतों से एकत्र होती है। हर कार्ड पर उपलब्ध मूल सरकारी नोटिस / विभागीय पोर्टल और आवेदन लिंक दिया जाएगा। जहाँ आवेदन की अंतिम तारीख स्रोत में स्पष्ट नहीं है, वहाँ उसे “तिथि पुष्टि बाकी” दिखाएँगे—ऐसी भर्ती को पक्का खुला हुआ न मानें। यह सरकारी पोर्टल नहीं है; आवेदन से पहले आधिकारिक PDF अवश्य जाँचें।</div>
 </div>
 </section></section>
@@ -1572,29 +1571,33 @@ $("fullMockGenerate").addEventListener("click",e=>{e.preventDefault();if($("full
  const close=document.getElementById("closeNotifications"), cards=document.getElementById("notifyCards");
  if(!open||!panel||!cards)return;
  const api="https://wxbwqjvhosjjdigyhmxa.supabase.co/functions/v1/cg-job-notifications";
- let rows=[],filter="all";
+ let rows=[];
  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- const dt=(v,f)=>{if(!v)return f;const d=new Date(v+"T00:00:00");return isNaN(d)?"पुष्टि बाकी":d.toLocaleDateString("hi-IN",{day:"2-digit",month:"short",year:"numeric"});};
+ const dateObj=v=>{if(!v)return null;const d=new Date(v+"T23:59:59");return isNaN(d)?null:d;};
+ const dt=(v,f)=>{if(!v)return f;const d=new Date(v+"T00:00:00");return isNaN(d)?f:d.toLocaleDateString("hi-IN",{day:"2-digit",month:"short",year:"numeric"});};
  function render(){
-  const q=(document.getElementById("notifySearch")?.value||"").toLowerCase(),org=document.getElementById("notifyBoardFilter")?.value||"";
-  const list=rows.filter(r=>(!org||r.organization===org)&&(!q||[r.title,r.organization,r.source_name].join(" ").toLowerCase().includes(q))&&(filter==="all"||(filter==="open"&&String(r.status||"").includes("जारी"))||(filter==="upcoming"&&String(r.status||"").includes("जल्द"))||(filter==="verify"&&!r.application_end_date)));
-   const safeUrl=v=>{try{const u=new URL(String(v||""));return ["https:","http:"].includes(u.protocol)?u.href:""}catch{return ""}};
-   const link=(url,label,cls)=>{const u=safeUrl(url);return u?'<a class="notify-action-link '+cls+'" target="_blank" rel="noopener noreferrer" href="'+esc(u)+'">'+label+' ↗</a>':'<span class="notify-action-disabled">'+label+' उपलब्ध नहीं'+"</span>";};
-   cards.innerHTML=list.length?list.map(r=>{const end=r.application_end_date?new Date(r.application_end_date+"T23:59:59"):null;const remaining=end&&!isNaN(end)?Math.ceil((end-Date.now())/86400000):null;const deadline=remaining===null?"आधिकारिक नोटिस देखें":remaining<0?"आवेदन अवधि समाप्त":remaining===0?"आज अंतिम दिन":remaining+" दिन शेष";return '<article class="notify-job-card"><div class="notify-job-head"><div><div class="notify-job-title">'+esc(r.title)+'</div><div class="notify-org">'+esc(r.organization||"विभाग")+(r.vacancy_count?' • '+esc(r.vacancy_count)+' पद':"")+'</div></div><span class="notify-status">'+esc(r.status||"तिथि जाँचें")+'</span></div><div class="notify-date-grid"><div class="notify-date-cell"><span>नोटिफिकेशन जारी</span><b>'+dt(r.notification_date,"तिथि उपलब्ध नहीं")+'</b></div><div class="notify-date-cell"><span>ऑनलाइन आवेदन शुरू</span><b>'+dt(r.application_start_date,"अभी पुष्टि नहीं")+'</b></div><div class="notify-date-cell notify-deadline-cell"><span>आवेदन की अंतिम तारीख</span><b>'+dt(r.application_end_date,"आधिकारिक PDF में देखें")+'</b><small>'+esc(deadline)+'</small></div><div class="notify-date-cell"><span>परीक्षा की तारीख</span><b>'+dt(r.exam_date,"अभी घोषित नहीं")+'</b></div></div><div class="notify-links notify-action-row">'+link(r.official_url,"आधिकारिक नोटिफिकेशन","notify-official")+link(r.apply_url,"ऑनलाइन आवेदन","notify-apply")+(r.source_url?link(r.source_url,"विस्तृत जानकारी","notify-source"):"")+'</div><div class="notify-source-tag">स्रोत: '+esc(r.source_name||"भर्ती अपडेट")+' • तिथियाँ आधिकारिक नोटिस से मिलान करें</div></article>'}).join(""):'<div class="notify-empty">इस श्रेणी में अभी कोई भर्ती उपलब्ध नहीं है।</div>';
- }
- async function load(){
+  const q=(document.getElementById("notifySearch")?.value||"").trim().toLowerCase();
+  const today=new Date();today.setHours(0,0,0,0);
+  const list=rows.filter(r=>{
+   const end=dateObj(r.application_end_date);
+   const start=r.application_start_date?new Date(r.application_start_date+"T00:00:00"):null;
+   const started=!start||(!isNaN(start)&&start<=today);
+   return started&&end&&end>=today&&(!q||[r.title,r.organization,r.source_name].join(" ").toLowerCase().includes(q));
+  }).sort((a,b)=>(dateObj(a.application_end_date)||Infinity)-(dateObj(b.application_end_date)||Infinity));
+  const count=document.getElementById("notifyLiveCount");if(count)count.textContent=list.length+" खुली भर्तियाँ";
+  const safeUrl=v=>{try{const u=new URL(String(v||""));return u.protocol==="https:"?u.href:""}catch{return ""}};
+  cards.innerHTML=list.length?list.map(r=>{
+   const end=dateObj(r.application_end_date),remaining=end?Math.max(0,Math.ceil((end-Date.now())/86400000)):null;
+   const official=safeUrl(r.official_url);
+   return '<article class="notify-job-card"><div class="notify-job-head"><div><div class="notify-job-title">'+esc(r.title)+'</div><div class="notify-org">'+esc(r.organization||"विभाग")+(r.vacancy_count?' • '+esc(r.vacancy_count)+' पद':"")+'</div></div><span class="notify-status open">आवेदन जारी</span></div><div class="notify-date-grid"><div class="notify-date-cell"><span>आवेदन शुरू</span><b>'+dt(r.application_start_date,"आधिकारिक नोटिस में देखें")+'</b></div><div class="notify-date-cell notify-deadline-cell"><span>अंतिम तारीख</span><b>'+dt(r.application_end_date,"तिथि उपलब्ध नहीं")+'</b><small>'+(remaining===0?"आज अंतिम दिन":remaining+" दिन शेष")+'</small></div></div><div class="notify-links notify-action-row">'+(official?'<a class="notify-action-link notify-official" target="_blank" rel="noopener noreferrer" href="'+esc(official)+'">आधिकारिक लिंक ↗</a>':'<span class="notify-action-disabled">आधिकारिक लिंक उपलब्ध नहीं</span>')+'</div></article>';
+  }).join(""):'<div class="notify-empty">'+(q?'आपकी खोज से कोई खुली भर्ती नहीं मिली।':'अभी कोई ऐसी भर्ती उपलब्ध नहीं है जिसकी आवेदन अवधि खुली और अंतिम तारीख सत्यापित हो।')+'</div>';
+ }async function load(){
   cards.innerHTML='<div class="notify-loading">🔄 नवीनतम भर्ती अपडेट जाँचे जा रहे हैं…</div>';
   try{
    const res=await fetch(api,{cache:"no-store",headers:{Accept:"application/json"}});
    if(!res.ok)throw Error("HTTP "+res.status);
    const data=await res.json();rows=Array.isArray(data.notifications)?data.notifications:[];
-   document.getElementById("notifyTotal").textContent=rows.length;
-   document.getElementById("notifyOpen").textContent=rows.filter(r=>String(r.status||"").includes("जारी")).length;
-   document.getElementById("notifyUpcoming").textContent=rows.filter(r=>String(r.status||"").includes("जल्द")).length;
-   document.getElementById("notifyUrgent").textContent=rows.filter(r=>r.application_end_date&&new Date(r.application_end_date+"T23:59:59")>=Date.now()&&(new Date(r.application_end_date+"T23:59:59")-Date.now())/86400000<=7).length;
-   const sel=document.getElementById("notifyBoardFilter"),previous=sel.value;
-   sel.innerHTML='<option value="">सभी बोर्ड / विभाग</option>'+[...new Set(rows.map(r=>r.organization).filter(Boolean))].sort().map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join("");
-   sel.value=previous;document.getElementById("notifyUpdated").textContent="लाइव सूची • "+new Date().toLocaleString("hi-IN");render();
+   document.getElementById("notifyUpdated").textContent="अंतिम जाँच • "+new Date().toLocaleString("hi-IN");render();
   }catch(e){cards.innerHTML='<div class="notify-empty">नोटिफिकेशन सूची लोड नहीं हुई। इंटरनेट जाँचकर “सूची रीफ्रेश” दबाएँ।</div>';document.getElementById("notifyUpdated").textContent="लोड त्रुटि: "+String(e).slice(0,70);}
  }
  const panelHome=panel.parentNode, panelNext=panel.nextSibling;
@@ -1607,10 +1610,10 @@ $("fullMockGenerate").addEventListener("click",e=>{e.preventDefault();if($("full
   open.addEventListener("click",()=>{if(panel.parentElement!==document.body)document.body.appendChild(panel);panel.classList.remove("hidden");panel.style.setProperty("position","fixed","important");panel.style.setProperty("inset","0","important");panel.style.setProperty("z-index","100000","important");panel.style.setProperty("width","100vw","important");panel.style.setProperty("height","100dvh","important");panel.style.setProperty("max-height","100dvh","important");panel.style.setProperty("overflow-y","auto","important");panel.style.setProperty("margin","0","important");document.body.classList.add("notification-screen-open");document.body.style.overflow="hidden";panel.scrollTop=0;load();close?.focus();});
  close?.addEventListener("click",closePanel);
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.classList.contains("hidden"))closePanel();});
- document.getElementById("refreshNotifications")?.addEventListener("click",load);
+ 
  document.getElementById("notifySearch")?.addEventListener("input",render);
- document.getElementById("notifyBoardFilter")?.addEventListener("change",render);
- document.getElementById("notifyTabs")?.addEventListener("click",e=>{const b=e.target.closest("[data-notify-filter]");if(!b)return;filter=b.dataset.notifyFilter;document.querySelectorAll("#notifyTabs .notify-tab").forEach(x=>x.classList.toggle("active",x===b));render();});
+ 
+ 
  setInterval(()=>{if(!panel.classList.contains("hidden"))load();},15*60*1000);
 })();
 </script>
