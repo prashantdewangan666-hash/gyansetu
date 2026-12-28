@@ -2008,4 +2008,86 @@ html.native-app .cbt-option.selected{border-color:#9a2824!important;background:#
 
 
 
+
+<style id="cg-native-restore-original-test">
+/* Android only: restore the original continuous test sheet; keep website behavior unchanged. */
+html.native-app #aiTestView{padding:14px!important;background:#f7f3eb!important}
+html.native-app #aiTestTitle{display:block!important;margin:12px 0 4px!important}
+html.native-app #aiTestMeta{display:block!important}
+html.native-app #examToolbar.paper-toolbar{position:sticky!important;top:0!important;z-index:25!important;display:flex!important;justify-content:space-between!important;align-items:center!important;gap:8px!important;flex-wrap:wrap!important;min-height:0!important;padding:10px!important;background:#fffdf8!important;border:1px solid #eadfca!important;border-bottom:3px solid #f2c45b!important;border-radius:12px!important;box-shadow:0 3px 12px #382b120d!important}
+html.native-app #examToolbar .exam-live-stats{display:flex!important;gap:7px!important;flex-wrap:wrap!important}
+html.native-app #examToolbar .exam-live-stats span{display:inline-flex!important;gap:4px!important;background:#fff0c8!important;border:1px solid #e7c779!important;color:#70201d!important;padding:8px!important;border-radius:9px!important;font-size:12px!important}
+html.native-app #examToolbar .zoom-tools{display:flex!important;align-items:center!important;gap:6px!important}
+html.native-app #examToolbar button{min-height:40px!important}
+html.native-app #paperQuestionDrawer,html.native-app #paperSideTimer{display:none!important}
+html.native-app #aiQuestions{width:100%!important;overflow:visible!important;touch-action:pan-y!important}
+html.native-app .a4-paper{width:min(210mm,100%)!important;max-width:210mm!important;min-height:calc(min(100vw,210mm)*297/210)!important;height:auto!important;aspect-ratio:auto!important;margin:12px auto!important;padding:clamp(12px,4vw,18mm)!important;background:#fff!important;border:1px solid #d8d1c3!important;box-shadow:0 5px 22px #382b1215!important;overflow:visible!important}
+html.native-app .a4-paper .paper-heading{display:block!important;text-align:center!important;border-bottom:2px solid #8b6a24!important;padding-bottom:10px!important;margin-bottom:12px!important}
+html.native-app .a4-paper .paper-heading h2{font-size:18px!important;color:#7d1d19!important;margin:0 0 5px!important}
+html.native-app .a4-paper .paper-heading p{font-size:11px!important;margin:0!important}
+html.native-app .a4-paper .paper-mode-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0 14px!important;min-height:0!important}
+html.native-app .a4-paper .question-card{display:block!important;min-width:0!important;min-height:0!important;height:auto!important;overflow:visible!important;padding:12px 8px!important;border-bottom:1px solid #ded8cd!important;break-inside:avoid!important}
+html.native-app .a4-paper .question-card:nth-child(odd){border-right:1px solid #ded8cd!important;padding-right:12px!important}
+html.native-app .a4-paper .question-card:nth-child(even){padding-left:12px!important}
+html.native-app .a4-paper .question-card h3{font-size:14px!important;line-height:1.6!important;overflow-wrap:anywhere!important;word-break:normal!important;margin:0 0 9px!important}
+html.native-app .a4-paper .cbt-option{display:flex!important;align-items:flex-start!important;gap:7px!important;width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere!important;padding:8px!important;margin:6px 0 0!important;font-size:12px!important;line-height:1.5!important}
+html.native-app .a4-paper .cbt-option span{display:block!important;flex:1 1 auto!important;min-width:0!important;white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere!important}
+html.native-app .a4-paper .cbt-option input{flex:0 0 15px!important;width:15px!important;height:15px!important;min-width:15px!important;margin:3px 2px 0 0!important}
+html.native-app .a4-paper .paper-question-tools{display:flex!important;gap:6px!important;flex-wrap:wrap!important;margin-top:8px!important}
+html.native-app .a4-paper .paper-question-tools button{font-size:11px!important;padding:7px!important}
+@media(max-width:600px){
+ html.native-app #aiTestView{padding:10px!important}
+ html.native-app #examToolbar.paper-toolbar{justify-content:flex-start!important}
+ html.native-app #examToolbar .exam-live-stats{order:0!important}
+ html.native-app #examToolbar .zoom-tools{order:1!important}
+ html.native-app #examToolbar #submitAiTest{margin-left:auto!important}
+ html.native-app .a4-paper .paper-mode-grid{grid-template-columns:minmax(0,1fr)!important}
+ html.native-app .a4-paper .question-card:nth-child(odd),html.native-app .a4-paper .question-card:nth-child(even){border-right:0!important;padding:11px 2px!important}
+ html.native-app .a4-paper .question-card h3{font-size:14px!important}
+ html.native-app .a4-paper .cbt-option{font-size:12px!important;padding:9px!important}
+}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+ html.native-app #aiTestView{padding:0!important;background:#fff!important}
+ html.native-app #examToolbar,html.native-app #aiTestTitle,html.native-app #aiTestMeta,html.native-app header,html.native-app .hero{display:none!important}
+ html.native-app .a4-paper{width:210mm!important;max-width:none!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important}
+ html.native-app .a4-paper .paper-mode-grid{grid-template-columns:1fr 1fr!important}
+ html.native-app .a4-paper .question-card{break-inside:avoid!important}
+}
+</style>
+<script id="cg-native-restore-original-test-js">
+(function(){
+ if(!document.documentElement.classList.contains("native-app"))return;
+ const $=id=>document.getElementById(id);
+ const toolbar=$("examToolbar");
+ if(toolbar){
+  toolbar.innerHTML='<button type="button" class="primary" id="exitAiTest">← डैशबोर्ड</button><div class="exam-live-stats"><span>⏱ <b id="examTimer">--:--</b></span><span>हल किए: <b id="answeredCount">0</b>/<b id="totalCount">0</b></span></div><div class="zoom-tools"><button type="button" class="secondary-action" id="zoomOut" aria-label="प्रश्न छोटा करें">A−</button><span>प्रश्न आकार</span><button type="button" class="secondary-action" id="zoomIn" aria-label="प्रश्न बड़ा करें">A+</button></div><button type="button" class="primary" id="submitAiTest">पेपर सबमिट करें</button>';
+ }
+ if($("paperQuestionDrawer"))$("paperQuestionDrawer").classList.add("hidden");
+ if($("paperSideTimer"))$("paperSideTimer").classList.add("hidden");
+ window.renderPaperView=function(){
+  $("aiQuestions").innerHTML='<div class="paper-heading"><h2>'+escapeExamHtml($("aiTestTitle").textContent)+'</h2><p>'+escapeExamHtml($("aiTestMeta").textContent)+'</p><hr></div><div class="paper-mode-grid">'+activeAiQuestions.map((q,i)=>'<article class="question-card"><div class="difficulty-tag">प्रश्न '+(i+1)+(reviewFlags[i]?' • ★ रिव्यू':'')+'</div><h3>'+escapeExamHtml(q.question)+'</h3><div>'+((q.options||[]).map((o,j)=>'<label class="cbt-option '+(answers[i]===j?'selected':'')+'"><input type="radio" name="paperq'+i+'" value="'+j+'" '+(answers[i]===j?'checked':'')+'><span><b>'+String.fromCharCode(65+j)+'.</b> '+escapeExamHtml(o)+'</span></label>').join(""))+'</div><div class="paper-question-tools"><button type="button" class="secondary-action" data-paper-review="'+i+'">'+(reviewFlags[i]?'★ रिव्यू हटाएँ':'☆ रिव्यू')+'</button><button type="button" class="secondary-action" data-paper-clear="'+i+'">उत्तर हटाएँ</button></div></article>').join("")+'</div>';
+  $("aiQuestions").onchange=e=>{const input=e.target.closest('input[name^="paperq"]');if(!input)return;const idx=Number(input.name.slice(6));answers[idx]=Number(input.value);const card=input.closest(".question-card");card.querySelectorAll(".cbt-option").forEach((el,j)=>el.classList.toggle("selected",j===answers[idx]));updateExamStatus();};
+  $("aiQuestions").onclick=e=>{const rev=e.target.closest("[data-paper-review]"),clr=e.target.closest("[data-paper-clear]");if(rev){const i=Number(rev.dataset.paperReview);reviewFlags[i]=!reviewFlags[i];renderPaperView();}if(clr){const i=Number(clr.dataset.paperClear);answers[i]=null;renderPaperView();}updateExamStatus();};
+  updateExamStatus();
+ };
+ window.renderOffline=function(){currentQuestion=0;paperMode=true;renderPaperView();updateExamStatus();};
+ window.startExamTimer=function(){
+  if(elapsedTimer)clearInterval(elapsedTimer);
+  remainingSeconds=Math.max(300,activeAiQuestions.length*36);testStartedAt=Date.now();
+  const tick=()=>{const m=Math.floor(remainingSeconds/60),sec=remainingSeconds%60;const timer=$("examTimer");if(timer)timer.textContent=String(m).padStart(2,"0")+":"+String(sec).padStart(2,"0");if(remainingSeconds<=0){clearInterval(elapsedTimer);submitExam(true);return;}remainingSeconds--;};
+  tick();elapsedTimer=setInterval(tick,1000);
+ };
+ if($("exitAiTest"))$("exitAiTest").addEventListener("click",()=>{if(elapsedTimer)clearInterval(elapsedTimer);hide("aiTestView");const target=test==="full"?"fullMockStepView":"subtopicStepView";reveal(target);goTo(target);});
+ if($("submitAiTest"))$("submitAiTest").addEventListener("click",()=>submitExam(false));
+ if($("zoomOut"))$("zoomOut").addEventListener("click",()=>setPaperQuestionScale(paperQuestionScale-.05));
+ if($("zoomIn"))$("zoomIn").addEventListener("click",()=>setPaperQuestionScale(paperQuestionScale+.05));
+ const questions=$("aiQuestions");
+ if(questions){
+  questions.addEventListener("touchstart",e=>{e.stopImmediatePropagation();},true);
+  questions.addEventListener("touchend",e=>{e.stopImmediatePropagation();},true);
+ }
+})();
+</script>
+
 </body></html>
