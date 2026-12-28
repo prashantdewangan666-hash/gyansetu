@@ -1361,7 +1361,6 @@ function openBoard(selectedBoard){
  catch(err){console.error("Board setup error:",err);examList=exams[board]||[];try{renderExamOptions()}catch(e){console.error(e)}}
  goTo("boardWorkspace");
 }
-document.addEventListener("click",e=>{const btn=e.target&&e.target.closest?e.target.closest("#boards [data-board]"):null;if(!btn)return;e.preventDefault();const selected=btn.getAttribute("data-board");try{openBoard(selected)}catch(err){console.error("Board open failed:",err);board=selected;hide("boardPanel");reveal("boardWorkspace");hideExamViews();reveal("boardModeChoice");$("workspaceHeading").textContent=board+" — तैयारी";$("boardWorkspace").scrollIntoView({behavior:"auto",block:"start"});}},true);
 $("boards").querySelectorAll("[data-board]").forEach(btn=>{btn.style.pointerEvents="auto";btn.style.position="relative";btn.style.zIndex="2";});
 $("backBoards").addEventListener("click",()=>{board=exam=subject=topic=test="";resetFrom("examPanel");hide("boardWorkspace");reveal("boardPanel");goTo("boardPanel")});
 
@@ -1817,6 +1816,49 @@ $("fullMockGenerate").addEventListener("click",e=>{e.preventDefault();if($("full
 #boards .board-tile{position:relative!important;z-index:21!important;display:flex!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important}
 #boards .board-tile>*{pointer-events:none!important}
 #boardWorkspace{z-index:30!important}
+</style>
+<script id="cg-board-tap-independent-fix">
+(function(){
+ function activate(btn){
+  if(!btn || btn.dataset.cgTapBusy==="1")return;
+  btn.dataset.cgTapBusy="1";
+  const selected=btn.getAttribute("data-board");
+  try{
+   if(typeof openBoard==="function")openBoard(selected);
+   else throw new Error("Primary board navigation unavailable");
+  }catch(err){
+   console.error("CG board navigation fallback:",err);
+   const panel=document.getElementById("boardPanel"),workspace=document.getElementById("boardWorkspace"),choice=document.getElementById("boardModeChoice");
+   if(panel)panel.classList.add("hidden");
+   if(workspace)workspace.classList.remove("hidden");
+   if(choice)choice.classList.remove("hidden");
+   const heading=document.getElementById("workspaceHeading"),pill=document.getElementById("activeBoardPill");
+   if(heading)heading.textContent=selected+" — तैयारी";
+   if(pill)pill.textContent="चयनित बोर्ड: "+selected;
+   window.__cgSelectedBoard=selected;
+   if(workspace)workspace.scrollIntoView({behavior:"auto",block:"start"});
+  }
+  setTimeout(()=>{delete btn.dataset.cgTapBusy},350);
+ }
+ function bind(){
+  document.querySelectorAll("#boards [data-board]").forEach(btn=>{
+   if(btn.dataset.cgTapBound==="1")return;
+   btn.dataset.cgTapBound="1";
+   btn.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();activate(btn)},true);
+   btn.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();activate(btn)}});
+   btn.style.pointerEvents="auto";btn.style.touchAction="manipulation";
+  });
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bind,{once:true});else bind();
+})();
+</script>
+<style id="cg-board-tap-layer-fix">
+#cgSplash{pointer-events:none!important}
+#cgSplash *{pointer-events:none!important}
+#boardPanel,#boards{position:relative!important;isolation:isolate!important}
+#boards{z-index:100!important}
+#boards [data-board]{position:relative!important;z-index:101!important;pointer-events:auto!important;touch-action:manipulation!important}
+#boards [data-board] *{pointer-events:none!important}
 </style>
 </body></html>
 <style id="notification-three-date-layout">
