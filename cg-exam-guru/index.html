@@ -1890,44 +1890,7 @@ window.__cgExamGuruActions={
 #boards [data-board] *{pointer-events:none!important}
 </style>
 
-<!-- Guaranteed delegated navigation for Full Mock and Topic-wise Test. -->
-<script id="cg-test-mode-navigation-final">
-(function(){
- if(window.__cgTestModeNavigationBound)return;
- window.__cgTestModeNavigationBound=true;
- document.addEventListener("click",function(event){
-  const button=event.target&&event.target.closest?event.target.closest("#fullMockChoice,#subjectWiseChoice"):null;
-  if(!button)return;
-  event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();
-  const isMock=button.id==="fullMockChoice";
-  try{
-   const selected=window.__cgSelectedBoard||board||"CG व्यापम";
-   board=selected;window.__cgSelectedBoard=selected;exam=subject=topic="";
-   hideExamViews();
-   if(isMock){
-    activeMode="full";test="full";examList=exams[selected]||[];subjects=getSubjectsForBoard(selected);
-    document.getElementById("exam").value="";renderExamOptions();
-    document.getElementById("examHeading").textContent=selected+" — Full Mock Test के लिए परीक्षा चुनें";
-    document.getElementById("examCount").textContent=examList.length+" परीक्षाएँ उपलब्ध हैं। नीचे से परीक्षा चुनें।";
-    reveal("examPanel");goTo("examPanel");
-   }else{
-    activeMode="subject";test="topic";subjects=getSubjectsForBoard(selected);
-    selectedSubjects=[];selectedTopics=[];selectedParentTopics=[];
-    renderSubjectChoices();reveal("subjectStepView");goTo("subjectStepView");
-   }
-  }catch(error){
-   console.error("Test mode navigation error:",error);
-   const target=isMock?"examPanel":"subjectStepView";
-   document.getElementById("boardModeChoice")?.classList.add("hidden");
-   document.getElementById("boardWorkspace")?.classList.remove("hidden");
-   document.getElementById(target)?.classList.remove("hidden");
-   const heading=document.getElementById(target)?.querySelector("h2");
-   if(heading)heading.textContent=isMock?"Full Mock Test — परीक्षा चुनें":"विषय चुनें";
-   document.getElementById(target)?.scrollIntoView({behavior:"auto",block:"start"});
-  }
- },true);
-})();
-</script>
+
 <style id="notification-three-date-layout">
 #notificationPanel .notify-date-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin:10px 0 5px!important}
 #notificationPanel .notify-date-item{min-width:0!important;display:flex!important;flex-direction:column!important;gap:6px!important;padding:10px 9px!important;border:1px solid #cbd7e5!important;border-radius:11px!important;background:#f4f7fb!important}
