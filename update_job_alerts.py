@@ -22,6 +22,16 @@ VERIFIED = [
         "verifiedOn": "2026-12-18",
     },
     {
+        "board": "Railway",
+        "region": "केंद्र",
+        "title": "RRB Group D (Level-1) भर्ती 2026–27 — 35,600 पदों की स्वीकृति (रिपोर्टेड)",
+        "status": "upcoming",
+        "vacancies": "35,600 स्वीकृत पद (रिपोर्टेड; CEN से पुष्टि बाकी)",
+        "lastDate": "आधिकारिक CEN और आवेदन तिथि प्रतीक्षित",
+        "link": "https://rrb.indianrailways.gov.in/",
+        "verifiedOn": "2026-12-28",
+    },
+    {
         "board": "CGPSC",
         "region": "छत्तीसगढ़",
         "title": "सूबेदार / उप निरीक्षक / प्लाटून कमांडर मुख्य परीक्षा 2024 — केवल पहले से चयनित छूटे अभ्यर्थियों के लिए",
@@ -36,6 +46,9 @@ VERIFIED = [
 ]
 items = []
 for job in VERIFIED:
+    if job.get("status") == "upcoming":
+        items.append(job.copy())
+        continue
     deadline = date.fromisoformat(job["deadline"])
     start = date.fromisoformat(job.get("startsAt", "2000-01-01"))
     if start <= TODAY <= deadline:
@@ -45,7 +58,7 @@ payload = {
     "updatedAt": datetime.now(timezone.utc).isoformat(),
     "count": len(items),
     "items": items,
-    "notice": "केवल आधिकारिक नोटिस से जाँची गई और अभी खुली आवेदन अवधि वाली भर्तियाँ। आवेदन से पहले आधिकारिक विज्ञापन में पात्रता और अंतिम तिथि जाँचें।",
+    "notice": "खुले आवेदन और आगामी भर्ती अलग-अलग स्थिति में दिखाए जाते हैं। आवेदन से पहले आधिकारिक CEN/विज्ञापन में पात्रता और तिथियाँ जाँचें।",
 }
 with open("job-alerts.json", "w", encoding="utf-8") as f:
     json.dump(payload, f, ensure_ascii=False, indent=2)
