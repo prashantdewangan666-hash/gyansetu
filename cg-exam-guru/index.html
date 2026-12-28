@@ -1957,36 +1957,61 @@ html.native-app .cbt-option.selected{border-color:#9a2824!important;background:#
 <script id="cg-native-android-back-handler">
 (function(){
  if(!(window.Capacitor&&typeof window.Capacitor.isNativePlatform==="function"&&window.Capacitor.isNativePlatform()))return;
- var lastBack=0;
- function visible(el){return !!el&&!el.classList.contains("hidden")&&getComputedStyle(el).display!=="none";}
- function click(id){var el=document.getElementById(id);if(el){el.click();return true;}return false;}
+ var suppress=false,lastBack=0,screenKey="";
+ function visible(id){var e=document.getElementById(id);return !!e&&!e.classList.contains("hidden")&&getComputedStyle(e).display!=="none";}
+ function click(id){var e=document.getElementById(id);if(e){e.click();return true;}return false;}
+ function currentScreen(){
+  if(visible("notifyDetail"))return "notifyDetail";
+  if(visible("notificationPanel"))return "notificationPanel";
+  if(visible("paperQuestionDrawer"))return "paperQuestionDrawer";
+  if(visible("aiTestView"))return "aiTestView";
+  if(visible("aiResult"))return "aiResult";
+  if(visible("subtopicStepView"))return "subtopicStepView";
+  if(visible("topicStepView"))return "topicStepView";
+  if(visible("subjectStepView"))return "subjectStepView";
+  if(visible("examDashboard"))return "examDashboard";
+  if(visible("examPanel"))return "examPanel";
+  if(visible("boardWorkspace"))return "boardWorkspace";
+  return "home";
+ }
  function goBack(){
-  if(visible(document.getElementById("notifyDetail"))){click("notifyDetailClose");return true;}
-  if(visible(document.getElementById("notificationPanel"))){click("closeNotifications");return true;}
-  if(visible(document.getElementById("paperQuestionDrawer"))){click("closeQuestionDrawer");return true;}
-  if(visible(document.getElementById("aiTestView"))){click("exitAiTest");return true;}
-  if(visible(document.getElementById("aiResult"))){click("backToDashboardResult");return true;}
-  if(visible(document.getElementById("subtopicStepView"))){click("backToTopicList");return true;}
-  if(visible(document.getElementById("topicStepView"))){click("backToSubjectList");return true;}
-  if(visible(document.getElementById("examDashboard"))||visible(document.getElementById("examPanel"))){click("backBoards");return true;}
-  if(visible(document.getElementById("boardWorkspace"))){click("backBoards");return true;}
-  if(visible(document.getElementById("notifyDetail"))){click("notifyDetailClose");return true;}
+  if(visible("notifyDetail"))return click("notifyDetailClose");
+  if(visible("notificationPanel"))return click("closeNotifications");
+  if(visible("paperQuestionDrawer"))return click("closeQuestionDrawer");
+  if(visible("aiTestView"))return click("exitAiTest");
+  if(visible("aiResult"))return click("backToDashboardResult");
+  if(visible("subtopicStepView"))return click("backToTopicList");
+  if(visible("topicStepView"))return click("backToSubjectList");
+  if(visible("subjectStepView"))return click("backBoards");
+  if(visible("examDashboard")||visible("examPanel")||visible("boardWorkspace"))return click("backBoards");
   return false;
  }
- function install(){
-  var app=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;
-  if(!app||typeof app.addListener!=="function")return;
-  app.addListener("backButton",function(){
-   if(goBack()){lastBack=0;return;}
-   var now=Date.now();
-   if(now-lastBack<2000){app.exitApp();return;}
-   lastBack=now;
-   var toast=document.getElementById("cgNativeBackToast");
-   if(!toast){toast=document.createElement("div");toast.id="cgNativeBackToast";toast.textContent="बाहर निकलने के लिए दोबारा Back दबाएँ";toast.style.cssText="position:fixed;z-index:999999;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#4e1515;color:#fff;border:1px solid #f2c45b;border-radius:30px;padding:11px 17px;font:700 12px system-ui;box-shadow:0 6px 20px #0003;white-space:nowrap";document.body.appendChild(toast);}
-   toast.style.display="block";clearTimeout(toast._timer);toast._timer=setTimeout(function(){toast.style.display="none";},1800);
-  });
+ function pushScreen(){
+  if(suppress)return;
+  var next=currentScreen();
+  if(next===screenKey)return;
+  screenKey=next;
+  history.pushState({cgExamGuruScreen:next,stamp:Date.now()},"",location.href);
  }
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",install,{once:true});else install();
+ function toastExit(){
+  var now=Date.now(),toast=document.getElementById("cgNativeBackToast");
+  if(now-lastBack<2000){lastBack=0;return;}
+  lastBack=now;
+  if(!toast){toast=document.createElement("div");toast.id="cgNativeBackToast";toast.textContent="बाहर निकलने के लिए दोबारा Back दबाएँ";toast.style.cssText="position:fixed;z-index:999999;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#4e1515;color:#fff;border:1px solid #f2c45b;border-radius:30px;padding:11px 17px;font:700 12px system-ui;box-shadow:0 6px 20px #0003;white-space:nowrap";document.body.appendChild(toast);}
+  toast.style.display="block";clearTimeout(toast._timer);toast._timer=setTimeout(function(){toast.style.display="none";},1800);
+ }
+ screenKey=currentScreen();
+ history.replaceState({cgExamGuruScreen:screenKey},"",location.href);
+ history.pushState({cgExamGuruScreen:screenKey,rootSentinel:true},"",location.href);
+ window.addEventListener("popstate",function(){
+  suppress=true;
+  var handled=goBack();
+  setTimeout(function(){screenKey=currentScreen();if(!handled)toastExit();history.pushState({cgExamGuruScreen:screenKey,rootSentinel:true},"",location.href);suppress=false;},80);
+ });
+ var observer=new MutationObserver(function(){if(!suppress)pushScreen();});
+ observer.observe(document.body,{subtree:true,attributes:true,attributeFilter:["class","style","aria-hidden"]});
+ var app=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;
+ if(app&&typeof app.addListener==="function")app.addListener("backButton",function(){if(!goBack())toastExit();});
 })();
 </script>
 
