@@ -78,6 +78,11 @@
 #subjectStepView .builder-head p,#subjectStepView .builder-section-title small{font-size:12px;line-height:1.4}
 #subjectStepView .builder-section-title{margin-top:14px}
 
+/* Keep CBT question cards visible in Subject/Topic tests; A4 styling is Full Mock-only */
+#aiTestView:not(.full-mock-paper) #aiQuestions{display:block!important;visibility:visible!important;min-height:180px!important;padding:14px!important;background:#fff!important;border:1px solid #e7ddce!important;border-radius:12px!important;box-shadow:0 4px 14px #3827190d!important}
+#aiTestView:not(.full-mock-paper) #aiQuestions .question-card{display:block!important;visibility:visible!important;min-height:0!important;margin:0!important;padding:14px!important;background:#fffefa!important;border:1px solid #e7ddce!important;border-radius:11px!important;color:#30251d!important}
+#aiTestView:not(.full-mock-paper) #aiQuestions .question-card h3{display:block!important;color:#30251d!important;font-size:17px!important;line-height:1.65!important;margin:8px 0 14px!important}
+#aiTestView:not(.full-mock-paper) #aiQuestions .cbt-option{display:flex!important;visibility:visible!important;color:#30251d!important;min-height:44px!important;padding:11px!important;margin:8px 0!important;background:#fff!important}
 /* Keep the Full Mock A4 paper visible after the test screen becomes active */
 #aiTestView.full-mock-paper #aiQuestions{display:block!important;visibility:visible!important;min-height:1px!important}
 #aiTestView.full-mock-paper .printed-a4-page{display:flex!important;visibility:visible!important}
@@ -885,7 +890,7 @@ main{max-width:1120px}
 <section class="panel hidden" id="aiTestView">
 <div id="examToolbar" class="paper-toolbar"><div class="paper-menu-wrap"><button type="button" class="secondary-action paper-menu-button" id="paperQuestionMenu" aria-label="मेन्यू खोलें">⋮</button></div><button type="button" id="closeActiveTest" class="test-close-tab" aria-label="टेस्ट बंद करें" title="टेस्ट बंद करें">✕</button><button type="button" id="downloadTestPaper" class="mini-download-btn toolbar-download-btn" title="पूरा प्रश्नपत्र डाउनलोड करें" aria-label="पूरा प्रश्नपत्र डाउनलोड करें">↓ डाउनलोड</button><div id="paperTopTimer" class="paper-top-timer">⏱ <b id="sideTimerValue">--:--</b></div></div><div id="paperQuestionDrawer" class="paper-question-drawer hidden"><div class="drawer-head"><b>पेपर मेन्यू</b><button type="button" class="secondary-action" id="closeQuestionDrawer">बंद करें ✕</button></div><div class="drawer-actions"><button type="button" class="secondary-action" id="showQuestionNumbers">प्रश्न संख्या</button><button type="button" class="secondary-action" id="zoomOut">A− छोटा</button><button type="button" class="secondary-action" id="zoomIn">A+ बड़ा</button><button type="button" class="secondary-action" id="exitAiTest">डैशबोर्ड</button></div><div id="paperQuestionNumbers" class="paper-number-grid hidden"></div><p class="hint">किसी भी प्रश्न नंबर को टैप करके सीधे उस प्रश्न पर जाएँ। हरे नंबरों के उत्तर चुने जा चुके हैं।</p></div>
 
-<div id="aiQuestions" class="a4-paper"></div>
+<div id="aiQuestions"></div>
 <div id="aiResult" class="selection hidden"></div></section>
 <section class="panel hidden" id="papersView"><button class="primary" data-back="dashboard">← परीक्षा डैशबोर्ड</button><h2 style="margin-top:14px">इस परीक्षा के सभी पेपर</h2><div id="papersContent" class="notice">इस परीक्षा के आधिकारिक पेपर विवरण की पुष्टि होने पर यहाँ सभी पेपर एक ही सूची में दिखेंगे। पेपरों को अलग-अलग सेक्शन में नहीं बाँटा जाएगा।</div></section>
 <section class="panel hidden" id="syllabusView"><button class="primary" data-back="dashboard">← परीक्षा डैशबोर्ड</button><h2 style="margin-top:14px">पूरा सिलेबस</h2><p class="hint">पहले विषय चुनें। उसके बाद उसी विषय के टॉपिक खुलेंगे।</p><div id="syllabusContent" class="grid"></div><div id="syllabusNotice" class="notice">इस परीक्षा का आधिकारिक सिलेबस सत्यापित होने के बाद विषय यहाँ जोड़े जाएँगे। गलत या सामान्य सिलेबस नहीं दिखाया जाएगा।</div></section>
@@ -1658,7 +1663,7 @@ async function generateAiTest(){
   const aiMetaEl=$("aiTestMeta");
   if(aiMetaEl)aiMetaEl.textContent=activeAiQuestions.length+" प्रश्न • चयनित विषय: "+(test==="full"?"सभी विषय":selectedSubjects.join(", "))+" • चयनित टॉपिक: "+(test==="full"?"पूरा परीक्षा सिलेबस":selectedTopics.join(", "))+" • अभ्यास पेपर";
   setElementDisabled("submitAiTest",false);$("aiResult").classList.add("hidden");
-  hide("examDashboard");hide("fullMockStepView");hide("subjectStepView");hide("topicStepView");hide("subtopicStepView");reveal("aiTestView");const isFullMockRun=test==="full";$("aiTestView").classList.toggle("full-mock-paper",isFullMockRun);if(isFullMockRun){renderOffline();}else{paperMode=false;currentQuestion=0;renderQuestion();renderPalette();}startExamTimer();goTo("aiTestView");if(isFullMockRun){requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!$("aiTestView").classList.contains("hidden")){paperMode=true;renderPaperView();}}));}
+  hide("examDashboard");hide("fullMockStepView");hide("subjectStepView");hide("topicStepView");hide("subtopicStepView");reveal("aiTestView");const isFullMockRun=test==="full";$("aiTestView").classList.toggle("full-mock-paper",isFullMockRun);$("aiQuestions").classList.toggle("a4-paper",isFullMockRun);if(isFullMockRun){renderOffline();}else{paperMode=false;currentQuestion=0;renderQuestion();renderPalette();}startExamTimer();goTo("aiTestView");if(isFullMockRun){requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!$("aiTestView").classList.contains("hidden")){paperMode=true;renderPaperView();}}));}
  }catch(err){notice.textContent="प्रश्नपत्र तैयार नहीं हो पाया: "+(err.message||"कनेक्शन में समस्या")+". आपका चयन सुरक्षित है—फिर से Generate करें।";}
  finally{btn.disabled=false;btn.textContent=test==="full"?"✨ Full Mock Test Generate करें":"✨ AI टेस्ट जनरेट करें";}
 }
