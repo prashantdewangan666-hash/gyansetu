@@ -1879,25 +1879,31 @@ window.__cgExamGuruActions={
 <script id="cg-inner-test-navigation-fix">
 (function(){
  function route(e){
-  const el=e.target&&e.target.closest?e.target.closest("#fullMockChoice,#subjectWiseChoice"):null;
+  const target=e.target;
+  const el=target&&target.closest?target.closest("#fullMockChoice,#subjectWiseChoice"):null;
   if(!el)return;
   const api=window.__cgExamGuruActions;
-  if(!api)return;
-  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  if(!api)return; // Keep the original button handler as a fallback.
+  e.preventDefault();
+  e.stopPropagation();
+  e.stopImmediatePropagation();
   try{
    if(el.id==="fullMockChoice")api.openFullMock();
    else api.openSubjectWise();
-  }catch(err){console.error("CG Exam Guru test navigation:",err);}
+  }catch(err){
+   console.error("CG Exam Guru navigation error:",err);
+   // Recover using the original page state instead of leaving the tap inert.
+   const $=id=>document.getElementById(id);
+   document.querySelectorAll("#examPanel,#boardModeChoice,#prelimsPaperStep,#examDashboard,#fullMockStepView,#subjectStepView,#topicStepView,#subtopicStepView,#aiTestView,#papersView,#syllabusView,#topicsView,#patternView,#testPanel").forEach(x=>x.classList.add("hidden"));
+   const next=el.id==="fullMockChoice"?"examPanel":"subjectStepView";
+   if(next==="subjectStepView" && $("subjectCards"))$("subjectCards").innerHTML='<div class="notice">विषय सूची लोड नहीं हुई। कृपया फिर से टैप करें।</div>';
+   if($(next))$(next).classList.remove("hidden");
+   $(next)?.scrollIntoView({behavior:"smooth",block:"start"});
+  }
  }
+ // Use one activation event only. The former pointerup + click pair fired
+ // the same navigation twice on touch screens.
  document.addEventListener("click",route,true);
- document.addEventListener("pointerup",function(e){
-  const el=e.target&&e.target.closest?e.target.closest("#fullMockChoice,#subjectWiseChoice"):null;
-  if(!el||!window.__cgExamGuruActions)return;
-  if(el.dataset.cgInnerTap==="1")return;
-  el.dataset.cgInnerTap="1";
-  setTimeout(()=>{delete el.dataset.cgInnerTap},400);
-  try{if(el.id==="fullMockChoice")window.__cgExamGuruActions.openFullMock();else window.__cgExamGuruActions.openSubjectWise();}catch(err){console.error(err);}
- },false);
 })();
 </script>
 </body></html>
