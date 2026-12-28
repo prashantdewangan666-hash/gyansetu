@@ -14,11 +14,11 @@ from urllib.request import Request, urlopen
 
 SOURCES = [
     {"board": "SSC", "region": "केंद्र", "url": "https://ssc.gov.in/home/notice-board"},
-    {"board": "Railway", "region": "केंद्र", "url": "https://rrbapply.gov.in/"},
+    {"board": "Railway", "region": "केंद्र", "url": "https://rrb.indianrailways.gov.in/"},
     {"board": "CGPSC", "region": "छत्तीसगढ़", "url": "https://psc.cg.gov.in/"},
     {"board": "CGSSB", "region": "छत्तीसगढ़", "url": "https://cgssb.cgstate.gov.in/"},
 ]
-ALLOWLIST = {"ssc.gov.in", "rrbapply.gov.in", "psc.cg.gov.in", "cgssb.cgstate.gov.in"}
+ALLOWLIST = {"ssc.gov.in", "rrb.indianrailways.gov.in", "psc.cg.gov.in", "cgssb.cgstate.gov.in"}
 POSITIVE = re.compile(r"recruit|vacan|advertisement|notification|online application|apply online|भर्ती|विज्ञापन|आवेदन|नियुक्ति", re.I)
 NEGATIVE = re.compile(r"result|answer key|admit card|response sheet|score card|रिजल्ट|परिणाम|उत्तर कुंजी|प्रवेश पत्र", re.I)
 
