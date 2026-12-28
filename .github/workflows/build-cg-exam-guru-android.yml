@@ -38,20 +38,6 @@ jobs:
         working-directory: cg-exam-guru-android
         run: npm install --no-audit --no-fund
 
-      - name: Create branded app icon and splash assets
-        working-directory: cg-exam-guru-android
-        run: |
-          mkdir -p assets
-          node - <<'NODE'
-          const sharp = require('sharp');
-          const fs = require('fs');
-          (async () => {
-            await sharp('assets/icon.svg').resize(1024,1024).png().toFile('assets/icon-only.png');
-            await sharp('assets/splash.svg').resize(2732,2732).png().toFile('assets/splash.png');
-          })().catch(e => { console.error(e); process.exit(1); });
-          NODE
-          npx capacitor-assets generate --android
-
       - name: Generate Android project
         working-directory: cg-exam-guru-android
         run: npx cap add android
