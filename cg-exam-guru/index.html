@@ -1691,7 +1691,8 @@ $("fullMockGenerate").addEventListener("click",e=>{e.preventDefault();if($("full
    const verified=!!(end&&end>=today&&!upcoming);
    const status=upcoming?"आवेदन जल्द शुरू":verified?"आवेदन जारी":"तिथि पुष्टि बाकी";
    const statusClass=upcoming?"upcoming":verified?"open":"verify";
-   return '<article class="notify-job-card" role="button" tabindex="0" data-notify-index="'+i+'" aria-label="'+esc(r.title)+' का विवरण खोलें"><div class="notify-job-head"><div><div class="notify-job-title">'+esc(r.title)+'</div><div class="notify-org">'+esc(r.organization||"विभाग")+(r.vacancy_count?' • '+esc(r.vacancy_count)+' पद':"")+'</div></div><span class="notify-status '+statusClass+'">'+status+'</span></div><div class="notify-published-date">नोटिफिकेशन जारी: <b>'+dt(r.notification_date,"तारीख उपलब्ध नहीं")+'</b></div><div class="notify-deadline-banner"><span>आवेदन की अंतिम तारीख</span><b>'+dt(r.application_end_date,"आधिकारिक नोटिस में देखें")+'</b><small>'+(remaining===null?"अंतिम तारीख की पुष्टि बाकी":remaining===0?"आज अंतिम दिन":remaining+" दिन शेष")+'</small></div><div class="notify-start-line">आवेदन शुरू: <b>'+dt(r.application_start_date,"नोटिस में देखें")+'</b></div><div class="notify-card-hint"><span>पूरा विवरण और मूल लिंक देखने के लिए टैप करें</span><span>खोलें ›</span></div></article>';
+   const admitDate=r.admit_card_date||r.admit_card_release_date||r.admit_card_release||r.admit_card_publish_date||r.admit_card_date_text||null;
+   return '<article class="notify-job-card" role="button" tabindex="0" data-notify-index="'+i+'" aria-label="'+esc(r.title)+' का विवरण खोलें"><div class="notify-job-head"><div><div class="notify-job-title">'+esc(r.title)+'</div><div class="notify-org">'+esc(r.organization||"विभाग")+(r.vacancy_count?' • '+esc(r.vacancy_count)+' पद':"")+'</div></div><span class="notify-status '+statusClass+'">'+status+'</span></div><div class="notify-date-grid"><div class="notify-date-item"><span>ऑनलाइन आवेदन शुरू</span><b>'+dt(r.application_start_date,"अभी घोषित नहीं")+'</b></div><div class="notify-date-item"><span>ऑनलाइन आवेदन की अंतिम तारीख</span><b>'+dt(r.application_end_date,"अभी घोषित नहीं")+'</b></div><div class="notify-date-item"><span>एडमिट कार्ड जारी होने की तारीख</span><b>'+dt(admitDate,"अभी घोषित नहीं")+'</b></div></div><div class="notify-deadline-note">'+(remaining===null?"अंतिम तारीख की पुष्टि बाकी":remaining===0?"आज आवेदन का अंतिम दिन":remaining+" दिन शेष")+'</div><div class="notify-card-hint"><span>आधिकारिक लिंक और पूरा विवरण देखने के लिए टैप करें</span><span>खोलें ›</span></div></article>';
   }).join(""):'<div class="notify-empty">'+(q?'आपकी खोज से कोई उपलब्ध भर्ती नहीं मिली।':'अभी कोई नई/सक्रिय भर्ती उपलब्ध नहीं मिली।')+'</div>';
   window.__cgNotifyVisibleRows=list;
  }
@@ -1711,7 +1712,8 @@ $("fullMockGenerate").addEventListener("click",e=>{e.preventDefault();if($("full
   else links.push('<div class="notify-detail-unavailable">मूल नोटिफिकेशन का सीधा लिंक उपलब्ध नहीं है। विभागीय वेबसाइट पर नोटिस जाँचें।</div>');
   if(portal)links.push('<a class="notify-detail-link secondary" target="_blank" rel="noopener noreferrer" href="'+esc(portal)+'">🌐 आधिकारिक वेबसाइट / आवेदन पर जाएँ ↗</a>');
   else links.push('<div class="notify-detail-unavailable">आधिकारिक आवेदन वेबसाइट का लिंक उपलब्ध नहीं है।</div>');
-  detailBody.innerHTML='<div class="notify-detail-org">'+esc(r.organization||"विभाग")+(r.vacancy_count?' • '+esc(r.vacancy_count)+' पद':"")+'</div><div class="notify-detail-info"><b>आवेदन शुरू:</b> '+dt(r.application_start_date,"नोटिस में देखें")+'<br><b>अंतिम तारीख:</b> '+dt(r.application_end_date,"उपलब्ध नहीं")+'<br><b>स्थिति:</b> '+esc(r.status||"तिथि पुष्टि बाकी")+'</div><div class="notify-detail-actions">'+links.join("")+'</div>';
+  const admitDate=r.admit_card_date||r.admit_card_release_date||r.admit_card_release||r.admit_card_publish_date||r.admit_card_date_text||null;
+  detailBody.innerHTML='<div class="notify-detail-org">'+esc(r.organization||"विभाग")+(r.vacancy_count?' • '+esc(r.vacancy_count)+' पद':"")+'</div><div class="notify-detail-info"><b>ऑनलाइन आवेदन शुरू:</b> '+dt(r.application_start_date,"अभी घोषित नहीं")+'<br><b>ऑनलाइन आवेदन की अंतिम तारीख:</b> '+dt(r.application_end_date,"अभी घोषित नहीं")+'<br><b>एडमिट कार्ड जारी होने की तारीख:</b> '+dt(admitDate,"अभी घोषित नहीं")+'<br><b>स्थिति:</b> '+esc(r.status||"तिथि पुष्टि बाकी")+'</div><div class="notify-detail-actions">'+links.join("")+'</div>';
   const d=document.getElementById("notifyDetail");d.classList.remove("hidden");d.setAttribute("aria-hidden","false");
  }
  cards.addEventListener("click",e=>{const card=e.target.closest("[data-notify-index]");if(card)showNotifyDetail(Number(card.dataset.notifyIndex));});
@@ -1817,3 +1819,11 @@ $("fullMockGenerate").addEventListener("click",e=>{e.preventDefault();if($("full
 #boardWorkspace{z-index:30!important}
 </style>
 </body></html>
+<style id="notification-three-date-layout">
+#notificationPanel .notify-date-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin:10px 0 5px!important}
+#notificationPanel .notify-date-item{min-width:0!important;display:flex!important;flex-direction:column!important;gap:6px!important;padding:10px 9px!important;border:1px solid #cbd7e5!important;border-radius:11px!important;background:#f4f7fb!important}
+#notificationPanel .notify-date-item span{font-size:10px!important;line-height:1.4!important;font-weight:800!important;color:#52647b!important}
+#notificationPanel .notify-date-item b{font-size:13px!important;line-height:1.45!important;color:#102b4e!important;overflow-wrap:anywhere!important}
+#notificationPanel .notify-deadline-note{font-size:11px!important;font-weight:800!important;color:#8b5b00!important;padding:2px 1px 4px!important}
+@media(max-width:520px){#notificationPanel .notify-date-grid{grid-template-columns:1fr!important;gap:7px!important}#notificationPanel .notify-date-item{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:8px!important}#notificationPanel .notify-date-item b{text-align:right!important;font-size:12px!important}}
+</style>
