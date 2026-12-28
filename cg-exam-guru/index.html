@@ -439,7 +439,54 @@ button,.primary,.secondary-action,.notify-action-link{touch-action:manipulation}
 #notifyDetail .notify-detail-link{background:linear-gradient(110deg,#143b5a,#087b83)!important;border-radius:13px!important}
 #notifyDetail .notify-detail-link.secondary{background:#fff0d9!important;color:#78461c!important;border:1px solid #edc48a!important}
 @media(max-width:560px){#notificationPanel .notify-card-grid{grid-template-columns:1fr!important}#notificationPanel .notify-dashboard-head{align-items:center!important}}
-</style></head><body><style>
+</style>
+<style>
+/* Mobile-safe alignment for language, question count and generate action */
+#subtopicStepView .topic-actionbar{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr);
+  align-items:end;
+  justify-content:center;
+  gap:10px;
+  width:100%;
+  box-sizing:border-box;
+}
+#subtopicStepView .topic-actionbar label{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:6px;
+  min-width:0;
+  white-space:normal;
+}
+#subtopicStepView .topic-actionbar select{
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  box-sizing:border-box;
+}
+#subtopicStepView .topic-actionbar #start{
+  width:100%;
+  min-width:0;
+  box-sizing:border-box;
+  white-space:normal;
+  padding-left:8px;
+  padding-right:8px;
+}
+@media(max-width:600px){
+  #subtopicStepView .topic-actionbar{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:9px;
+    margin-left:0;
+    margin-right:0;
+  }
+  #subtopicStepView .topic-actionbar #start{
+    grid-column:1 / -1;
+    min-height:46px;
+  }
+}
+</style>
+</head><body><style>
 #cgSplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#263d68 0%,#111d3b 48%,#080e20 100%);color:#fff;opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
 #cgSplash:before,#cgSplash:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #d8b75b35;border-radius:50%;pointer-events:none}
 #cgSplash:before{top:-125px;right:-105px;box-shadow:0 0 0 22px #d8b75b0a,0 0 0 48px #d8b75b08}
