@@ -1617,14 +1617,16 @@ $("fullMockGenerate").addEventListener("click",e=>{e.preventDefault();if($("full
  function showNotifyDetail(index){
   const r=(window.__cgNotifyVisibleRows||[])[index];if(!r)return;
   const safeUrl=v=>{try{const u=new URL(String(v||""));return u.protocol==="https:"?u.href:""}catch{return ""}};
-  const notice=safeUrl(r.official_notification_url);
+  const noticeCandidate=safeUrl(r.official_notification_url);
+  const isGenericPortal=u=>!!u&&/^https:\/\/(?:www\.)?cgssb\.cgstate\.gov\.in\/?$/i.test(u);
+  const notice=noticeCandidate&&!isGenericPortal(noticeCandidate)?noticeCandidate:"";
   const apply=safeUrl(r.apply_url);
   const officialPage=safeUrl(r.official_url);
-  const portal=apply||officialPage;
+  const portal=apply||officialPage||(isGenericPortal(noticeCandidate)?noticeCandidate:"");
   const detailBody=document.getElementById("notifyDetailBody");
   document.getElementById("notifyDetailTitle").textContent=r.title||"भर्ती का विवरण";
   const links=[];
-  if(notice)links.push('<a class="notify-detail-link" target="_blank" rel="noopener noreferrer" href="'+esc(notice)+'">📄 मूल नोटिफिकेशन / PDF देखें ↗</a>');
+  if(notice)links.push('<a class="notify-detail-link" target="_blank" rel="noopener noreferrer" href="'+esc(notice)+'">📄 मूल नोटिफिकेशन / विभागीय आदेश देखें ↗</a>');
   else links.push('<div class="notify-detail-unavailable">मूल नोटिफिकेशन का सीधा लिंक उपलब्ध नहीं है। विभागीय वेबसाइट पर नोटिस जाँचें।</div>');
   if(portal)links.push('<a class="notify-detail-link secondary" target="_blank" rel="noopener noreferrer" href="'+esc(portal)+'">🌐 आधिकारिक वेबसाइट / आवेदन पर जाएँ ↗</a>');
   else links.push('<div class="notify-detail-unavailable">आधिकारिक आवेदन वेबसाइट का लिंक उपलब्ध नहीं है।</div>');
