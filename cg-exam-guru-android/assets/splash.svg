@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2732" height="2732" viewBox="0 0 2732 2732">
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#8b1018"/><stop offset="1" stop-color="#c51b20"/></linearGradient><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffe68b"/><stop offset="1" stop-color="#f4bb38"/></linearGradient></defs>
+<rect width="2732" height="2732" fill="url(#bg)"/>
+<circle cx="1366" cy="1030" r="560" fill="#fff8e8" stroke="#f4c34e" stroke-width="44"/>
+<path d="M920 1300V760h190l256 315 256-315h190v540h-205V1040l-241 300-241-300v260Z" fill="#8e151d"/>
+<text x="1366" y="1780" text-anchor="middle" font-family="Arial,sans-serif" font-size="250" font-weight="900" fill="#fff">CG EXAM GURU</text>
+<path d="M420 1930h1892" stroke="url(#gold)" stroke-width="22"/>
+<text x="1366" y="2110" text-anchor="middle" font-family="Arial,sans-serif" font-size="120" font-weight="700" fill="#ffe9a8">सीजी प्रतियोगी परीक्षाओं की तैयारी</text>
+<text x="1366" y="2300" text-anchor="middle" font-family="Arial,sans-serif" font-size="100" fill="#fff">ज्ञान से सफलता तक</text>
+</svg>
