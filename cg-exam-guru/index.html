@@ -2184,12 +2184,13 @@ html.native-app .cbt-option.selected{border-color:#9a2824!important;background:#
  document.body.appendChild(modal);
  document.addEventListener("click",e=>{if(e.target.closest("#cgVerificationOpen"))modal.classList.remove("hidden");if(e.target.closest("#cgVerificationClose")||e.target===modal)modal.classList.add("hidden");});
  // Sample syllabus + pattern cards. Explicitly labelled; not official claims.
- const sampleSubjects=["छत्तीसगढ़ का इतिहास एवं संस्कृति","भारत का इतिहास","भारत एवं छत्तीसगढ़ का भूगोल","भारतीय संविधान एवं राजव्यवस्था","भारतीय अर्थव्यवस्था","सामान्य विज्ञान","पर्यावरण एवं पारिस्थितिकी","समसामयिक घटनाएँ","तार्किक क्षमता एवं गणितीय योग्यता"];
  function fillSamples(){
   const host=$("syllabusContent"),notice=$("syllabusNotice"),pattern=$("patternContent");
-  if(host&&!host.dataset.cgSampleReady){host.innerHTML=sampleSubjects.map(n=>'<button type="button" class="tile" data-syllabus-subject="'+n+'"><b>'+n+'</b><small>नमूना विषय • अभ्यास हेतु</small></button>').join("");host.dataset.cgSampleReady="1";}
+  const isCgpsc=board==="CGPSC";
+  const sampleSubjects=isCgpsc?["छत्तीसगढ़ का इतिहास एवं संस्कृति","भारत का इतिहास","भारत एवं छत्तीसगढ़ का भूगोल","भारतीय संविधान एवं राजव्यवस्था","भारतीय अर्थव्यवस्था","सामान्य विज्ञान","पर्यावरण एवं पारिस्थितिकी","समसामयिक घटनाएँ","तार्किक क्षमता एवं गणितीय योग्यता"]:["सामान्य ज्ञान एवं समसामयिक घटनाएँ","छत्तीसगढ़ सामान्य ज्ञान","सामान्य विज्ञान","गणित","तार्किक क्षमता","हिंदी भाषा","अंग्रेजी भाषा","कम्प्यूटर सामान्य ज्ञान","पद-विशेष विषय"];
+  if(host){host.innerHTML=sampleSubjects.map(n=>'<button type="button" class="tile" data-syllabus-subject="'+n+'"><b>'+n+'</b><small>नमूना विषय • अभ्यास हेतु</small></button>').join("");host.dataset.cgSampleReady="1";}
   if(notice)notice.textContent="नमूना अध्ययन सूची — आधिकारिक सिलेबस नहीं। परीक्षा के नवीनतम नोटिफिकेशन से मिलान करें।";
-  if(pattern)pattern.innerHTML='<b>नमूना परीक्षा पैटर्न (केवल अभ्यास हेतु)</b><ul><li>प्रश्न: 100</li><li>समय: 2 घंटे</li><li>अंक: 100 (प्रति प्रश्न 1 अंक)</li><li>नेगेटिव मार्किंग: इस नमूने में लागू नहीं</li></ul><small>यह CGPSC या CG व्यापम का सत्यापित आधिकारिक पैटर्न नहीं है। वास्तविक पैटर्न परीक्षा/वर्ष के नोटिफिकेशन के अनुसार अलग हो सकता है।</small>';
+  if(pattern)pattern.innerHTML=isCgpsc?'<b>CGPSC Prelims — नमूना परीक्षा पैटर्न (सत्यापित नहीं)</b><ul><li>प्रश्न: 100 (Paper-I का डेमो सेट)</li><li>समय: 2 घंटे</li><li>अंक: 200 (नमूना गणना)</li><li>नेगेटिव मार्किंग: गलत उत्तर पर 1/3 (केवल डेमो मान)</li></ul><small>यह आधिकारिक पैटर्न की पुष्टि नहीं है। वास्तविक Paper-I / Paper-II विवरण नवीनतम CGPSC अधिसूचना से जाँचें।</small>':'<b>CG व्यापम — नमूना परीक्षा पैटर्न (पद-विशेष, सत्यापित नहीं)</b><ul><li>प्रश्न: 100 (डेमो)</li><li>समय: 2 घंटे (डेमो)</li><li>अंक: 100 (प्रति प्रश्न 1 अंक, डेमो)</li><li>नेगेटिव मार्किंग: इस नमूने में नहीं</li></ul><small>CG व्यापम का पैटर्न हर पद/परीक्षा में अलग हो सकता है। यह आधिकारिक सूचना नहीं है।</small>';
  }
  fillSamples();
  // Make sample topic view usable without claiming official topic lists.
