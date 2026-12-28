@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#7f1d1d"><title>Pinnacle PDF Import | Exam Astra</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fffaf0;color:#292524;font:16px Arial,'Noto Sans Devanagari',sans-serif}header{background:#7f1d1d;color:#fff;padding:18px;text-align:center;border-bottom:4px solid #e5b323}main{max-width:760px;margin:22px auto;padding:0 14px}.card{background:white;border:1px solid #eadfca;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 4px 16px #451a0310}button,input{font:inherit}button{background:#991b1b;color:white;border:0;border-radius:9px;padding:12px 18px;font-weight:bold}button:disabled{opacity:.5}input[type=file]{width:100%;padding:12px;border:1px dashed #b8a78a;border-radius:9px}progress{width:100%;height:18px}#log{white-space:pre-wrap;max-height:260px;overflow:auto;background:#1c1917;color:#fef3c7;padding:12px;border-radius:9px;font-size:13px}.muted{color:#78716c;font-size:14px}
+</style></head><body><header><h2>EXAM ASTRA — PINNACLE PDF IMPORT</h2><div>Admin के लिए पुस्तक डेटा Import</div></header><main>
+<div class="card"><b>Import शुरू करने से पहले</b><p class="muted">Admin खाते से लॉगिन होना जरूरी है। अपनी Pinnacle SSC General Studies 6500+ (8th Edition) PDF चुनें। PDF के पेज पढ़कर सुरक्षित रूप से Supabase में भेजे जाएंगे। यह पेज मौजूदा टेस्ट/डिजाइन को नहीं बदलेगा।</p>
+<input id="pdf" type="file" accept="application/pdf"><p><button id="start">PDF Import शुरू करें</button></p><progress id="progress" value="0" max="605"></progress><p id="status" class="muted">अभी कोई Import शुरू नहीं हुआ।</p></div>
+<div class="card"><b>प्रगति विवरण</b><div id="log">लॉग यहाँ दिखेगा।</div></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+const db=window.supabase.createClient('https://wxbwqjvhosjjdigyhmxa.supabase.co','sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk');
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const $=id=>document.getElementById(id), log=m=>{$('log').textContent+=m+'\n';$('log').scrollTop=$('log').scrollHeight};
+const ranges=[{a:11,b:172,n:'Static GK'},{a:173,b:255,n:'History'},{a:256,b:311,n:'Polity'},{a:312,b:395,n:'Geography'},{a:396,b:441,n:'Economics'},{a:442,b:470,n:'Physics'},{a:471,b:513,n:'Chemistry'},{a:514,b:565,n:'Biology'},{a:566,b:605,n:'Current Affairs'}];
+function subjectFor(p){return ranges.find(x=>p>=x.a&&p<=x.b)?.n||'Book Index / Front Matter'}
+$('start').onclick=async()=>{
+ const file=$('pdf').files[0];if(!file){alert('पहले PDF चुनें।');return}
+ $('start').disabled=true;$('log').textContent='';
+ try{
+  const {data:{session}}=await db.auth.getSession();if(!session)throw new Error('पहले Admin खाते से Exam Astra में लॉगिन करें।');
+  const {data:profile,error:pe}=await db.from('profiles').select('role').eq('id',session.user.id).single();
+  if(pe||profile?.role!=='admin')throw new Error('यह खाता Admin नहीं है।');
+  log('PDF पढ़ी जा रही है: '+file.name);
+  const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+  if(pdf.numPages<500||pdf.numPages>620)throw new Error('यह अपेक्षित 605-पेज वाली पुस्तक नहीं लगती। मिले पेज: '+pdf.numPages);
+  let batch=[],done=0;
+  for(let p=1;p<=pdf.numPages;p++){
+   const pg=await pdf.getPage(p),tc=await pg.getTextContent();
+   const content=tc.items.map(x=>x.str).join(' ').replace(/\s+/g,' ').trim();
+   if(content.length>10)batch.push({pdf_page:p,subject:subjectFor(p),chapter:'',content});
+   if(batch.length===8||p===pdf.numPages){
+    if(batch.length){
+     const {data,error}=await db.functions.invoke('exam-astra-ai',{body:{action:'import_pinnacle_pages',pages:batch}});
+     if(error)throw new Error(data?.error||error.message);
+     if(data?.error)throw new Error(data.error);
+     done+=data.imported;log('सेव हुए: पेज '+batch[0].pdf_page+'–'+batch[batch.length-1].pdf_page+' ('+data.imported+')');batch=[];
+    }
+   }
+   $('progress').value=p;$('status').textContent='PDF पेज '+p+' / '+pdf.numPages+' पढ़े जा रहे हैं | सेव: '+done;
+  }
+  $('status').textContent='पेज टेक्स्ट Import पूरा: '+done+' पेज। अब अध्यायवार प्रश्न-पार्सिंग और AI संदर्भ जोड़ना बाकी है।';log('पेज टेक्स्ट Import पूरा।');
+ }catch(e){$('status').textContent='Import रुका: '+e.message;log('त्रुटि: '+e.message)}
+ finally{$('start').disabled=false}
+};
+</script></body></html>
