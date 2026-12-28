@@ -1907,4 +1907,76 @@ window.__cgExamGuruActions={
 #aiTestView .cbt-option,#aiTestView .printed-option{cursor:pointer}
 </style>
 
+<style id="cg-a4-overflow-fix">
+/* Prevent long Hindi questions/options from being clipped or overlapping on mobile A4 sheets. */
+.printed-a4-page{
+  width:min(210mm,calc(100vw - 20px))!important;
+  height:auto!important;
+  min-height:calc((100vw - 20px)*297 / 210)!important;
+  aspect-ratio:auto!important;
+  overflow:visible!important;
+  align-items:stretch!important;
+}
+.printed-paper-questions{
+  display:block!important;
+  flex:0 0 auto!important;
+  min-height:0!important;
+  overflow:visible!important;
+}
+.printed-question{
+  display:block!important;
+  height:auto!important;
+  min-height:0!important;
+  overflow:visible!important;
+  break-inside:avoid!important;
+  page-break-inside:avoid!important;
+  padding:8px 5px 10px!important;
+  font-size:12px!important;
+  line-height:1.5!important;
+  overflow-wrap:anywhere!important;
+}
+.printed-question:nth-child(odd){border-right:0!important;padding-right:5px!important}
+.printed-question:nth-child(even){padding-left:5px!important}
+.printed-options{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-auto-rows:auto!important;
+  gap:5px!important;
+  height:auto!important;
+  overflow:visible!important;
+  margin:6px 0 0 20px!important;
+}
+.printed-option{
+  display:flex!important;
+  align-items:flex-start!important;
+  min-height:0!important;
+  height:auto!important;
+  overflow:visible!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  font-size:11px!important;
+  line-height:1.45!important;
+}
+.printed-option span:last-child{min-width:0!important;overflow:visible!important;white-space:normal!important}
+@media(max-width:600px){
+ .printed-a4-page{
+   width:calc(100vw - 16px)!important;
+   min-height:calc((100vw - 16px)*297 / 210)!important;
+   height:auto!important;
+   aspect-ratio:auto!important;
+   overflow:visible!important;
+   margin:7px auto 16px!important;
+   padding:10px 11px!important;
+ }
+ .printed-paper-questions{display:block!important;overflow:visible!important}
+ .printed-question{font-size:11px!important;line-height:1.5!important;padding:8px 1px!important;overflow:visible!important}
+ .printed-options{grid-template-columns:minmax(0,1fr)!important;gap:5px!important;margin:6px 0 0 18px!important}
+ .printed-option{font-size:10px!important;line-height:1.45!important}
+}
+@media print{
+ .printed-a4-page{width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:auto!important;overflow:visible!important;box-shadow:none!important}
+ .printed-paper-questions{display:block!important;overflow:visible!important}
+ .printed-question,.printed-option,.printed-options{overflow:visible!important;break-inside:avoid!important}
+}
+</style>
 </body></html>
