@@ -1,0 +1,59 @@
+name: Build CG Exam Guru Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "cg-exam-guru/**"
+      - "cg-exam-guru-android/**"
+      - ".github/workflows/build-cg-exam-guru-android.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Prepare CG Exam Guru web assets
+        run: |
+          mkdir -p cg-exam-guru-android/www
+          rsync -a cg-exam-guru/ cg-exam-guru-android/www/
+
+      - name: Install Capacitor
+        working-directory: cg-exam-guru-android
+        run: npm install --no-audit --no-fund
+
+      - name: Generate Android project
+        working-directory: cg-exam-guru-android
+        run: npx cap add android
+
+      - name: Sync app assets
+        working-directory: cg-exam-guru-android
+        run: npx cap sync android
+
+      - name: Build installable APK
+        working-directory: cg-exam-guru-android/android
+        run: ./gradlew assembleDebug
+
+      - name: Upload CG Exam Guru APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: CG-Exam-Guru-Android-APK
+          path: cg-exam-guru-android/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
