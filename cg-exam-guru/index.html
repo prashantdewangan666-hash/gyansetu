@@ -561,7 +561,7 @@ main{max-width:1120px}
 .panel:not(#aiTestView) button:focus-visible,.panel:not(#aiTestView) [role=button]:focus-visible{
  outline:3px solid #d7b46e;outline-offset:3px;
 }
-#boardWorkspace,#examPanel,#examDashboard,#fullMockStepView,#subjectStepView,
+#boardWorkspace,#examPanel,#fullMockStepView,#subjectStepView,
 #topicStepView,#subtopicStepView,#papersView,#syllabusView,#topicsView,
 #patternView,#testPanel{
  border-top:4px solid var(--cg-gold);
@@ -577,7 +577,7 @@ main{max-width:1120px}
  background:var(--cg-gold-soft);color:#68491c;border:1px solid #e4cb91;
  padding:7px 12px;font-weight:900;font-size:12px;
 }
-#examPanel .tile,#examPanel .choice-tile,#examDashboard .tile,
+#examPanel .tile,#examPanel .choice-tile,,
 #fullMockStepView .tile,#subjectStepView .tile,#topicStepView .tile,
 #subtopicStepView .tile,#papersContent .tile,#syllabusContent .tile,
 #topicContent .tile,#tests .tile{
@@ -716,7 +716,7 @@ main{max-width:1120px}
 
 /* Deep-section polish: every opened step, dropdown, accordion and nested selection */
 #boardWorkspace .panel:not(.hidden),#examPanel:not(.hidden),#prelimsPaperStep:not(.hidden),
-#examDashboard:not(.hidden),#fullMockStepView:not(.hidden),#subjectStepView:not(.hidden),
+#fullMockStepView:not(.hidden),#subjectStepView:not(.hidden),
 #topicStepView:not(.hidden),#subtopicStepView:not(.hidden),#papersView:not(.hidden),
 #syllabusView:not(.hidden),#topicsView:not(.hidden),#patternView:not(.hidden){
  animation:cgSectionReveal .28s ease-out both;
@@ -729,7 +729,7 @@ main{max-width:1120px}
  position:relative;overflow:hidden;
 }
 #boardWorkspace .panel:not(.hidden):before,#examPanel:not(.hidden):before,
-#prelimsPaperStep:not(.hidden):before,#examDashboard:not(.hidden):before,
+#prelimsPaperStep:not(.hidden):before,
 #fullMockStepView:not(.hidden):before,#subjectStepView:not(.hidden):before,
 #topicStepView:not(.hidden):before,#subtopicStepView:not(.hidden):before{
  content:"";position:absolute;top:0;right:0;width:125px;height:125px;
@@ -895,16 +895,20 @@ main{max-width:1120px}
 <button type="button" class="notify-close" id="closeNotifications">बंद करें ✕</button>
 </div>
 <div class="notify-search-row"><span class="notify-search-icon">⌕</span><input id="notifySearch" type="search" placeholder="भर्ती या पद का नाम टाइप करके खोजें…" autocomplete="off"></div>
-<div class="notify-live-caption"><span class="notify-live-dot"></span><span>सक्रिय और हाल में जारी भर्ती नोटिस — सत्यापित स्थिति के साथ</span><span class="notify-live-count" id="notifyLiveCount">लोड हो रहा है…</span></div>
-<div class="notify-updated" id="notifyUpdated">आधिकारिक भर्ती अपडेट जाँचे जा रहे हैं…</div>
-<div class="notify-card-grid" id="notifyCards"><div class="notify-loading">लाइव भर्तियाँ लोड हो रही हैं…</div></div>
+<div class="notify-live-caption"><span class="notify-live-dot"></span><span>भर्ती कार्ड — नमूना जानकारी, आधिकारिक पुष्टि आवश्यक</span><span class="notify-live-count" id="notifyLiveCount">3 नमूना कार्ड</span></div>
+<div class="notify-updated" id="notifyUpdated">नमूना आवेदन तिथियाँ — वास्तविक आवेदन से पहले आधिकारिक नोटिस जाँचें।</div>
+<div class="notify-card-grid" id="notifyCards">
+<article class="notify-job-card"><div class="notify-job-top"><b>CGPSC राज्य सेवा परीक्षा 2026</b><span class="notify-status">नमूना</span></div><p>आवेदन अवधि: 01 जनवरी 2026 – 31 जनवरी 2026 (केवल डेमो)</p><small>नमूना कार्ड • वास्तविक भर्ती/तिथि की पुष्टि नहीं</small></article>
+<article class="notify-job-card"><div class="notify-job-top"><b>CG व्यापम हॉस्टल अधीक्षक</b><span class="notify-status">तिथि पुष्टि बाकी</span></div><p>आवेदन अवधि: आधिकारिक सूचना की प्रतीक्षा (डेमो)</p><small>नमूना कार्ड • वास्तविक भर्ती/तिथि की पुष्टि नहीं</small></article>
+<article class="notify-job-card"><div class="notify-job-top"><b>पटवारी भर्ती</b><span class="notify-status">आगामी — नमूना</span></div><p>आवेदन अवधि: घोषित नहीं (डेमो)</p><small>नमूना कार्ड • वास्तविक भर्ती/तिथि की पुष्टि नहीं</small></article>
+</div>
 <div id="notifyDetail" class="hidden" aria-hidden="true"><section class="notify-detail-sheet" role="dialog" aria-modal="true" aria-labelledby="notifyDetailTitle"><div class="notify-detail-head"><h3 id="notifyDetailTitle">भर्ती का विवरण</h3><button type="button" class="notify-detail-close" id="notifyDetailClose">बंद करें ✕</button></div><div id="notifyDetailBody"></div></section></div>
 <div class="notify-note"><b>डेटा और तारीख की विश्वसनीयता:</b> भर्ती सूची अलग-अलग अपडेट स्रोतों से एकत्र होती है। हर कार्ड पर उपलब्ध मूल सरकारी नोटिस / विभागीय पोर्टल और आवेदन लिंक दिया जाएगा। जहाँ आवेदन की अंतिम तारीख स्रोत में स्पष्ट नहीं है, वहाँ उसे “तिथि पुष्टि बाकी” दिखाएँगे—ऐसी भर्ती को पक्का खुला हुआ न मानें। यह सरकारी पोर्टल नहीं है; आवेदन से पहले आधिकारिक PDF अवश्य जाँचें।</div>
 </div>
 </section></section>
 <section id="boardWorkspace" class="hidden">
 <section class="panel" id="boardIntro" style="margin-top:16px;padding:10px 14px"><button type="button" class="primary" id="backBoards">← सभी बोर्ड</button><span id="activeBoardPill" class="hidden">चयनित बोर्ड</span></section>
-<section class="panel hidden" id="boardModeChoice"><h2 id="workspaceHeading">बोर्ड डैशबोर्ड</h2><p class="hint">तैयारी का तरीका चुनें।</p><div class="grid"><button type="button" class="tile" id="fullMockChoice"><div class="emoji">📝</div><b>Full Mock Test</b><small>पहले इसी बोर्ड की परीक्षा चुनें, फिर उसी पैटर्न पर पूरा पेपर दें।</small></button><button type="button" class="tile" id="subjectWiseChoice"><div class="emoji">📚</div><b>Subject-wise / Topic-wise तैयारी</b><small>बोर्ड के विषयों में से अपनी पसंद के विषय और टॉपिक चुनें।</small></button></div></section>
+
 <section class="panel hidden" id="examPanel"><h2 id="examHeading">2. अपनी परीक्षा चुनें</h2><p class="hint">यह सूची चुने हुए बोर्ड के अनुसार है। भर्ती सूची को आधिकारिक नोटिफिकेशन के साथ सत्यापित और अपडेट किया जाएगा।</p><select id="exam"><option value="">पहले बोर्ड चुनें</option></select><p class="hint" id="examCount" style="margin-top:9px"></p></section>
 <section class="panel hidden" id="prelimsPaperStep">
 <button type="button" class="primary" id="backPrelimsExam" style="margin-bottom:12px">← परीक्षा सूची</button>
@@ -924,15 +928,7 @@ main{max-width:1120px}
 <button type="button" class="tile" data-next-test="pyq"><div class="emoji">🕰️</div><b>PYQ Practice</b><small>पिछले वर्षों के प्रश्नों की शैली में अभ्यास।</small></button>
 </div><div class="selection-tools" style="margin-top:14px"><button type="button" class="secondary-action" id="openSampleSyllabus">📚 नमूना सिलेबस</button><button type="button" class="secondary-action" id="openSamplePattern">📋 नमूना परीक्षा पैटर्न</button></div>
 </section>
-<section class="panel hidden" id="examDashboard">
-<button type="button" class="primary" id="backExamList" style="margin-bottom:12px">← परीक्षा सूची</button>
-<h2 id="selectedExamTitle">परीक्षा डैशबोर्ड</h2>
-<p class="hint">अपनी तैयारी का तरीका चुनें।</p>
-<div class="grid" style="margin-top:14px">
-<button type="button" class="tile" id="legacyFullMockChoice"><div class="emoji">📝</div><b>Full Mock Test</b><small>पूरी परीक्षा के सभी विषयों से मॉक टेस्ट।</small></button>
-<button type="button" class="tile" id="legacySubjectWiseChoice"><div class="emoji">📚</div><b>Subject-wise Test</b><small>पहले विषय, फिर उसका टॉपिक चुनें।</small></button>
-</div>
-</section>
+
 <section class="panel hidden" id="fullMockStepView">
 <button type="button" class="primary" data-stepback="dashboard">← परीक्षा डैशबोर्ड</button>
 <h2 style="margin-top:14px">Full Mock Test</h2><p class="hint">चयनित परीक्षा के पूरे पेपर के लिए मॉक टेस्ट तैयार करें।</p>
@@ -968,15 +964,10 @@ main{max-width:1120px}
 <div id="aiQuestions" class="a4-paper"></div>
 <div id="aiResult" class="selection hidden"></div></section>
 <section class="panel hidden" id="papersView"><button class="primary" data-back="dashboard">← परीक्षा डैशबोर्ड</button><h2 style="margin-top:14px">इस परीक्षा के सभी पेपर</h2><div id="papersContent" class="notice">इस परीक्षा के आधिकारिक पेपर विवरण की पुष्टि होने पर यहाँ सभी पेपर एक ही सूची में दिखेंगे। पेपरों को अलग-अलग सेक्शन में नहीं बाँटा जाएगा।</div></section>
-<section class="panel hidden" id="syllabusView"><button class="primary" data-back="dashboard">← परीक्षा डैशबोर्ड</button><h2 style="margin-top:14px">पूरा सिलेबस</h2><p class="hint">पहले विषय चुनें। उसके बाद उसी विषय के टॉपिक खुलेंगे।</p><div id="syllabusContent" class="grid"></div><div id="syllabusNotice" class="notice">इस परीक्षा का आधिकारिक सिलेबस सत्यापित होने के बाद विषय यहाँ जोड़े जाएँगे। गलत या सामान्य सिलेबस नहीं दिखाया जाएगा।</div></section>
+<section class="panel hidden" id="syllabusView"><button class="primary" data-back="dashboard">← परीक्षा डैशबोर्ड</button><h2 style="margin-top:14px">नमूना सिलेबस</h2><p class="hint">चयनित परीक्षा के अभ्यास हेतु विषय सूची।</p><div id="syllabusContent" class="grid"></div><div id="syllabusNotice" class="notice">यह अभ्यास हेतु नमूना सूची है, आधिकारिक सिलेबस नहीं।</div></section>
 <section class="panel hidden" id="topicsView"><button class="primary" data-back="syllabus">← सिलेबस के विषय</button><h2 id="topicViewTitle" style="margin-top:14px">टॉपिक</h2><div id="topicContent" class="grid"></div><div id="topicNotice" class="notice">इस विषय के आधिकारिक टॉपिक सत्यापन के बाद यहाँ दिखेंगे।</div></section>
-<section class="panel hidden" id="patternView"><button class="primary" data-back="dashboard">← परीक्षा डैशबोर्ड</button><h2 style="margin-top:14px">परीक्षा पैटर्न</h2><div id="patternContent" class="notice">इस परीक्षा के प्रश्नों की संख्या, अंक, अवधि और नेगेटिव मार्किंग आधिकारिक अधिसूचना से सत्यापित होने के बाद दिखाई जाएगी।</div></section>
-<section class="panel hidden" id="testPanel"><h2>5. टेस्ट कैटेगरी चुनें</h2><p class="hint">अपनी तैयारी के अनुसार टेस्ट का प्रकार चुनें।</p><div class="grid" id="tests">
-<button class="tile" data-test="full"><div class="emoji">📝</div><b>Full Mock Test</b><small>असली पेपर के प्रश्न, अंक, समय और नेगेटिव मार्किंग के अनुसार।</small></button>
-<button class="tile" data-test="subject"><div class="emoji">📖</div><b>Subject-wise Test</b><small>चुने हुए विषय के पूरे सिलेबस से अभ्यास।</small></button>
-<button class="tile" data-test="topic"><div class="emoji">🎯</div><b>Topic-wise Test</b><small>चुने हुए टॉपिक / सब-टॉपिक से अभ्यास।</small></button>
-<button class="tile" data-test="pyq"><div class="emoji">🕰️</div><b>Previous Year Paper</b><small>सत्यापित पुराने प्रश्नपत्रों से अभ्यास।</small></button></div>
-<div id="summary" class="selection hidden"></div><p style="margin:14px 0 0"><button id="startLegacy" class="primary" disabled>AI टेस्ट जनरेट करें</button></p></section>
+<section class="panel hidden" id="patternView"><button class="primary" data-back="dashboard">← परीक्षा डैशबोर्ड</button><h2 style="margin-top:14px">नमूना परीक्षा पैटर्न</h2><div id="patternContent" class="notice">चयनित परीक्षा का नमूना पैटर्न। आधिकारिक सूचना से मिलान करें।</div></section>
+
 </section>
 <div class="foot">CG EXAM GURU • सिलेबस आधारित तैयारी</div></main>
 
@@ -1398,7 +1389,7 @@ let board=window.__cgSelectedBoard||"",exam="",subject="",topic="",test="",examL
 const $=id=>document.getElementById(id);
 const setElementDisabled=(id,value)=>{const el=$(id);if(el)el.disabled=!!value;};
 const reveal=id=>{const el=$(id);if(el)el.classList.remove("hidden");};
-const navScreens=["boardPanel","boardWorkspace","boardModeChoice","examPanel","prelimsPaperStep","examDashboard","fullMockStepView","subjectStepView","topicStepView","subtopicStepView","aiTestView","papersView","syllabusView","topicsView","patternView","testPanel"];
+const navScreens=["boardPanel","boardWorkspace","examPanel","prelimsPaperStep","fullMockStepView","subjectStepView","topicStepView","subtopicStepView","aiTestView","papersView","syllabusView","topicsView","patternView","testPanel"];
 function saveScreenHistory(){
  const snapshot={screens:navScreens.filter(id=>$(id)&&!$(id).classList.contains("hidden")),board,exam,subject,topic,test,scroll:window.scrollY};
  if(history.state&&history.state.cgExamGuru&&JSON.stringify(history.state.snapshot)===JSON.stringify(snapshot))return;
@@ -1421,7 +1412,7 @@ window.addEventListener("popstate",event=>{
 });
 const goTo=id=>{try{saveScreenHistory()}catch(err){console.warn("Navigation history unavailable:",err)};setTimeout(()=>{const el=$(id);if(el&&typeof el.scrollIntoView==="function")el.scrollIntoView({behavior:"smooth",block:"start"});},80);};
 const hide=id=>{const el=$(id);if(el)el.classList.add("hidden");};
-function resetFrom(id){const ids=["examPanel","prelimsPaperStep","examDashboard","fullMockStepView","subjectStepView","topicStepView","subtopicStepView","aiTestView","papersView","syllabusView","topicsView","patternView","testPanel"];const at=ids.indexOf(id);if(at>=0)ids.slice(at).forEach(hide);setElementDisabled("start",true);hide("summary")}
+function resetFrom(id){const ids=["examPanel","prelimsPaperStep","fullMockStepView","subjectStepView","topicStepView","subtopicStepView","aiTestView","papersView","syllabusView","topicsView","patternView","testPanel"];const at=ids.indexOf(id);if(at>=0)ids.slice(at).forEach(hide);setElementDisabled("start",true);hide("summary")}
 function mark(parent,selector,attr,value){parent.querySelectorAll(selector).forEach(el=>el.classList.toggle("active",el.getAttribute(attr)===value))}
 function examKind(name){if(/प्रवेश|PPT|PET|PPHT|MCA|नर्सिंग|B\.Ed|D\.El\.Ed|PAT \/ PVPT/i.test(name))return "entrance";if(/पात्रता|TET|SET/i.test(name))return "eligibility";return "recruitment"}
 function renderExamOptions(){const s=$("exam");s.innerHTML='<option value="">अपनी परीक्षा / पद चुनें</option>';const groups=[["recruitment","भर्ती / पद आधारित परीक्षाएँ"],["entrance","प्रवेश परीक्षाएँ"],["eligibility","पात्रता परीक्षाएँ"]];let count=0;groups.forEach(([k,label])=>{const list=examList.filter(v=>examKind(v)===k);if(!list.length)return;const g=document.createElement("optgroup");g.label=label;list.forEach(v=>{g.append(new Option(v,v));count++});s.append(g)});$("examCount").textContent=count+" परीक्षाएँ उपलब्ध हैं। नीचे सीधे अपनी परीक्षा / पद चुनें.";}
@@ -1437,7 +1428,7 @@ function openBoard(selectedBoard){
 $("boards").querySelectorAll("[data-board]").forEach(btn=>{btn.style.pointerEvents="auto";btn.style.position="relative";btn.style.zIndex="2";});
 $("backBoards").addEventListener("click",()=>{board=exam=subject=topic=test="";resetFrom("examPanel");hide("boardWorkspace");reveal("boardPanel");goTo("boardPanel")});
 
-const hideExamViews=()=>["examPanel","boardModeChoice","prelimsPaperStep","examDashboard","fullMockStepView","subjectStepView","topicStepView","subtopicStepView","aiTestView","papersView","syllabusView","topicsView","patternView","testPanel"].forEach(hide);
+const hideExamViews=()=>["examPanel","prelimsPaperStep","fullMockStepView","subjectStepView","topicStepView","subtopicStepView","aiTestView","papersView","syllabusView","topicsView","patternView","testPanel"].forEach(hide);
 $("exam").addEventListener("change",e=>{exam=e.target.value;subject=topic=test="";hideExamViews();setElementDisabled("start",true);if(!exam)return;$("selectedExamTitle").textContent=exam+" — Full Mock Test";$("paperName").innerHTML='<option value="सम्पूर्ण परीक्षा">सम्पूर्ण परीक्षा</option>'+(board==="CGPSC"&&/राज्य सेवा परीक्षा/.test(exam)?'<option value="Tier-I — Prelims Paper-I (General Studies)">Prelims Paper-I — General Studies</option><option value="Tier-II — Prelims Paper-II (Aptitude Test)">Prelims Paper-II — Aptitude Test</option><option value="दोनों पेपर — Full Prelims">दोनों Prelims पेपर</option>':"");hide("examPanel");hide("boardIntro");subjects=getSubjectsForExam();if(board==="CGPSC"&&/राज्य सेवा परीक्षा/.test(exam)){reveal("prelimsPaperStep");goTo("prelimsPaperStep");return;}reveal("fullMockStepView");$("fullMockNotice").textContent=exam+" के लिए परीक्षा-विशिष्ट सिलेबस और उपलब्ध आधिकारिक पैटर्न के अनुसार Full Mock तैयार होगा।";goTo("fullMockStepView")});
 $("prelimsPaperCards").addEventListener("click",e=>{const card=e.target.closest("[data-prelims-paper]");if(!card)return;const paper=card.dataset.prelimsPaper;$("paperName").innerHTML="";$("paperName").append(new Option(paper,paper));$("paperName").append(new Option("दोनों पेपर — Full Prelims","दोनों पेपर — Full Prelims"));$("selectedExamTitle").textContent=exam+" — "+paper;subjects=getSubjectsForExam();hide("prelimsPaperStep");reveal("fullMockStepView");$("fullMockNotice").textContent="CGPSC Prelims के चुने हुए पेपर का आधिकारिक 100 प्रश्न / 200 अंक / 2 घंटे वाला पैटर्न लागू होगा।";goTo("fullMockStepView")});
 $("backPrelimsExam").addEventListener("click",()=>{hide("prelimsPaperStep");reveal("examPanel");reveal("boardIntro");goTo("examPanel")});
@@ -2083,7 +2074,6 @@ html.native-app .cbt-option.selected{border-color:#9a2824!important;background:#
   if(visible("subtopicStepView"))return "subtopicStepView";
   if(visible("topicStepView"))return "topicStepView";
   if(visible("subjectStepView"))return "subjectStepView";
-  if(visible("examDashboard"))return "examDashboard";
   if(visible("examPanel"))return "examPanel";
   if(visible("boardWorkspace"))return "boardWorkspace";
   return "home";
@@ -2097,7 +2087,7 @@ html.native-app .cbt-option.selected{border-color:#9a2824!important;background:#
   if(visible("subtopicStepView"))return click("backToTopicList");
   if(visible("topicStepView"))return click("backToSubjectList");
   if(visible("subjectStepView"))return click("backBoards");
-  if(visible("examDashboard")||visible("examPanel")||visible("boardWorkspace"))return click("backBoards");
+  if(visible("examPanel")||visible("boardWorkspace"))return click("backBoards");
   return false;
  }
  function pushScreen(){
