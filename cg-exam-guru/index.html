@@ -435,6 +435,30 @@ button,.primary,.secondary-action,.notify-action-link{touch-action:manipulation}
 #notifyDetail .notify-detail-link{background:linear-gradient(110deg,#143b5a,#087b83)!important;border-radius:13px!important}
 #notifyDetail .notify-detail-link.secondary{background:#fff0d9!important;color:#78461c!important;border:1px solid #edc48a!important}
 @media(max-width:560px){#notificationPanel .notify-card-grid{grid-template-columns:1fr!important}#notificationPanel .notify-dashboard-head{align-items:center!important}}
+</style><style id="navy-white-notification-theme">
+/* Navy + white notification palette with high-contrast readable text */
+#notificationQuickAccess{background:#102b4e!important;border:1px solid #25466d!important;color:#fff!important}
+#notificationQuickAccess .notify-copy,#notificationQuickAccess .notify-copy b,#notificationQuickAccess .notify-copy strong{color:#fff!important}
+#notificationQuickAccess .notify-copy small{color:#e2eaf5!important}
+#notificationQuickAccess .notify-arrow{color:#fff!important}
+#notificationPanel{background:#102b4e!important;border:1px solid #29496f!important;color:#fff!important}
+#notificationPanel h2,#notificationPanel .notify-intro,#notificationPanel .notify-updated{color:#fff!important}
+#notificationPanel .notify-live-link{background:#fff!important;border:1px solid #dce6f2!important;color:#102b4e!important}
+#notificationPanel .notify-source{background:#fff!important;border:1px solid #dce6f2!important;color:#102b4e!important}
+#notificationPanel .notify-source b,#notificationPanel .notify-source strong,#notificationPanel .notify-source small{color:#102b4e!important}
+#notificationPanel .notify-controlbar input,#notificationPanel input,#notificationPanel select{background:#fff!important;color:#102b4e!important;border:1px solid #c8d5e5!important}
+#notificationPanel .notify-controlbar input::placeholder,#notificationPanel input::placeholder{color:#64748b!important;opacity:1}
+#notificationPanel .notify-tab{background:#fff!important;color:#102b4e!important;border:1px solid #cbd7e6!important}
+#notificationPanel .notify-tab.active{background:#102b4e!important;border-color:#fff!important;color:#fff!important}
+#notificationPanel .notify-job-card{background:#fff!important;border:1px solid #dce5ef!important;color:#102b4e!important}
+#notificationPanel .notify-job-title{color:#102b4e!important}
+#notificationPanel .notify-org,#notificationPanel .notify-job-card small,#notificationPanel .notify-job-card p{color:#475569!important}
+#notificationPanel .notify-card-hint{color:#102b4e!important;border-top-color:#d7e1ed!important}
+#notificationPanel .notify-job-card a,#notificationPanel .notify-job-card button{color:#fff!important;background:#102b4e!important;border-color:#102b4e!important}
+#notifyDetail .notify-detail-sheet{background:#fff!important;color:#102b4e!important;border:1px solid #cbd7e6!important}
+#notifyDetail .notify-detail-sheet h2,#notifyDetail .notify-detail-sheet h3,#notifyDetail .notify-detail-sheet p,#notifyDetail .notify-detail-sheet div{color:#102b4e}
+#notifyDetail .notify-detail-sheet a,#notifyDetail .notify-detail-sheet button{background:#102b4e!important;color:#fff!important;border-color:#102b4e!important}
+@media(max-width:600px){#notificationPanel{padding:13px!important}#notificationPanel .notify-job-card{padding:13px!important}}
 </style></head><body><style>
 #cgSplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#263d68 0%,#111d3b 48%,#080e20 100%);color:#fff;opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
 #cgSplash:before,#cgSplash:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #d8b75b35;border-radius:50%;pointer-events:none}
