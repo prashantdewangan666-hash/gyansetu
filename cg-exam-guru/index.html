@@ -2015,4 +2015,52 @@ html.native-app .cbt-option.selected{border-color:#9a2824!important;background:#
 })();
 </script>
 
+
+<style id="cg-native-a4-page-size-correction">
+/* Android app only: preserve A4 paper width and proportion while allowing long content to expand instead of clipping. */
+html.native-app .printed-a4-page{
+  box-sizing:border-box!important;
+  width:min(210mm,calc(100vw - 16px))!important;
+  max-width:210mm!important;
+  min-height:calc((100vw - 16px)*297 / 210)!important;
+  height:auto!important;
+  aspect-ratio:210 / 297!important;
+  overflow:visible!important;
+  margin:8px auto 16px!important;
+  padding:12mm 10mm!important;
+  display:flex!important;
+  flex-direction:column!important;
+}
+html.native-app .printed-paper-questions{
+  flex:0 0 auto!important;
+  min-height:0!important;
+  height:auto!important;
+  overflow:visible!important;
+}
+html.native-app .printed-question,
+html.native-app .printed-option,
+html.native-app .printed-options{
+  height:auto!important;
+  min-height:0!important;
+  overflow:visible!important;
+  overflow-wrap:anywhere!important;
+}
+@media(max-width:600px){
+  html.native-app .printed-a4-page{
+    width:calc(100vw - 16px)!important;
+    min-height:calc((100vw - 16px)*297 / 210)!important;
+    padding:10mm 8mm!important;
+  }
+}
+@media print{
+  html.native-app .printed-a4-page{
+    width:210mm!important;
+    min-height:297mm!important;
+    margin:0 auto!important;
+    box-shadow:none!important;
+    break-after:page!important;
+  }
+}
+</style>
+
 </body></html>
