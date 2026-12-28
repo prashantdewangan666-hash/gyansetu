@@ -1621,14 +1621,11 @@ function renderPaperView(){
  updateExamStatus();renderQuestionNumberGrid();
 }
 function renderQuestionNumberGrid(){
- const host=$("paperQuestionNumbers"),tabs=$("paperSectionTabs"),topTabs=$("paperSectionTabsTop");if(!host)return;
- const groups=getQuestionSections();
- const tabMarkup=groups.map(g=>'<button type="button" class="paper-section-tab" data-section-start="'+g.indices[0]+'"><span>'+escapeExamHtml(g.name)+'</span><b>'+g.indices.length+'</b></button>').join("");
- if(tabs)tabs.innerHTML=tabMarkup;if(topTabs)topTabs.innerHTML=tabMarkup;
- host.innerHTML=groups.map(g=>'<div class="paper-number-group"><div class="paper-number-group-title">'+escapeExamHtml(g.name)+' <span>'+g.indices.length+' प्रश्न</span></div><div class="paper-number-group-grid">'+g.indices.map(i=>'<button type="button" class="paper-number '+(answers[i]!==null&&answers[i]!==undefined?'done':'')+'" data-jump-question="'+i+'">'+(i+1)+'</button>').join("")+'</div></div>').join("");
- const jumpToQuestion=i=>{paperPageIndex=Math.floor(i/PAPER_PAGE_SIZE);renderPaperView();$("paperQuestionDrawer").classList.add("hidden");$("paperQuestionNumbers").classList.add("hidden");};
+ const host=$("paperQuestionNumbers");if(!host)return;
+ const total=activeAiQuestions.length;
+ host.innerHTML=Array.from({length:total},(_,i)=>'<button type="button" class="paper-number '+(answers[i]!==null&&answers[i]!==undefined?'done':'')+'" data-jump-question="'+i+'" aria-label="प्रश्न '+(i+1)+'">'+(i+1)+'</button>').join("");
+ const jumpToQuestion=i=>{if(!Number.isInteger(i)||i<0||i>=total)return;paperPageIndex=Math.floor(i/PAPER_PAGE_SIZE);renderPaperView();$("paperQuestionDrawer").classList.add("hidden");$("paperQuestionNumbers").classList.add("hidden");};
  host.querySelectorAll("[data-jump-question]").forEach(b=>b.addEventListener("click",()=>jumpToQuestion(Number(b.dataset.jumpQuestion))));
- [tabs,topTabs].filter(Boolean).forEach(tabHost=>tabHost.querySelectorAll("[data-section-start]").forEach(b=>b.addEventListener("click",()=>jumpToQuestion(Number(b.dataset.sectionStart)))));
 }
 $("paperQuestionMenu").addEventListener("click",()=> $("paperQuestionDrawer").classList.toggle("hidden"));
 $("showQuestionNumbers").addEventListener("click",()=>{const numbers=$("paperQuestionNumbers");const shouldOpen=numbers.classList.contains("hidden");if(shouldOpen){renderQuestionNumberGrid();numbers.classList.remove("hidden");}else{numbers.classList.add("hidden");}});
