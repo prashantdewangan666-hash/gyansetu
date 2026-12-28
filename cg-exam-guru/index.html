@@ -898,7 +898,7 @@ main{max-width:1120px}
 <div class="notify-live-caption"><span class="notify-live-dot"></span><span>भर्ती कार्ड — नमूना जानकारी, आधिकारिक पुष्टि आवश्यक</span><span class="notify-live-count" id="notifyLiveCount">3 नमूना कार्ड</span></div>
 <div class="notify-updated" id="notifyUpdated">नमूना आवेदन तिथियाँ — वास्तविक आवेदन से पहले आधिकारिक नोटिस जाँचें।</div>
 <div class="notify-card-grid" id="notifyCards">
-<article class="notify-job-card"><div class="notify-job-top"><b>CGPSC राज्य सेवा परीक्षा 2026</b><span class="notify-status">नमूना</span></div><p>आवेदन अवधि: 01 जनवरी 2026 – 31 जनवरी 2026 (केवल डेमो)</p><small>नमूना कार्ड • वास्तविक भर्ती/तिथि की पुष्टि नहीं</small></article>
+<article class="notify-job-card"><div class="notify-job-top"><b>CGPSC राज्य सेवा परीक्षा 2026</b><span class="notify-status">नमूना</span></div><p>आवेदन अवधि: 05 जनवरी 2027 – 25 जनवरी 2027 (केवल डेमो)</p><small>नमूना कार्ड • वास्तविक भर्ती/तिथि की पुष्टि नहीं</small></article>
 <article class="notify-job-card"><div class="notify-job-top"><b>CG व्यापम हॉस्टल अधीक्षक</b><span class="notify-status">तिथि पुष्टि बाकी</span></div><p>आवेदन अवधि: आधिकारिक सूचना की प्रतीक्षा (डेमो)</p><small>नमूना कार्ड • वास्तविक भर्ती/तिथि की पुष्टि नहीं</small></article>
 <article class="notify-job-card"><div class="notify-job-top"><b>पटवारी भर्ती</b><span class="notify-status">आगामी — नमूना</span></div><p>आवेदन अवधि: घोषित नहीं (डेमो)</p><small>नमूना कार्ड • वास्तविक भर्ती/तिथि की पुष्टि नहीं</small></article>
 </div>
@@ -1767,6 +1767,11 @@ window.__cgExamGuruActions={
  if(!open||!panel||!cards)return;
  const api="https://wxbwqjvhosjjdigyhmxa.supabase.co/functions/v1/cg-job-notifications";
  let rows=[];
+ const sampleRows=[
+  {title:"CGPSC राज्य सेवा परीक्षा 2026",organization:"CGPSC • नमूना भर्ती कार्ड",application_start_date:"2027-01-05",application_end_date:"2027-01-25",status:"नमूना आवेदन अवधि",is_active:true},
+  {title:"CG व्यापम हॉस्टल अधीक्षक",organization:"CG व्यापम • नमूना भर्ती कार्ड",status:"आवेदन तिथि की पुष्टि बाकी",is_active:true},
+  {title:"पटवारी भर्ती",organization:"छत्तीसगढ़ • नमूना भर्ती कार्ड",status:"आगामी भर्ती — नमूना",is_active:true}
+ ];
  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const dateObj=v=>{if(!v)return null;const d=new Date(v+"T23:59:59");return isNaN(d)?null:d;};
  const dt=(v,f)=>{if(!v)return f;const d=new Date(v+"T00:00:00");return isNaN(d)?f:d.toLocaleDateString("hi-IN",{day:"2-digit",month:"short",year:"numeric"});};
@@ -1834,8 +1839,10 @@ window.__cgExamGuruActions={
    const res=await fetch(api,{cache:"no-store",headers:{Accept:"application/json"}});
    if(!res.ok)throw Error("HTTP "+res.status);
    const data=await res.json();rows=Array.isArray(data.notifications)?data.notifications:[];
-   document.getElementById("notifyUpdated").textContent="अंतिम जाँच • "+new Date().toLocaleString("hi-IN");render();
-  }catch(e){cards.innerHTML='<div class="notify-empty">नोटिफिकेशन सूची अभी लोड नहीं हुई। कुछ देर बाद दोबारा खोलें।</div>';document.getElementById("notifyUpdated").textContent="लोड त्रुटि: "+String(e).slice(0,70);}
+   if(!rows.length){rows=sampleRows;document.getElementById("notifyUpdated").textContent="लाइव सूची में अपडेट उपलब्ध नहीं — नीचे 3 नमूना कार्ड दिखाए गए हैं।";}
+   else document.getElementById("notifyUpdated").textContent="अंतिम जाँच • "+new Date().toLocaleString("hi-IN");
+   render();
+  }catch(e){rows=sampleRows;document.getElementById("notifyUpdated").textContent="लाइव अपडेट उपलब्ध नहीं — नीचे 3 नमूना कार्ड दिखाए गए हैं।";render();}
  }
  const panelHome=panel.parentNode, panelNext=panel.nextSibling;
   panel.classList.add("hidden");
