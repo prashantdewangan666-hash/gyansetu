@@ -1353,7 +1353,7 @@ function mark(parent,selector,attr,value){parent.querySelectorAll(selector).forE
 function examKind(name){if(/प्रवेश|PPT|PET|PPHT|MCA|नर्सिंग|B\.Ed|D\.El\.Ed|PAT \/ PVPT/i.test(name))return "entrance";if(/पात्रता|TET|SET/i.test(name))return "eligibility";return "recruitment"}
 function renderExamOptions(){const s=$("exam");s.innerHTML='<option value="">अपनी परीक्षा / पद चुनें</option>';const groups=[["recruitment","भर्ती / पद आधारित परीक्षाएँ"],["entrance","प्रवेश परीक्षाएँ"],["eligibility","पात्रता परीक्षाएँ"]];let count=0;groups.forEach(([k,label])=>{const list=examList.filter(v=>examKind(v)===k);if(!list.length)return;const g=document.createElement("optgroup");g.label=label;list.forEach(v=>{g.append(new Option(v,v));count++});s.append(g)});$("examCount").textContent=count+" परीक्षाएँ उपलब्ध हैं। नीचे सीधे अपनी परीक्षा / पद चुनें.";}
 function openBoard(selectedBoard){
- board=selectedBoard;exam=subject=topic=test="";
+  board=selectedBoard;window.__cgSelectedBoard=selectedBoard;exam=subject=topic=test="";
  hide("boardPanel");reveal("boardWorkspace");hideExamViews();reveal("boardModeChoice");
  $("workspaceHeading").textContent=board+" — तैयारी";
  $("activeBoardPill").textContent="चयनित बोर्ड: "+board;
@@ -1877,7 +1877,44 @@ window.__cgExamGuruActions={
 #boards [data-board] *{pointer-events:none!important}
 </style>
 
-<!-- Use the original in-page click handlers for Full Mock and Subject-wise navigation. -->
+<!-- Guaranteed delegated navigation for Full Mock and Topic-wise Test. -->
+<script id="cg-test-mode-navigation-final">
+(function(){
+ if(window.__cgTestModeNavigationBound)return;
+ window.__cgTestModeNavigationBound=true;
+ document.addEventListener("click",function(event){
+  const button=event.target&&event.target.closest?event.target.closest("#fullMockChoice,#subjectWiseChoice"):null;
+  if(!button)return;
+  event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();
+  const isMock=button.id==="fullMockChoice";
+  try{
+   const selected=window.__cgSelectedBoard||board||"CG व्यापम";
+   board=selected;window.__cgSelectedBoard=selected;exam=subject=topic="";
+   hideExamViews();
+   if(isMock){
+    activeMode="full";test="full";examList=exams[selected]||[];subjects=getSubjectsForBoard(selected);
+    document.getElementById("exam").value="";renderExamOptions();
+    document.getElementById("examHeading").textContent=selected+" — Full Mock Test के लिए परीक्षा चुनें";
+    document.getElementById("examCount").textContent=examList.length+" परीक्षाएँ उपलब्ध हैं। नीचे से परीक्षा चुनें।";
+    reveal("examPanel");goTo("examPanel");
+   }else{
+    activeMode="subject";test="topic";subjects=getSubjectsForBoard(selected);
+    selectedSubjects=[];selectedTopics=[];selectedParentTopics=[];
+    renderSubjectChoices();reveal("subjectStepView");goTo("subjectStepView");
+   }
+  }catch(error){
+   console.error("Test mode navigation error:",error);
+   const target=isMock?"examPanel":"subjectStepView";
+   document.getElementById("boardModeChoice")?.classList.add("hidden");
+   document.getElementById("boardWorkspace")?.classList.remove("hidden");
+   document.getElementById(target)?.classList.remove("hidden");
+   const heading=document.getElementById(target)?.querySelector("h2");
+   if(heading)heading.textContent=isMock?"Full Mock Test — परीक्षा चुनें":"विषय चुनें";
+   document.getElementById(target)?.scrollIntoView({behavior:"auto",block:"start"});
+  }
+ },true);
+})();
+</script>
 <style id="notification-three-date-layout">
 #notificationPanel .notify-date-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin:10px 0 5px!important}
 #notificationPanel .notify-date-item{min-width:0!important;display:flex!important;flex-direction:column!important;gap:6px!important;padding:10px 9px!important;border:1px solid #cbd7e5!important;border-radius:11px!important;background:#f4f7fb!important}
