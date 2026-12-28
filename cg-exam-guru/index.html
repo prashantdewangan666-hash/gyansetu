@@ -883,7 +883,6 @@ main{max-width:1120px}
 </style><div id="cgSplash" aria-label="CG Exam Guru loading"><div class="cg-splash-mark" aria-hidden="true">CG</div><div class="cg-splash-title"><span>CG</span> EXAM GURU</div><div class="cg-splash-sub">छत्तीसगढ़ प्रतियोगी परीक्षाओं की स्मार्ट तैयारी</div><div class="cg-splash-line"></div><div class="cg-splash-owner">Owner: प्रशांत देवांगन</div></div>
 <header><div class="brand"><span>CG</span> EXAM GURU</div><div class="tagline">छत्तीसगढ़ प्रतियोगी परीक्षाओं की स्मार्ट तैयारी</div></header>
 <main><section id="boardPanel"><section class="welcome-hero"><div class="welcome-kicker"><span class="welcome-spark">✦</span> YOUR EXAM • YOUR SUCCESS</div><h1>CG Exam Guru में आपका स्वागत है!</h1><p>अपनी तैयारी को परखें, अपनी अगली परीक्षा के लिए आत्मविश्वास बढ़ाएँ।</p><div class="welcome-ribbon"><span>🎯</span> अपनी परीक्षा चुनें</div></section><a href="syllabus.html" class="verified-syllabus-link" style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;padding:14px 16px;border:1px solid #d7bd7a;border-radius:14px;background:linear-gradient(120deg,#fff8e5,#fff);color:#6e241e;text-decoration:none;font-weight:850;box-shadow:0 4px 14px #4a2a1010"><span>📚 प्रमाणित आधिकारिक सिलेबस लाइब्रेरी<small style="display:block;font-size:11px;font-weight:600;color:#786a55;margin-top:3px">स्रोत सहित सिलेबस देखें · सत्यापन स्थिति भी देखें</small></span><span style="font-size:22px">›</span></a><section class="panel board-home"><div class="board-heading"><div><span class="section-overline">CHOOSE YOUR EXAM</span><h2>अपनी परीक्षा चुनें</h2><p class="hint">शुरू करने के लिए नीचे किसी एक विकल्प को टैप करें।</p></div><span class="board-heading-mark">✦</span></div><div class="grid board-grid" id="boards">
-<button type="button" class="tile board-tile" data-board="SSC"><span class="board-icon icon-ssb">💻</span><span class="board-copy"><b>SSC CBT Mode</b><small>CGL, CHSL, MTS, GD, CPO एवं Stenographer</small></span><span class="board-arrow">↗</span></button>
 <button type="button" class="tile board-tile" data-board="CGPSC"><span class="board-icon icon-cgpsc">🏛️</span><span class="board-copy"><b>CGPSC</b><small>राज्य सेवा एवं आयोग परीक्षाएँ</small></span><span class="board-arrow">↗</span></button>
 <button type="button" class="tile board-tile" data-board="CG व्यापम"><span class="board-icon icon-vyapam">📚</span><span class="board-copy"><b>CG व्यापम</b><small>भर्ती और प्रवेश परीक्षाएँ</small></span><span class="board-arrow">↗</span></button>
 <button type="button" class="tile board-tile" data-board="CG SSB"><span class="board-icon icon-ssb">⚖️</span><span class="board-copy"><b>CGSSB</b><small>चयन मंडल की परीक्षाएँ</small></span><span class="board-arrow">↗</span></button>
@@ -988,15 +987,6 @@ main{max-width:1120px}
 
 <script>
 const exams={
-"SSC":[
-"SSC CGL — Tier-I / Tier-II",
-"SSC CHSL — Tier-I / Tier-II",
-"SSC MTS / Havaldar",
-"SSC GD Constable",
-"SSC CPO — Paper-I / Paper-II",
-"SSC Stenographer — Grade C / D",
-"SSC Selection Post"
-],
 "CGPSC":[
 "राज्य सेवा परीक्षा (Prelims / Mains / Interview)",
 "राज्य वन सेवा परीक्षा",
@@ -1430,7 +1420,6 @@ apt:["गणित","तार्किक क्षमता","English Grammar"
 };
 function getSubjectsForExam(){
  const n=(exam+" "+board).toLowerCase(),p=$("paperName")?.value||"";
- if(board==="SSC")return /CGL/.test(exam)?["General Intelligence & Reasoning","General Awareness","Quantitative Aptitude","English Comprehension","Computer Knowledge"]:/CHSL/.test(exam)?["General Intelligence","General Awareness","Quantitative Aptitude","English Language"]:/MTS|GD/.test(exam)?["General Intelligence & Reasoning","General Knowledge & General Awareness","Elementary Mathematics","English / Hindi"]:/CPO/.test(exam)?["General Intelligence & Reasoning","General Knowledge & General Awareness","Quantitative Aptitude","English Comprehension"]:/Stenographer/.test(exam)?["General Intelligence & Reasoning","General Awareness","English Language & Comprehension"]:["General Intelligence & Reasoning","General Awareness","Quantitative Aptitude","English Comprehension"] ;
  if(board==="CG SSB"&&/समूह 02.*उपसमूह 02|समूह-2.*उप समूह.?02/i.test(exam))return ["कम्प्यूटर की सामान्य जानकारी","सामान्य अध्ययन","छत्तीसगढ़ सामान्य ज्ञान","सामान्य मानसिक योग्यता","सामान्य गणित","सामान्य हिन्दी","General English"];
  if(board==="CGPSC"&&/राज्य सेवा परीक्षा/.test(exam)){
   if(/Tier-I|Paper-I|General Studies/.test(p))return [...profileKeys.india.slice(0,7),"भारतीय दर्शन, कला, साहित्य एवं संस्कृति","पर्यावरण एवं पारिस्थितिकी",...profileKeys.cg,"छत्तीसगढ़ी साहित्य एवं भाषा"];
@@ -1468,28 +1457,6 @@ topicSubtopics["भारतीय दर्शन, कला, साहित�
 };
 
 
-/* SSC CBT: exam-oriented subject > topic > subtopic syllabus */
-topics["General Intelligence & Reasoning"]=["Analogy","Classification","Series","Coding-Decoding","Blood Relations","Direction and Distance","Order and Ranking","Syllogism","Venn Diagrams","Statement and Conclusion","Statement and Assumption","Seating Arrangement","Puzzle Test","Non-Verbal Reasoning","Figure Completion and Paper Folding","Mirror and Water Images","Embedded Figures","Mathematical Operations"];
-topicSubtopics["General Intelligence & Reasoning"]={
-"Analogy":["Word analogy","Number analogy","Letter analogy","Figure analogy"],
-"Classification":["Word classification","Number classification","Letter classification","Figure classification"],
-"Series":["Number series","Alphabet series","Alphanumeric series","Figure series","Missing term"],
-"Coding-Decoding":["Letter shifting codes","Number and symbol coding","Substitution coding","Conditional coding"],
-"Blood Relations":["Family tree","Coded blood relations","Generation and relationship puzzles"],
-"Direction and Distance":["Direction sense","Distance calculation","Turning and final direction"],
-"Order and Ranking":["Linear ranking","Total persons from positions","Height, age and marks ranking"],
-"Syllogism":["Venn diagram method"," निश्चित निष्कर्ष (definite conclusions)","Possibility-based conclusions"],
-"Venn Diagrams":["Two-set problems","Three-set problems","Logical set relations"],
-"Statement and Conclusion":["Valid conclusion","Follows / does not follow","Multiple statements"],
-"Statement and Assumption":["Implicit assumption","Strengthening and weakening","Course of action"],
-"Seating Arrangement":["Linear arrangement","Circular arrangement","Square and rectangular arrangement"],
-"Puzzle Test":["Floor and building puzzle","Scheduling and grouping","Comparison and distribution puzzle"],
-"Non-Verbal Reasoning":["Figure analogy","Figure classification","Figure series","Pattern completion"],
-"Figure Completion and Paper Folding":["Incomplete figures","Paper folding","Paper cutting","Pattern formation"],
-"Mirror and Water Images":["Mirror image of letters and numbers","Water image","Clock mirror image"],
-"Embedded Figures":["Hidden figure identification","Figure tracing","Shape counting"],
-"Mathematical Operations":["Interchanging signs","Equation balancing","Symbol-based operations"]
-};
 topics["General Awareness"]=[
 "Ancient Indian History","Medieval Indian History","Modern Indian History","Indian National Movement",
 "Indian and World Geography","Indian Polity and Constitution","Indian Economy","Physics","Chemistry","Biology",
@@ -1525,67 +1492,6 @@ topicSubtopics["General Awareness"]={
 "Reports, Rankings and Indexes":["Human Development Index, Multidimensional Poverty Index and happiness reports","Global Innovation Index, competitiveness and ease-of-doing-business legacy","Environment, climate, hunger and gender-related indexes","India-specific economic, social and governance reports","Publishing organisations, report frequency and top-ranked countries"],
 "Current Affairs":["National policies, bills, appointments and important decisions","International summits, agreements, conflicts and diplomacy","Government schemes, launches, missions and campaigns","Economy, budget, banking, reports and indexes","Science, technology, space, defence and environment updates","Sports tournaments, winners, records and awards","Important persons, places, obituaries and days in news","State and Chhattisgarh current affairs for CG examinations"]
 };
-topics["Quantitative Aptitude"]=["Number System","Simplification","LCM and HCF","Percentage","Ratio and Proportion","Average","Profit, Loss and Discount","Simple and Compound Interest","Time and Work","Pipes and Cisterns","Time, Speed and Distance","Train and Boat Problems","Mixture and Alligation","Algebra","Geometry","Mensuration","Trigonometry","Data Interpretation"];
-topicSubtopics["Quantitative Aptitude"]={
-"Number System":["Natural, whole, integer and rational numbers","Divisibility rules","Remainders and unit digit","Fractions and decimals"],
-"Simplification":["BODMAS","Approximation","Surds and indices"],
-"LCM and HCF":["Prime factorization","Division method","Word problems"],
-"Percentage":["Basic percentage","Increase and decrease","Successive percentage change"],
-"Ratio and Proportion":["Simplification of ratios","Direct and inverse proportion","Partnership"],
-"Average":["Basic and weighted average","Combined average","Age-based questions"],
-"Profit, Loss and Discount":["Cost price and selling price","Marked price and discount","Successive discounts"],
-"Simple and Compound Interest":["Simple interest","Compound interest","Difference between SI and CI"],
-"Time and Work":["Work efficiency","Work and wages","Alternate-day work"],
-"Pipes and Cisterns":["Inlet and outlet pipes","Combined pipe work","Leak-based questions"],
-"Time, Speed and Distance":["Relative speed","Average speed","Unit conversion"],
-"Train and Boat Problems":["Train crossing pole and platform","Two trains crossing","Boats upstream and downstream"],
-"Mixture and Alligation":["Replacement method","Alligation rule","Ratio of mixtures"],
-"Algebra":["Identities","Linear equations","Polynomials and factorization"],
-"Geometry":["Lines and angles","Triangles and similarity","Quadrilaterals and circles"],
-"Mensuration":["2D perimeter and area","3D surface area and volume","Frustum and combined solids"],
-"Trigonometry":["Trigonometric ratios","Standard identities and values","Heights and distances"],
-"Data Interpretation":["Tables","Bar graphs","Pie charts and line graphs"]
-};
-topics["English Comprehension"]=["Vocabulary","Synonyms and Antonyms","One Word Substitution","Idioms and Phrases","Spelling Correction","Grammar and Usage","Parts of Speech","Tenses","Subject-Verb Agreement","Articles and Determiners","Prepositions","Conjunctions","Active and Passive Voice","Direct and Indirect Speech","Error Spotting","Sentence Improvement","Cloze Test","Reading Comprehension","Para Jumbles"];
-topicSubtopics["English Comprehension"]={
-"Vocabulary":["Word meaning in context","Commonly confused words","Root words and word formation"],
-"Synonyms and Antonyms":["Common exam vocabulary","Contextual synonyms","Contextual antonyms"],
-"One Word Substitution":["Person and profession","Science, society and government","Common expressions"],
-"Idioms and Phrases":["Frequently used idioms","Phrasal verbs","Meaning in context"],
-"Spelling Correction":["Commonly misspelled words","Correct word usage"],
-"Grammar and Usage":["Sentence structure","Common grammatical errors"],
-"Parts of Speech":["Noun and pronoun","Verb and adverb","Adjective, preposition and conjunction"],
-"Tenses":["Present, past and future","Perfect and continuous forms"],
-"Subject-Verb Agreement":["Singular and plural agreement","Collective nouns and tricky subjects"],
-"Articles and Determiners":["A, an and the","Quantifiers and demonstratives"],
-"Prepositions":["Time, place and movement","Verb and adjective combinations"],
-"Conjunctions":["Coordinating and subordinating","Correlative conjunctions"],
-"Active and Passive Voice":["Tense-wise voice change","Imperative and interrogative sentences"],
-"Direct and Indirect Speech":["Statements and questions","Commands, requests and exclamations"],
-"Error Spotting":["Grammar-based errors","Usage and sentence correction"],
-"Sentence Improvement":["Correct phrase selection","Sentence structure and parallelism"],
-"Cloze Test":["Contextual vocabulary","Grammar-based blanks"],
-"Reading Comprehension":["Main idea and title","Inference and factual questions","Tone and vocabulary in passage"],
-"Para Jumbles":["Sentence ordering","Opening and closing sentence"]
-};
-topics["Computer Knowledge"]=["Computer Fundamentals","Computer Organization","Memory and Storage","Input and Output Devices","Software and Operating Systems","Windows and File Management","MS Word","MS Excel","MS PowerPoint","Internet and E-mail","Computer Networks","Cyber Security","Database and DBMS","Computer Abbreviations and Shortcuts"];
-topicSubtopics["Computer Knowledge"]={
-"Computer Fundamentals":["Characteristics and applications of computers","Generations and types of computers","History and important computer pioneers"],
-"Computer Organization":["CPU, ALU and Control Unit","Input-process-output cycle","Motherboard, ports and peripheral components"],
-"Memory and Storage":["RAM, ROM and cache","Primary and secondary storage","HDD, SSD and optical media"],
-"Input and Output Devices":["Keyboard, mouse, scanner and OCR/OMR/MICR","Monitor, printer and plotter"],
-"Software and Operating Systems":["System, application and utility software","Functions and types of operating systems","Windows, Linux and open-source software"],
-"Windows and File Management":["Files, folders and extensions","Desktop, taskbar and settings","Common Windows shortcuts"],
-"MS Word":["Editing and formatting","Tables, mail merge, header and footer","Page setup and printing"],
-"MS Excel":["Workbook, worksheet and cell references","Formulas and common functions","Charts, sorting, filtering and PivotTable"],
-"MS PowerPoint":["Slides, layouts and themes","Transitions and animations","Slide show and presentation tools"],
-"Internet and E-mail":["WWW, URL, browser and search engine","E-mail, CC, BCC and attachments","HTTP, HTTPS and cloud services"],
-"Computer Networks":["LAN, MAN, WAN and PAN","Topology and network devices","IP address, DNS and common protocols"],
-"Cyber Security":["Virus, worm, trojan and ransomware","Firewall, antivirus and encryption","Phishing, password and two-factor authentication"],
-"Database and DBMS":["Database, table, record and field","DBMS and RDBMS","Primary key, SQL and data backup"],
-"Computer Abbreviations and Shortcuts":["CPU, RAM, ROM, USB and BIOS","Common file extensions","Frequently used keyboard shortcuts"]
-};
-
 function getTopicsForSubject(name){
  const aliases={
  "General Knowledge & General Awareness":["General Awareness"],
@@ -1620,7 +1526,7 @@ function getTopicsForSubject(name){
  if(mappedSubtopics&&typeof mappedSubtopics==="object"&&Object.keys(mappedSubtopics).length)return Object.keys(mappedSubtopics);
  return [];
 }
-function getSubjectsForBoard(b){if(b==="SSC")return ["General Intelligence & Reasoning","General Awareness","Quantitative Aptitude","English Comprehension","Computer Knowledge"];const cgCore=["छत्तीसगढ़ का प्राचीन इतिहास","छत्तीसगढ़ का मध्यकालीन इतिहास","छत्तीसगढ़ का आधुनिक इतिहास","छत्तीसगढ़ का भूगोल","छत्तीसगढ़ की जनजातियाँ","छत्तीसगढ़ की कला एवं संस्कृति","छत्तीसगढ़ की अर्थव्यवस्था","छत्तीसगढ़ समसामयिकी"];const common=[...profileKeys.india,...profileKeys.science,...profileKeys.apt];if(b==="CGPSC")return [...cgCore,...common,"विश्व इतिहास","विश्व का भूगोल","भारतीय दर्शन, कला एवं संस्कृति","छत्तीसगढ़ी भाषा एवं साहित्य"];if(b==="CG SSB")return [...cgCore,"कम्प्यूटर की सामान्य जानकारी","सामान्य अध्ययन","सामान्य मानसिक योग्यता","सामान्य गणित","सामान्य हिन्दी","General English"];return [...cgCore,...common,"कम्प्यूटर एवं सूचना प्रौद्योगिकी","हिंदी व्याकरण","हिंदी शब्द ज्ञान एवं बोध","English Comprehension"]}
+function getSubjectsForBoard(b){const cgCore=["छत्तीसगढ़ का प्राचीन इतिहास","छत्तीसगढ़ का मध्यकालीन इतिहास","छत्तीसगढ़ का आधुनिक इतिहास","छत्तीसगढ़ का भूगोल","छत्तीसगढ़ की जनजातियाँ","छत्तीसगढ़ की कला एवं संस्कृति","छत्तीसगढ़ की अर्थव्यवस्था","छत्तीसगढ़ समसामयिकी"];const common=[...profileKeys.india,...profileKeys.science,...profileKeys.apt];if(b==="CGPSC")return [...cgCore,...common,"विश्व इतिहास","विश्व का भूगोल","भारतीय दर्शन, कला एवं संस्कृति","छत्तीसगढ़ी भाषा एवं साहित्य"];if(b==="CG SSB")return [...cgCore,"कम्प्यूटर की सामान्य जानकारी","सामान्य अध्ययन","सामान्य मानसिक योग्यता","सामान्य गणित","सामान्य हिन्दी","General English"];return [...cgCore,...common,"कम्प्यूटर एवं सूचना प्रौद्योगिकी","हिंदी व्याकरण","हिंदी शब्द ज्ञान एवं बोध","English Comprehension"]}
 let subjects=[];
 let board=window.__cgSelectedBoard||"",exam="",subject="",topic="",test="",examList=[];
 const $=id=>document.getElementById(id);
