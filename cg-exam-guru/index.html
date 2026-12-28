@@ -78,6 +78,9 @@
 #subjectStepView .builder-head p,#subjectStepView .builder-section-title small{font-size:12px;line-height:1.4}
 #subjectStepView .builder-section-title{margin-top:14px}
 
+/* Keep the Full Mock A4 paper visible after the test screen becomes active */
+#aiTestView.full-mock-paper #aiQuestions{display:block!important;visibility:visible!important;min-height:1px!important}
+#aiTestView.full-mock-paper .printed-a4-page{display:flex!important;visibility:visible!important}
 /* A4 viewport fit: exactly four questions per complete visible sheet */
 .printed-a4-page{width:min(210mm,calc(100vw - 20px),calc((100dvh - 78px)*210 / 297))!important;height:auto!important;aspect-ratio:210 / 297!important;min-height:0!important;overflow:hidden!important;box-sizing:border-box!important;padding:clamp(7px,2.2vw,14px)!important}
 .printed-paper-questions{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) minmax(0,1fr)!important;gap:0 7px!important;flex:1 1 auto!important;min-height:0!important;overflow:hidden!important}
@@ -1655,7 +1658,7 @@ async function generateAiTest(){
   const aiMetaEl=$("aiTestMeta");
   if(aiMetaEl)aiMetaEl.textContent=activeAiQuestions.length+" प्रश्न • चयनित विषय: "+(test==="full"?"सभी विषय":selectedSubjects.join(", "))+" • चयनित टॉपिक: "+(test==="full"?"पूरा परीक्षा सिलेबस":selectedTopics.join(", "))+" • अभ्यास पेपर";
   setElementDisabled("submitAiTest",false);$("aiResult").classList.add("hidden");
-  hide("examDashboard");hide("fullMockStepView");hide("subjectStepView");hide("topicStepView");hide("subtopicStepView");reveal("aiTestView");if(test==="full"){renderOffline();}else{paperMode=false;currentQuestion=0;renderQuestion();renderPalette();}startExamTimer();goTo("aiTestView");
+  hide("examDashboard");hide("fullMockStepView");hide("subjectStepView");hide("topicStepView");hide("subtopicStepView");reveal("aiTestView");const isFullMockRun=test==="full";$("aiTestView").classList.toggle("full-mock-paper",isFullMockRun);if(isFullMockRun){renderOffline();}else{paperMode=false;currentQuestion=0;renderQuestion();renderPalette();}startExamTimer();goTo("aiTestView");if(isFullMockRun){requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!$("aiTestView").classList.contains("hidden")){paperMode=true;renderPaperView();}}));}
  }catch(err){notice.textContent="प्रश्नपत्र तैयार नहीं हो पाया: "+(err.message||"कनेक्शन में समस्या")+". आपका चयन सुरक्षित है—फिर से Generate करें।";}
  finally{btn.disabled=false;btn.textContent=test==="full"?"✨ Full Mock Test Generate करें":"✨ AI टेस्ट जनरेट करें";}
 }
