@@ -1361,7 +1361,7 @@ function openBoard(selectedBoard){
  catch(err){console.error("Board setup error:",err);examList=exams[board]||[];try{renderExamOptions()}catch(e){console.error(e)}}
  goTo("boardWorkspace");
 }
-$("boards").addEventListener("click",e=>{const btn=e.target.closest("#boards [data-board]");if(!btn)return;e.preventDefault();e.stopPropagation();const selected=btn.getAttribute("data-board");try{openBoard(selected)}catch(err){console.error("Board open failed:",err);board=selected;hide("boardPanel");reveal("boardWorkspace");hideExamViews();reveal("boardModeChoice");$("workspaceHeading").textContent=board+" — तैयारी";$("boardWorkspace").scrollIntoView({behavior:"auto",block:"start"});}},true);
+document.addEventListener("click",e=>{const btn=e.target&&e.target.closest?e.target.closest("#boards [data-board]"):null;if(!btn)return;e.preventDefault();const selected=btn.getAttribute("data-board");try{openBoard(selected)}catch(err){console.error("Board open failed:",err);board=selected;hide("boardPanel");reveal("boardWorkspace");hideExamViews();reveal("boardModeChoice");$("workspaceHeading").textContent=board+" — तैयारी";$("boardWorkspace").scrollIntoView({behavior:"auto",block:"start"});}},true);
 $("boards").querySelectorAll("[data-board]").forEach(btn=>{btn.style.pointerEvents="auto";btn.style.position="relative";btn.style.zIndex="2";});
 $("backBoards").addEventListener("click",()=>{board=exam=subject=topic=test="";resetFrom("examPanel");hide("boardWorkspace");reveal("boardPanel");goTo("boardPanel")});
 
@@ -1805,5 +1805,15 @@ $("fullMockGenerate").addEventListener("click",e=>{e.preventDefault();if($("full
  #notificationPanel .notify-close{padding:8px 10px!important;font-size:11px!important}
 }
 @media(prefers-reduced-motion:no-preference){#boards .board-tile:active{transform:scale(.985)}#notificationQuickAccess .notify-launch:active{transform:scale(.99)}}
+</style>
+
+<style id="cg-board-tap-emergency-fix">
+/* Splash is decorative only: it must never intercept taps, even if its hide animation fails. */
+#cgSplash{pointer-events:none!important}
+#cgSplash *{pointer-events:none!important}
+#boards{position:relative!important;z-index:20!important;isolation:isolate!important}
+#boards .board-tile{position:relative!important;z-index:21!important;display:flex!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important}
+#boards .board-tile>*{pointer-events:none!important}
+#boardWorkspace{z-index:30!important}
 </style>
 </body></html>
