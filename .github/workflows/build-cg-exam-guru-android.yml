@@ -33,6 +33,20 @@ jobs:
         run: |
           mkdir -p cg-exam-guru-android/www
           rsync -a cg-exam-guru/ cg-exam-guru-android/www/
+          # Apply paper sizing only to the APK's staged copy, never the website source.
+          cat >> cg-exam-guru-android/www/index.html <<'APK_ONLY_CSS'
+          <style id="cg-apk-paper-fit">
+          html.native-app .printed-a4-page{box-sizing:border-box!important;width:min(100%,210mm)!important;max-width:210mm!important}
+          html.native-app .printed-question,html.native-app .printed-q-line,html.native-app .printed-options,html.native-app .printed-option{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+          html.native-app .printed-q-line{font-size:.94em!important;line-height:1.4!important}
+          html.native-app .printed-q-line>span{min-width:0!important;overflow-wrap:anywhere!important;white-space:normal!important}
+          html.native-app .printed-option{display:flex!important;align-items:flex-start!important;white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere!important;word-break:normal!important;line-height:1.4!important}
+          html.native-app .printed-option span:last-child{flex:1 1 auto!important;min-width:0!important;white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere!important}
+          html.native-app .printed-option input{flex:0 0 13px!important;min-width:13px!important}
+          @media(max-width:600px){html.native-app .printed-a4-page{width:100%!important;max-width:210mm!important}}
+          @page{size:A4 portrait;margin:12mm}
+          </style>
+          APK_ONLY_CSS
 
       - name: Install Capacitor
         working-directory: cg-exam-guru-android
