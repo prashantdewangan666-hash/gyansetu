@@ -883,6 +883,7 @@ main{max-width:1120px}
 </style><div id="cgSplash" aria-label="CG Exam Guru loading"><div class="cg-splash-mark" aria-hidden="true">CG</div><div class="cg-splash-title"><span>CG</span> EXAM GURU</div><div class="cg-splash-sub">छत्तीसगढ़ प्रतियोगी परीक्षाओं की स्मार्ट तैयारी</div><div class="cg-splash-line"></div><div class="cg-splash-owner">Owner: प्रशांत देवांगन</div></div>
 <header><div class="brand"><span>CG</span> EXAM GURU</div><div class="tagline">छत्तीसगढ़ प्रतियोगी परीक्षाओं की स्मार्ट तैयारी</div></header>
 <main><section id="boardPanel"><section class="welcome-hero"><div class="welcome-kicker"><span class="welcome-spark">✦</span> YOUR EXAM • YOUR SUCCESS</div><h1>CG Exam Guru में आपका स्वागत है!</h1><p>अपनी तैयारी को परखें, अपनी अगली परीक्षा के लिए आत्मविश्वास बढ़ाएँ।</p><div class="welcome-ribbon"><span>🎯</span> अपनी परीक्षा चुनें</div></section><a href="syllabus.html" class="verified-syllabus-link" style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;padding:14px 16px;border:1px solid #d7bd7a;border-radius:14px;background:linear-gradient(120deg,#fff8e5,#fff);color:#6e241e;text-decoration:none;font-weight:850;box-shadow:0 4px 14px #4a2a1010"><span>📚 प्रमाणित आधिकारिक सिलेबस लाइब्रेरी<small style="display:block;font-size:11px;font-weight:600;color:#786a55;margin-top:3px">स्रोत सहित सिलेबस देखें · सत्यापन स्थिति भी देखें</small></span><span style="font-size:22px">›</span></a><section class="panel board-home"><div class="board-heading"><div><span class="section-overline">CHOOSE YOUR EXAM</span><h2>अपनी परीक्षा चुनें</h2><p class="hint">शुरू करने के लिए नीचे किसी एक विकल्प को टैप करें।</p></div><span class="board-heading-mark">✦</span></div><div class="grid board-grid" id="boards">
+<button type="button" class="tile board-tile" data-board="SSC"><span class="board-icon icon-ssb">💻</span><span class="board-copy"><b>SSC CBT Mode</b><small>CGL, CHSL, MTS, GD, CPO एवं Stenographer</small></span><span class="board-arrow">↗</span></button>
 <button type="button" class="tile board-tile" data-board="CGPSC"><span class="board-icon icon-cgpsc">🏛️</span><span class="board-copy"><b>CGPSC</b><small>राज्य सेवा एवं आयोग परीक्षाएँ</small></span><span class="board-arrow">↗</span></button>
 <button type="button" class="tile board-tile" data-board="CG व्यापम"><span class="board-icon icon-vyapam">📚</span><span class="board-copy"><b>CG व्यापम</b><small>भर्ती और प्रवेश परीक्षाएँ</small></span><span class="board-arrow">↗</span></button>
 <button type="button" class="tile board-tile" data-board="CG SSB"><span class="board-icon icon-ssb">⚖️</span><span class="board-copy"><b>CGSSB</b><small>चयन मंडल की परीक्षाएँ</small></span><span class="board-arrow">↗</span></button>
@@ -987,6 +988,15 @@ main{max-width:1120px}
 
 <script>
 const exams={
+"SSC":[
+"SSC CGL — Tier-I / Tier-II",
+"SSC CHSL — Tier-I / Tier-II",
+"SSC MTS / Havaldar",
+"SSC GD Constable",
+"SSC CPO — Paper-I / Paper-II",
+"SSC Stenographer — Grade C / D",
+"SSC Selection Post"
+],
 "CGPSC":[
 "राज्य सेवा परीक्षा (Prelims / Mains / Interview)",
 "राज्य वन सेवा परीक्षा",
@@ -1374,6 +1384,7 @@ apt:["गणित","तार्किक क्षमता","English Grammar"
 };
 function getSubjectsForExam(){
  const n=(exam+" "+board).toLowerCase(),p=$("paperName")?.value||"";
+ if(board==="SSC")return /CGL/.test(exam)?["General Intelligence & Reasoning","General Awareness","Quantitative Aptitude","English Comprehension","Computer Knowledge"]:/CHSL/.test(exam)?["General Intelligence","General Awareness","Quantitative Aptitude","English Language"]:/MTS|GD/.test(exam)?["General Intelligence & Reasoning","General Knowledge & General Awareness","Elementary Mathematics","English / Hindi"]:/CPO/.test(exam)?["General Intelligence & Reasoning","General Knowledge & General Awareness","Quantitative Aptitude","English Comprehension"]:/Stenographer/.test(exam)?["General Intelligence & Reasoning","General Awareness","English Language & Comprehension"]:["General Intelligence & Reasoning","General Awareness","Quantitative Aptitude","English Comprehension"] ;
  if(board==="CG SSB"&&/समूह 02.*उपसमूह 02|समूह-2.*उप समूह.?02/i.test(exam))return ["कम्प्यूटर की सामान्य जानकारी","सामान्य अध्ययन","छत्तीसगढ़ सामान्य ज्ञान","सामान्य मानसिक योग्यता","सामान्य गणित","सामान्य हिन्दी","General English"];
  if(board==="CGPSC"&&/राज्य सेवा परीक्षा/.test(exam)){
   if(/Tier-I|Paper-I|General Studies/.test(p))return [...profileKeys.india.slice(0,7),"भारतीय दर्शन, कला, साहित्य एवं संस्कृति","पर्यावरण एवं पारिस्थितिकी",...profileKeys.cg,"छत्तीसगढ़ी साहित्य एवं भाषा"];
@@ -1428,7 +1439,7 @@ function getTopicsForSubject(name){
  };
  return [...new Set(aliases[name]||topics[name]||[])];
 }
-function getSubjectsForBoard(b){const cgCore=["छत्तीसगढ़ का प्राचीन इतिहास","छत्तीसगढ़ का मध्यकालीन इतिहास","छत्तीसगढ़ का आधुनिक इतिहास","छत्तीसगढ़ का भूगोल","छत्तीसगढ़ की जनजातियाँ","छत्तीसगढ़ की कला एवं संस्कृति","छत्तीसगढ़ की अर्थव्यवस्था","छत्तीसगढ़ समसामयिकी"];const common=[...profileKeys.india,...profileKeys.science,...profileKeys.apt];if(b==="CGPSC")return [...cgCore,...common,"विश्व इतिहास","विश्व का भूगोल","भारतीय दर्शन, कला एवं संस्कृति","छत्तीसगढ़ी भाषा एवं साहित्य"];if(b==="CG SSB")return [...cgCore,"कम्प्यूटर की सामान्य जानकारी","सामान्य अध्ययन","सामान्य मानसिक योग्यता","सामान्य गणित","सामान्य हिन्दी","General English"];return [...cgCore,...common,"कम्प्यूटर एवं सूचना प्रौद्योगिकी","हिंदी व्याकरण","हिंदी शब्द ज्ञान एवं बोध","English Comprehension"]}
+function getSubjectsForBoard(b){if(b==="SSC")return ["General Intelligence & Reasoning","General Awareness","Quantitative Aptitude","English Comprehension","Computer Knowledge"];const cgCore=["छत्तीसगढ़ का प्राचीन इतिहास","छत्तीसगढ़ का मध्यकालीन इतिहास","छत्तीसगढ़ का आधुनिक इतिहास","छत्तीसगढ़ का भूगोल","छत्तीसगढ़ की जनजातियाँ","छत्तीसगढ़ की कला एवं संस्कृति","छत्तीसगढ़ की अर्थव्यवस्था","छत्तीसगढ़ समसामयिकी"];const common=[...profileKeys.india,...profileKeys.science,...profileKeys.apt];if(b==="CGPSC")return [...cgCore,...common,"विश्व इतिहास","विश्व का भूगोल","भारतीय दर्शन, कला एवं संस्कृति","छत्तीसगढ़ी भाषा एवं साहित्य"];if(b==="CG SSB")return [...cgCore,"कम्प्यूटर की सामान्य जानकारी","सामान्य अध्ययन","सामान्य मानसिक योग्यता","सामान्य गणित","सामान्य हिन्दी","General English"];return [...cgCore,...common,"कम्प्यूटर एवं सूचना प्रौद्योगिकी","हिंदी व्याकरण","हिंदी शब्द ज्ञान एवं बोध","English Comprehension"]}
 let subjects=[];
 let board=window.__cgSelectedBoard||"",exam="",subject="",topic="",test="",examList=[];
 const $=id=>document.getElementById(id);
