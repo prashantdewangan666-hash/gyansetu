@@ -2147,7 +2147,7 @@ html.native-app .cbt-option.selected{border-color:#9a2824!important;background:#
  // Straight path: Board -> Exam -> Test type.
  const originalOpenBoard=window.openBoard;
  if(typeof originalOpenBoard==="function"){
-  window.openBoard=function(name){originalOpenBoard(name);show("examPanel");};
+  window.openBoard=function(name){originalOpenBoard(name);fillSamples();show("examPanel");};
  }
  const examSelect=$("exam");
  if(examSelect)examSelect.addEventListener("change",function(e){
