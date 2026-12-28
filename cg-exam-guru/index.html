@@ -1621,8 +1621,7 @@ $("fullMockGenerate").addEventListener("click",e=>{e.preventDefault();if($("full
   const isGenericPortal=u=>!!u&&/^https:\/\/(?:www\.)?cgssb\.cgstate\.gov\.in\/?$/i.test(u);
   const notice=noticeCandidate&&!isGenericPortal(noticeCandidate)?noticeCandidate:"";
   const apply=safeUrl(r.apply_url);
-  const officialPage=safeUrl(r.official_url);
-  const portal=apply||officialPage||(isGenericPortal(noticeCandidate)?noticeCandidate:"");
+  const portal=apply||(isGenericPortal(noticeCandidate)?noticeCandidate:"");
   const detailBody=document.getElementById("notifyDetailBody");
   document.getElementById("notifyDetailTitle").textContent=r.title||"भर्ती का विवरण";
   const links=[];
