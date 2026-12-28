@@ -503,7 +503,7 @@ button,.primary,.secondary-action,.notify-action-link{touch-action:manipulation}
 #subtopicStepView .topic-actionbar #start{grid-area:generate!important;display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;min-height:48px!important;margin:0!important;position:static!important}
 @media(min-width:700px){#subtopicStepView .topic-actionbar{left:calc(50% - 530px)!important;right:calc(50% - 530px)!important}}
 </style><style id="cg-four-requested-fixes">
-#boardModeChoice,#examDashboard{display:none!important}
+
 #testTypeStep{border-top:4px solid var(--cg-gold)}
 #testTypeCards .tile{min-height:115px}
 .verification-mini{display:inline-flex;align-items:center;gap:5px;border:1px solid #dfc47d;background:#fff7df;color:#6f4b16;border-radius:30px;padding:6px 10px;font-size:11px;font-weight:850;cursor:pointer}
@@ -909,6 +909,7 @@ main{max-width:1120px}
 <section id="boardWorkspace" class="hidden">
 <section class="panel" id="boardIntro" style="margin-top:16px;padding:10px 14px"><button type="button" class="primary" id="backBoards">← सभी बोर्ड</button><span id="activeBoardPill" class="hidden">चयनित बोर्ड</span></section>
 
+<section class="panel hidden" id="boardModeChoice"><h2 id="workspaceHeading">बोर्ड डैशबोर्ड</h2><p class="hint">तैयारी का तरीका चुनें।</p><div class="grid"><button type="button" class="tile" id="fullMockChoice"><div class="emoji">📝</div><b>Full Mock Test</b><small>पहले इसी बोर्ड की परीक्षा चुनें, फिर उसी पैटर्न पर पूरा पेपर दें।</small></button><button type="button" class="tile" id="subjectWiseChoice"><div class="emoji">📚</div><b>Subject-wise / Topic-wise तैयारी</b><small>बोर्ड के विषयों में से अपनी पसंद के विषय और टॉपिक चुनें।</small></button></div></section>
 <section class="panel hidden" id="examPanel"><h2 id="examHeading">2. अपनी परीक्षा चुनें</h2><p class="hint">यह सूची चुने हुए बोर्ड के अनुसार है। भर्ती सूची को आधिकारिक नोटिफिकेशन के साथ सत्यापित और अपडेट किया जाएगा।</p><select id="exam"><option value="">पहले बोर्ड चुनें</option></select><p class="hint" id="examCount" style="margin-top:9px"></p></section>
 <section class="panel hidden" id="prelimsPaperStep">
 <button type="button" class="primary" id="backPrelimsExam" style="margin-bottom:12px">← परीक्षा सूची</button>
@@ -929,6 +930,15 @@ main{max-width:1120px}
 </div><div class="selection-tools" style="margin-top:14px"><button type="button" class="secondary-action" id="openSampleSyllabus">📚 नमूना सिलेबस</button><button type="button" class="secondary-action" id="openSamplePattern">📋 नमूना परीक्षा पैटर्न</button></div>
 </section>
 
+<section class="panel hidden" id="examDashboard">
+<button type="button" class="primary" id="backExamList" style="margin-bottom:12px">← परीक्षा सूची</button>
+<h2 id="selectedExamTitle">परीक्षा डैशबोर्ड</h2>
+<p class="hint">अपनी तैयारी का तरीका चुनें।</p>
+<div class="grid" style="margin-top:14px">
+<button type="button" class="tile" id="legacyFullMockChoice"><div class="emoji">📝</div><b>Full Mock Test</b><small>पूरी परीक्षा के सभी विषयों से मॉक टेस्ट।</small></button>
+<button type="button" class="tile" id="legacySubjectWiseChoice"><div class="emoji">📚</div><b>Subject-wise Test</b><small>पहले विषय, फिर उसका टॉपिक चुनें।</small></button>
+</div>
+</section>
 <section class="panel hidden" id="fullMockStepView">
 <button type="button" class="primary" data-stepback="dashboard">← परीक्षा डैशबोर्ड</button>
 <h2 style="margin-top:14px">Full Mock Test</h2><p class="hint">चयनित परीक्षा के पूरे पेपर के लिए मॉक टेस्ट तैयार करें।</p>
@@ -969,6 +979,12 @@ main{max-width:1120px}
 <section class="panel hidden" id="patternView"><button class="primary" data-back="dashboard">← परीक्षा डैशबोर्ड</button><h2 style="margin-top:14px">नमूना परीक्षा पैटर्न</h2><div id="patternContent" class="notice">चयनित परीक्षा का नमूना पैटर्न। आधिकारिक सूचना से मिलान करें।</div></section>
 
 </section>
+<section class="panel hidden" id="testPanel"><h2>5. टेस्ट कैटेगरी चुनें</h2><p class="hint">अपनी तैयारी के अनुसार टेस्ट का प्रकार चुनें।</p><div class="grid" id="tests">
+<button class="tile" data-test="full"><div class="emoji">📝</div><b>Full Mock Test</b><small>असली पेपर के प्रश्न, अंक, समय और नेगेटिव मार्किंग के अनुसार।</small></button>
+<button class="tile" data-test="subject"><div class="emoji">📖</div><b>Subject-wise Test</b><small>चुने हुए विषय के पूरे सिलेबस से अभ्यास।</small></button>
+<button class="tile" data-test="topic"><div class="emoji">🎯</div><b>Topic-wise Test</b><small>चुने हुए टॉपिक / सब-टॉपिक से अभ्यास।</small></button>
+<button class="tile" data-test="pyq"><div class="emoji">🕰️</div><b>Previous Year Paper</b><small>सत्यापित पुराने प्रश्नपत्रों से अभ्यास।</small></button></div>
+<div id="summary" class="selection hidden"></div><p style="margin:14px 0 0"><button id="startLegacy" class="primary" disabled>AI टेस्ट जनरेट करें</button></p></section>
 <div class="foot">CG EXAM GURU • सिलेबस आधारित तैयारी</div></main>
 
 <script>
