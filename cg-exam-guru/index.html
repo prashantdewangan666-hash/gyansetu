@@ -395,7 +395,47 @@ button,.primary,.secondary-action,.notify-action-link{touch-action:manipulation}
 #notificationPanel .notify-note{background:#fff5df!important;border:1px solid #ead7a8!important;color:#786344!important;border-radius:11px!important}
 @media(max-width:420px){#notificationPanel .notify-date-grid{gap:7px}#notificationPanel .notify-job-card{padding:12px!important}#notificationPanel .notify-dashboard-head{gap:8px}#notificationPanel .notify-close{padding:8px 9px!important}}
 </style>
-</head><body><style>
+<style>
+/* Notification UI refresh — midnight indigo + aqua */
+#notificationQuickAccess .notify-launch{background:linear-gradient(115deg,#101d3a,#193c62 68%,#126b75)!important;border:1px solid #31577a!important;border-radius:18px!important;color:#fff!important;box-shadow:0 12px 28px #10284a24!important}
+#notificationQuickAccess .notify-icon{background:linear-gradient(145deg,#b9f2e9,#56c8c0)!important;color:#12394b!important}
+#notificationQuickAccess .notify-copy b{color:#fff!important;font-size:16px!important}
+#notificationQuickAccess .notify-copy small{color:#c7e4ed!important}
+#notificationQuickAccess .notify-arrow{color:#a8f0e7!important}
+#notificationPanel{background:radial-gradient(ellipse at 100% 0%,#214f70 0,transparent 42%),linear-gradient(155deg,#101d36,#142d4a 70%,#123b4a)!important;border:1px solid #37637c!important;border-radius:22px!important;padding:clamp(13px,3vw,22px)!important;box-shadow:0 20px 45px #0b1b2e40!important;color:#f5fbff!important}
+#notificationPanel .notify-dashboard-head h2{color:#f4fbff!important;font-size:clamp(20px,4vw,25px)!important}
+#notificationPanel .notify-dashboard-head p,#notificationPanel .notify-updated{color:#bdd6e5!important}
+#notificationPanel .notify-eyebrow{color:#80e6d7!important;letter-spacing:1.5px;font-size:10px;font-weight:950}
+#notificationPanel .notify-close{background:#21435d!important;color:#eaffff!important;border:1px solid #52778c!important;border-radius:11px!important}
+#notificationPanel .notify-search-row{background:#f4fbff!important;border:1px solid #a8cbd8!important;border-radius:14px!important;box-shadow:0 5px 16px #071b2a24!important}
+#notificationPanel .notify-search-row input{color:#17354a!important;background:transparent!important}
+#notificationPanel .notify-live-caption{color:#d9f1f4!important}
+#notificationPanel .notify-live-dot{background:#5ce0bd!important;box-shadow:0 0 0 4px #5ce0bd26!important}
+#notificationPanel .notify-live-count{background:#b9f3e8!important;color:#104c53!important;border-radius:30px;padding:5px 9px;font-weight:950}
+#notificationPanel .notify-card-grid{gap:12px!important}
+#notificationPanel .notify-job-card{background:linear-gradient(145deg,#fff,#eff9fb)!important;border:1px solid #a9d0d8!important;border-radius:17px!important;box-shadow:0 9px 22px #071b2b24!important;padding:15px!important;transition:transform .18s,box-shadow .18s!important}
+#notificationPanel .notify-job-card:active{transform:scale(.985)!important}
+#notificationPanel .notify-job-title{color:#15384e!important;font-size:14px!important}
+#notificationPanel .notify-org{color:#577384!important}
+#notificationPanel .notify-date-cell{background:#e9f6f7!important;border:1px solid #c6e5e6!important;border-radius:11px!important;padding:9px!important}
+#notificationPanel .notify-date-cell span{color:#53717c!important}
+#notificationPanel .notify-date-cell b{color:#173e54!important}
+#notificationPanel .notify-deadline-cell{background:#fff3e6!important;border-color:#f0d1ae!important}
+#notificationPanel .notify-deadline-cell small{color:#a6531c!important;font-weight:900}
+#notificationPanel .notify-status.open{background:#d8f7eb!important;color:#12634e!important;border-color:#9bdfc6!important}
+#notificationPanel .notify-status.upcoming{background:#fff0d5!important;color:#875018!important;border-color:#f2d39a!important}
+#notificationPanel .notify-status.verify{background:#e8e9ff!important;color:#454c91!important;border-color:#c4c9fa!important}
+#notificationPanel .notify-card-hint{color:#087b83!important;border-color:#c8e3e7!important}
+#notificationPanel .notify-note{background:#e4f5f5!important;color:#315568!important;border:1px solid #a8d6d9!important;border-radius:13px!important}
+#notificationPanel .notify-loading,#notificationPanel .notify-empty{background:#f3fbfc!important;color:#294d60!important;border-radius:13px!important;padding:18px!important}
+#notifyDetail{background:#061727c9!important;backdrop-filter:blur(8px)!important}
+#notifyDetail .notify-detail-sheet{background:linear-gradient(150deg,#fff,#edf8fa)!important;border:1px solid #9bcbd2!important;border-radius:23px!important}
+#notifyDetail h3{color:#123d56!important}
+#notifyDetail .notify-detail-info{background:#e5f5f5!important;border-color:#b6dcdf!important;color:#274b5b!important}
+#notifyDetail .notify-detail-link{background:linear-gradient(110deg,#143b5a,#087b83)!important;border-radius:13px!important}
+#notifyDetail .notify-detail-link.secondary{background:#fff0d9!important;color:#78461c!important;border:1px solid #edc48a!important}
+@media(max-width:560px){#notificationPanel .notify-card-grid{grid-template-columns:1fr!important}#notificationPanel .notify-dashboard-head{align-items:center!important}}
+</style></head><body><style>
 #cgSplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#263d68 0%,#111d3b 48%,#080e20 100%);color:#fff;opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
 #cgSplash:before,#cgSplash:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #d8b75b35;border-radius:50%;pointer-events:none}
 #cgSplash:before{top:-125px;right:-105px;box-shadow:0 0 0 22px #d8b75b0a,0 0 0 48px #d8b75b08}
@@ -772,7 +812,7 @@ main{max-width:1120px}
 <button type="button" class="notify-launch" id="openNotifications"><span class="notify-icon">🔔</span><span class="notify-copy"><b>नोटिफिकेशन</b><small>छत्तीसगढ़ की सरकारी भर्ती, आवेदन तिथि और परीक्षा अपडेट</small></span><span class="notify-arrow">›</span></button>
 <div id="notificationPanel" class="hidden">
 <div class="notify-dashboard-head">
-<div><div class="notify-eyebrow">CG EXAM GURU • LIVE UPDATES</div><h2>🔔 उपलब्ध भर्तियाँ और नए नोटिस</h2><p>खुली भर्तियाँ • आने वाली भर्तियाँ • तिथि पुष्टि बाकी • मूल सरकारी लिंक</p></div>
+<div><div class="notify-eyebrow">CG EXAM GURU • LIVE UPDATES</div><h2>🔔 सरकारी भर्ती अपडेट</h2><p>खुली भर्तियाँ • आने वाली भर्तियाँ • तिथि पुष्टि बाकी • मूल सरकारी लिंक</p></div>
 <button type="button" class="notify-close" id="closeNotifications">बंद करें ✕</button>
 </div>
 <div class="notify-search-row"><span class="notify-search-icon">⌕</span><input id="notifySearch" type="search" placeholder="भर्ती या पद का नाम टाइप करके खोजें…" autocomplete="off"></div>
