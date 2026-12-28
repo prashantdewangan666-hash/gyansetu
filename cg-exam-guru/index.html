@@ -2174,7 +2174,7 @@ html.native-app .cbt-option.selected{border-color:#9a2824!important;background:#
    const h=$("subjectStepView")?.querySelector(".builder-head h2");if(h)h.textContent=mode==="topic"?"टॉपिक टेस्ट के लिए विषय चुनें":"Subject-wise Test के लिए विषय चुनें";
    return;
   }
-  show("testPanel");$("summary")?.classList.add("hidden");$("startLegacy")?.removeAttribute("disabled");
+  show("testPanel");setTimeout(()=>$("tests")?.querySelector('[data-test="pyq"]')?.click(),0);
  });
  // Verification details stay available in a compact information popup.
  const examHint=$("examPanel")?.querySelector(".hint");
@@ -2203,7 +2203,7 @@ html.native-app .cbt-option.selected{border-color:#9a2824!important;background:#
  // Result scorecard: 1 mark per correct answer, no negative marking in practice score.
  const result=$("aiResult");
  if(result){const observer=new MutationObserver(()=>{
-  if(result.classList.contains("hidden")||!result.innerHTML||result.dataset.cgScoreReady==="1")return;
+  if(result.classList.contains("hidden")||!result.innerHTML||result.querySelector(".score-total"))return;
   const stats=result.querySelector(".result-grid");if(!stats)return;
   const correct=Number(stats.querySelector(".result-stat strong")?.textContent||0);
   const total=activeAiQuestions.length;
@@ -2211,7 +2211,7 @@ html.native-app .cbt-option.selected{border-color:#9a2824!important;background:#
   stats.before(score);
   const list=result.querySelector(".result-review-list");
   if(list){list.classList.add("cg-review-collapsed");const btn=document.createElement("button");btn.type="button";btn.className="primary";btn.textContent="उत्तर देखें (Review)";btn.style.marginTop="12px";btn.addEventListener("click",()=>{list.classList.toggle("cg-review-collapsed");btn.textContent=list.classList.contains("cg-review-collapsed")?"उत्तर देखें (Review)":"उत्तर छिपाएँ";if(!list.classList.contains("cg-review-collapsed"))list.scrollIntoView({behavior:"smooth",block:"start"});});const actions=result.querySelector(".result-actions");if(actions)actions.before(btn);else stats.after(btn);}
-  result.dataset.cgScoreReady="1";
+
  });observer.observe(result,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});}
 })();
 </script></body></html>
