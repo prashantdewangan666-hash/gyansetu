@@ -1620,7 +1620,7 @@ $("fullMockGenerate").addEventListener("click",e=>{e.preventDefault();if($("full
    const end=r.application_end_date?new Date(r.application_end_date+"T00:00:00"):null;
    const start=r.application_start_date?new Date(r.application_start_date+"T00:00:00"):null;
    const remaining=end?Math.max(0,Math.ceil((end-today)/86400000)):null;
-   const upcoming=!!(start&&!isNaN(start)&&start>today);
+   const upcoming=!!((start&&!isNaN(start)&&start>today)||/upcoming|आवेदन जल्द शुरू|जल्द शुरू/i.test(String(r.status||"")));
    const verified=!!(end&&end>=today&&!upcoming);
    const status=upcoming?"आवेदन जल्द शुरू":verified?"आवेदन जारी":"तिथि पुष्टि बाकी";
    const statusClass=upcoming?"upcoming":verified?"open":"verify";
