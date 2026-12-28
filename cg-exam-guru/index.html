@@ -1630,7 +1630,7 @@ function renderQuestionNumberGrid(){
  [tabs,topTabs].filter(Boolean).forEach(tabHost=>tabHost.querySelectorAll("[data-section-start]").forEach(b=>b.addEventListener("click",()=>jumpToQuestion(Number(b.dataset.sectionStart)))));
 }
 $("paperQuestionMenu").addEventListener("click",()=> $("paperQuestionDrawer").classList.toggle("hidden"));
-$("showQuestionNumbers").addEventListener("click",()=>{$("paperQuestionNumbers").classList.toggle("hidden");renderQuestionNumberGrid();});
+$("showQuestionNumbers").addEventListener("click",()=>{const numbers=$("paperQuestionNumbers");const shouldOpen=numbers.classList.contains("hidden");if(shouldOpen){renderQuestionNumberGrid();numbers.classList.remove("hidden");}else{numbers.classList.add("hidden");}});
 
 function movePaperPage(dir){const pages=Math.ceil(activeAiQuestions.length/PAPER_PAGE_SIZE);const next=Math.max(0,Math.min(pages-1,paperPageIndex+dir));if(next===paperPageIndex)return;const paper=$("aiQuestions").querySelector(".printed-a4-page");if(paper){paper.classList.remove("page-enter");void paper.offsetWidth;paper.classList.add("page-enter");}paperPageIndex=next;renderPaperView();}
 $("aiQuestions").addEventListener("touchstart",e=>{if(e.touches.length!==1)return;paperTouchStartX=e.touches[0].clientX;paperTouchStartY=e.touches[0].clientY;paperSwipeLocked=false;},{passive:true});
@@ -1727,7 +1727,7 @@ async function generateAiTest(){
  finally{btn.disabled=false;btn.textContent=test==="full"?"✨ Full Mock Test Generate करें":"✨ AI टेस्ट जनरेट करें";}
 }
 if($("submitAiTest"))$("submitAiTest").addEventListener("click",()=>submitExam(false));
-$("exitAiTest").addEventListener("click",()=>{if(!confirm("क्या आप टेस्ट बंद करना चाहते हैं? अभी तक के उत्तर और टेस्ट प्रगति इस टेस्ट से बाहर निकलने पर सुरक्षित नहीं रहेंगे।"))return;if(elapsedTimer)clearInterval(elapsedTimer);elapsedTimer=null;$("paperQuestionDrawer").classList.add("hidden");$("paperQuestionNumbers").classList.add("hidden");hide("aiTestView");const target=test==="full"?"fullMockStepView":"subtopicStepView";reveal(target);goTo(target)});
+$("exitAiTest").addEventListener("click",()=>{if(!confirm("क्या आप टेस्ट बंद करना चाहते हैं? अभी तक के उत्तर और टेस्ट प्रगति इस टेस्ट से बाहर निकलने पर सुरक्षित नहीं रहेंगे।"))return;if(elapsedTimer)clearInterval(elapsedTimer);elapsedTimer=null;testStartedAt=0;testSubmitted=false;$("paperQuestionDrawer").classList.add("hidden");$("paperQuestionNumbers").classList.add("hidden");hide("aiTestView");const target=test==="full"?"fullMockStepView":"subtopicStepView";reveal(target);goTo(target);});
 $("start").addEventListener("click",generateAiTest);
 $("fullMockGenerate").addEventListener("click",e=>{e.preventDefault();if($("fullMockGenerate").dataset.busy==="1")return;test="full";activeMode="full";subject=topic="";setElementDisabled("fullMockGenerate",false);generateAiTest()});
 window.__cgExamGuruActions={
@@ -2041,9 +2041,9 @@ html.native-app .cbt-option.selected{border-color:#9a2824!important;background:#
 .paper-section-tab{display:flex;align-items:center;justify-content:space-between;gap:7px;min-width:0;padding:9px 10px;border:1px solid #e2d2ad;border-radius:10px;background:#fff8e8;color:#5d3922;text-align:left;font-size:11px;font-weight:800;cursor:pointer}
 .paper-section-tab span{min-width:0;overflow-wrap:anywhere}.paper-section-tab b{flex:0 0 auto;background:#f0dfb6;border-radius:20px;padding:3px 7px;color:#7c2520}
 .paper-number-group{margin:10px 0 13px}.paper-number-group-title{display:flex;justify-content:space-between;gap:8px;padding:7px 9px;margin-bottom:7px;border-radius:8px;background:#fff2d2;color:#70201d;font-size:11px;font-weight:900}.paper-number-group-title span{color:#80673d;font-weight:750}
-.paper-number-group-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.paper-number-group-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
 .printed-section-heading{margin:7px 0 3px;padding:5px 8px;background:#fff2d2;border-left:3px solid #8f2020;color:#70201d;font-size:11px;font-weight:900;break-after:avoid}
-@media(max-width:600px){.paper-section-tabs{grid-template-columns:1fr 1fr}.paper-section-tab{font-size:10px;padding:8px}.paper-number-group-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:600px){.paper-section-tabs{grid-template-columns:1fr 1fr}.paper-section-tab{font-size:10px;padding:8px}.paper-number-group-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}}
 </style>
 <script id="cg-native-android-back-handler">
 (function(){
@@ -2068,8 +2068,8 @@ html.native-app .cbt-option.selected{border-color:#9a2824!important;background:#
  function goBack(){
   if(visible("notifyDetail"))return click("notifyDetailClose");
   if(visible("notificationPanel"))return click("closeNotifications");
-  if(visible("paperQuestionDrawer"))return click("closeQuestionDrawer");
-  if(visible("aiTestView")){if(typeof testStartedAt!=="undefined"&&testStartedAt>0&&!testSubmitted){showTestBackLockNotice();return true;}return click("exitAiTest");}
+  if(visible("paperQuestionDrawer")){document.getElementById("paperQuestionDrawer").classList.add("hidden");document.getElementById("paperQuestionNumbers").classList.add("hidden");return true;}
+  if(visible("aiTestView")){if(typeof testStartedAt!=="undefined"&&testStartedAt>0&&!testSubmitted){showTestBackLockNotice();return true;}document.getElementById("exitAiTest").click();return true;}
   if(visible("aiResult"))return click("backToDashboardResult");
   if(visible("subtopicStepView"))return click("backToTopicList");
   if(visible("topicStepView"))return click("backToSubjectList");
