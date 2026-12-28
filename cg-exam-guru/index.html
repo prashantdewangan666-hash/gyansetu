@@ -1440,10 +1440,20 @@ function mathTopicCategory(parent){
  const advanced=["बीजगणित","रेखीय एवं द्विघात समीकरण","त्रिकोणमिति","ऊँचाई एवं दूरी","ज्यामिति","क्षेत्रमिति 2D","क्षेत्रमिति 3D","निर्देशांक ज्यामिति","क्रमचय एवं संचय"];
  return advanced.includes(parent)?"Advanced Maths":"Arithmetic Maths";
 }
+function reasoningTopicCategory(parent){
+ const nonVerbal=["पासा एवं घन","दर्पण एवं जल प्रतिबिंब","कागज मोड़ना एवं काटना","आकृति श्रृंखला एवं मैट्रिक्स","छिपी आकृति एवं आकृति गणना"];
+ const analytical=["बैठक व्यवस्था","तार्किक पहेली","वेन आरेख","सिलॉजिज्म","कथन एवं निष्कर्ष","कथन एवं मान्यता","कथन एवं तर्क","कारण एवं परिणाम","न्याय निगमन","असमानता","डेटा पर्याप्तता एवं निर्णय क्षमता"];
+ const miscellaneous=["कैलेंडर","घड़ी","गणितीय संक्रिया","वर्णमाला परीक्षण","शब्द निर्माण"];
+ if(nonVerbal.includes(parent))return "Non-Verbal Reasoning";
+ if(analytical.includes(parent))return "Analytical Reasoning";
+ if(miscellaneous.includes(parent))return "Miscellaneous Reasoning";
+ return "Verbal Reasoning";
+}
 function getGroupedTopicEntries(name){
  const entries=getSubjectTopicMap(name);
- if(name!=="गणित")return [{heading:name,entries}];
- return ["Arithmetic Maths","Advanced Maths"].map(heading=>({heading,entries:entries.filter(x=>mathTopicCategory(x.parent)===heading)})).filter(g=>g.entries.length);
+ if(name==="गणित")return ["Arithmetic Maths","Advanced Maths"].map(heading=>({heading,entries:entries.filter(x=>mathTopicCategory(x.parent)===heading)})).filter(g=>g.entries.length);
+ if(name==="तार्किक क्षमता")return ["Verbal Reasoning","Analytical Reasoning","Non-Verbal Reasoning","Miscellaneous Reasoning"].map(heading=>({heading,entries:entries.filter(x=>reasoningTopicCategory(x.parent)===heading)})).filter(g=>g.entries.length);
+ return [{heading:name,entries}];
 }
 function renderTopicChoices(){
  const host=$("topicChoiceList");host.replaceChildren();
@@ -1475,7 +1485,7 @@ function renderSubtopicChoices(){
   const chosenParents=selectedParentTopics.map(id=>id.split("|||")).filter(p=>p[0]===name);
   if(!chosenParents.length)return;
   const entries=getSubjectTopicMap(name);
-  const groups=name==="गणित"?["Arithmetic Maths","Advanced Maths"].map(heading=>({heading,parents:chosenParents.filter(p=>mathTopicCategory(p[1])===heading)})).filter(g=>g.parents.length):[{heading:name,parents:chosenParents}];
+  const groups=name==="गणित"?["Arithmetic Maths","Advanced Maths"].map(heading=>({heading,parents:chosenParents.filter(p=>mathTopicCategory(p[1])===heading)})).filter(g=>g.parents.length):name==="तार्किक क्षमता"?["Verbal Reasoning","Analytical Reasoning","Non-Verbal Reasoning","Miscellaneous Reasoning"].map(heading=>({heading,parents:chosenParents.filter(p=>reasoningTopicCategory(p[1])===heading)})).filter(g=>g.parents.length):[{heading:name,parents:chosenParents}];
   groups.forEach(({heading,parents})=>{
    const group=document.createElement("section");group.className="topic-subject-group";
    const headingEl=document.createElement("h3");headingEl.textContent=heading;group.append(headingEl);
