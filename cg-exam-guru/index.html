@@ -1623,7 +1623,7 @@ $("fullMockGenerate").addEventListener("click",e=>{e.preventDefault();if($("full
    const upcoming=!!(start&&!isNaN(start)&&start>today);
    const verified=!!(end&&end>=today&&!upcoming);
    const status=upcoming?"आवेदन जल्द शुरू":verified?"आवेदन जारी":"तिथि पुष्टि बाकी";
-   const statusClass=upcoming?"upcoming":verified?"open":"pending";
+   const statusClass=upcoming?"upcoming":verified?"open":"verify";
    return '<article class="notify-job-card" role="button" tabindex="0" data-notify-index="'+i+'" aria-label="'+esc(r.title)+' का विवरण खोलें"><div class="notify-job-head"><div><div class="notify-job-title">'+esc(r.title)+'</div><div class="notify-org">'+esc(r.organization||"विभाग")+(r.vacancy_count?' • '+esc(r.vacancy_count)+' पद':"")+'</div></div><span class="notify-status '+statusClass+'">'+status+'</span></div><div class="notify-date-grid"><div class="notify-date-cell"><span>आवेदन शुरू</span><b>'+dt(r.application_start_date,"नोटिस में देखें")+'</b></div><div class="notify-date-cell notify-deadline-cell"><span>अंतिम तारीख</span><b>'+dt(r.application_end_date,"नोटिस में पुष्टि करें")+'</b><small>'+(remaining===null?"तिथि उपलब्ध नहीं":remaining===0?"आज अंतिम दिन":remaining+" दिन शेष")+'</small></div></div><div class="notify-card-hint"><span>पूरा विवरण और मूल लिंक देखने के लिए टैप करें</span><span>खोलें ›</span></div></article>';
   }).join(""):'<div class="notify-empty">'+(q?'आपकी खोज से कोई उपलब्ध भर्ती नहीं मिली।':'अभी कोई नई/सक्रिय भर्ती उपलब्ध नहीं मिली।')+'</div>';
   window.__cgNotifyVisibleRows=list;
