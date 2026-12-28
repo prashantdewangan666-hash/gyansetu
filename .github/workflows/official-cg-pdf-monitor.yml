@@ -1,0 +1,29 @@
+name: Check official CG exam PDFs
+on:
+  schedule:
+    - cron: "25 1 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: official-cg-pdf-monitor
+  cancel-in-progress: true
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Scan official government portals
+        run: python3 scripts/check_official_cg_pdfs.py
+      - name: Commit changed monitor data
+        run: |
+          if ! git diff --quiet -- cg-exam-guru/data/official-pdf-monitor.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add cg-exam-guru/data/official-pdf-monitor.json
+            git commit -m "chore: refresh official CG exam PDF monitor"
+            git push
+          else
+            echo "No official PDF monitor changes."
+          fi
