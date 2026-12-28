@@ -1651,6 +1651,21 @@ if($("submitAiTest"))$("submitAiTest").addEventListener("click",()=>submitExam(f
 $("exitAiTest").addEventListener("click",()=>{if(elapsedTimer)clearInterval(elapsedTimer);hide("aiTestView");const target=test==="full"?"fullMockStepView":"subtopicStepView";reveal(target);goTo(target)});
 $("start").addEventListener("click",generateAiTest);
 $("fullMockGenerate").addEventListener("click",e=>{e.preventDefault();if($("fullMockGenerate").dataset.busy==="1")return;test="full";activeMode="full";subject=topic="";setElementDisabled("fullMockGenerate",false);generateAiTest()});
+window.__cgExamGuruActions={
+ openFullMock:function(){
+  activeMode="full";test="full";subject=topic="";
+  hideExamViews();reveal("examPanel");
+  $("examHeading").textContent=board+" — Full Mock Test के लिए परीक्षा चुनें";
+  $("examCount").textContent="परीक्षा चुनने के बाद उसी के सत्यापित विषय और पेपर पैटर्न के अनुसार मॉक टेस्ट खुलेगा।";
+  goTo("examPanel");
+ },
+ openSubjectWise:function(){
+  activeMode="subject";test="topic";exam="";subject=topic="";
+  selectedSubjects=[];selectedTopics=[];selectedParentTopics=[];
+  subjects=getSubjectsForBoard(board);
+  renderSubjectChoices();hideExamViews();reveal("subjectStepView");goTo("subjectStepView");
+ }
+};
 </script><script>
 /* Independent notification panel controller */
 (function(){
@@ -1860,6 +1875,31 @@ $("fullMockGenerate").addEventListener("click",e=>{e.preventDefault();if($("full
 #boards [data-board]{position:relative!important;z-index:101!important;pointer-events:auto!important;touch-action:manipulation!important}
 #boards [data-board] *{pointer-events:none!important}
 </style>
+
+<script id="cg-inner-test-navigation-fix">
+(function(){
+ function route(e){
+  const el=e.target&&e.target.closest?e.target.closest("#fullMockChoice,#subjectWiseChoice"):null;
+  if(!el)return;
+  const api=window.__cgExamGuruActions;
+  if(!api)return;
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  try{
+   if(el.id==="fullMockChoice")api.openFullMock();
+   else api.openSubjectWise();
+  }catch(err){console.error("CG Exam Guru test navigation:",err);}
+ }
+ document.addEventListener("click",route,true);
+ document.addEventListener("pointerup",function(e){
+  const el=e.target&&e.target.closest?e.target.closest("#fullMockChoice,#subjectWiseChoice"):null;
+  if(!el||!window.__cgExamGuruActions)return;
+  if(el.dataset.cgInnerTap==="1")return;
+  el.dataset.cgInnerTap="1";
+  setTimeout(()=>{delete el.dataset.cgInnerTap},400);
+  try{if(el.id==="fullMockChoice")window.__cgExamGuruActions.openFullMock();else window.__cgExamGuruActions.openSubjectWise();}catch(err){console.error(err);}
+ },false);
+})();
+</script>
 </body></html>
 <style id="notification-three-date-layout">
 #notificationPanel .notify-date-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin:10px 0 5px!important}
