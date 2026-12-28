@@ -149,10 +149,10 @@ main .group-title{font-size:12px!important;margin:14px 0 8px!important}
   const res=await fetch('./job-alerts.json?v='+Date.now(),{cache:'no-store'});
   if(!res.ok)throw new Error('feed');
   const data=await res.json();
-  const jobs=(data.items||[]).filter(x=>x.status==='open');
+  const jobs=(data.items||[]).filter(x=>x.status==='open'||x.status==='upcoming');
   box.textContent='';
   const note=document.createElement('p');note.className='recent-note';
-  note.textContent='सिर्फ वही भर्तियाँ जिनकी आवेदन अवधि अभी चालू है · SSC, रेलवे और छत्तीसगढ़';box.appendChild(note);
+  note.textContent='खुले आवेदन और आगामी भर्तियाँ अलग-अलग स्थिति में · तारीख/आवेदन लिंक केवल आधिकारिक पुष्टि पर';box.appendChild(note);
   const tabs=document.createElement('div');tabs.className='alert-tabs';
   const list=document.createElement('div');list.className='alert-list';
   const filters=[['all','सभी'],['SSC','SSC'],['Railway','रेलवे'],['छत्तीसगढ़','छत्तीसगढ़']];
@@ -165,8 +165,8 @@ main .group-title{font-size:12px!important;margin:14px 0 8px!important}
    rows.forEach(x=>{
     const card=document.createElement('div');card.className='alert-item';
     const title=document.createElement('strong');title.textContent=(x.region==='छत्तीसगढ़'?'🏞️ ':'🇮🇳 ')+x.board+' · '+x.title;card.appendChild(title);
-    const meta=document.createElement('small');meta.textContent=(x.vacancies?x.vacancies+' पद · ':'')+'अंतिम तिथि: '+x.lastDate;card.appendChild(meta);
-    const a=document.createElement('a');a.href=x.link;a.target='_blank';a.rel='noopener noreferrer';a.textContent='आधिकारिक लिंक ↗';card.appendChild(a);
+    const meta=document.createElement('small');meta.textContent=(x.vacancies?x.vacancies+' · ':'')+(x.status==='open'?'आवेदन चालू · अंतिम तिथि: ':'स्थिति: ')+x.lastDate;card.appendChild(meta);
+    const a=document.createElement('a');a.href=x.link;a.target='_blank';a.rel='noopener noreferrer';a.textContent=x.status==='open'?'आवेदन/आधिकारिक लिंक ↗':'आधिकारिक वेबसाइट पर अपडेट देखें ↗';card.appendChild(a);
     list.appendChild(card);
    });
   }
