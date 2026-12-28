@@ -435,30 +435,6 @@ button,.primary,.secondary-action,.notify-action-link{touch-action:manipulation}
 #notifyDetail .notify-detail-link{background:linear-gradient(110deg,#143b5a,#087b83)!important;border-radius:13px!important}
 #notifyDetail .notify-detail-link.secondary{background:#fff0d9!important;color:#78461c!important;border:1px solid #edc48a!important}
 @media(max-width:560px){#notificationPanel .notify-card-grid{grid-template-columns:1fr!important}#notificationPanel .notify-dashboard-head{align-items:center!important}}
-</style><style id="navy-white-notification-theme">
-/* Navy + white notification palette with high-contrast readable text */
-#notificationQuickAccess{background:#102b4e!important;border:1px solid #25466d!important;color:#fff!important}
-#notificationQuickAccess .notify-copy,#notificationQuickAccess .notify-copy b,#notificationQuickAccess .notify-copy strong{color:#fff!important}
-#notificationQuickAccess .notify-copy small{color:#e2eaf5!important}
-#notificationQuickAccess .notify-arrow{color:#fff!important}
-#notificationPanel{background:#102b4e!important;border:1px solid #29496f!important;color:#fff!important}
-#notificationPanel h2,#notificationPanel .notify-intro,#notificationPanel .notify-updated{color:#fff!important}
-#notificationPanel .notify-live-link{background:#fff!important;border:1px solid #dce6f2!important;color:#102b4e!important}
-#notificationPanel .notify-source{background:#fff!important;border:1px solid #dce6f2!important;color:#102b4e!important}
-#notificationPanel .notify-source b,#notificationPanel .notify-source strong,#notificationPanel .notify-source small{color:#102b4e!important}
-#notificationPanel .notify-controlbar input,#notificationPanel input,#notificationPanel select{background:#fff!important;color:#102b4e!important;border:1px solid #c8d5e5!important}
-#notificationPanel .notify-controlbar input::placeholder,#notificationPanel input::placeholder{color:#64748b!important;opacity:1}
-#notificationPanel .notify-tab{background:#fff!important;color:#102b4e!important;border:1px solid #cbd7e6!important}
-#notificationPanel .notify-tab.active{background:#102b4e!important;border-color:#fff!important;color:#fff!important}
-#notificationPanel .notify-job-card{background:#fff!important;border:1px solid #dce5ef!important;color:#102b4e!important}
-#notificationPanel .notify-job-title{color:#102b4e!important}
-#notificationPanel .notify-org,#notificationPanel .notify-job-card small,#notificationPanel .notify-job-card p{color:#475569!important}
-#notificationPanel .notify-card-hint{color:#102b4e!important;border-top-color:#d7e1ed!important}
-#notificationPanel .notify-job-card a,#notificationPanel .notify-job-card button{color:#fff!important;background:#102b4e!important;border-color:#102b4e!important}
-#notifyDetail .notify-detail-sheet{background:#fff!important;color:#102b4e!important;border:1px solid #cbd7e6!important}
-#notifyDetail .notify-detail-sheet h2,#notifyDetail .notify-detail-sheet h3,#notifyDetail .notify-detail-sheet p,#notifyDetail .notify-detail-sheet div{color:#102b4e}
-#notifyDetail .notify-detail-sheet a,#notifyDetail .notify-detail-sheet button{background:#102b4e!important;color:#fff!important;border-color:#102b4e!important}
-@media(max-width:600px){#notificationPanel{padding:13px!important}#notificationPanel .notify-job-card{padding:13px!important}}
 </style></head><body><style>
 #cgSplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#263d68 0%,#111d3b 48%,#080e20 100%);color:#fff;opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
 #cgSplash:before,#cgSplash:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #d8b75b35;border-radius:50%;pointer-events:none}
@@ -1533,7 +1509,34 @@ function downloadCompleteTestPaper(){
  if(!activeAiQuestions.length)return;
  const title=($("aiTestTitle")?.textContent||"").trim()||"CG Exam Guru प्रश्नपत्र";
  const rows=activeAiQuestions.map((q,i)=>'<article class="q"><div class="question"><b>'+(i+1)+'.</b> '+escapeExamHtml(q.question)+'</div><div class="opts">'+(q.options||[]).map((o,j)=>'<div class="opt">('+String.fromCharCode(65+j)+') '+escapeExamHtml(o)+'</div>').join("")+'</div></article>').join("");
- const doc='<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeExamHtml(title)+'</title><style>*{box-sizing:border-box}body{font-family:"Noto Sans Devanagari",Arial,sans-serif;color:#171717;margin:0;background:#eee}.toolbar{position:sticky;top:0;background:#123f32;color:white;padding:12px;text-align:center}.toolbar button{border:0;border-radius:7px;padding:9px 16px;font-weight:700}.paper{width:210mm;min-height:297mm;margin:12px auto;padding:14mm;background:white;box-shadow:0 1px 8px #999}.head{text-align:center;border-bottom:1px solid #999;padding-bottom:8px;margin-bottom:14px}.q{margin:0 0 15px;break-inside:avoid}.question{font-size:14px;line-height:1.65;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere}.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin:7px 0 0 22px}.opt{font-size:13px;line-height:1.55;overflow-wrap:anywhere}.foot{margin-top:22px;text-align:center;font-size:10px;color:#555}@page{size:A4;margin:0}@media print{body{background:white}.toolbar{display:none}.paper{width:210mm;min-height:297mm;margin:0;box-shadow:none;padding:13mm;break-after:page}.q{break-inside:avoid}}@media(max-width:700px){.paper{width:100%;min-height:0;margin:0;padding:18px;box-shadow:none}.opts{grid-template-columns:1fr}}</style></head><body><div class="toolbar"><button onclick="window.print()">प्रिंट / PDF में सेव करें</button></div><main class="paper"><header class="head"><h2>CG EXAM GURU</h2><b>'+escapeExamHtml(title)+'</b><div>'+activeAiQuestions.length+' प्रश्न</div></header>'+rows+'<div class="foot">अभ्यास हेतु प्रश्नपत्र • CG Exam Guru</div></main></body></html>';
+ const doc='<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeExamHtml(title)+'</title><style>*{box-sizing:border-box}body{font-family:"Noto Sans Devanagari",Arial,sans-serif;color:#171717;margin:0;background:#eee}.toolbar{position:sticky;top:0;background:#123f32;color:white;padding:12px;text-align:center}.toolbar button{border:0;border-radius:7px;padding:9px 16px;font-weight:700}.paper{width:210mm;min-height:297mm;margin:12px auto;padding:14mm;background:white;box-shadow:0 1px 8px #999}.head{text-align:center;border-bottom:1px solid #999;padding-bottom:8px;margin-bottom:14px}.q{margin:0 0 15px;break-inside:avoid}.question{font-size:14px;line-height:1.65;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere}.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin:7px 0 0 22px}.opt{font-size:13px;line-height:1.55;overflow-wrap:anywhere}.foot{margin-top:22px;text-align:center;font-size:10px;color:#555}@page{size:A4;margin:0}@media print{body{background:white}.toolbar{display:none}.paper{width:210mm;min-height:297mm;margin:0;box-shadow:none;padding:13mm;break-after:page}.q{break-inside:avoid}}@media(max-width:700px){.paper{width:100%;min-height:0;margin:0;padding:18px;box-shadow:none}.opts{grid-template-columns:1fr}}</style></head><body><div class="toolbar"><button onclick="window.print()">प्रिंट / PDF में सेव करें</button></div><main class="paper"><header class="head"><h2>CG EXAM GURU</h2><b>'+escapeExamHtml(title)+'</b><div>'+activeAiQuestions.length+' प्रश्न</div></header>'+rows+'<div class="foot">अभ्यास हेतु प्रश्नपत्र • CG Exam Guru</div></main><style id="navy-white-notification-final">
+/* Final override is deliberately placed after every page style block. */
+#notificationQuickAccess,#notificationQuickAccess.notify-launch{background:#102b4e!important;border:1px solid #29496f!important;color:#fff!important}
+#notificationQuickAccess *{color:#fff!important}
+#notificationPanel{background:#102b4e!important;border:1px solid #29496f!important;color:#fff!important}
+#notificationPanel h2,#notificationPanel h3,#notificationPanel p,#notificationPanel .notify-eyebrow,#notificationPanel .notify-live-caption,#notificationPanel .notify-updated,#notificationPanel .notify-note,#notificationPanel .notify-loading{color:#fff!important}
+#notificationPanel .notify-close{background:#fff!important;color:#102b4e!important;border-color:#fff!important}
+#notificationPanel .notify-search-row{background:#fff!important;border:1px solid #d8e2ef!important}
+#notificationPanel .notify-search-row input{background:#fff!important;color:#102b4e!important}
+#notificationPanel .notify-search-row input::placeholder{color:#64748b!important;opacity:1}
+#notificationPanel .notify-live-caption{background:#183b63!important;border:1px solid #36577c!important;border-radius:10px;padding:10px}
+#notificationPanel .notify-live-count{background:#fff!important;color:#102b4e!important;border-radius:20px;padding:5px 8px}
+#notificationPanel .notify-job-card{background:#fff!important;color:#102b4e!important;border:1px solid #dce5ef!important}
+#notificationPanel .notify-job-card *{color:#102b4e!important}
+#notificationPanel .notify-job-title,#notificationPanel .notify-field b{color:#102b4e!important}
+#notificationPanel .notify-org,#notificationPanel .notify-field span{color:#52647b!important}
+#notificationPanel .notify-status{color:#102b4e!important}
+#notificationPanel .notify-links .notify-link{background:#102b4e!important;color:#fff!important;border:1px solid #102b4e!important}
+#notificationPanel .notify-links .notify-link *{color:#fff!important}
+#notificationPanel .notify-note{background:#183b63!important;border:1px solid #36577c!important;border-radius:12px;padding:12px}
+#notifyDetail{background:#071a30dd!important}
+#notifyDetail .notify-detail-sheet{background:#fff!important;color:#102b4e!important;border:1px solid #d5dfeb!important}
+#notifyDetail .notify-detail-sheet *{color:#102b4e!important}
+#notifyDetail .notify-detail-close,#notifyDetail .notify-detail-link{background:#102b4e!important;color:#fff!important;border-color:#102b4e!important}
+#notifyDetail .notify-detail-close *,#notifyDetail .notify-detail-link *{color:#fff!important}
+#notifyDetail .notify-detail-link.secondary{background:#fff!important;color:#102b4e!important;border:1px solid #102b4e!important}
+@media(max-width:600px){#notificationPanel{padding:13px!important}#notificationPanel .notify-job-card{padding:13px!important}}
+</style></body></html>';
  const blob=new Blob([doc],{type:"text/html;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download="CG-Exam-Guru-Prashnapatra.html";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
 }
