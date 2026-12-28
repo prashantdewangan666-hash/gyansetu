@@ -502,6 +502,17 @@ button,.primary,.secondary-action,.notify-action-link{touch-action:manipulation}
 #subtopicStepView .topic-actionbar select{width:100%!important;min-width:0!important;max-width:100%!important;min-height:42px!important;padding:8px!important}
 #subtopicStepView .topic-actionbar #start{grid-area:generate!important;display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;min-height:48px!important;margin:0!important;position:static!important}
 @media(min-width:700px){#subtopicStepView .topic-actionbar{left:calc(50% - 530px)!important;right:calc(50% - 530px)!important}}
+</style><style id="cg-four-requested-fixes">
+#boardModeChoice,#examDashboard{display:none!important}
+#testTypeStep{border-top:4px solid var(--cg-gold)}
+#testTypeCards .tile{min-height:115px}
+.verification-mini{display:inline-flex;align-items:center;gap:5px;border:1px solid #dfc47d;background:#fff7df;color:#6f4b16;border-radius:30px;padding:6px 10px;font-size:11px;font-weight:850;cursor:pointer}
+#cgVerificationModal{position:fixed;inset:0;z-index:99999;background:#160e0dcc;display:grid;place-items:center;padding:18px}
+#cgVerificationModal .cg-modal-card{width:min(520px,100%);max-height:80dvh;overflow:auto;background:#fffdf7;border:1px solid #dfc47d;border-radius:18px;padding:20px;box-shadow:0 18px 55px #0005}
+#cgVerificationModal h3{margin:0 0 10px;color:#7b2020}
+#cgVerificationModal p{font-size:13px;line-height:1.7;color:#554b3c}
+#aiResult .result-review-list.cg-review-collapsed{display:none}
+#aiResult .score-total{padding:13px;border:1px solid #dfc47d;background:#fff7df;border-radius:12px;font-weight:900;color:#70201d}
 </style></head><body><style>
 #cgSplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#263d68 0%,#111d3b 48%,#080e20 100%);color:#fff;opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
 #cgSplash:before,#cgSplash:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #d8b75b35;border-radius:50%;pointer-events:none}
@@ -903,6 +914,16 @@ main{max-width:1120px}
 <button type="button" class="tile" data-prelims-paper="Tier-I — Prelims Paper-I (General Studies)"><div class="emoji">📘</div><b>Tier-I — सामान्य अध्ययन</b><small>Prelims Paper-I • General Studies</small></button>
 <button type="button" class="tile" data-prelims-paper="Tier-II — Prelims Paper-II (Aptitude Test)"><div class="emoji">🧠</div><b>Tier-II — अभिरुचि परीक्षा</b><small>Aptitude Test • वस्तुनिष्ठ प्रश्न</small></button>
 </div></section>
+<section class="panel hidden" id="testTypeStep">
+<button type="button" class="secondary-action" id="testTypeBack">← परीक्षा बदलें</button>
+<h2 style="margin-top:14px">टेस्ट का प्रकार चुनें</h2><p class="hint" id="testTypeExamLabel">अपनी तैयारी के अनुसार टेस्ट चुनें।</p>
+<div class="grid" id="testTypeCards">
+<button type="button" class="tile" data-next-test="full"><div class="emoji">📝</div><b>Full Mock Test</b><small>पूरी परीक्षा का अभ्यास पेपर।</small></button>
+<button type="button" class="tile" data-next-test="subject"><div class="emoji">📚</div><b>Subject-wise Test</b><small>एक या अधिक विषय चुनें।</small></button>
+<button type="button" class="tile" data-next-test="topic"><div class="emoji">🎯</div><b>Topic-wise Test</b><small>विषय और टॉपिक चुनकर अभ्यास करें।</small></button>
+<button type="button" class="tile" data-next-test="pyq"><div class="emoji">🕰️</div><b>PYQ Practice</b><small>पिछले वर्षों के प्रश्नों की शैली में अभ्यास।</small></button>
+</div>
+</section>
 <section class="panel hidden" id="examDashboard">
 <button type="button" class="primary" id="backExamList" style="margin-bottom:12px">← परीक्षा सूची</button>
 <h2 id="selectedExamTitle">परीक्षा डैशबोर्ड</h2>
@@ -2119,4 +2140,78 @@ html.native-app .cbt-option.selected{border-color:#9a2824!important;background:#
 
 
 
-</body></html>
+<script id="cg-four-requested-fixes-script">
+(function(){
+ const $=id=>document.getElementById(id);
+ function show(id){["examPanel","prelimsPaperStep","fullMockStepView","subjectStepView","topicStepView","subtopicStepView","testTypeStep","examDashboard","syllabusView","topicsView","patternView","testPanel"].forEach(x=>{const e=$(x);if(e)e.classList.add("hidden")});const el=$(id);if(el)el.classList.remove("hidden");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});}
+ // Straight path: Board -> Exam -> Test type.
+ const originalOpenBoard=window.openBoard;
+ if(typeof originalOpenBoard==="function"){
+  window.openBoard=function(name){originalOpenBoard(name);show("examPanel");};
+ }
+ const examSelect=$("exam");
+ if(examSelect)examSelect.addEventListener("change",function(e){
+  if(!this.value)return;
+  e.stopImmediatePropagation();
+  exam=this.value;subject=topic=test="";
+  try{subjects=getSubjectsForExam();}catch(err){console.warn(err);}
+  $("selectedExamTitle").textContent=exam;
+  $("testTypeExamLabel").textContent=(window.__cgSelectedBoard||"चयनित बोर्ड")+" → "+exam;
+  show("testTypeStep");
+ },true);
+ $("testTypeBack")?.addEventListener("click",()=>show("examPanel"));
+ $("testTypeCards")?.addEventListener("click",e=>{
+  const b=e.target.closest("[data-next-test]");if(!b)return;
+  const mode=b.dataset.nextTest;test=mode;
+  if(mode==="full"){
+   if(board==="CGPSC"&&/राज्य सेवा परीक्षा/.test(exam)){show("prelimsPaperStep");return;}
+   $("selectedExamTitle").textContent=exam+" — Full Mock Test";show("fullMockStepView");return;
+  }
+  if(mode==="subject"||mode==="topic"){
+   selectedSubjects=[];selectedTopics=[];subject="";topic="";
+   if(typeof renderSubjectChoices==="function")renderSubjectChoices();
+   show("subjectStepView");
+   const h=$("subjectStepView")?.querySelector(".builder-head h2");if(h)h.textContent=mode==="topic"?"टॉपिक टेस्ट के लिए विषय चुनें":"Subject-wise Test के लिए विषय चुनें";
+   return;
+  }
+  show("testPanel");$("summary")?.classList.add("hidden");$("startLegacy")?.removeAttribute("disabled");
+ });
+ // Verification details stay available in a compact information popup.
+ const examHint=$("examPanel")?.querySelector(".hint");
+ if(examHint){examHint.innerHTML='चुने हुए बोर्ड के अनुसार परीक्षा चुनें। <button type="button" class="verification-mini" id="cgVerificationOpen">ℹ️ सत्यापन स्थिति</button>';}
+ const modal=document.createElement("div");modal.id="cgVerificationModal";modal.className="hidden";modal.innerHTML='<div class="cg-modal-card" role="dialog" aria-modal="true" aria-labelledby="cgVerificationTitle"><h3 id="cgVerificationTitle">ℹ️ सत्यापन स्थिति</h3><p>परीक्षा सूची और अभ्यास सामग्री तैयारी में सहायता के लिए दी गई है। किसी भर्ती की अंतिम तिथि, रिक्तियों, आधिकारिक सिलेबस या परीक्षा पैटर्न को आधिकारिक अधिसूचना से मिलान करना आवश्यक है। नीचे जहाँ “नमूना” लिखा है, वह लाइव/पुष्ट भर्ती सूचना नहीं है।</p><button type="button" class="primary" id="cgVerificationClose">समझ गया</button></div>';
+ document.body.appendChild(modal);
+ document.addEventListener("click",e=>{if(e.target.closest("#cgVerificationOpen"))modal.classList.remove("hidden");if(e.target.closest("#cgVerificationClose")||e.target===modal)modal.classList.add("hidden");});
+ // Sample syllabus + pattern cards. Explicitly labelled; not official claims.
+ const sampleSubjects=["छत्तीसगढ़ का इतिहास एवं संस्कृति","भारत का इतिहास","भारत एवं छत्तीसगढ़ का भूगोल","भारतीय संविधान एवं राजव्यवस्था","भारतीय अर्थव्यवस्था","सामान्य विज्ञान","पर्यावरण एवं पारिस्थितिकी","समसामयिक घटनाएँ","तार्किक क्षमता एवं गणितीय योग्यता"];
+ function fillSamples(){
+  const host=$("syllabusContent"),notice=$("syllabusNotice"),pattern=$("patternContent");
+  if(host&&!host.dataset.cgSampleReady){host.innerHTML=sampleSubjects.map(n=>'<button type="button" class="tile" data-syllabus-subject="'+n+'"><b>'+n+'</b><small>नमूना विषय • अभ्यास हेतु</small></button>').join("");host.dataset.cgSampleReady="1";}
+  if(notice)notice.textContent="नमूना अध्ययन सूची — आधिकारिक सिलेबस नहीं। परीक्षा के नवीनतम नोटिफिकेशन से मिलान करें।";
+  if(pattern)pattern.innerHTML='<b>नमूना परीक्षा पैटर्न (केवल अभ्यास हेतु)</b><ul><li>प्रश्न: 100</li><li>समय: 2 घंटे</li><li>अंक: 100 (प्रति प्रश्न 1 अंक)</li><li>नेगेटिव मार्किंग: इस नमूने में लागू नहीं</li></ul><small>यह CGPSC या CG व्यापम का सत्यापित आधिकारिक पैटर्न नहीं है। वास्तविक पैटर्न परीक्षा/वर्ष के नोटिफिकेशन के अनुसार अलग हो सकता है।</small>';
+ }
+ fillSamples();
+ // Make sample topic view usable without claiming official topic lists.
+ $("syllabusContent")?.addEventListener("click",e=>{const b=e.target.closest("[data-syllabus-subject]");if(!b)return;const t=$("topicContent");if(t)t.innerHTML=["परिचय एवं मूल अवधारणाएँ","महत्वपूर्ण तथ्य","परीक्षा-उपयोगी अवधारणाएँ","PYQ आधारित अभ्यास"].map(x=>'<div class="tile"><b>'+x+'</b><small>नमूना टॉपिक</small></div>').join("");const n=$("topicNotice");if(n)n.textContent="नमूना टॉपिक — आधिकारिक टॉपिक सूची नहीं।";});
+ // Recruitment sample cards, visibly marked as mock data, never live vacancies.
+ const recruitment=$("notificationPanel");
+ if(recruitment&&!$("cgRecruitmentSample")){
+  const box=document.createElement("section");box.id="cgRecruitmentSample";box.style.cssText="margin:14px 0;padding:14px;border:1px solid #dfc47d;border-radius:14px;background:#fffaf0;color:#5b4020";
+  box.innerHTML='<h3 style="margin:0 0 5px">📢 भर्ती अपडेट — नमूना डेटा</h3><p style="font-size:11px;margin:0 0 10px">ये केवल UI डेमो कार्ड हैं; वास्तविक/लाइव रिक्तियाँ नहीं।</p>'+[["CGPSC राज्य सेवा","नमूना अपडेट: अधिसूचना लिंक जोड़ा जाना बाकी"],["CG व्यापम भर्ती","नमूना अपडेट: पद एवं आवेदन तिथि सत्यापन बाकी"],["CG चयन मंडल","नमूना अपडेट: आधिकारिक सूचना की प्रतीक्षा"]].map(x=>'<article style="padding:10px;margin-top:7px;background:#fff;border:1px solid #eadfca;border-radius:10px"><b>'+x[0]+'</b><div style="font-size:12px;margin-top:4px">'+x[1]+'</div><small style="color:#8b5d16;font-weight:800">नमूना • सत्यापित नहीं</small></article>').join("");
+  recruitment.appendChild(box);
+ }
+ // Result scorecard: 1 mark per correct answer, no negative marking in practice score.
+ const result=$("aiResult");
+ if(result){const observer=new MutationObserver(()=>{
+  if(result.classList.contains("hidden")||!result.innerHTML||result.dataset.cgScoreReady==="1")return;
+  const stats=result.querySelector(".result-grid");if(!stats)return;
+  const correct=Number(stats.querySelector(".result-stat strong")?.textContent||0);
+  const total=activeAiQuestions.length;
+  const score=document.createElement("div");score.className="score-total";score.textContent="कुल अंक: "+correct+" / "+total+" (अभ्यास स्कोर: प्रति सही उत्तर 1 अंक; नेगेटिव मार्किंग नहीं)";
+  stats.before(score);
+  const list=result.querySelector(".result-review-list");
+  if(list){list.classList.add("cg-review-collapsed");const btn=document.createElement("button");btn.type="button";btn.className="primary";btn.textContent="उत्तर देखें (Review)";btn.style.marginTop="12px";btn.addEventListener("click",()=>{list.classList.toggle("cg-review-collapsed");btn.textContent=list.classList.contains("cg-review-collapsed")?"उत्तर देखें (Review)":"उत्तर छिपाएँ";if(!list.classList.contains("cg-review-collapsed"))list.scrollIntoView({behavior:"smooth",block:"start"});});const actions=result.querySelector(".result-actions");if(actions)actions.before(btn);else stats.after(btn);}
+  result.dataset.cgScoreReady="1";
+ });observer.observe(result,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});}
+})();
+</script></body></html>
