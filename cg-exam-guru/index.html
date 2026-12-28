@@ -1920,4 +1920,74 @@ html.native-app .printed-option{display:flex!important;height:auto!important;min
 html.native-app .printed-option span:last-child{min-width:0!important;overflow:visible!important;white-space:normal!important}
 </style>
 <script>(function(){try{var c=window.Capacitor;if(c&&typeof c.isNativePlatform==="function"&&c.isNativePlatform())document.documentElement.classList.add("native-app")}catch(e){}})();</script>
+
+<style id="cg-native-premium-red-gold">
+html.native-app body{background:radial-gradient(ellipse at top,#fff8e8 0,#f5eee2 55%,#eee4d5 100%)!important}
+html.native-app header{position:relative!important;padding:calc(21px + env(safe-area-inset-top)) 18px 19px!important;background:linear-gradient(130deg,#4e1012 0%,#8f2020 55%,#b23b27 100%)!important;border-bottom:4px solid #f2c45b!important;box-shadow:0 9px 24px rgba(76,16,18,.22)!important}
+html.native-app header:after{content:"✦  PREMIUM EXAM PREPARATION";display:block;margin-top:10px;color:#ffe4a0;font-size:9px;font-weight:900;letter-spacing:1.8px}
+html.native-app .brand{font-size:clamp(24px,6vw,30px)!important;font-weight:1000!important;letter-spacing:.8px!important;text-shadow:0 2px 10px #23060788}
+html.native-app .brand span{color:#ffd66f!important}
+html.native-app .tagline{color:#ffedc8!important;font-size:12px!important}
+html.native-app main{padding-left:13px!important;padding-right:13px!important;margin-top:14px!important}
+html.native-app .welcome-hero{position:relative!important;overflow:hidden!important;padding:22px 19px!important;border:1px solid #e8c77b!important;border-radius:22px!important;background:radial-gradient(circle at 95% 5%,#ffe5a0 0,transparent 34%),linear-gradient(135deg,#fffdf7,#ffedc8)!important;box-shadow:0 12px 28px rgba(93,38,16,.11)!important}
+html.native-app .welcome-hero:after{content:"✦";position:absolute;right:17px;bottom:-25px;font-size:100px;color:#d9a43b22;pointer-events:none}
+html.native-app .welcome-kicker{color:#8f2020!important;font-weight:950!important;letter-spacing:1.4px!important}
+html.native-app .welcome-hero h1{color:#67191a!important;font-weight:950!important;line-height:1.35!important}
+html.native-app .welcome-hero p{color:#6f5a47!important}
+html.native-app .welcome-ribbon{background:linear-gradient(100deg,#8f2020,#b33a27)!important;color:#fff!important;border:1px solid #e7bd60!important;box-shadow:0 5px 13px #8f202033!important}
+html.native-app .board-home,.native-app .panel{border:1px solid #ead8b6!important;border-radius:19px!important;background:rgba(255,254,250,.96)!important;box-shadow:0 7px 22px rgba(75,43,16,.07)!important}
+html.native-app .board-heading h2,.native-app .panel h2{color:#711d1d!important;font-weight:950!important}
+html.native-app #boards .board-tile{border:1px solid #e7d3aa!important;border-radius:16px!important;background:linear-gradient(145deg,#fffefa,#fff3d9)!important;box-shadow:0 5px 13px rgba(90,47,18,.07)!important}
+html.native-app #boards .board-tile:active{transform:scale(.975)!important;background:#ffedc2!important}
+html.native-app #boards .board-copy b{color:#70201d!important;font-weight:950!important}
+html.native-app #boards .board-arrow{color:#a42b26!important}
+html.native-app .primary{background:linear-gradient(105deg,#76191c,#a72b25)!important;border:1px solid #e7bd60!important;box-shadow:0 5px 14px #8f20202b!important}
+html.native-app .secondary-action{border-color:#d8b96e!important;background:#fff3d4!important;color:#70201d!important}
+html.native-app .tile.active{border-color:#9b2824!important;background:#fff0c9!important}
+html.native-app .notify-launch{background:linear-gradient(120deg,#641719,#9b2824,#b9472c)!important;border:1px solid #e7bd60!important;box-shadow:0 10px 22px #68171730!important}
+html.native-app #notificationPanel:not(.hidden){background:#fbf5e9!important;color:#3d211b!important}
+html.native-app #notificationPanel .notify-dashboard-head{background:linear-gradient(125deg,#501114,#8f2020 65%,#b23b27)!important;border-bottom-color:#f2c45b!important}
+html.native-app #notificationPanel .notify-job-card{border-color:#ead8b6!important;box-shadow:0 6px 17px #542b1110!important}
+html.native-app #aiTestView{background:#f6efe3!important}
+html.native-app .exam-live-stats span{background:#fff0c8!important;border-color:#e7c779!important;color:#70201d!important}
+html.native-app .palette-btn.current{border-color:#8f2020!important;background:#ffedc2!important}
+html.native-app .cbt-option.selected{border-color:#9a2824!important;background:#fff3d9!important}
+@media(prefers-reduced-motion:no-preference){html.native-app .tile,html.native-app button{transition:transform .16s ease,box-shadow .16s ease,background .16s ease}}
+</style>
+<script id="cg-native-android-back-handler">
+(function(){
+ if(!(window.Capacitor&&typeof window.Capacitor.isNativePlatform==="function"&&window.Capacitor.isNativePlatform()))return;
+ var lastBack=0;
+ function visible(el){return !!el&&!el.classList.contains("hidden")&&getComputedStyle(el).display!=="none";}
+ function click(id){var el=document.getElementById(id);if(el){el.click();return true;}return false;}
+ function goBack(){
+  if(visible(document.getElementById("notifyDetail"))){click("notifyDetailClose");return true;}
+  if(visible(document.getElementById("notificationPanel"))){click("closeNotifications");return true;}
+  if(visible(document.getElementById("paperQuestionDrawer"))){click("closeQuestionDrawer");return true;}
+  if(visible(document.getElementById("aiTestView"))){click("exitAiTest");return true;}
+  if(visible(document.getElementById("aiResult"))){click("backToDashboardResult");return true;}
+  if(visible(document.getElementById("subtopicStepView"))){click("backToTopicList");return true;}
+  if(visible(document.getElementById("topicStepView"))){click("backToSubjectList");return true;}
+  if(visible(document.getElementById("examDashboard"))||visible(document.getElementById("examPanel"))){click("backBoards");return true;}
+  if(visible(document.getElementById("boardWorkspace"))){click("backBoards");return true;}
+  if(visible(document.getElementById("notifyDetail"))){click("notifyDetailClose");return true;}
+  return false;
+ }
+ function install(){
+  var app=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;
+  if(!app||typeof app.addListener!=="function")return;
+  app.addListener("backButton",function(){
+   if(goBack()){lastBack=0;return;}
+   var now=Date.now();
+   if(now-lastBack<2000){app.exitApp();return;}
+   lastBack=now;
+   var toast=document.getElementById("cgNativeBackToast");
+   if(!toast){toast=document.createElement("div");toast.id="cgNativeBackToast";toast.textContent="बाहर निकलने के लिए दोबारा Back दबाएँ";toast.style.cssText="position:fixed;z-index:999999;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#4e1515;color:#fff;border:1px solid #f2c45b;border-radius:30px;padding:11px 17px;font:700 12px system-ui;box-shadow:0 6px 20px #0003;white-space:nowrap";document.body.appendChild(toast);}
+   toast.style.display="block";clearTimeout(toast._timer);toast._timer=setTimeout(function(){toast.style.display="none";},1800);
+  });
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",install,{once:true});else install();
+})();
+</script>
+
 </body></html>
