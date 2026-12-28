@@ -1652,7 +1652,7 @@ async function generateAiTest(){
   const aiMetaEl=$("aiTestMeta");
   if(aiMetaEl)aiMetaEl.textContent=activeAiQuestions.length+" प्रश्न • चयनित विषय: "+(test==="full"?"सभी विषय":selectedSubjects.join(", "))+" • चयनित टॉपिक: "+(test==="full"?"पूरा परीक्षा सिलेबस":selectedTopics.join(", "))+" • अभ्यास पेपर";
   setElementDisabled("submitAiTest",false);$("aiResult").classList.add("hidden");
-  hide("examDashboard");hide("fullMockStepView");hide("subjectStepView");hide("topicStepView");hide("subtopicStepView");reveal("aiTestView");renderOffline();startExamTimer();goTo("aiTestView");
+  hide("examDashboard");hide("fullMockStepView");hide("subjectStepView");hide("topicStepView");hide("subtopicStepView");reveal("aiTestView");if(test==="full"){renderOffline();}else{paperMode=false;currentQuestion=0;renderQuestion();renderPalette();}startExamTimer();goTo("aiTestView");
  }catch(err){notice.textContent="प्रश्नपत्र तैयार नहीं हो पाया: "+(err.message||"कनेक्शन में समस्या")+". आपका चयन सुरक्षित है—फिर से Generate करें।";}
  finally{btn.disabled=false;btn.textContent=test==="full"?"✨ Full Mock Test Generate करें":"✨ AI टेस्ट जनरेट करें";}
 }
