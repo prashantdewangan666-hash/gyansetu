@@ -491,7 +491,14 @@ button,.primary,.secondary-action,.notify-action-link{touch-action:manipulation}
   z-index:1 !important;
 }
 </style>
-</head><body><style>
+<style id="cg-topic-generate-viewport-fix">
+#subtopicStepView{padding-bottom:calc(112px + env(safe-area-inset-bottom))!important}
+#subtopicStepView .topic-actionbar{position:fixed!important;left:max(10px,calc((100vw - 1080px)/2 + 10px))!important;right:max(10px,calc((100vw - 1080px)/2 + 10px))!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;z-index:9999!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-areas:"language count" "generate generate"!important;align-items:end!important;gap:8px!important;margin:0!important;padding:10px!important;width:auto!important;max-width:1060px!important;background:rgba(255,252,244,.98)!important;border:1px solid #e7d8b6!important;border-radius:15px!important;box-shadow:0 5px 22px rgba(50,30,10,.2)!important;backdrop-filter:blur(10px)!important}
+#subtopicStepView .topic-actionbar label{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:4px!important;min-width:0!important;white-space:normal!important;font-size:11px!important;line-height:1.3!important}
+#subtopicStepView .topic-actionbar select{width:100%!important;min-width:0!important;max-width:100%!important;min-height:42px!important;padding:8px!important}
+#subtopicStepView .topic-actionbar #start{grid-area:generate!important;display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;min-height:48px!important;margin:0!important;position:static!important}
+@media(min-width:700px){#subtopicStepView .topic-actionbar{left:calc(50% - 530px)!important;right:calc(50% - 530px)!important}}
+</style></head><body><style>
 #cgSplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#263d68 0%,#111d3b 48%,#080e20 100%);color:#fff;opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
 #cgSplash:before,#cgSplash:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #d8b75b35;border-radius:50%;pointer-events:none}
 #cgSplash:before{top:-125px;right:-105px;box-shadow:0 0 0 22px #d8b75b0a,0 0 0 48px #d8b75b08}
@@ -1429,20 +1436,31 @@ function renderSubjectChoices(){
  $("subjectSelectedCount").textContent=selectedSubjects.length+" विषय चुने गए";
  setElementDisabled("continueToTopics",selectedSubjects.length===0);
 }
+function mathTopicCategory(parent){
+ const advanced=["बीजगणित","रेखीय एवं द्विघात समीकरण","त्रिकोणमिति","ऊँचाई एवं दूरी","ज्यामिति","क्षेत्रमिति 2D","क्षेत्रमिति 3D","निर्देशांक ज्यामिति","क्रमचय एवं संचय"];
+ return advanced.includes(parent)?"Advanced Maths":"Arithmetic Maths";
+}
+function getGroupedTopicEntries(name){
+ const entries=getSubjectTopicMap(name);
+ if(name!=="गणित")return [{heading:name,entries}];
+ return ["Arithmetic Maths","Advanced Maths"].map(heading=>({heading,entries:entries.filter(x=>mathTopicCategory(x.parent)===heading)})).filter(g=>g.entries.length);
+}
 function renderTopicChoices(){
  const host=$("topicChoiceList");host.replaceChildren();
  selectedSubjects.forEach(name=>{
-  const group=document.createElement("section");group.className="topic-subject-group";
-  const heading=document.createElement("h3");heading.textContent=name;group.append(heading);
-  getSubjectTopicMap(name).forEach(({parent})=>{
-   const id=topicId(name,parent,parent),chosen=selectedParentTopics.includes(id);
-   const b=document.createElement("button");b.type="button";b.className="topic-pick"+(chosen?" active":"");
-   const mark=document.createElement("span");mark.className="topic-pick-mark";mark.textContent=chosen?"✓":"＋";
-   const label=document.createElement("span");label.textContent=parent;b.append(mark,label);
-   b.addEventListener("click",()=>{selectedParentTopics=selectedParentTopics.includes(id)?selectedParentTopics.filter(x=>x!==id):[...selectedParentTopics,id];renderTopicChoices();refreshTopicNotice()});
-   group.append(b);
+  getGroupedTopicEntries(name).forEach(({heading,entries})=>{
+   const group=document.createElement("section");group.className="topic-subject-group";
+   const headingEl=document.createElement("h3");headingEl.textContent=heading;group.append(headingEl);
+   entries.forEach(({parent})=>{
+    const id=topicId(name,parent,parent),chosen=selectedParentTopics.includes(id);
+    const b=document.createElement("button");b.type="button";b.className="topic-pick"+(chosen?" active":"");
+    const mark=document.createElement("span");mark.className="topic-pick-mark";mark.textContent=chosen?"✓":"＋";
+    const label=document.createElement("span");label.textContent=parent;b.append(mark,label);
+    b.addEventListener("click",()=>{selectedParentTopics=selectedParentTopics.includes(id)?selectedParentTopics.filter(x=>x!==id):[...selectedParentTopics,id];renderTopicChoices();refreshTopicNotice()});
+    group.append(b);
+   });
+   host.append(group);
   });
-  host.append(group);
  });
  refreshTopicNotice();
 }
@@ -1456,21 +1474,25 @@ function renderSubtopicChoices(){
  selectedSubjects.forEach(name=>{
   const chosenParents=selectedParentTopics.map(id=>id.split("|||")).filter(p=>p[0]===name);
   if(!chosenParents.length)return;
-  const group=document.createElement("section");group.className="topic-subject-group";
-  const heading=document.createElement("h3");heading.textContent=name;group.append(heading);
-  chosenParents.forEach(([,parent])=>{
-   const entry=getSubjectTopicMap(name).find(x=>x.parent===parent);if(!entry)return;
-   const subhead=document.createElement("h4");subhead.textContent=parent;subhead.className="subtopic-heading";group.append(subhead);
-   entry.children.forEach(child=>{
-    const id=topicId(name,parent,child),chosen=selectedTopics.includes(id);
-    const b=document.createElement("button");b.type="button";b.className="topic-pick subtopic-pick"+(chosen?" active":"");
-    const mark=document.createElement("span");mark.className="topic-pick-mark";mark.textContent=chosen?"✓":"＋";
-    const label=document.createElement("span");label.textContent=child;b.append(mark,label);
-    b.addEventListener("click",()=>{selectedTopics=selectedTopics.includes(id)?selectedTopics.filter(x=>x!==id):[...selectedTopics,id];topic=selectedTopics.join(", ");b.classList.toggle("active",selectedTopics.includes(id));mark.textContent=selectedTopics.includes(id)?"✓":"＋";refreshSubtopicNotice()});
-    group.append(b);
+  const entries=getSubjectTopicMap(name);
+  const groups=name==="गणित"?["Arithmetic Maths","Advanced Maths"].map(heading=>({heading,parents:chosenParents.filter(p=>mathTopicCategory(p[1])===heading)})).filter(g=>g.parents.length):[{heading:name,parents:chosenParents}];
+  groups.forEach(({heading,parents})=>{
+   const group=document.createElement("section");group.className="topic-subject-group";
+   const headingEl=document.createElement("h3");headingEl.textContent=heading;group.append(headingEl);
+   parents.forEach(([,parent])=>{
+    const entry=entries.find(x=>x.parent===parent);if(!entry)return;
+    const subhead=document.createElement("h4");subhead.textContent=parent;subhead.className="subtopic-heading";group.append(subhead);
+    entry.children.forEach(child=>{
+     const id=topicId(name,parent,child),chosen=selectedTopics.includes(id);
+     const b=document.createElement("button");b.type="button";b.className="topic-pick subtopic-pick"+(chosen?" active":"");
+     const mark=document.createElement("span");mark.className="topic-pick-mark";mark.textContent=chosen?"✓":"＋";
+     const label=document.createElement("span");label.textContent=child;b.append(mark,label);
+     b.addEventListener("click",()=>{selectedTopics=selectedTopics.includes(id)?selectedTopics.filter(x=>x!==id):[...selectedTopics,id];topic=selectedTopics.join(", ");b.classList.toggle("active",selectedTopics.includes(id));mark.textContent=selectedTopics.includes(id)?"✓":"＋";refreshSubtopicNotice()});
+     group.append(b);
+    });
    });
+   host.append(group);
   });
-  host.append(group);
  });
  refreshSubtopicNotice();
 }
