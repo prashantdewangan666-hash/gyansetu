@@ -1587,7 +1587,7 @@ $("fullMockGenerate").addEventListener("click",e=>{e.preventDefault();if($("full
   const count=document.getElementById("notifyLiveCount");if(count)count.textContent=list.length+" खुली भर्तियाँ";
   const safeUrl=v=>{try{const u=new URL(String(v||""));return u.protocol==="https:"?u.href:""}catch{return ""}};
   cards.innerHTML=list.length?list.map(r=>{
-   const end=dateObj(r.application_end_date),remaining=end?Math.max(0,Math.ceil((end-Date.now())/86400000)):null;
+   const end=dateObj(r.application_end_date),due=r.application_end_date?new Date(r.application_end_date+"T00:00:00"):null,remaining=due&&!isNaN(due)?Math.max(0,Math.ceil((due-today)/86400000)):null;
    const official=safeUrl(r.official_url);
    return '<article class="notify-job-card"><div class="notify-job-head"><div><div class="notify-job-title">'+esc(r.title)+'</div><div class="notify-org">'+esc(r.organization||"विभाग")+(r.vacancy_count?' • '+esc(r.vacancy_count)+' पद':"")+'</div></div><span class="notify-status open">आवेदन जारी</span></div><div class="notify-date-grid"><div class="notify-date-cell"><span>आवेदन शुरू</span><b>'+dt(r.application_start_date,"आधिकारिक नोटिस में देखें")+'</b></div><div class="notify-date-cell notify-deadline-cell"><span>अंतिम तारीख</span><b>'+dt(r.application_end_date,"तिथि उपलब्ध नहीं")+'</b><small>'+(remaining===0?"आज अंतिम दिन":remaining+" दिन शेष")+'</small></div></div><div class="notify-links notify-action-row">'+(official?'<a class="notify-action-link notify-official" target="_blank" rel="noopener noreferrer" href="'+esc(official)+'">आधिकारिक लिंक ↗</a>':'<span class="notify-action-disabled">आधिकारिक लिंक उपलब्ध नहीं</span>')+'</div></article>';
   }).join(""):'<div class="notify-empty">'+(q?'आपकी खोज से कोई खुली भर्ती नहीं मिली।':'अभी कोई ऐसी भर्ती उपलब्ध नहीं है जिसकी आवेदन अवधि खुली और अंतिम तारीख सत्यापित हो।')+'</div>';
@@ -1598,7 +1598,7 @@ $("fullMockGenerate").addEventListener("click",e=>{e.preventDefault();if($("full
    if(!res.ok)throw Error("HTTP "+res.status);
    const data=await res.json();rows=Array.isArray(data.notifications)?data.notifications:[];
    document.getElementById("notifyUpdated").textContent="अंतिम जाँच • "+new Date().toLocaleString("hi-IN");render();
-  }catch(e){cards.innerHTML='<div class="notify-empty">नोटिफिकेशन सूची लोड नहीं हुई। इंटरनेट जाँचकर “सूची रीफ्रेश” दबाएँ।</div>';document.getElementById("notifyUpdated").textContent="लोड त्रुटि: "+String(e).slice(0,70);}
+  }catch(e){cards.innerHTML='<div class="notify-empty">नोटिफिकेशन सूची अभी लोड नहीं हुई। कुछ देर बाद दोबारा खोलें।</div>';document.getElementById("notifyUpdated").textContent="लोड त्रुटि: "+String(e).slice(0,70);}
  }
  const panelHome=panel.parentNode, panelNext=panel.nextSibling;
   panel.classList.add("hidden");
