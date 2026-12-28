@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T10:13:20.821141+00:00",
+  "updatedAt": "2026-12-28T13:14:14.533923+00:00",
   "description": "स्वचालित रूप से मिले आधिकारिक नोटिस के संभावित लिंक। ये खुले आवेदन की पुष्टि नहीं हैं।",
   "sources": [
     {
@@ -12,7 +12,7 @@
       "board": "Railway",
       "url": "https://rrb.indianrailways.gov.in/",
       "status": "error",
-      "error": "<urlopen error timed out>"
+      "error": "<urlopen error _ssl.c:994: The handshake operation timed out>"
     },
     {
       "board": "CGPSC",
