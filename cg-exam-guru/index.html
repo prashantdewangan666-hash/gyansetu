@@ -292,6 +292,10 @@ body.notification-screen-open #notificationPanel{display:block!important;visibil
 .paper-section-tabs-top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0 12px;padding:10px;background:#fffefa;border:1px solid #eadfca;border-radius:13px;}
 .paper-section-tabs-top .paper-section-tab{min-height:42px;font-size:12px;}
 @media(min-width:720px){.paper-section-tabs-top{grid-template-columns:repeat(4,minmax(0,1fr));}}
+
+/* Keep A4 answer-option typography exactly matched to its question text */
+.printed-option{font-size:inherit!important;line-height:inherit!important}
+@media(max-width:600px){.printed-option{font-size:inherit!important;line-height:inherit!important}}
 </style><style>
 .bottom-actionbar{position:sticky;bottom:8px;z-index:20;display:flex;align-items:center;gap:10px;margin:16px -5px -5px;padding:10px;background:rgba(255,252,244,.97);border:1px solid #e7d8b6;border-radius:15px;box-shadow:0 5px 22px rgba(50,30,10,.14);backdrop-filter:blur(8px)}
 .bottom-actionbar>.primary{flex:1;min-height:48px}
