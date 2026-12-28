@@ -1361,7 +1361,7 @@ function openBoard(selectedBoard){
  catch(err){console.error("Board setup error:",err);examList=exams[board]||[];try{renderExamOptions()}catch(e){console.error(e)}}
  goTo("boardWorkspace");
 }
-$("boards").addEventListener("click",e=>{const btn=e.target.closest("[data-board]");if(!btn)return;e.preventDefault();try{openBoard(btn.dataset.board)}catch(err){console.error("Board open failed:",err);board=btn.dataset.board;hide("boardPanel");reveal("boardWorkspace");hideExamViews();reveal("boardModeChoice");$("workspaceHeading").textContent=board+" — तैयारी";const note=$("boardOpenError")||document.createElement("p");note.id="boardOpenError";note.className="notice";note.textContent="बोर्ड खुल गया है। सूची लोड करने में समस्या आई: "+(err.message||"कृपया पुनः प्रयास करें।");$("boardModeChoice").append(note);$("boardWorkspace").scrollIntoView({behavior:"auto",block:"start"});}});
+$("boards").addEventListener("click",e=>{const btn=e.target.closest("#boards [data-board]");if(!btn)return;e.preventDefault();e.stopPropagation();const selected=btn.getAttribute("data-board");try{openBoard(selected)}catch(err){console.error("Board open failed:",err);board=selected;hide("boardPanel");reveal("boardWorkspace");hideExamViews();reveal("boardModeChoice");$("workspaceHeading").textContent=board+" — तैयारी";$("boardWorkspace").scrollIntoView({behavior:"auto",block:"start"});}},true);
 $("boards").querySelectorAll("[data-board]").forEach(btn=>{btn.style.pointerEvents="auto";btn.style.position="relative";btn.style.zIndex="2";});
 $("backBoards").addEventListener("click",()=>{board=exam=subject=topic=test="";resetFrom("examPanel");hide("boardWorkspace");reveal("boardPanel");goTo("boardPanel")});
 
@@ -1753,4 +1753,57 @@ $("fullMockGenerate").addEventListener("click",e=>{e.preventDefault();if($("full
  window.addEventListener("load",()=>setTimeout(hide,1500),{once:true});
  setTimeout(hide,3500);
 })();
-</script></body></html>
+</script>
+<style id="cg-exam-guru-final-ui-fix">
+/* Board cards: guarantee reliable touch/click targets above decorative layers */
+#boards{position:relative;z-index:5;isolation:isolate}
+#boards .board-tile{position:relative!important;z-index:6!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important;-webkit-tap-highlight-color:rgba(201,154,82,.22)}
+#boards .board-tile>*{pointer-events:none}
+#boardPanel{position:relative;isolation:isolate}
+#cgSplash{pointer-events:none}
+#boardWorkspace{position:relative;z-index:8}
+#boardWorkspace.hidden{display:none!important}
+/* Premium notification launch tile */
+#notificationQuickAccess .notify-launch{width:100%;display:flex;align-items:center;gap:13px;text-align:left;padding:16px 17px;border:1px solid #29496f;border-radius:18px;background:linear-gradient(125deg,#102b4e 0%,#183f68 62%,#24547c 100%);color:#fff;box-shadow:0 12px 26px rgba(16,43,78,.2);cursor:pointer;touch-action:manipulation}
+#notificationQuickAccess .notify-icon{width:46px;height:46px;display:grid;place-items:center;flex:0 0 46px;border-radius:15px;background:linear-gradient(145deg,#f7df9b,#e8bd60);font-size:23px}
+#notificationQuickAccess .notify-copy{flex:1;min-width:0}
+#notificationQuickAccess .notify-copy b{display:block;color:#fff!important;font-size:16px;font-weight:900;letter-spacing:.2px}
+#notificationQuickAccess .notify-copy small{display:block;color:#dce8f5!important;font-size:11px;line-height:1.55;margin-top:4px}
+#notificationQuickAccess .notify-arrow{color:#f4d58d!important;font-size:28px;font-weight:900}
+/* Standalone dashboard canvas */
+#notificationPanel:not(.hidden){background:#f2f6fb!important;color:#102b4e!important;padding:0 16px 24px!important;border:0!important}
+#notificationPanel .notify-dashboard-head{position:relative!important;top:auto!important;margin:0 -16px 16px!important;padding:calc(25px + env(safe-area-inset-top)) 18px 23px!important;border:0!important;border-bottom:4px solid #e5bd67!important;border-radius:0 0 23px 23px!important;background:radial-gradient(circle at 88% 12%,rgba(255,255,255,.13),transparent 32%),linear-gradient(125deg,#0b2342 0%,#12365e 55%,#24547c 100%)!important;box-shadow:0 12px 28px rgba(11,35,66,.2)!important}
+#notificationPanel .notify-eyebrow{color:#f3d58d!important;font-size:10px!important;font-weight:900!important;letter-spacing:2px!important}
+#notificationPanel .notify-dashboard-head h2{color:#fff!important;font-size:clamp(23px,5.5vw,31px)!important;line-height:1.3!important;font-weight:950!important;margin:7px 0!important;text-shadow:0 2px 12px rgba(0,0,0,.22)}
+#notificationPanel .notify-dashboard-head p{color:#e2edf8!important;font-size:12px!important;line-height:1.65!important;margin:5px 0 0!important;max-width:520px}
+#notificationPanel .notify-close{background:#fff!important;color:#102b4e!important;border:1px solid #e5bd67!important;border-radius:11px!important;font-weight:900!important;padding:10px 13px!important;box-shadow:0 4px 12px #071a3022}
+#notificationPanel .notify-search-row{display:flex!important;align-items:center!important;gap:10px!important;margin:0 0 13px!important;padding:5px 13px!important;min-height:52px!important;background:#fff!important;border:1px solid #d7e1ed!important;border-radius:15px!important;box-shadow:0 5px 16px rgba(16,43,78,.07)!important}
+#notificationPanel .notify-search-icon{color:#244f79!important}
+#notificationPanel .notify-search-row input{width:100%!important;min-width:0!important;background:#fff!important;color:#102b4e!important;font-size:13px!important;border:0!important;outline:0!important}
+#notificationPanel .notify-search-row input::placeholder{color:#718096!important;opacity:1}
+#notificationPanel .notify-live-caption{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:8px!important;padding:12px 13px!important;margin:0 0 8px!important;background:#e6eef7!important;border:1px solid #cfdeed!important;border-radius:14px!important;color:#173b61!important;font-size:11px!important;line-height:1.55!important}
+#notificationPanel .notify-live-caption span{color:#173b61!important}
+#notificationPanel .notify-live-count{margin-left:auto!important;background:#102b4e!important;color:#fff!important;padding:5px 9px!important;border-radius:30px!important;font-weight:900!important}
+#notificationPanel .notify-updated{color:#52647b!important;font-size:11px!important;margin:8px 2px 14px!important}
+#notificationPanel .notify-card-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px!important}
+#notificationPanel .notify-job-card{background:#fff!important;color:#102b4e!important;border:1px solid #dbe4ef!important;border-radius:17px!important;padding:15px!important;box-shadow:0 7px 20px rgba(16,43,78,.07)!important}
+#notificationPanel .notify-job-card *{color:#102b4e}
+#notificationPanel .notify-job-title{color:#102b4e!important;font-size:15px!important;font-weight:900!important;line-height:1.5!important}
+#notificationPanel .notify-org,#notificationPanel .notify-field span{color:#60748b!important}
+#notificationPanel .notify-status{font-weight:900!important}
+#notificationPanel .notify-note{margin-top:16px!important;padding:14px!important;background:#e6eef7!important;border:1px solid #cfdeed!important;border-radius:14px!important;color:#274765!important;font-size:11px!important;line-height:1.7!important}
+#notificationPanel .notify-note *{color:#274765!important}
+#notifyDetail{background:rgba(5,20,39,.78)!important}
+#notifyDetail .notify-detail-sheet{background:#fff!important;color:#102b4e!important;border:1px solid #d7e1ed!important;border-radius:22px!important}
+#notifyDetail .notify-detail-sheet *{color:#102b4e}
+#notifyDetail .notify-detail-close,#notifyDetail .notify-detail-link{background:#102b4e!important;color:#fff!important;border-color:#102b4e!important}
+@media(max-width:600px){
+ #notificationPanel:not(.hidden){padding:0 12px 20px!important}
+ #notificationPanel .notify-dashboard-head{margin:0 -12px 14px!important;padding:calc(22px + env(safe-area-inset-top)) 14px 20px!important;border-radius:0 0 20px 20px!important}
+ #notificationPanel .notify-card-grid{grid-template-columns:1fr!important;gap:10px!important}
+ #notificationPanel .notify-job-card{padding:14px!important}
+ #notificationPanel .notify-close{padding:8px 10px!important;font-size:11px!important}
+}
+@media(prefers-reduced-motion:no-preference){#boards .board-tile:active{transform:scale(.985)}#notificationQuickAccess .notify-launch:active{transform:scale(.99)}}
+</style>
+</body></html>
