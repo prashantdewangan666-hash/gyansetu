@@ -1581,7 +1581,17 @@ function resetMode(){subject=topic="";test="";setElementDisabled("start",true);$
 $("fullMockChoice").addEventListener("click",()=>{board=window.__cgSelectedBoard||board;examList=exams[board]||[];subjects=getSubjectsForBoard(board);$("exam").value="";renderExamOptions();activeMode="full";test="full";subject=topic="";hideExamViews();reveal("examPanel");$("examHeading").textContent=board+" — Full Mock Test के लिए परीक्षा चुनें";$("examCount").textContent=board+" की "+examList.length+" परीक्षाएँ उपलब्ध हैं। परीक्षा चुनकर आगे बढ़ें।";goTo("examPanel")});
 let selectedSubjects=[],selectedTopics=[],selectedParentTopics=[];
 function topicId(subjectName,parent,child){return subjectName+"|||"+parent+"|||"+child}
-function getSubjectTopicMap(name){const parents=getTopicsForSubject(name);return parents.map(parent=>{const own=topicSubtopics[name]&&topicSubtopics[name][parent];const global=topicSubtopics[parent]&&Object.values(topicSubtopics[parent]).flat();return {parent,children:own||global||[parent]}})}
+function getSubjectTopicMap(name){
+ const computerAliases=["कंप्यूटर एवं सूचना प्रौद्योगिकी","कम्प्यूटर एवं सूचना प्रौद्योगिकी","कंप्यूटर","कम्प्यूटर","कम्प्यूटर की सामान्य जानकारी","कंप्यूटर की सामान्य जानकारी","Computer","Computer Knowledge","Computer Awareness"];
+ const canonicalName=computerAliases.includes(name)?"कंप्यूटर एवं सूचना प्रौद्योगिकी":name;
+ const parents=getTopicsForSubject(name);
+ const subjectMap=topicSubtopics[canonicalName]||topicSubtopics[name]||{};
+ return parents.map(parent=>{
+  const own=subjectMap[parent];
+  const global=topicSubtopics[parent]&&Object.values(topicSubtopics[parent]).flat();
+  return {parent,children:Array.isArray(own)&&own.length?own:(Array.isArray(global)&&global.length?global:[parent])};
+ });
+}
 let currentSubject="",currentTopic="";
 function renderSubjectChoices(){
  const host=$("subjectCards");host.replaceChildren();
