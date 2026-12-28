@@ -877,7 +877,7 @@ main{max-width:1120px}
  <div class="bottom-actionbar topic-actionbar"><label>प्रश्न संख्या<select id="topicQuestionCount"><option value="10">10</option><option value="25" selected>25</option><option value="50">50</option><option value="75">75</option><option value="100">100</option></select></label><button id="start" class="primary" disabled>टेस्ट जनरेट करें</button></div>
 </section>
 <section class="panel hidden" id="aiTestView">
-<div id="examToolbar" class="paper-toolbar"><div class="paper-menu-wrap"><button type="button" class="secondary-action paper-menu-button" id="paperQuestionMenu" aria-label="मेन्यू खोलें">⋮</button></div><button type="button" id="downloadTestPaper" class="mini-download-btn toolbar-download-btn" title="पूरा प्रश्नपत्र डाउनलोड करें" aria-label="पूरा प्रश्नपत्र डाउनलोड करें">↓ डाउनलोड</button><div id="paperTopTimer" class="paper-top-timer">⏱ <b id="sideTimerValue">--:--</b></div></div><div id="paperQuestionDrawer" class="paper-question-drawer hidden"><div class="drawer-head"><b>पेपर मेन्यू</b><button type="button" class="secondary-action" id="closeQuestionDrawer">बंद करें ✕</button></div><div class="drawer-actions"><button type="button" class="secondary-action" id="showQuestionNumbers">प्रश्न संख्या</button><button type="button" class="secondary-action" id="zoomOut">A− छोटा</button><button type="button" class="secondary-action" id="zoomIn">A+ बड़ा</button><button type="button" class="secondary-action" id="exitAiTest">डैशबोर्ड</button></div><div id="paperSectionTabs" class="paper-section-tabs"></div><div id="paperQuestionNumbers" class="paper-number-grid hidden"></div><p class="hint">सेक्शन चुनें या प्रश्न नंबर टैप करें। प्रश्न नंबर टैप करते ही उसी प्रश्न वाले पेज पर पहुँचेंगे। हरे नंबरों के उत्तर चुने जा चुके हैं।</p></div>
+<div id="examToolbar" class="paper-toolbar"><div class="paper-menu-wrap"><button type="button" class="secondary-action paper-menu-button" id="paperQuestionMenu" aria-label="मेन्यू खोलें">⋮</button></div><button type="button" id="downloadTestPaper" class="mini-download-btn toolbar-download-btn" title="पूरा प्रश्नपत्र डाउनलोड करें" aria-label="पूरा प्रश्नपत्र डाउनलोड करें">↓ डाउनलोड</button><div id="paperTopTimer" class="paper-top-timer">⏱ <b id="sideTimerValue">--:--</b></div></div><div id="paperQuestionDrawer" class="paper-question-drawer hidden"><div class="drawer-head"><b>पेपर मेन्यू</b><button type="button" class="secondary-action" id="closeQuestionDrawer">बंद करें ✕</button></div><div class="drawer-actions"><button type="button" class="secondary-action" id="showQuestionNumbers">प्रश्न संख्या</button><button type="button" class="secondary-action" id="zoomOut">A− छोटा</button><button type="button" class="secondary-action" id="zoomIn">A+ बड़ा</button><button type="button" class="secondary-action" id="exitAiTest">डैशबोर्ड</button></div><div id="paperQuestionNumbers" class="paper-number-grid hidden"></div><p class="hint">किसी भी प्रश्न नंबर को टैप करके सीधे उस प्रश्न पर जाएँ। हरे नंबरों के उत्तर चुने जा चुके हैं।</p></div>
 
 <div id="aiQuestions" class="a4-paper"></div>
 <div id="aiResult" class="selection hidden"></div></section>
@@ -1556,14 +1556,10 @@ function renderPaperView(){
  updateExamStatus();renderQuestionNumberGrid();
 }
 function renderQuestionNumberGrid(){
- const host=$("paperQuestionNumbers"),tabs=$("paperSectionTabs"),topTabs=$("paperSectionTabsTop");if(!host)return;
- const groups=getQuestionSections();
- const tabMarkup=groups.map(g=>'<button type="button" class="paper-section-tab" data-section-start="'+g.indices[0]+'"><span>'+escapeExamHtml(g.name)+'</span><b>'+g.indices.length+'</b></button>').join("");
- if(tabs)tabs.innerHTML=tabMarkup;if(topTabs)topTabs.innerHTML=tabMarkup;
- host.innerHTML=groups.map(g=>'<div class="paper-number-group"><div class="paper-number-group-title">'+escapeExamHtml(g.name)+' <span>'+g.indices.length+' प्रश्न</span></div><div class="paper-number-group-grid">'+g.indices.map(i=>'<button type="button" class="paper-number '+(answers[i]!==null&&answers[i]!==undefined?'done':'')+'" data-jump-question="'+i+'">'+(i+1)+'</button>').join("")+'</div></div>').join("");
+ const host=$("paperQuestionNumbers");if(!host)return;
+ host.innerHTML=activeAiQuestions.map((q,i)=>'<button type="button" class="paper-number '+(answers[i]!==null&&answers[i]!==undefined?'done':'')+'" data-jump-question="'+i+'">'+(i+1)+'</button>').join("");
  const jumpToQuestion=i=>{paperPageIndex=Math.floor(i/PAPER_PAGE_SIZE);renderPaperView();$("paperQuestionDrawer").classList.add("hidden");$("paperQuestionNumbers").classList.add("hidden");};
  host.querySelectorAll("[data-jump-question]").forEach(b=>b.addEventListener("click",()=>jumpToQuestion(Number(b.dataset.jumpQuestion))));
- [tabs,topTabs].filter(Boolean).forEach(tabHost=>tabHost.querySelectorAll("[data-section-start]").forEach(b=>b.addEventListener("click",()=>jumpToQuestion(Number(b.dataset.sectionStart)))));
 }
 $("paperQuestionMenu").addEventListener("click",()=> $("paperQuestionDrawer").classList.toggle("hidden"));
 $("showQuestionNumbers").addEventListener("click",()=>{$("paperQuestionNumbers").classList.toggle("hidden");renderQuestionNumberGrid();});
