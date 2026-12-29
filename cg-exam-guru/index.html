@@ -1611,8 +1611,7 @@ const getSubjectsForExamBase=getSubjectsForExam;
 getSubjectsForExam=function(){
  const list=getSubjectsForExamBase();
  const computer="कंप्यूटर एवं सूचना प्रौद्योगिकी";
- if(!list.includes(computer))list.push(computer);
- return [...new Set(list)];
+ return [computer,...new Set(list.filter(x=>x!==computer))];
 };
 topics["भारतीय दर्शन, कला, साहित्य एवं संस्कृति"]=["भारतीय दर्शन का परिचय एवं स्रोत","वैदिक एवं उपनिषदिक दर्शन","षड्दर्शन: आस्तिक दर्शन","चार्वाक एवं अन्य नास्तिक दर्शन","बौद्ध दर्शन","जैन दर्शन","भक्ति एवं सूफी दर्शन परंपरा","भारतीय कला एवं स्थापत्य","भारतीय साहित्य एवं भाषाएँ","धर्म, संप्रदाय एवं सांस्कृतिक परंपराएँ"];
 topicSubtopics["भारतीय दर्शन, कला, साहित्य एवं संस्कृति"]={
@@ -1698,7 +1697,7 @@ function getTopicsForSubject(name){
  if(mappedSubtopics&&typeof mappedSubtopics==="object"&&Object.keys(mappedSubtopics).length)return Object.keys(mappedSubtopics);
  return [];
 }
-function getSubjectsForBoard(b){const cgCore=["छत्तीसगढ़ का प्राचीन इतिहास","छत्तीसगढ़ का मध्यकालीन इतिहास","छत्तीसगढ़ का आधुनिक इतिहास","छत्तीसगढ़ का भूगोल","छत्तीसगढ़ की जनजातियाँ","छत्तीसगढ़ की कला एवं संस्कृति","छत्तीसगढ़ की अर्थव्यवस्था","छत्तीसगढ़ समसामयिकी"];const common=[...profileKeys.india,...profileKeys.science,...profileKeys.apt];let list;if(b==="CGPSC")list=[...cgCore,...common,"कंप्यूटर एवं सूचना प्रौद्योगिकी","विश्व इतिहास","विश्व का भूगोल","भारतीय दर्शन, कला एवं संस्कृति","छत्तीसगढ़ी भाषा एवं साहित्य"];else if(b==="CG SSB")list=[...cgCore,"कंप्यूटर एवं सूचना प्रौद्योगिकी","सामान्य अध्ययन","सामान्य मानसिक योग्यता","सामान्य गणित","सामान्य हिन्दी","General English"];else if(b==="CG व्यापम")list=[...cgCore,...common,"कंप्यूटर एवं सूचना प्रौद्योगिकी","हिंदी व्याकरण","हिंदी शब्द ज्ञान एवं बोध","English Comprehension"];else list=[...cgCore,...common,"कंप्यूटर एवं सूचना प्रौद्योगिकी","हिंदी व्याकरण","हिंदी शब्द ज्ञान एवं बोध","English Comprehension"];return [...new Set(list)]}
+function getSubjectsForBoard(b){const cgCore=["छत्तीसगढ़ का प्राचीन इतिहास","छत्तीसगढ़ का मध्यकालीन इतिहास","छत्तीसगढ़ का आधुनिक इतिहास","छत्तीसगढ़ का भूगोल","छत्तीसगढ़ की जनजातियाँ","छत्तीसगढ़ की कला एवं संस्कृति","छत्तीसगढ़ की अर्थव्यवस्था","छत्तीसगढ़ समसामयिकी"];const common=[...profileKeys.india,...profileKeys.science,...profileKeys.apt];let list;if(b==="CGPSC")list=[...cgCore,...common,"कंप्यूटर एवं सूचना प्रौद्योगिकी","विश्व इतिहास","विश्व का भूगोल","भारतीय दर्शन, कला एवं संस्कृति","छत्तीसगढ़ी भाषा एवं साहित्य"];else if(b==="CG SSB")list=[...cgCore,"कंप्यूटर एवं सूचना प्रौद्योगिकी","सामान्य अध्ययन","सामान्य मानसिक योग्यता","सामान्य गणित","सामान्य हिन्दी","General English"];else if(b==="CG व्यापम")list=[...cgCore,...common,"कंप्यूटर एवं सूचना प्रौद्योगिकी","हिंदी व्याकरण","हिंदी शब्द ज्ञान एवं बोध","English Comprehension"];else list=[...cgCore,...common,"कंप्यूटर एवं सूचना प्रौद्योगिकी","हिंदी व्याकरण","हिंदी शब्द ज्ञान एवं बोध","English Comprehension"];return ["कंप्यूटर एवं सूचना प्रौद्योगिकी",...new Set(list.filter(x=>x!=="कंप्यूटर एवं सूचना प्रौद्योगिकी"))]}
 let subjects=[];
 let board=window.__cgSelectedBoard||"",exam="",subject="",topic="",test="",examList=[];
 const $=id=>document.getElementById(id);
