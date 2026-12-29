@@ -59,3 +59,37 @@ body.z2h-focus #chatMic{width:100%;max-width:360px;padding:16px;font-size:17px;b
 .quick-ai-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
 .quick-ai-card{min-height:58px}
 @media(max-width:520px){.quick-ai-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+/* Speaking Studio: dedicated icon grid + separate focused screen */
+.speaking-studio-launch{max-width:1050px;margin:14px auto 18px;padding:0 16px}
+.studio-title{display:flex;align-items:center;gap:10px;margin-bottom:11px}
+.studio-title>span{display:grid;place-items:center;width:39px;height:39px;border-radius:12px;background:#fff0c9;font-size:21px}
+.studio-title h2{font-size:17px;margin:0;color:var(--navy)}
+.studio-title p{font-size:12px;margin:2px 0 0;color:var(--muted)}
+.studio-launch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.studio-launch-card{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:15px 8px;border:1px solid #ead9ad;border-radius:16px;background:#fffdf6;color:var(--navy);box-shadow:0 5px 16px rgba(23,35,59,.07);cursor:pointer}
+.studio-launch-card:active{transform:scale(.97)}
+.studio-launch-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:#fff0c9;font-size:26px}
+.studio-launch-card b{font-size:13px}
+.studio-launch-card small{font-size:11px;color:var(--muted)}
+.voice-dashboard{position:fixed;inset:0;z-index:9999;overflow-y:auto;background:#f7f8fb;padding:0 0 28px}
+.voice-dashboard[hidden],.voice-practice-pane[hidden]{display:none!important}
+.voice-dashboard-bar{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:13px 16px;background:#17233b;color:white;box-shadow:0 3px 12px #17233b22}
+.voice-back{border:0;background:#ffffff20;color:white;padding:9px 13px;border-radius:10px;font-weight:700}
+.voice-live-dot{color:#e8bd58}
+.voice-dashboard-content{max-width:680px;margin:0 auto;padding:18px 15px}
+.voice-screen-title{text-align:center;margin:4px 0 18px}
+.voice-screen-title>span{font-size:38px}
+.voice-screen-title h1{font-size:23px;margin:5px 0;color:#17233b}
+.voice-screen-title p{margin:0;color:#687287;font-size:13px}
+#voiceGuruMount>.spoken-guru,#voiceCoachMount>.coach{display:block!important;margin:0 auto;max-width:620px}
+#voiceGuruMount .guru-settings,#voiceGuruMount .guru-transcript,#voiceGuruMount .guru-privacy,#voiceGuruMount #testVoice,#voiceGuruMount .handsfree{display:none!important}
+#voiceGuruMount .guru-controls{display:flex;flex-direction:column;align-items:center;gap:12px}
+#voiceGuruMount #guruStart,#voiceGuruMount #guruStop{width:100%;max-width:340px;min-height:52px}
+#voiceGuruMount .guru-call-head{justify-content:center;text-align:center;flex-direction:column}
+#voiceGuruMount .guru-wave{height:65px}
+#voiceCoachMount .chat,#voiceCoachMount .chat-form,#voiceCoachMount #voiceMode{display:none!important}
+#voiceCoachMount .coach-top{justify-content:center}
+#voiceCoachMount .coach-tools{justify-content:center}
+#voiceCoachMount #chatMic{width:100%;max-width:340px;min-height:54px;background:#16845a;color:white;border:0;font-size:16px}
+@media(max-width:520px){.studio-launch-card{padding:13px 5px}.voice-dashboard-content{padding:14px 12px}}
