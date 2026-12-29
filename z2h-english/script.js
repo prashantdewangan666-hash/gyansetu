@@ -28,7 +28,7 @@ stats();render("zero");
 (()=>{
  const root=document.getElementById("spokenGuru"); if(!root)return;
  const el=id=>document.getElementById(id);
- const SR=window.webkitSpeechRecognition;
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  let callActive=false,recognition=null,listening=false,speaking=false,processing=false,restartTimer=null;
  const questions=[
   {test:/how are you|how're you|how r u/i,reply:"I am fine, thank you! How are you today?"},
@@ -51,14 +51,16 @@ stats();render("zero");
  function stopMic(){if(restartTimer){clearTimeout(restartTimer);restartTimer=null}if(recognition){try{recognition.abort()}catch(e){}recognition=null}listening=false}
  function speak(text){return new Promise(resolve=>{
    stopMic();
-   if(!("speechSynthesis" in window)){setState("ready","इस browser में आवाज़ चलाने की सुविधा नहीं है।");resolve();return}
-   speechSynthesis.cancel();speaking=true;setState("speaking");
-   const accentMap={in:"en-IN",us:"en-US",uk:"en-GB"};
-   const u=new SpeechSynthesisUtterance(text);u.lang=accentMap[el("guruAccent")?.value]||"en-IN";u.rate=Number(el("guruSpeed")?.value||1);
-   const voices=speechSynthesis.getVoices();const voice=voices.find(v=>v.lang.toLowerCase()===u.lang.toLowerCase())||voices.find(v=>v.lang.toLowerCase().startsWith(u.lang.slice(0,2).toLowerCase()));if(voice)u.voice=voice;
-   u.onend=()=>{speaking=false;resolve()};
-   u.onerror=()=>{speaking=false;resolve()};
-   speechSynthesis.speak(u);
+   if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined"){speaking=false;setState("ready","इस browser में voice output उपलब्ध नहीं है।");resolve();return}
+   try{
+    window.speechSynthesis.cancel();speaking=true;setState("speaking");
+    const accentMap={in:"en-IN",us:"en-US",uk:"en-GB"};
+    const u=new SpeechSynthesisUtterance(text);u.lang=accentMap[el("guruAccent")?.value]||"en-IN";u.rate=Number(el("guruSpeed")?.value||1);
+    const voices=window.speechSynthesis.getVoices();const voice=voices.find(v=>v.lang.toLowerCase()===u.lang.toLowerCase())||voices.find(v=>v.lang.toLowerCase().startsWith(u.lang.slice(0,2).toLowerCase()));if(voice)u.voice=voice;
+    let finished=false;const done=()=>{if(finished)return;finished=true;speaking=false;resolve()};
+    u.onend=done;u.onerror=done;window.speechSynthesis.speak(u);
+    setTimeout(done,12000);
+   }catch(err){speaking=false;setState("ready","Voice playback शुरू नहीं हो पाया।");resolve()}
  })}
  function answerFor(text){const s=text.trim();for(const q of questions)if(q.test.test(s))return q.reply;
   if(/^(yes|yeah|yep)\b/i.test(s))return "Great! Can you tell me a little more?";
@@ -82,11 +84,15 @@ stats();render("zero");
   }catch(e){listening=false;setState("ready","माइक चालू नहीं हुआ। Chrome में Microphone permission Allow करें।")}
  }
  async function startCall(){if(callActive)return;
-  callActive=true;el("guruStart").disabled=true;el("guruStop").disabled=false;setState("thinking");
-  // Keep cancel() and speak() inside the user's click gesture to unlock mobile audio.
-  speechSynthesis.cancel();
-  const greeting="Namaste! I am your Spoken Guru. How are you today?";bubble("Guru",greeting);await speak(greeting);
-  if(callActive){restartTimer=setTimeout(()=>{restartTimer=null;startListening()},500)}
+  callActive=true;el("guruStart").disabled=true;el("guruStop").disabled=false;setState("thinking","कॉल शुरू हो रही है…");
+  if("speechSynthesis" in window){try{window.speechSynthesis.cancel()}catch(err){}}
+  const greeting="Namaste! I am your Spoken Guru. How are you today?";
+  bubble("Guru",greeting);
+  try{await speak(greeting)}catch(err){}
+  if(callActive){
+   if(!SR){setState("ready","आपका browser voice सुनने को support नहीं करता। Android Chrome में खोलें और Microphone permission Allow करें।");el("guruStart").disabled=false;el("guruStop").disabled=true;callActive=false;return}
+   restartTimer=setTimeout(()=>{restartTimer=null;startListening()},350);
+  }
  }
  function endCall(){callActive=false;stopMic();processing=false;speaking=false;if("speechSynthesis"in window)speechSynthesis.cancel();el("guruStart").disabled=false;el("guruStart").textContent="📞 Start Call (बात शुरू करें)";el("guruStop").disabled=true;setState("ready","कॉल समाप्त हो गई।")}
  el("guruStart").addEventListener("click",startCall);el("guruStop").addEventListener("click",endCall);
