@@ -447,9 +447,10 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{
 .btn.outline,.outline,.secondary{color:#187fbe!important}
 </style></head>
 <body><header class="topbar"><a class="brand" href="#"><span class="brand-mark">Z2H</span><span>Z2H <b>ENGLISH</b><small>ZERO TO HERO</small></span></a><div class="top-stats"><span id="xp">0 XP</span><span id="streak">🔥 1 day</span><span id="rank">Zero</span></div></header><section class="welcome panel"><p class="eyebrow">YOUR ENGLISH JOURNEY STARTS HERE</p><h1>सीखो। बोलो। <em>आत्मविश्वास बढ़ाओ।</em></h1><p>Zero से शुरू करें और रोज़ अभ्यास के साथ Advanced Fluent Speaking तक पहुँचें।</p><div class="level-line"><span id="levelLabel">Zero Level</span><span id="progressText">0% completed</span></div><div class="progress"><i id="progressBar"></i></div></section>
-<section class="profile-picker panel unified-mode" id="profilePicker" aria-label="Unified learning mode">
- <div class="unified-mode-badge"><span>🚀</span><div><b>Zero to Hero — Basic to Advanced Fluent Speaking</b><small>एक ही AI मोड · आपकी मौजूदा क्षमता के अनुसार अपने आप सीखने का स्तर बदलेगा</small></div></div>
+<section class="profile-picker panel unified-mode" id="profilePicker" aria-label="Zero to Hero English course">
+ <div class="unified-mode-badge"><span>🚀</span><div><b>Zero to Hero — Basic to Advanced Fluent Speaking</b><small>एक ही AI मोड · अपनी सुविधा के अनुसार सीखने का स्तर चुनें और अभ्यास शुरू करें</small></div></div>
  <p class="profile-status" id="profileStatus">आपका AI गुरु आपकी बातचीत और अभ्यास को समझकर Zero से Advanced Fluent Speaking तक धीरे-धीरे आगे बढ़ाएगा।</p>
+ <div class="roadmap" id="roadmap" aria-label="Zero to Hero learning levels"><button class="stage active" data-stage="zero">🌱 Level 1 · Zero</button><button class="stage" data-stage="beginner">📘 Level 2 · Beginner</button><button class="stage" data-stage="intermediate">💬 Level 3 · Intermediate</button><button class="stage" data-stage="hero">🚀 Level 4 · Hero</button></div>
 </section>
 <section class="speaking-studio-launch" aria-label="Speaking Studio">
  
@@ -546,7 +547,7 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{
 </section><main class="layout">
 
 
-<section class="section-head"><h2>अपना कोर्स चुनें</h2><p>Zero से Hero तक</p></section><section class="roadmap" id="roadmap"><button class="stage active" data-stage="zero">🌱 Level 1 · Zero</button><button class="stage" data-stage="beginner">📘 Level 2 · Beginner</button><button class="stage" data-stage="intermediate">💬 Level 3 · Intermediate</button><button class="stage" data-stage="hero">🚀 Level 4 · Hero</button></section>
+
 <section class="lesson-area panel" id="lessonArea" hidden><p id="lessonEyebrow">LEVEL 1 · ZERO</p><h2 id="lessonTitle">Lesson 1: Greetings — अभिवादन</h2><p id="lessonIntro"></p><div class="lesson-grid"><article class="lesson-card"><h3>सीखें (Learn)</h3><div id="learnContent"></div></article><article class="lesson-card"><h3>बोलकर अभ्यास</h3><div id="speakContent"></div><button class="btn primary" id="listenAll">🔊 सभी वाक्य सुनें</button><button class="btn outline" id="micBtn">🎙️ बोलकर जाँचें</button><p id="speechStatus"></p></article></div><article class="lesson-card"><h3>Sentence Builder</h3><div id="wordBank"></div><p id="sentenceAnswer"></p><button class="btn outline" id="clearSentence">Clear</button><button class="btn primary" id="checkSentence">जवाब जाँचें</button><span id="builderFeedback"></span></article><article class="lesson-card"><h3>Quick Quiz</h3><div id="quizContent"></div><button class="btn primary" id="submitQuiz">Quiz Submit करें</button><span id="quizResult"></span></article><button class="btn gold" id="completeLesson">✓ Lesson Complete · +20 XP</button></section>
 
 <button class="btn outline z2h-back" type="button" data-z2h-back hidden>← वापस Home</button></main><footer>© Z2H English · Learn at your pace, speak with confidence.</footer><script>document.addEventListener("DOMContentLoaded",function(){
