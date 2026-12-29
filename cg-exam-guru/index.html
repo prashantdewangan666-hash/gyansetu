@@ -2007,7 +2007,7 @@ async function generateAiTest(){
  const count=test==="full"?(board==="CG SSB"&&/समूह 02.*उपसमूह 02|समूह-2.*उप समूह.?02/i.test(exam)?100:paperName.includes("दोनों पेपर")?200:100):(Number($("topicQuestionCount").value)||25);
   const questionLanguage=(test==="full"?$("fullMockLanguage")?.value:$("topicLanguage")?.value)||"hi";
   const languageInstruction=questionLanguage==="en"?"Generate the entire question paper in English only. Write every question, all four options, answer explanations, instructions, and question-related text in clear, grammatically correct English. Keep proper nouns and official Indian/Chhattisgarh terms accurate.":"प्रश्न, चारों विकल्प, उत्तर की व्याख्या और प्रश्न-संबंधी सभी सामग्री स्पष्ट एवं शुद्ध हिंदी में दें।";
- const batchSize=40,totalBatches=Math.ceil(count/batchSize),testMode="offline";
+ const batchSize=25,totalBatches=Math.ceil(count/batchSize),testMode="offline";
  const examType=board==="CGPSC"?"cg_state":board==="CG SSB"?"cg_ssb":"cg_vyapam",scope=test==="full"?"full_exam":"subtopic",mockSubjects=subjects;
  const selectedTopicMap=selectedSubjects.map(name=>({subject:name,topics:selectedTopics.filter(id=>id.startsWith(name+"|||")).map(id=>{const p=id.split("|||");return p[1]+" → "+p[2]})})).filter(x=>x.topics.length);
  const topicLabel=test==="full"?(paperName+" — "+exam+" का पूर्ण पेपर — बोर्ड "+board+" — परीक्षा-विशिष्ट विषय: "+mockSubjects.join(", ")+" — आधिकारिक सिलेबस और उपलब्ध अंक-विभाजन के अनुसार संतुलित प्रश्न वितरण"):("चयनित विषय-टॉपिक मैप: "+selectedTopicMap.map(x=>x.subject+": "+x.topics.join(", ")).join(" | "));
@@ -2032,7 +2032,7 @@ async function generateAiTest(){
 
    return data.questions;
   };
-  // Generate at most two unchanged batches concurrently. This shortens total wait
+  // Generate up to three smaller unchanged batches concurrently. This shortens total wait
   // without changing the exam prompt, syllabus, formats, options, answers or checks.
   const batchResults=[];
   for(let waveStart=0;waveStart<totalBatches;waveStart+=2){
