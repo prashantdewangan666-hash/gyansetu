@@ -1582,7 +1582,7 @@ apt:["गणित","तार्किक क्षमता","English Grammar"
 };
 function getSubjectsForExam(){
  const n=(exam+" "+board).toLowerCase(),p=$("paperName")?.value||"";
- if(board==="CG SSB"&&/समूह 02.*उपसमूह 02|समूह-2.*उप समूह.?02/i.test(exam))return ["कम्प्यूटर की सामान्य जानकारी","सामान्य अध्ययन","छत्तीसगढ़ सामान्य ज्ञान","सामान्य मानसिक योग्यता","सामान्य गणित","सामान्य हिन्दी","General English"];
+ if(board==="CG SSB"&&/समूह 02.*उपसमूह 02|समूह-2.*उप समूह.?02/i.test(exam))return ["कंप्यूटर एवं सूचना प्रौद्योगिकी","सामान्य अध्ययन","छत्तीसगढ़ सामान्य ज्ञान","सामान्य मानसिक योग्यता","सामान्य गणित","सामान्य हिन्दी","General English"];
  if(board==="CGPSC"&&/राज्य सेवा परीक्षा/.test(exam)){
   if(/Tier-I|Paper-I|General Studies/.test(p))return [...profileKeys.india.slice(0,7),"भारतीय दर्शन, कला, साहित्य एवं संस्कृति","पर्यावरण एवं पारिस्थितिकी",...profileKeys.cg,"छत्तीसगढ़ी साहित्य एवं भाषा"];
   if(/Tier-II|Paper-II|Aptitude/.test(p))return ["अंतरवैयक्तिक एवं संचार कौशल","तार्किक एवं विश्लेषणात्मक क्षमता","निर्णय क्षमता एवं समस्या समाधान","सामान्य मानसिक योग्यता","मूलभूत संख्यात्मक योग्यता","आँकड़ों का विश्लेषण एवं व्याख्या","सामान्य हिन्दी बोध","छत्तीसगढ़ी भाषा"];
@@ -1607,7 +1607,14 @@ if(/PET|प्री-इंजीनियरिंग/.test(n))return ["गण�
 
  
 // CG व्यापम की परीक्षा-विशिष्ट सूची में कंप्यूटर एवं सूचना प्रौद्योगिकी विषय भी उपलब्ध रखें।
+// Keep Computer & IT directly selectable in every exam-specific subject list.
 const getSubjectsForExamBase=getSubjectsForExam;
+getSubjectsForExam=function(){
+ const list=getSubjectsForExamBase();
+ const computer="कंप्यूटर एवं सूचना प्रौद्योगिकी";
+ if(!list.includes(computer))list.push(computer);
+ return [...new Set(list)];
+};
 getSubjectsForExam=function(){
  const list=getSubjectsForExamBase();
  if(board==="CG व्यापम"&&!list.includes("कंप्यूटर एवं सूचना प्रौद्योगिकी"))list.push("कंप्यूटर एवं सूचना प्रौद्योगिकी");
@@ -1698,7 +1705,7 @@ function getTopicsForSubject(name){
  if(mappedSubtopics&&typeof mappedSubtopics==="object"&&Object.keys(mappedSubtopics).length)return Object.keys(mappedSubtopics);
  return [];
 }
-function getSubjectsForBoard(b){const cgCore=["छत्तीसगढ़ का प्राचीन इतिहास","छत्तीसगढ़ का मध्यकालीन इतिहास","छत्तीसगढ़ का आधुनिक इतिहास","छत्तीसगढ़ का भूगोल","छत्तीसगढ़ की जनजातियाँ","छत्तीसगढ़ की कला एवं संस्कृति","छत्तीसगढ़ की अर्थव्यवस्था","छत्तीसगढ़ समसामयिकी"];const common=[...profileKeys.india,...profileKeys.science,...profileKeys.apt];if(b==="CGPSC")return [...cgCore,...common,"कंप्यूटर एवं सूचना प्रौद्योगिकी","विश्व इतिहास","विश्व का भूगोल","भारतीय दर्शन, कला एवं संस्कृति","छत्तीसगढ़ी भाषा एवं साहित्य"];if(b==="CG SSB")return [...cgCore,"कम्प्यूटर की सामान्य जानकारी","सामान्य अध्ययन","सामान्य मानसिक योग्यता","सामान्य गणित","सामान्य हिन्दी","General English"];if(b==="CG व्यापम")return [...cgCore,...common,"कंप्यूटर एवं सूचना प्रौद्योगिकी","हिंदी व्याकरण","हिंदी शब्द ज्ञान एवं बोध","English Comprehension"];return [...cgCore,...common,"कम्प्यूटर एवं सूचना प्रौद्योगिकी","हिंदी व्याकरण","हिंदी शब्द ज्ञान एवं बोध","English Comprehension"]}
+function getSubjectsForBoard(b){const cgCore=["छत्तीसगढ़ का प्राचीन इतिहास","छत्तीसगढ़ का मध्यकालीन इतिहास","छत्तीसगढ़ का आधुनिक इतिहास","छत्तीसगढ़ का भूगोल","छत्तीसगढ़ की जनजातियाँ","छत्तीसगढ़ की कला एवं संस्कृति","छत्तीसगढ़ की अर्थव्यवस्था","छत्तीसगढ़ समसामयिकी"];const common=[...profileKeys.india,...profileKeys.science,...profileKeys.apt];let list;if(b==="CGPSC")list=[...cgCore,...common,"कंप्यूटर एवं सूचना प्रौद्योगिकी","विश्व इतिहास","विश्व का भूगोल","भारतीय दर्शन, कला एवं संस्कृति","छत्तीसगढ़ी भाषा एवं साहित्य"];else if(b==="CG SSB")list=[...cgCore,"कंप्यूटर एवं सूचना प्रौद्योगिकी","सामान्य अध्ययन","सामान्य मानसिक योग्यता","सामान्य गणित","सामान्य हिन्दी","General English"];else if(b==="CG व्यापम")list=[...cgCore,...common,"कंप्यूटर एवं सूचना प्रौद्योगिकी","हिंदी व्याकरण","हिंदी शब्द ज्ञान एवं बोध","English Comprehension"];else list=[...cgCore,...common,"कंप्यूटर एवं सूचना प्रौद्योगिकी","हिंदी व्याकरण","हिंदी शब्द ज्ञान एवं बोध","English Comprehension"];return [...new Set(list)]}
 let subjects=[];
 let board=window.__cgSelectedBoard||"",exam="",subject="",topic="",test="",examList=[];
 const $=id=>document.getElementById(id);
@@ -2099,7 +2106,27 @@ $("markReview").addEventListener("click",()=>{reviewFlags[currentQuestion]=!revi
 $("clearResponse").addEventListener("click",()=>{answers[currentQuestion]=null;renderQuestion();renderPalette();updateExamStatus();});
 $("cbtExitButton").addEventListener("click",()=>$("exitAiTest").click());
 if($("submitAiTest"))$("submitAiTest").addEventListener("click",()=>submitExam(false));
-$("exitAiTest").addEventListener("click",()=>{if(!confirm("क्या आप टेस्ट बंद करना चाहते हैं? अभी तक के उत्तर और टेस्ट प्रगति इस टेस्ट से बाहर निकलने पर सुरक्षित नहीं रहेंगे।"))return;if(elapsedTimer)clearInterval(elapsedTimer);elapsedTimer=null;testStartedAt=0;testSubmitted=false;$("paperQuestionDrawer").classList.add("hidden");$("paperQuestionNumbers").classList.add("hidden");hide("aiTestView");const target=test==="full"?"fullMockStepView":"subtopicStepView";reveal(target);goTo(target);});
+$("exitAiTest").addEventListener("click",()=>{
+ if(elapsedTimer)clearInterval(elapsedTimer);
+ elapsedTimer=null;testStartedAt=0;testSubmitted=false;remainingSeconds=0;
+ document.body.classList.remove("cbt-running","paper-running");
+ $("aiTestView")?.classList.remove("cbt-fullscreen","paper-fullscreen","result-mode");
+ $("paperQuestionDrawer")?.classList.add("hidden");
+ $("paperQuestionNumbers")?.classList.add("hidden");
+ $("aiTestView")?.classList.add("hidden");
+ $("generatedTestModeView")?.classList.add("hidden");
+ $("topicTestSettingsView")?.classList.add("hidden");
+ $("subtopicStepView")?.classList.add("hidden");
+ $("topicStepView")?.classList.add("hidden");
+ $("subjectStepView")?.classList.add("hidden");
+ $("examPanel")?.classList.add("hidden");
+ $("boardWorkspace")?.classList.add("hidden");
+ $("boardPanel")?.classList.remove("hidden");
+ activeAiQuestions=[];answers=[];reviewFlags=[];currentQuestion=0;paperPageIndex=0;paperMode=false;
+ try{sessionStorage.removeItem("cgExamGuruRefreshStateV1");}catch(e){}
+ window.scrollTo({top:0,behavior:"smooth"});
+ goTo("boardPanel");
+});
 function launchGeneratedTest(mode){if(!activeAiQuestions.length)return;hide("generatedTestModeView");reveal("aiTestView");const view=$("aiTestView"),cbt=$("cbtInterface"),paperQuestions=$("aiQuestions"),palette=$("cbtPalette");paperMode=mode==="paper";currentQuestion=0;paperPageIndex=0;document.body.classList.remove("cbt-running","paper-running");view.classList.remove("cbt-fullscreen","paper-fullscreen");$("paperQuestionDrawer").classList.add("hidden");if(paperMode){$("paperQuestionMenu").textContent="⋮";paperQuestions.classList.add("a4-paper");cbt.classList.add("hidden");$("cbtShell").appendChild(palette);$("questionDrawerTitle").textContent="पेपर मेन्यू";$("paperDrawerHint").style.display="";$("showQuestionNumbers").style.display="";$("paperSectionTabs").style.display="";paperQuestions.classList.remove("hidden");view.appendChild(paperQuestions);view.classList.add("paper-fullscreen");document.body.classList.add("paper-running");renderOffline();}else{paperMode=false;paperQuestions.classList.remove("a4-paper");$("cbtToolbarTitle").textContent=$("generatedTestModeSummary")?.textContent||"EXAM ASTRA AI CBT Mock Test";$("paperQuestionMenu").textContent="☰ प्रश्न सूची";cbt.classList.remove("hidden");$("cbtPaletteDrawerHost").appendChild(palette);$("questionDrawerTitle").textContent="प्रश्न सूची";$("paperDrawerHint").style.display="none";$("showQuestionNumbers").style.display="none";$("paperSectionTabs").style.display="none";paperQuestions.classList.remove("hidden");$("cbtMain").insertBefore(paperQuestions,$("cbtActions"));view.classList.add("cbt-fullscreen");document.body.classList.add("cbt-running");renderQuestion();renderPalette();updateExamStatus();}startExamTimer();goTo("aiTestView");}
 $("launchCbtMode").addEventListener("click",()=>launchGeneratedTest("cbt"));
 $("launchPaperMode").addEventListener("click",()=>launchGeneratedTest("paper"));
