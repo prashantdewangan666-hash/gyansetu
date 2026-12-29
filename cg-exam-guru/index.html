@@ -2650,6 +2650,43 @@ html.native-app .cbt-option.selected{border-color:#9a2824!important;background:#
 #aiTestView.cbt-fullscreen #cbtInterface .cbt-option input[type="radio"]:checked{
   border:5px solid #087f5b!important;background:#fff!important;
 }
+
+/* CBT mobile: keep every answer option in the scroll flow; controls must not cover choices. */
+#aiTestView.cbt-fullscreen{
+  height:auto!important;min-height:100dvh!important;max-height:none!important;
+  overflow-x:hidden!important;overflow-y:visible!important;
+}
+#aiTestView.cbt-fullscreen #cbtInterface{
+  height:auto!important;min-height:0!important;overflow:visible!important;
+  padding:8px 8px 18px!important;
+}
+#aiTestView.cbt-fullscreen #cbtMain{
+  height:auto!important;min-height:0!important;overflow:visible!important;
+  padding:5px!important;
+}
+#aiTestView.cbt-fullscreen #cbtInterface #cbtActions{
+  position:static!important;inset:auto!important;transform:none!important;
+  z-index:2!important;box-sizing:border-box!important;width:100%!important;
+  max-width:none!important;display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:7px!important;margin:12px 0 0!important;
+  padding:9px!important;background:#fffdf7!important;
+  border:1px solid #e5d6aa!important;border-radius:13px!important;
+  box-shadow:0 3px 12px #17203310!important;
+}
+#aiTestView.cbt-fullscreen #cbtInterface #cbtActions button{
+  min-width:0!important;width:100%!important;min-height:42px!important;
+  height:auto!important;padding:7px 5px!important;margin:0!important;
+  border-radius:10px!important;font-size:clamp(11px,3vw,13px)!important;
+  line-height:1.2!important;white-space:normal!important;
+}
+#aiTestView.cbt-fullscreen #cbtInterface #cbtActions #submitAiTest{
+  display:flex!important;grid-column:1/-1!important;min-height:42px!important;
+}
+#aiTestView.cbt-fullscreen #cbtInterface #aiQuestions{
+  overflow:visible!important;height:auto!important;max-height:none!important;
+  padding-bottom:8px!important;
+}
 </style>
 <script id="cg-native-android-back-handler">
 (function(){
