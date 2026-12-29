@@ -398,6 +398,13 @@ body.paper-running>header,body.paper-running>main>.hero,body.paper-running>foote
  #aiTestView.cbt-fullscreen #cbtInterface #cbtActions button{min-height:58px!important;font-size:13px!important}
 }
 
+
+/* Single Exam Master entry on the home screen */
+.board-grid.exam-master-grid{grid-template-columns:minmax(0,1fr)!important;}
+.exam-master-tile{width:100%;min-height:112px;justify-content:center;gap:14px;padding:20px!important;border:1px solid #e7b29b!important;background:linear-gradient(135deg,#fff5eb,#ffe4d5)!important;box-shadow:0 10px 24px rgba(170,54,28,.10)!important;}
+.exam-master-tile .board-icon{width:64px;height:64px;min-width:64px;border-radius:20px;font-size:32px;display:grid;place-items:center;background:linear-gradient(145deg,#d52b24,#a91d1a)!important;color:#fff;}
+.exam-master-tile .board-copy b{font-size:20px;letter-spacing:.4px;color:#a91d1a;}
+.exam-master-tile .board-copy small{font-size:12px;line-height:1.5;color:#6f4135;}
 </style><style>
 .bottom-actionbar{position:sticky;bottom:8px;z-index:20;display:flex;align-items:center;gap:10px;margin:16px -5px -5px;padding:10px;background:rgba(255,252,244,.97);border:1px solid #e7d8b6;border-radius:15px;box-shadow:0 5px 22px rgba(50,30,10,.14);backdrop-filter:blur(8px)}
 .bottom-actionbar>.primary{flex:1;min-height:48px}
@@ -1012,11 +1019,7 @@ main{max-width:1120px}
 }
 </style><div id="cgSplash" aria-label="CG Exam Guru loading"><div class="cg-splash-mark" aria-hidden="true">CG</div><div class="cg-splash-title"><span>CG</span> EXAM GURU</div><div class="cg-splash-sub">छत्तीसगढ़ प्रतियोगी परीक्षाओं की स्मार्ट तैयारी</div><div class="cg-splash-line"></div><div class="cg-splash-owner">Owner: प्रशांत देवांगन</div></div>
 <header><div class="brand"><span>CG</span> EXAM GURU</div><div class="tagline">छत्तीसगढ़ प्रतियोगी परीक्षाओं की स्मार्ट तैयारी</div></header>
-<main><section id="boardPanel"><section class="welcome-hero"><div class="welcome-kicker"><span class="welcome-spark">✦</span> YOUR EXAM • YOUR SUCCESS</div><h1>CG Exam Guru में आपका स्वागत है!</h1><p>अपनी तैयारी को परखें, अपनी अगली परीक्षा के लिए आत्मविश्वास बढ़ाएँ।</p><div class="welcome-ribbon"><span>🎯</span> अपनी परीक्षा चुनें</div></section><section class="panel board-home"><div class="board-heading"><div><span class="section-overline">CHOOSE YOUR EXAM</span><h2>अपनी परीक्षा चुनें</h2><p class="hint">शुरू करने के लिए नीचे किसी एक विकल्प को टैप करें।</p></div><span class="board-heading-mark">✦</span></div><div class="grid board-grid" id="boards">
-<button type="button" class="tile board-tile" data-board="CGPSC"><span class="board-icon icon-cgpsc">🏛️</span><span class="board-copy"><b>CGPSC</b><small>राज्य सेवा एवं आयोग परीक्षाएँ</small></span><span class="board-arrow">↗</span></button>
-<button type="button" class="tile board-tile" data-board="CG व्यापम"><span class="board-icon icon-vyapam">📚</span><span class="board-copy"><b>CG व्यापम</b><small>भर्ती और प्रवेश परीक्षाएँ</small></span><span class="board-arrow">↗</span></button>
-<button type="button" class="tile board-tile" data-board="CG SSB"><span class="board-icon icon-ssb">⚖️</span><span class="board-copy"><b>CGSSB</b><small>चयन मंडल की परीक्षाएँ</small></span><span class="board-arrow">↗</span></button>
-<button type="button" class="tile board-tile" data-board="अन्य CG परीक्षाएँ"><span class="board-icon icon-other">📋</span><span class="board-copy"><b>अन्य CG परीक्षाएँ</b><small>विभागीय एवं राज्य स्तरीय भर्तियाँ</small></span><span class="board-arrow">↗</span></button></div><div class="home-footnote"><span>🔒</span> सरल चयन • सिलेबस आधारित तैयारी • अभ्यास टेस्ट</div></section>
+<main><section id="boardPanel"><section class="welcome-hero"><div class="welcome-kicker"><span class="welcome-spark">✦</span> YOUR EXAM • YOUR SUCCESS</div><h1>CG Exam Guru में आपका स्वागत है!</h1><p>अपनी तैयारी को परखें, अपनी अगली परीक्षा के लिए आत्मविश्वास बढ़ाएँ।</p><div class="welcome-ribbon"><span>🎯</span> अपनी परीक्षा चुनें</div></section><section class="panel board-home"><div class="board-heading"><div><span class="section-overline">CHOOSE YOUR EXAM</span><h2>अपनी परीक्षा चुनें</h2><p class="hint">शुरू करने के लिए नीचे किसी एक विकल्प को टैप करें।</p></div><span class="board-heading-mark">✦</span></div><div class="grid board-grid exam-master-grid" id="boards"><button type="button" class="tile board-tile exam-master-tile" data-board="अन्य CG परीक्षाएँ"><span class="board-icon icon-vyapam">🎓</span><span class="board-copy"><b>EXAM MASTER</b><small>CG व्यापम • CGSSB • CGPSC • अन्य CG परीक्षाएँ</small></span><span class="board-arrow">↗</span></button></div><div class="home-footnote"><span>🔒</span> सरल चयन • सिलेबस आधारित तैयारी • अभ्यास टेस्ट</div></section>
 <section id="notificationQuickAccess" aria-label="Quick Access">
 <button type="button" class="notify-launch" id="openNotifications"><span class="notify-icon">🔔</span><span class="notify-copy"><b>नोटिफिकेशन</b><small>छत्तीसगढ़ की सरकारी भर्ती, आवेदन तिथि और परीक्षा अपडेट</small></span><span class="notify-arrow">›</span></button>
 <div id="notificationPanel" class="hidden">
@@ -1080,7 +1083,7 @@ main{max-width:1120px}
 
 </div></section>
 <section class="panel hidden syllabus-builder" id="subjectStepView">
- <div class="builder-head"><button type="button" class="secondary-action" data-stepback="dashboard">← बोर्ड विकल्प</button><h2>विषय चुनें</h2><p>एक या एक से अधिक विषय चुनें। फिर टॉपिक पेज पर जाएँ।</p></div>
+ <div class="builder-head"><button type="button" class="secondary-action" id="backToExamMasterHome">← होम</button><h2>टॉपिक-वाइज टेस्ट के लिए विषय चुनें</h2><p>एक या एक से अधिक विषय चुनें। फिर टॉपिक और सबटॉपिक चुनकर प्रश्न जनरेट करें।</p></div>
   <div id="subjectSelectedCount" class="notice">0 विषय चुने गए</div><div id="subjectCards" class="grid subject-builder-grid"></div>
  <div id="topicCards" class="hidden"></div><div id="selectAllTopics" class="hidden"></div><div id="clearTopics" class="hidden"></div><div id="topicSelectedCount" class="hidden"></div>
  <div class="bottom-actionbar"><button type="button" class="primary" id="continueToTopics" disabled>टॉपिक चुनें →</button></div>
@@ -3028,7 +3031,20 @@ html.native-app .cbt-option.selected{border-color:#9a2824!important;background:#
  // Straight path: Board -> Exam -> Test type.
  const originalOpenBoard=window.openBoard;
  if(typeof originalOpenBoard==="function"){
-  window.openBoard=function(name){originalOpenBoard(name);fillSamples();show("boardModeChoice");};
+  window.openBoard=function(name){
+   const chosen="अन्य CG परीक्षाएँ";
+   originalOpenBoard(chosen);
+   board=chosen;window.__cgSelectedBoard=chosen;exam="";test="topic";activeMode="topic";
+   subjects=getSubjectsForBoard(chosen);
+   selectedSubjects=[];selectedTopics=[];selectedParentTopics=[];subject=topic="";
+   renderSubjectChoices();
+   fillSamples();
+   show("subjectStepView");
+   $("boardIntro")?.classList.add("hidden");
+   const h=$("subjectStepView")?.querySelector(".builder-head h2");if(h)h.textContent="टॉपिक-वाइज टेस्ट के लिए विषय चुनें";
+   const p=$("subjectStepView")?.querySelector(".builder-head p");if(p)p.textContent="विषय चुनें, फिर टॉपिक और सबटॉपिक चुनकर प्रश्न जनरेट करें।";
+  };
+  $("backToExamMasterHome")?.addEventListener("click",()=>{hideExamViews();hide("boardWorkspace");reveal("boardPanel");goTo("boardPanel");});
  }
  const examSelect=$("exam");
  if(examSelect)examSelect.addEventListener("change",function(e){
