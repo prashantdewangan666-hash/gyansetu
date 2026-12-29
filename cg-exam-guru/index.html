@@ -2211,7 +2211,7 @@ window.__cgExamGuruActions={
   document.body.classList.remove("notification-screen-open");
   document.body.style.overflow="";
  const closePanel=()=>{panel.classList.add("hidden");["position","inset","z-index","width","height","max-height","overflow-y","margin"].forEach(k=>panel.style.removeProperty(k));if(panelHome&&panel.parentElement!==panelHome)panelHome.insertBefore(panel,panelNext&&panelNext.parentElement===panelHome?panelNext:null);document.body.classList.remove("notification-screen-open");document.body.style.overflow="";open.focus();};
- document.getElementById("boards")?.addEventListener("click",closePanel);
+ document.getElementById("boards")?.addEventListener("click",e=>{if(e.target.closest(".board-tile,[data-board],[data-exam],.exam-tile"))closePanel();});
   document.addEventListener("click",e=>{const nav=e.target.closest("[data-board],.board-tile,[data-exam],.exam-tile");if(nav&&!panel.classList.contains("hidden"))closePanel();},true);
   open.addEventListener("click",()=>{if(panel.parentElement!==document.body)document.body.appendChild(panel);panel.classList.remove("hidden");panel.style.setProperty("position","fixed","important");panel.style.setProperty("inset","0","important");panel.style.setProperty("z-index","100000","important");panel.style.setProperty("width","100vw","important");panel.style.setProperty("height","100dvh","important");panel.style.setProperty("max-height","100dvh","important");panel.style.setProperty("overflow-y","auto","important");panel.style.setProperty("margin","0","important");document.body.classList.add("notification-screen-open");document.body.style.overflow="hidden";panel.scrollTop=0;load();close?.focus();});
  close?.addEventListener("click",closePanel);
