@@ -50,56 +50,66 @@ async function generate(){
  if(!activeMock){$('status').textContent='पहले Paper 1 या Paper 2 चुनें।';return}
  let key='';try{key=localStorage.getItem('cgpsc_gemini_key_v1')||''}catch(e){}
  if(!key){$('status').textContent='इस ब्राउज़र में API key सेव नहीं मिली। पहले इस्तेमाल किए गए उसी ब्राउज़र/डिवाइस से खोलें।';return}
- const subject=$('subject').value,topic=$('topic').value,subtopic=$('subtopic').value,customTopic=$('customTopic').value.trim(),count=100,level=$('level').value,style=$('style').value;
- const chosenTopic=customTopic||[topic,subtopic].filter(Boolean).join(' → ');
- $('generate').disabled=true;$('generate').textContent='प्रश्न तैयार हो रहे हैं…';$('status').textContent='AI प्रश्न बना रहा है। इसमें थोड़ा समय लग सकता है।';
- const paperFocus=activeMock==='paper2'?'पेपर 2: सामान्य अभिक्षमता, तार्किक क्षमता, विश्लेषणात्मक क्षमता, गणितीय योग्यता, आंकड़ा निर्वचन, निर्णय क्षमता, मानसिक योग्यता, हिंदी/अंग्रेज़ी बोधगम्यता तथा संचार कौशल।':'पेपर 1: छत्तीसगढ़ का इतिहास, भूगोल, संस्कृति, जनजातियाँ, अर्थव्यवस्था, राज्य प्रशासन, भारत का इतिहास, राष्ट्रीय आंदोलन, संविधान, राजव्यवस्था, अर्थव्यवस्था, भारत एवं विश्व भूगोल, सामान्य विज्ञान, पर्यावरण, जैव विविधता और समसामयिकी।'; const paperInstruction=paperFocus; const prompt=`तुम CGPSC Prelims के अनुभवी प्रश्न-निर्माता हो। ${paperInstruction} ${chosenTopic?'विशेष फोकस: '+chosenTopic:''} पर ${count} मौलिक अभ्यास MCQ बनाओ। कठिनाई: CGPSC वास्तविक परीक्षा स्तर, आसान-मध्यम-कठिन संतुलित। शैली: कथन आधारित, सही युग्म, कालक्रम, अवधारणात्मक और तथ्यात्मक।
-सबसे महत्वपूर्ण: नवीनतम उपलब्ध CGPSC State Service Examination 2025 विज्ञापन/परीक्षा योजना के अनुसार प्रश्नपत्र में ठीक 4 विकल्प (A, B, C, D) हों; पुराने 5-विकल्प वाले पैटर्न का उपयोग बिल्कुल न करो। प्रत्येक प्रश्न में केवल 1 सही उत्तर हो। दोनों पेपर 100 प्रश्न, 200 अंक, 2 घंटे और गलत उत्तर पर 1/3 अंक की नकारात्मक अंकन व्यवस्था के अनुरूप अभ्यास बनाओ।
-यदि Paper 1 चुना है, तो ठीक 100 प्रश्न बनाओ: प्रश्न 1–50 भारत/सामान्य अध्ययन भाग से और प्रश्न 51–100 छत्तीसगढ़ सामान्य ज्ञान भाग से। यह 50:50 अनुपात अनिवार्य है। भारत भाग में भारतीय इतिहास एवं राष्ट्रीय आंदोलन, भारत का भूगोल, संविधान एवं राजव्यवस्था, अर्थव्यवस्था, विज्ञान-तकनीक, भारतीय दर्शन/कला/साहित्य/संस्कृति, समसामयिकी/खेल और पर्यावरण का संतुलित कवरेज रखो। छत्तीसगढ़ भाग में इतिहास/स्वतंत्रता आंदोलन, भूगोल/जलवायु/जनगणना/पुरातत्व/पर्यटन, साहित्य/संगीत/नृत्य/कला/संस्कृति/मुहावरे-लोकोक्तियाँ/जनजातियाँ/परंपराएँ/तीज-त्योहार, अर्थव्यवस्था/वन/कृषि, प्रशासन/स्थानीय शासन/पंचायती राज, उद्योग/ऊर्जा/जल/खनिज संसाधन और छत्तीसगढ़ समसामयिकी का संतुलन रखो।
-यदि Paper 2 चुना है, तो केवल Aptitude Test syllabus के अनुरूप comprehension, communication/interpersonal skills, logical reasoning, analytical ability, decision making, general mental ability, basic numeracy और data interpretation शामिल करो; GS के प्रश्न न डालो।
-विकल्पों का वास्तविक CGPSC PYQ-जैसा नया ट्रेंड रखो: (1) कथन 1/2/3 आधारित और सही कथन चुनने के कूट, (2) सही/गलत युग्म, (3) सुमेलित कीजिए वाले चार संयोजन, (4) कालक्रम/घटनाओं का सही क्रम, (5) कारण-अभिकथन जहाँ उपयुक्त हो, (6) एकल तथ्य/अवधारणा आधारित विकल्प, (7) संख्या-आधारित 'कितने कथन सही हैं'। हर प्रश्न में प्रश्न के प्रकार के अनुरूप चार विश्वसनीय, एक-दूसरे से अलग distractor विकल्प दो। सभी विकल्प एक ही विषय/तार्किक स्तर के हों; 'उपरोक्त सभी/इनमें से कोई नहीं' का अनावश्यक प्रयोग न हो; सही विकल्प की स्थिति A/B/C/D में संतुलित और यादृच्छिक रखो। सिर्फ प्रश्न को कठिन दिखाने के लिए अस्पष्ट भाषा या अनावश्यक लंबी कथनबाजी न करो।
-CGPSC के उपलब्ध नवीनतम आधिकारिक syllabus और पुराने उपलब्ध PYQ की भाषा, अवधारणात्मक गहराई, तथ्यात्मक सटीकता और विकल्पों की गुणवत्ता का अनुकरण करो, लेकिन किसी प्रश्न को वास्तविक PYQ बताकर पेश मत करो। विषय के बाहर मत जाना। छत्तीसगढ़-विशिष्ट तथ्यों में विशेष सावधानी रखो। मनगढ़ंत तथ्य, अस्पष्ट प्रश्न, दो सही उत्तर और दोहराव न हों। यदि किसी समसामयिक तथ्य की पुष्टि न हो सके तो उसे प्रश्न में शामिल न करो। हर प्रश्न हिंदी और अंग्रेज़ी दोनों में लिखो। हिंदी प्रश्न और विकल्प question/options में, उसी का सही और स्वाभाविक अंग्रेज़ी अनुवाद question_en/options_en में दो। प्रश्नपत्र 2025 की तरह हिंदी और अंग्रेज़ी समानांतर कॉलम में छपेगा। विकल्पों की छपाई (A), (B), (C), (D) रहेगी; सामान्य तथ्यात्मक प्रश्नों में चार सीधे विकल्प, कथन-आधारित में "केवल (i) और (ii)" जैसे संयोजन, मिलान में "Code: (1)(2)(3)(4)" के चार अलग क्रम, तथा कालक्रम में चार अलग क्रम दो। 2025 के पेपर में दिखे विकल्पों की वास्तविक शैली का पालन करो; हर प्रश्न को जबरन statement-based या matching मत बनाओ।
-केवल वैध JSON array लौटाओ, कोई Markdown नहीं। हर object का schema: {"question":"हिंदी प्रश्न","question_en":"English question","options":["हिंदी A","हिंदी B","हिंदी C","हिंदी D"],"options_en":["English A","English B","English C","English D"],"answer":0,"explanation":"हिंदी में सही उत्तर का स्पष्ट कारण","type":"statement_based या matching या chronology या factual या aptitude या comprehension या data_interpretation"}। answer शून्य-आधारित index हो।`;
- try{
- let data=null,lastError='API अनुरोध विफल हुआ',activeModel='';
- const modelList=['gemini-3.5-flash-lite','gemini-3.5-flash'];
- for(let m=0;m<modelList.length;m++){
-  activeModel=modelList[m];
-  for(let attempt=0;attempt<3;attempt++){
-   try{
-    const response=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+activeModel+':generateContent?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json'}})});
-    data=await response.json();
-    if(response.ok)break;
-    lastError=data.error?.message||'API अनुरोध विफल हुआ';
-    const temporary=response.status===429||response.status===500||response.status===502||response.status===503||response.status===504||/high demand|overload|temporarily unavailable|try again later/i.test(lastError);
-    if(!temporary)throw new Error(lastError);
-    if(attempt<2){
-     const waitMs=Math.min(12000,2500*Math.pow(2,attempt));
-     $('status').textContent=activeModel+' पर अधिक लोड है। '+Math.ceil(waitMs/1000)+' सेकंड बाद फिर प्रयास…';
-     await new Promise(resolve=>setTimeout(resolve,waitMs));
-     continue;
+ const count=100,batchSize=10,totalBatches=10,allQuestions=[];
+ const isPaper2=activeMock==='paper2';
+ $('generate').disabled=true;$('generate').textContent='प्रश्न तैयार हो रहे हैं…';
+ $('status').textContent='AI से 100 प्रश्न 10 छोटे बैच में तैयार किए जा रहे हैं…';
+ const models=['gemini-3.5-flash-lite','gemini-3.8-flash'];
+ async function requestBatch(batchNo){
+  const first=batchNo*batchSize+1,last=first+batchSize-1;
+  let topicFocus='';
+  if(isPaper2) topicFocus='केवल सामान्य अभिक्षमता: comprehension, communication, logical reasoning, analytical ability, decision making, mental ability, basic numeracy और data interpretation। सामान्य अध्ययन के प्रश्न नहीं।';
+  else if(batchNo<5) topicFocus='केवल भारत सामान्य अध्ययन: भारतीय इतिहास/राष्ट्रीय आंदोलन, भूगोल, संविधान/राजव्यवस्था, अर्थव्यवस्था, विज्ञान-तकनीक, कला-संस्कृति, पर्यावरण एवं राष्ट्रीय समसामयिकी।';
+  else topicFocus='केवल छत्तीसगढ़ सामान्य ज्ञान: इतिहास/स्वतंत्रता आंदोलन, भूगोल, पुरातत्व/पर्यटन, साहित्य/कला/लोकसंस्कृति/जनजातियाँ, अर्थव्यवस्था/वन/कृषि, प्रशासन/पंचायती राज, उद्योग/ऊर्जा/खनिज एवं राज्य समसामयिकी।';
+  const prompt='तुम CGPSC Prelims के अनुभवी प्रश्न-निर्माता हो। CGPSC Prelims 2025 Set-D के प्रश्नपत्र की शैली अपनाओ: चार विकल्प A-D; सामान्य तथ्यात्मक प्रश्नों में सीधे विकल्प, कथन-आधारित में (i)(ii)(iii) के संयोजन, matching में List-I/List-II और Code के चार क्रम, तथा जहाँ उचित हो chronology/क्रम आधारित विकल्प। हर प्रश्न को जबरन statement या matching मत बनाओ। विकल्प विश्वसनीय और अलग हों; अस्पष्ट/दो सही उत्तर/दोहराव नहीं। ये मौलिक अभ्यास प्रश्न हैं, वास्तविक PYQ नहीं।\n'+topicFocus+'\nप्रश्न क्रमांक '+first+' से '+last+' तक ठीक 10 प्रश्न बनाओ। कठिनाई CGPSC वास्तविक स्तर, हिंदी में प्रश्न एवं विकल्प और उनका स्वाभाविक अंग्रेज़ी अनुवाद भी दो। प्रत्येक में 4 विकल्प और एक सही उत्तर।\nकेवल वैध JSON array लौटाओ। प्रत्येक object: {"question":"हिंदी प्रश्न","question_en":"English question","options":["हिंदी A","हिंदी B","हिंदी C","हिंदी D"],"options_en":["English A","English B","English C","English D"],"answer":0,"explanation":"हिंदी में संक्षिप्त स्पष्ट व्याख्या","type":"statement_based या matching या chronology या factual या aptitude या comprehension या data_interpretation"}। answer 0-आधारित index हो। कोई Markdown नहीं।';
+  let lastError='AI अनुरोध विफल हुआ';
+  for(const model of models){
+   for(let attempt=0;attempt<3;attempt++){
+    try{
+     $('status').textContent='बैच '+(batchNo+1)+'/'+totalBatches+' तैयार हो रहा है · प्रश्न '+first+'–'+last+'…';
+     const response=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent?key='+encodeURIComponent(key),{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json',maxOutputTokens:8192}})
+     });
+     const data=await response.json();
+     if(!response.ok){
+      lastError=data.error?.message||('HTTP '+response.status);
+      const temporary=response.status===429||response.status>=500||/high demand|overload|temporarily unavailable|try again later|quota/i.test(lastError);
+      if(temporary&&attempt<2){await new Promise(resolve=>setTimeout(resolve,1800*Math.pow(2,attempt)));continue}
+      if(response.status===404||response.status===400||/model.*not found|not supported/i.test(lastError))break;
+      throw new Error(lastError);
+     }
+     const raw=data.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')||'';
+     const parsed=cleanJson(raw);
+     if(!Array.isArray(parsed))throw new Error('AI ने JSON सूची नहीं दी।');
+     const valid=parsed.filter(q=>q&&q.question&&q.question_en&&Array.isArray(q.options)&&q.options.length===4&&Array.isArray(q.options_en)&&q.options_en.length===4&&Number.isInteger(Number(q.answer))&&Number(q.answer)>=0&&Number(q.answer)<4);
+     if(valid.length!==batchSize)throw new Error('इस बैच में '+valid.length+'/10 सही फॉर्मेट के प्रश्न मिले। दोबारा बनाया जा रहा है।');
+     return valid;
+    }catch(err){
+     lastError=err.message||'अज्ञात त्रुटि';
+     if(attempt<2&&/JSON|फॉर्मेट|Unexpected|unterminated|अधूरा/i.test(lastError)){await new Promise(resolve=>setTimeout(resolve,700));continue}
+     if(attempt===2)break;
+     throw err;
     }
-    if(m<modelList.length-1){
-     $('status').textContent='पहला मॉडल व्यस्त है। दूसरे Gemini मॉडल पर स्विच किया जा रहा है…';
-     data=null;
-     break;
-    }
-    throw new Error('Google AI के दोनों मॉडल अभी व्यस्त हैं। कुछ मिनट बाद फिर प्रयास करें।');
-   }catch(err){
-    if(err instanceof TypeError)throw new Error('इंटरनेट कनेक्शन या Google API तक पहुँच जाँचें।');
-    throw err;
    }
   }
-  if(data)break;
+  throw new Error('प्रश्न '+first+'–'+last+' तैयार नहीं हुए: '+lastError);
  }
- if(!data)throw new Error(lastError);
- const raw=data.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')||'';const qs=cleanJson(raw);
- if(!Array.isArray(qs)||qs.length===0)throw new Error('AI से सही प्रश्न सूची नहीं मिली। दोबारा प्रयास करें।');
- lastQuestions=qs.slice(0,count).filter(q=>q.question&&q.question_en&&Array.isArray(q.options)&&q.options.length===4&&Array.isArray(q.options_en)&&q.options_en.length===4&&Number.isInteger(Number(q.answer))&&Number(q.answer)>=0&&Number(q.answer)<4);
- if(!lastQuestions.length)throw new Error('प्रश्नों का प्रारूप सही नहीं है। दोबारा प्रयास करें।');
- renderPaper(subject,chosenTopic,lastQuestions);$('output').classList.remove('hidden');$('keySection').classList.add('hidden');$('toggleKey').textContent='उत्तर कुंजी दिखाएँ';$('status').textContent=lastQuestions.length+' प्रश्न तैयार हैं।';$('output').scrollIntoView({behavior:'smooth'});
- }catch(e){$('status').textContent='टेस्ट नहीं बन पाया: '+(e.message||'अज्ञात त्रुटि')+'। API key और इंटरनेट कनेक्शन जाँचें।'}
- finally{$('generate').disabled=false;$('generate').textContent='✨ चुना हुआ पेपर जनरेट करें'}
+ try{
+  for(let b=0;b<totalBatches;b++){
+   const batch=await requestBatch(b);
+   allQuestions.push(...batch);
+  }
+  lastQuestions=allQuestions.slice(0,count);
+  renderPaper(isPaper2?'सामान्य अभिक्षमता':'मिश्रित सामान्य अध्ययन','',lastQuestions);
+  $('output').classList.remove('hidden');$('keySection').classList.add('hidden');$('toggleKey').textContent='उत्तर कुंजी दिखाएँ';
+  $('status').textContent='सफलता! पूरे '+lastQuestions.length+' प्रश्न तैयार हैं।';
+  $('output').scrollIntoView({behavior:'smooth'});
+ }catch(e){
+  $('status').textContent='टेस्ट पूरा नहीं बन पाया: '+(e.message||'अज्ञात त्रुटि')+'। API key/कोटा और इंटरनेट जाँचें; फिर दोबारा प्रयास करें।';
+ }finally{
+  $('generate').disabled=false;$('generate').textContent='✨ चुना हुआ पेपर जनरेट करें';
+ }
 }
 function renderPaper(subject,topic,qs){
  const title=activeMock==='paper2'?'पेपर 2 — सामान्य अभिक्षमता एवं तर्कशक्ति':'पेपर 1 — सामान्य अध्ययन';
