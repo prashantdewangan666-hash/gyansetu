@@ -3044,7 +3044,7 @@ html.native-app .cbt-option.selected{border-color:#9a2824!important;background:#
    const h=$("subjectStepView")?.querySelector(".builder-head h2");if(h)h.textContent="टॉपिक-वाइज टेस्ट के लिए विषय चुनें";
    const p=$("subjectStepView")?.querySelector(".builder-head p");if(p)p.textContent="विषय चुनें, फिर टॉपिक और सबटॉपिक चुनकर प्रश्न जनरेट करें।";
   };
-  $("backToExamMasterHome")?.addEventListener("click",()=>{hideExamViews();hide("boardWorkspace");reveal("boardPanel");goTo("boardPanel");});
+  $("backToExamMasterHome")?.addEventListener("click",()=>{$("boardWorkspace")?.classList.add("hidden");$("boardPanel")?.classList.remove("hidden");goTo("boardPanel");});
  }
  const examSelect=$("exam");
  if(examSelect)examSelect.addEventListener("change",function(e){
