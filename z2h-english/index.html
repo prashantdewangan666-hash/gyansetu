@@ -523,10 +523,10 @@ stats();render("zero");
    autoStatus("आपका जवाब Gemini Teacher जाँच रहा है…");
    const feedback=await aiFeedback(raw,"Day "+autoDay+" daily voice check",autoLesson.voice_question+" Situation: "+autoLesson.visual_challenge);
    $id("autoTeacherFeedback").textContent=feedback+"\n\nTeacher's tip: "+autoLesson.speaking_tip;
-   autoStatus("Voice Check पूरा! आपका Day "+autoDay+" अभ्यास पूरा हुआ। अगले दिन का पाठ अपने आप खुलेगा।");
-   let completed=[];try{completed=JSON.parse(localStorage.getItem("z2h_auto_teacher_completed_v1")||"[]")}catch(e){}if(!completed.includes(autoDay))completed.push(autoDay);localStorage.setItem("z2h_auto_teacher_completed_v1",JSON.stringify(completed));
+   const completedDay=autoDay;autoStatus("Voice Check पूरा! आपका Day "+completedDay+" अभ्यास पूरा हुआ। अगले दिन का पाठ अपने आप खुलेगा।");
+   let completed=[];try{completed=JSON.parse(localStorage.getItem("z2h_auto_teacher_completed_v1")||"[]")}catch(e){}if(!completed.includes(completedDay))completed.push(completedDay);localStorage.setItem("z2h_auto_teacher_completed_v1",JSON.stringify(completed));
    await speakText(feedback,"en-IN",.92);
-   $id("autoTeacherNext").disabled=false;setTimeout(()=>{if(autoLesson&&autoDay===Number($id("autoTeacherDay").textContent.replace(/\\D/g,"")))advanceAutoDay()},2200);
+   $id("autoTeacherNext").disabled=false;setTimeout(()=>{if(autoDay===completedDay)advanceAutoDay()},2200);
   }catch(e){autoStatus("Voice Check: "+e.message);$id("autoTeacherMic").disabled=false}
  }
  function advanceAutoDay(){
