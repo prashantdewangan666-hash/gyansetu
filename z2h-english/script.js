@@ -23,7 +23,7 @@ async function askGemini(userText,systemInstruction,history=[]){
  let lastError="Gemini अभी व्यस्त है।";
  for(const model of models){
   const controller=new AbortController();
-  const timer=setTimeout(()=>controller.abort(),15000);
+  const timer=setTimeout(()=>controller.abort(),8000);
   try{
    const url="https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent?key="+encodeURIComponent(key);
    const response=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},signal:controller.signal,body:JSON.stringify({system_instruction:{parts:[{text:systemInstruction}]},contents,generationConfig:{maxOutputTokens:700}})});
@@ -37,7 +37,7 @@ async function askGemini(userText,systemInstruction,history=[]){
    if(!reply)throw new Error(data.promptFeedback?.blockReason?"Gemini response blocked: "+data.promptFeedback.blockReason:"Gemini से खाली जवाब मिला।");
    return reply;
   }catch(err){
-   lastError=err?.name==="AbortError"?"जवाब आने में 15 सेकंड से अधिक लगे।":(err?.message||String(err));
+   lastError=err?.name==="AbortError"?"जवाब आने में 8 सेकंड से अधिक लगे।":(err?.message||String(err));
    if(!/429|503|overload|high demand|resource exhausted|fetch|network|15 सेकंड/i.test(lastError))throw err;
   }finally{clearTimeout(timer)}
  }
