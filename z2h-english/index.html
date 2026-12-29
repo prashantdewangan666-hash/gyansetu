@@ -26,6 +26,10 @@ footer{padding:25px 15px;text-align:center;color:#7888a6;font-size:11px}
 .z2h-back{margin:8px 0 4px}body.z2h-focus .topbar,body.z2h-focus .welcome,body.z2h-focus .speaking-studio-launch,body.z2h-focus #roadmap,body.z2h-focus .section-head:not(.z2h-active-head),body.z2h-focus #lessonArea,body.z2h-focus footer{display:none!important}body.z2h-focus .layout{max-width:650px;margin:10px auto}body.z2h-focus .z2h-back{display:inline-flex!important}body.z2h-focus .guru-settings,body.z2h-focus .guru-transcript-toggle,body.z2h-focus .guru-privacy,body.z2h-focus #testVoice,body.z2h-focus .handsfree{display:none!important}body.z2h-focus .guru-controls{grid-template-columns:1fr;max-width:390px;margin:16px auto}body.z2h-focus .guru-call-head{justify-content:center;text-align:center;flex-direction:column}body.z2h-focus .guru-wave{height:210px;margin:24px 0}body.z2h-focus .coach .chat,body.z2h-focus .coach .chat-form,body.z2h-focus #voiceMode{display:none!important}body.z2h-focus .coach-top{justify-content:center;font-size:18px}body.z2h-focus .coach-tools{justify-content:center}body.z2h-focus #chatMic{width:100%;max-width:360px;min-height:55px;background:linear-gradient(135deg,#23c996,#118866);color:#061b18;border:0}
 @media(max-width:700px){.welcome{margin:13px 12px;padding:22px 18px}.layout{margin:14px auto;padding:0 12px}.roadmap{grid-template-columns:repeat(2,minmax(0,1fr))}.lesson-grid{grid-template-columns:1fr}.guru-settings{grid-template-columns:repeat(2,minmax(0,1fr))}.guru-controls{grid-template-columns:1fr 1fr}.guru-controls .guru-start{grid-column:1/-1}.guru-wave{height:155px}.topbar{padding:10px 13px}.top-stats{justify-content:flex-end}.top-stats span{font-size:10px;padding:6px 8px}}
 @media(max-width:420px){.topbar{align-items:flex-start}.brand-mark{width:40px;height:40px}.top-stats{max-width:150px}.studio-launch-grid{gap:9px}.studio-launch-card{padding:12px 9px;gap:8px}.studio-launch-icon{width:42px;height:42px;flex-basis:42px;font-size:21px}.studio-launch-card b{font-size:11px}.section-head{align-items:flex-start;flex-direction:column;gap:2px}.guru-controls{grid-template-columns:1fr 1fr}.guru-controls .guru-start{grid-column:1/-1}.guru-wave{height:140px}.guru-wave:before{width:105px;height:105px}.guru-wave:after{width:138px;height:138px}}
+body.level-focus .topbar,body.level-focus .welcome,body.level-focus .speaking-studio-launch,body.level-focus #voiceDashboard,body.level-focus main.layout,body.level-focus footer{display:none!important}
+body.level-focus #levelDashboard{display:block!important;max-width:900px;margin:12px auto;padding:0 16px}
+body.level-focus #levelLessonMount .lesson-area{display:block!important;margin:14px 0 24px}
+body.level-focus #levelLessonMount .lesson-area[hidden]{display:block!important}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
 /* Z2H inline CSS reliability + requested premium dark layout */
@@ -66,6 +70,11 @@ body{background:#0b1120!important;color:#fff!important}
    <div id="voiceCoachMount"></div>
   </div>
  </div>
+</section>
+<section id="levelDashboard" class="level-dashboard" hidden>
+ <div class="voice-dashboard-bar"><button type="button" class="voice-back" id="levelHome">← Home</button><span>English Learning</span><span class="voice-live-dot">●</span></div>
+ <div class="voice-screen-title"><span>📘</span><h1 id="levelScreenTitle">Level 1 · Zero</h1><p>अपना lesson पूरा करें और बोलकर अभ्यास करें</p></div>
+ <div id="levelLessonMount"></div>
 </section><main class="layout">
 
 
@@ -132,7 +141,12 @@ $("listenAll").onclick=()=>{let a=lessons[stage].phrases.map(x=>x[0]),i=0;functi
 $("clearSentence").onclick=()=>render(stage);$("checkSentence").onclick=()=>{$("builderFeedback").textContent=picked.map(i=>lessons[stage].words[i]).join(" ").toLowerCase()===lessons[stage].answer.toLowerCase()?"शानदार! सही वाक्य।":"फिर कोशिश करें।"};
 $("submitQuiz").onclick=()=>{let d=lessons[stage],score=0;d.quiz.forEach((q,i)=>{let v=document.querySelector('input[name="q'+i+'"]:checked'),ok=v&&+v.value===q[2];if(ok)score++;$("why"+i).textContent=(ok?"✓ सही! ":"सही जवाब: "+q[1][q[2]]+". ")+q[3]});$("quizResult").textContent="आपका स्कोर: "+score+"/5"};
 $("completeLesson").onclick=()=>{if(!done.includes(stage)){done.push(stage);xp+=20;localStorage.setItem("z2h_xp",xp);localStorage.setItem("z2h_done",JSON.stringify(done));stats()}};
-document.querySelectorAll(".stage").forEach(b=>b.onclick=()=>{render(b.dataset.stage);const area=$("lessonArea");area.hidden=false;area.scrollIntoView({behavior:"smooth",block:"start"})});
+const levelDashboard=$("levelDashboard"),levelMount=$("levelLessonMount"),levelScreenTitle=$("levelScreenTitle");
+if(levelDashboard&&levelMount&&$("lessonArea"))levelMount.appendChild($("lessonArea"));
+function openLevel(key,label){render(key);$("lessonArea").hidden=false;levelScreenTitle.textContent=label;document.body.classList.add("level-focus");levelDashboard.hidden=false;window.scrollTo({top:0,behavior:"smooth"})}
+function closeLevel(){document.body.classList.remove("level-focus");levelDashboard.hidden=true;$("lessonArea").hidden=true;window.scrollTo({top:0,behavior:"smooth"})}
+$("levelHome")?.addEventListener("click",closeLevel);
+document.querySelectorAll(".stage").forEach(b=>b.onclick=()=>openLevel(b.dataset.stage,b.textContent.trim()));
 async function feedback(raw){bubble("user","<b>You</b><p>"+safe(raw)+"</p>");const system="You are Z2H Speaking Coach, a friendly English speaking coach for Indian learners. Understand any user message. Reply in short, natural spoken English. If there is a grammar mistake, gently show the corrected sentence first, briefly explain the correction in simple English, then answer naturally and ask one simple follow-up question. Keep it encouraging and concise.";try{const ai=await askGemini(raw,system);bubble("coach","<b>Gemini Coach</b><p>"+safe(ai).replace(/\n/g,"<br>")+"</p>");await say(ai)}catch(err){bubble("coach","<b>Gemini Error</b><p style='color:#dc2626'>"+safe(err.message)+"</p>")}}
 function safe(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}function bubble(w,h){let d=document.createElement("div");d.className="bubble "+(w==="user"?"user-bubble":"coach-bubble");d.innerHTML=h;$("chat").appendChild(d);$("chat").scrollTop=$("chat").scrollHeight}
 $("chatForm").onsubmit=e=>{e.preventDefault();let v=$("chatInput").value.trim();if(v){$("chatInput").value="";feedback(v)}};
