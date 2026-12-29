@@ -496,12 +496,33 @@ button,.primary,.secondary-action,.notify-action-link{touch-action:manipulation}
 }
 </style>
 <style id="cg-topic-generate-viewport-fix">
-#subtopicStepView{padding-bottom:calc(112px + env(safe-area-inset-bottom))!important}
-#subtopicStepView .topic-actionbar{position:fixed!important;left:max(10px,calc((100vw - 1080px)/2 + 10px))!important;right:max(10px,calc((100vw - 1080px)/2 + 10px))!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;z-index:9999!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-areas:"language count" "generate generate"!important;align-items:end!important;gap:8px!important;margin:0!important;padding:10px!important;width:auto!important;max-width:1060px!important;background:rgba(255,252,244,.98)!important;border:1px solid #e7d8b6!important;border-radius:15px!important;box-shadow:0 5px 22px rgba(50,30,10,.2)!important;backdrop-filter:blur(10px)!important}
-#subtopicStepView .topic-actionbar label{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:4px!important;min-width:0!important;white-space:normal!important;font-size:11px!important;line-height:1.3!important}
-#subtopicStepView .topic-actionbar select{width:100%!important;min-width:0!important;max-width:100%!important;min-height:42px!important;padding:8px!important}
-#subtopicStepView .topic-actionbar #start{grid-area:generate!important;display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;min-height:48px!important;margin:0!important;position:static!important}
-@media(min-width:700px){#subtopicStepView .topic-actionbar{left:calc(50% - 530px)!important;right:calc(50% - 530px)!important}}
+/* Keep topic controls in normal document flow so they never cover selectable subtopics. */
+#subtopicStepView{padding-bottom:18px!important;overflow:visible!important}
+#subtopicStepView .topic-actionbar{
+ position:static!important;inset:auto!important;z-index:auto!important;
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ grid-template-areas:"language count" "generate generate" "format format"!important;
+ align-items:stretch!important;gap:10px!important;margin:16px 0 0!important;
+ padding:12px!important;width:100%!important;max-width:100%!important;
+ box-sizing:border-box!important;overflow:visible!important;
+ background:#fffdf7!important;border:1px solid #e7d8b6!important;
+ border-radius:15px!important;box-shadow:0 5px 18px rgba(50,30,10,.08)!important;
+}
+#subtopicStepView .topic-actionbar label{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ justify-content:flex-end!important;gap:6px!important;min-width:0!important;
+ width:100%!important;white-space:normal!important;box-sizing:border-box!important;
+ font-size:12px!important;line-height:1.35!important;
+}
+#subtopicStepView .topic-actionbar label:nth-of-type(1){grid-area:language!important}
+#subtopicStepView .topic-actionbar label:nth-of-type(2){grid-area:count!important}
+#subtopicStepView .topic-actionbar label:nth-of-type(3){grid-area:format!important}
+#subtopicStepView .topic-actionbar select{width:100%!important;min-width:0!important;max-width:100%!important;min-height:44px!important;box-sizing:border-box!important}
+#subtopicStepView .topic-actionbar #start{
+ grid-area:generate!important;display:block!important;position:static!important;inset:auto!important;
+ width:100%!important;min-width:0!important;max-width:100%!important;min-height:50px!important;
+ margin:0!important;padding:12px 14px!important;box-sizing:border-box!important;white-space:normal!important;
+}
 </style><style id="cg-four-requested-fixes">
 
 #testTypeStep{border-top:4px solid var(--cg-gold)}
