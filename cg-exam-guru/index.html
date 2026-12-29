@@ -2298,6 +2298,7 @@ html.native-app .cbt-option.selected{border-color:#9a2824!important;background:#
   if(visible("notifyDetail"))return "notifyDetail";
   if(visible("notificationPanel"))return "notificationPanel";
   if(visible("paperQuestionDrawer"))return "paperQuestionDrawer";
+  if(visible("generatedTestModeView"))return "generatedTestModeView";
   if(visible("aiTestView"))return "aiTestView";
   if(visible("aiResult"))return "aiResult";
   if(visible("subtopicStepView"))return "subtopicStepView";
@@ -2313,6 +2314,7 @@ html.native-app .cbt-option.selected{border-color:#9a2824!important;background:#
   if(visible("paperQuestionDrawer")){document.getElementById("paperQuestionDrawer").classList.add("hidden");document.getElementById("paperQuestionNumbers").classList.add("hidden");return true;}
   if(visible("aiTestView")){if(typeof testStartedAt!=="undefined"&&testStartedAt>0&&!testSubmitted){showTestBackLockNotice();return true;}document.getElementById("exitAiTest").click();return true;}
   if(visible("aiResult"))return click("backToDashboardResult");
+  if(visible("generatedTestModeView"))return click("backToGeneratedSettings");
   if(visible("topicTestSettingsView"))return click("backToSubtopicSelection");
   if(visible("subtopicStepView"))return click("backToTopicList");
   if(visible("topicStepView"))return click("backToSubjectList");
