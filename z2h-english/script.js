@@ -20,25 +20,28 @@ async function askGemini(userText,systemInstruction,history=[]){
  if(!key)throw new Error("Gemini API Key इस ब्राउज़र में उपलब्ध नहीं है।");
  const contents=[...history,{role:"user",parts:[{text:userText}]}];
  const models=["gemini-3.8-flash","gemini-3.5-flash-lite"];
- let lastError="Gemini अभी व्यस्त है। थोड़ी देर बाद फिर कोशिश करें।";
- for(let m=0;m<models.length;m++){
-  for(let attempt=0;attempt<2;attempt++){
-   try{
-    const url="https://generativelanguage.googleapis.com/v1beta/models/"+models[m]+":generateContent?key="+encodeURIComponent(key);
-    const response=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({system_instruction:{parts:[{text:systemInstruction}]},contents,generationConfig:{maxOutputTokens:700}})});
-    let data={};try{data=await response.json()}catch(e){throw new Error("Gemini ने valid JSON response नहीं दिया।")}
-    if(!response.ok){
-     lastError=data.error?.message||("Gemini API Error: HTTP "+response.status);
-     if(response.status===429||response.status===503){if(attempt===0){await new Promise(resolve=>setTimeout(resolve,900));continue}break}
-     throw new Error(lastError);
-    }
-    const reply=data.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("").trim();
-    if(!reply)throw new Error(data.promptFeedback?.blockReason?"Gemini response blocked: "+data.promptFeedback.blockReason:"Gemini से खाली जवाब मिला।");
-    return reply;
-   }catch(err){lastError=err?.message||String(err);if(attempt===0&&/fetch|network/i.test(lastError)){await new Promise(resolve=>setTimeout(resolve,900));continue}if(!/429|503|overload|high demand|resource exhausted/i.test(lastError))throw err;break}
-  }
+ let lastError="Gemini अभी व्यस्त है।";
+ for(const model of models){
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),15000);
+  try{
+   const url="https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent?key="+encodeURIComponent(key);
+   const response=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},signal:controller.signal,body:JSON.stringify({system_instruction:{parts:[{text:systemInstruction}]},contents,generationConfig:{maxOutputTokens:700}})});
+   let data={};try{data=await response.json()}catch(e){throw new Error("Gemini ने valid JSON response नहीं दिया।")}
+   if(!response.ok){
+    lastError=data.error?.message||("Gemini API Error: HTTP "+response.status);
+    if(response.status===429||response.status===503)continue;
+    throw new Error(lastError);
+   }
+   const reply=data.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("").trim();
+   if(!reply)throw new Error(data.promptFeedback?.blockReason?"Gemini response blocked: "+data.promptFeedback.blockReason:"Gemini से खाली जवाब मिला।");
+   return reply;
+  }catch(err){
+   lastError=err?.name==="AbortError"?"जवाब आने में 15 सेकंड से अधिक लगे।":(err?.message||String(err));
+   if(!/429|503|overload|high demand|resource exhausted|fetch|network|15 सेकंड/i.test(lastError))throw err;
+  }finally{clearTimeout(timer)}
  }
- throw new Error("Gemini के मुख्य और वैकल्पिक मॉडल अभी व्यस्त हैं। अपने सवाल को सुरक्षित रखा गया है—कुछ सेकंड बाद दोबारा बोलें। ("+lastError+")");
+ throw new Error("Gemini के दोनों मॉडल अभी जवाब नहीं दे पा रहे हैं। कुछ सेकंड बाद दोबारा बोलें। ("+lastError+")");
 }
 function initGeminiSettings(){const badge=$("guruEngine");if(badge)badge.textContent=getGeminiKey()?"Gemini AI · Connected":"Gemini AI";}
 
