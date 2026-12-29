@@ -2035,8 +2035,8 @@ async function generateAiTest(){
   // Generate up to three smaller unchanged batches concurrently. This shortens total wait
   // without changing the exam prompt, syllabus, formats, options, answers or checks.
   const batchResults=[];
-  for(let waveStart=0;waveStart<totalBatches;waveStart+=2){
-   const waveEnd=Math.min(waveStart+2,totalBatches);
+  for(let waveStart=0;waveStart<totalBatches;waveStart+=3){
+   const waveEnd=Math.min(waveStart+3,totalBatches);
    const wave=await Promise.all(Array.from({length:waveEnd-waveStart},(_,offset)=>generateBatch(waveStart+offset)));
    batchResults.push(...wave);
    const completedQuestions=batchResults.reduce((sum,items)=>sum+items.length,0);
