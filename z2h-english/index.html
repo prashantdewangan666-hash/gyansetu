@@ -272,35 +272,174 @@ footer{color:#779080!important}@media(max-width:650px){.curriculum-grid{grid-tem
 @media(max-width:560px){.vault-focus-list{grid-template-columns:1fr}.academy-insight-grid{grid-template-columns:1fr}.vault-word-actions button{font-size:10px}}
 </style><style id="remove-vocabulary-section">.studio-launch-card[data-open-voice="vocabulary"],#voiceVocabularyPane{display:none!important}</style>
 <style id="z2h-navy-orange-theme">
+/* Z2H premium navy + orange visual system */
 :root{
  color-scheme:dark!important;
- --bg:#07182e!important;--panel:#102b49!important;--line:#ffffff26!important;
- --text:#f7f9ff!important;--muted:#b5c5d8!important;
- --gold:#ff8a24!important;--mint:#ff9a3c!important;--violet:#ffb15c!important;
- --shadow:0 18px 50px #020914bb!important;
+ --bg:#071629!important;--panel:#102842!important;--line:#294762!important;
+ --text:#f5f8fc!important;--muted:#a9bbce!important;
+ --gold:#ff922e!important;--mint:#ff9d45!important;--violet:#ffc078!important;
+ --shadow:0 18px 48px #020b18a8!important;
 }
-html,body{background:#07182e!important;color:#f7f9ff!important}
-body{background:radial-gradient(ellipse at 12% 0%,#174477 0,transparent 38%),radial-gradient(ellipse at 92% 18%,#9a4b1b55 0,transparent 32%),#07182e!important}
-.topbar{background:#06152a!important;border-bottom:1px solid #ff8a2466!important}
-.brand-mark,.studio-launch-icon,.guru-avatar{background:linear-gradient(135deg,#ffb45f,#f07818)!important;color:#10213a!important}
-.welcome,.panel,.lesson-card,.stage,.studio-launch-card,.profile-picker,.course-card,.feature-card,.modal-card,.voice-pane,.lesson-view,.challenge-card,.dashboard-card,.progress-card,.card,.section-card{
- background:linear-gradient(145deg,#153654 0%,#0b2039 100%)!important;
- color:#f7f9ff!important;border-color:#ffffff26!important;
+*{scrollbar-color:#345675 #071629}
+html{background:#071629!important}
+body{
+ background:
+ radial-gradient(ellipse at 8% -8%,#1c4b78 0,transparent 36%),
+ radial-gradient(ellipse at 100% 22%,#783b1c55 0,transparent 31%),
+ linear-gradient(180deg,#071629 0%,#091d34 55%,#071629 100%)!important;
+ color:#f5f8fc!important;
 }
-.welcome h1 em,.eyebrow,.section-head p,.guru-call-head p,.coach-top span{color:#ffb15c!important}
-.progress i{background:linear-gradient(90deg,#f07818,#ffc078)!important}
-.btn.gold,.gold,.btn.primary,.primary,.guru-start,.btn:not(.outline):not(.secondary){
- background:linear-gradient(135deg,#ffb45f,#f07818)!important;color:#10213a!important;border-color:#ffb45f!important;
+.topbar{
+ background:linear-gradient(100deg,#061426f5,#0b2340f2)!important;
+ border-bottom:1px solid #ff922e55!important;
+ box-shadow:0 8px 28px #02091455!important;
 }
-.outline,.btn.outline,.secondary{border-color:#ff922e88!important;color:#ffb15c!important}
-.stage.active{border-color:#ff922e!important;background:linear-gradient(145deg,#603516,#142b49)!important;box-shadow:0 0 0 2px #ff922e30!important}
-.guru-wave{background:radial-gradient(circle at center,#ff922e2b,transparent 52%),linear-gradient(135deg,#091b34,#142e4d)!important}
-.guru-wave:before{border-color:#ffad5577!important;box-shadow:0 0 35px #ff922e24,inset 0 0 25px #ff922e12!important}
+.brand{color:#fff!important;letter-spacing:.15px}
+.brand-mark{
+ background:linear-gradient(145deg,#ffc078,#ff861e)!important;
+ color:#10243a!important;box-shadow:0 8px 24px #ff922e44!important;
+ border:1px solid #ffd19a!important;
+}
+.brand small{color:#9eb5cb!important}
+.top-stats span{
+ background:#102b47!important;border-color:#34516b!important;
+ color:#e9f2fb!important;box-shadow:inset 0 1px #ffffff0a!important;
+}
+.welcome,.panel,.lesson-card,.studio-launch-card,.stage,.spoken-guru,.coach,
+.auto-teacher-card,.auto-visual-card,.progress-report-panel,.tool-panel,
+.voice-dashboard-bar,.vault-focus-panel,.curriculum-unit,.curriculum-detail,
+.academy-insight,.day-task,.day-summary,.visual-scene,.comic-scene{
+ background:linear-gradient(145deg,#143653 0%,#0d2742 58%,#0a2038 100%)!important;
+ border:1px solid #31516d!important;
+ color:#f5f8fc!important;
+ box-shadow:0 14px 34px #020b1866,inset 0 1px #ffffff0b!important;
+}
+.welcome{
+ position:relative;isolation:isolate;
+ background:
+ radial-gradient(ellipse at 88% 8%,#ff922e24,transparent 32%),
+ linear-gradient(125deg,#153a5d 0%,#0d2743 60%,#0a1d34 100%)!important;
+ border-color:#42617a!important;
+}
+.welcome:after{color:#ff9b3b35!important;text-shadow:0 0 30px #ff922e22}
+.eyebrow,.welcome h1 em,.section-head p,.guru-call-head p,.coach-top span,
+.voice-live-dot,.voice-screen-title>span{color:#ffad5c!important}
+.welcome h1{color:#fff!important;letter-spacing:-1.1px}
+.welcome>p:not(.eyebrow){color:#c4d4e3!important}
+.level-line{color:#e5eef7!important}
+.progress{background:#29445f!important;border:1px solid #3a5872!important}
+.progress i{background:linear-gradient(90deg,#f07818,#ffb45f)!important;box-shadow:0 0 14px #ff922e55!important}
+.layout{max-width:1120px!important}
+.speaking-studio-launch{max-width:1120px!important}
+.studio-launch-grid{gap:15px!important}
+.studio-launch-card{
+ min-height:90px!important;padding:17px!important;border-radius:20px!important;
+ text-decoration:none!important;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease!important;
+}
+.studio-launch-card:hover,.lesson-card:hover,.stage:hover{
+ transform:translateY(-2px)!important;border-color:#ff9b45!important;
+ box-shadow:0 16px 34px #020b1877,0 0 0 1px #ff922e20!important;
+}
+.studio-launch-card b{color:#fff!important;font-size:14px!important}
+.studio-launch-card small{color:#b7c8d9!important}
+.studio-launch-icon,.guru-avatar{
+ background:linear-gradient(145deg,#ffbd72,#f07818)!important;
+ color:#10243a!important;box-shadow:0 8px 24px #ff922e35!important;
+}
+.section-head h2,.lesson-area h2,.voice-screen-title h1{color:#f8fbff!important}
+.section-head{margin-top:30px!important}
+.stage{
+ color:#eaf3fb!important;border-radius:17px!important;
+ background:linear-gradient(145deg,#12314e,#0c223a)!important;
+}
+.stage.active{
+ border:1px solid #ff9b45!important;
+ background:linear-gradient(145deg,#663b1d,#183653)!important;
+ box-shadow:0 0 0 2px #ff922e25,0 12px 26px #020b1855!important;
+}
+.lesson-card{border-radius:19px!important}
+.phrase{border-bottom-color:#294762!important}
+.phrase small,.voice-screen-title p{color:#aec1d3!important}
+.btn{
+ border-radius:13px!important;font-weight:800!important;
+ transition:transform .16s ease,filter .16s ease,box-shadow .16s ease!important;
+}
+.btn:active,.studio-launch-card:active{transform:scale(.98)!important}
+.btn.gold,.gold,.btn.primary,.primary,.guru-start,.auto-start-btn,.auto-next-btn{
+ background:linear-gradient(135deg,#ffb45f 0%,#ff861e 100%)!important;
+ color:#14243a!important;border:1px solid #ffc078!important;
+ box-shadow:0 7px 20px #ff922e30!important;
+}
+.btn.outline,.outline,.secondary{
+ background:#102c48!important;color:#ffc078!important;
+ border:1px solid #45617b!important;
+}
+button:disabled{filter:saturate(.5)!important}
+.coach,.spoken-guru{border-radius:24px!important}
+.chat,.guru-transcript-toggle,.guru-settings select,.chat-form input,
+.guru-ask-form input,.voice-dashboard-bar,.tool-row input,.tool-row select{
+ background:#081c31!important;color:#f5f8fc!important;border-color:#35536e!important;
+}
+.bubble,.guru-message,.guru-reply{
+ background:#173653!important;color:#f4f8fc!important;border-color:#355875!important;
+}
+.user-bubble,.guru-user{
+ background:linear-gradient(135deg,#70421f,#49301e)!important;
+ border-color:#b66c32!important;color:#fff!important;
+}
+.guru-wave{
+ background:
+ radial-gradient(circle at center,#ff922e35,transparent 52%),
+ linear-gradient(135deg,#081b30,#153b5c)!important;
+ border:1px solid #355a78!important;
+}
+.guru-wave:before{border-color:#ffb15c88!important;box-shadow:0 0 35px #ff922e30,inset 0 0 25px #ff922e17!important}
 .guru-wave:after{border-color:#ff922e66!important}
-.guru-wave i{background:linear-gradient(#ffd08b,#f07818)!important;box-shadow:0 0 12px #ff922e88!important}
-button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ff9d3d!important}
-a{accent-color:#ff922e!important}
+.guru-wave i{background:linear-gradient(#ffd49a,#f07818)!important;box-shadow:0 0 12px #ff922e88!important}
+.guru-controls .guru-start{background:linear-gradient(135deg,#ffc078,#f07818)!important}
+.guru-transcript-toggle summary{color:#edf5fc!important}
+.guru-transcript-toggle summary:after{color:#ffad5c!important}
+.guru-privacy,.handsfree{color:#9db2c6!important}
+.correction-card{background:#3a2a2b!important;border-color:#a85e48!important}
+.correction-card .right{color:#ffbf78!important}
+.auto-teacher-chip,.auto-teacher-status,.auto-teacher-feedback,
+.tool-status,.tool-feedback,.day-grid,.day-summary{
+ border-color:#35536e!important;color:#eaf3fb!important;
+}
+.auto-teacher-sentences,.auto-visual-card,.progress-report-card{
+ background:#0b223a!important;border-color:#35536e!important;color:#f5f8fc!important;
+}
+.auto-teacher-top,.progress-report-head{color:#ffb15c!important}
+.auto-teacher-card button,.tool-panel button{border-radius:13px!important}
+.report-track{background:#29445f!important}
+.report-track i{background:linear-gradient(90deg,#f07818,#ffbd72)!important}
+.voice-dashboard-bar{border-radius:16px!important}
+.voice-back{color:#ffc078!important}
+input,select,textarea{
+ accent-color:#ff922e!important;
+}
+input:not([type=checkbox]):not([type=radio]),select,textarea{
+ border-color:#35536e!important;
+}
+input:focus,select:focus,textarea:focus{
+ outline:2px solid #ff9b45!important;outline-offset:2px!important;
+}
+footer{color:#8fa7bd!important}
 ::selection{background:#ff922e66!important;color:#fff!important}
+@media(max-width:700px){
+ .welcome{margin:13px 12px!important;border-radius:21px!important}
+ .studio-launch-grid{gap:10px!important}
+ .studio-launch-card{min-height:82px!important;padding:12px!important;border-radius:16px!important}
+ .layout{padding:0 12px!important}
+ .section-head{margin-top:24px!important}
+}
+@media(max-width:420px){
+ .studio-launch-card{gap:9px!important}
+ .studio-launch-card b{font-size:12px!important}
+ .studio-launch-card small{font-size:10px!important}
+ .topbar{background:#061426f7!important}
+}
+@media(prefers-reduced-motion:reduce){.studio-launch-card,.lesson-card,.stage,.btn{transition:none!important}}
 </style></head>
 <body><header class="topbar"><a class="brand" href="#"><span class="brand-mark">Z2H</span><span>Z2H <b>ENGLISH</b><small>ZERO TO HERO</small></span></a><div class="top-stats"><span id="xp">0 XP</span><span id="streak">🔥 1 day</span><span id="rank">Zero</span></div></header><section class="welcome panel"><p class="eyebrow">YOUR ENGLISH JOURNEY STARTS HERE</p><h1>सीखो। बोलो। <em>आत्मविश्वास बढ़ाओ।</em></h1><p>Zero से शुरू करें और रोज़ अभ्यास के साथ Advanced Fluent Speaking तक पहुँचें।</p><div class="level-line"><span id="levelLabel">Zero Level</span><span id="progressText">0% completed</span></div><div class="progress"><i id="progressBar"></i></div></section>
 <section class="profile-picker panel unified-mode" id="profilePicker" aria-label="Unified learning mode">
