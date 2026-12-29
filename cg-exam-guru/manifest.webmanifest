@@ -20,6 +20,12 @@
   ],
   "icons": [
     {
+      "src": "cg-exam-guru-logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
       "src": "cg-exam-guru-icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
