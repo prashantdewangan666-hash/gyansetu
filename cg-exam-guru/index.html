@@ -3178,4 +3178,26 @@ html.native-app .cbt-option.selected{border-color:#9a2824!important;background:#
 
  });observer.observe(result,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});}
 })();
-</script></body></html>
+</script><script id="cg-notification-open-recovery">
+(function(){
+ const show=()=>{
+  const panel=document.getElementById("notificationPanel");
+  if(!panel)return;
+  if(panel.parentElement!==document.body)document.body.appendChild(panel);
+  panel.classList.remove("hidden");
+  document.body.classList.add("notification-screen-open");
+  document.body.style.overflow="hidden";
+  Object.entries({position:"fixed",inset:"0", "z-index":"100000",width:"100vw",height:"100dvh","max-height":"100dvh","overflow-y":"auto",margin:"0"}).forEach(([k,v])=>panel.style.setProperty(k,v,"important"));
+  panel.scrollTop=0;
+  if(typeof window.__cgLoadNotifications==="function")window.__cgLoadNotifications();
+  const close=document.getElementById("closeNotifications"); if(close)close.focus();
+ };
+ document.addEventListener("click",function(e){
+  const trigger=e.target&&e.target.closest?e.target.closest("#openNotifications"):null;
+  if(!trigger)return;
+  e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();
+  show();
+ },true);
+})();
+</script>
+</body></html>
