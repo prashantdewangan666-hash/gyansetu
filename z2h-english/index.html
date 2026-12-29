@@ -124,6 +124,10 @@ html,body,body{background:radial-gradient(ellipse at 15% 0%,#28376b 0,transparen
 @media(max-width:650px){.profile-grid{grid-template-columns:1fr}.profile-card{display:grid;grid-template-columns:42px 1fr;align-items:center}.profile-card>span{grid-row:span 3}.profile-card small,.profile-card em{grid-column:2}.day-grid{grid-template-columns:repeat(9,minmax(0,1fr))}.tool-panel{padding:13px}.comic-person span{font-size:36px}}
 
 
+/* Reliable touch targets and non-blocking decorative layers */
+button,a,[role="button"],.studio-launch-card,.stage,.word,.day-chip{cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:not-allowed}
+button::before,button::after,a::before,a::after,.studio-launch-card::before,.studio-launch-card::after,.stage::before,.stage::after{pointer-events:none}
 /* Unified Zero-to-Hero premium badge */
 .unified-mode{margin:18px 0 24px;padding:20px!important}
 .unified-mode-badge{display:flex;align-items:center;gap:14px;padding:18px 20px;border:1px solid #b9e4c9;border-radius:18px;background:linear-gradient(135deg,#f0fff5,#ffffff);color:#17452c;box-shadow:0 10px 28px #176b3510}
@@ -250,7 +254,37 @@ footer{color:#779080!important}@media(max-width:650px){.curriculum-grid{grid-tem
 <p class="guru-privacy">माइक केवल कॉल के दौरान सुनता है। Speech recognition browser support और internet availability पर निर्भर करती है।</p></section><button class="btn outline z2h-back" type="button" data-z2h-back hidden>← वापस Home</button><section class="section-head" id="speakingCoachHeading"><h2>Speaking Coach</h2><p>बोलकर English conversation practice</p></section><section class="coach panel" id="speakingCoach"><div class="coach-top"><b>Coach · Practice Partner</b><span>● Ready</span></div><div class="chat" id="chat" aria-live="polite"><div class="bubble coach-bubble"><b>Coach</b><p>Hello! अपना नाम बताइए: “My name is …”</p></div></div><form id="chatForm" class="chat-form"><input id="chatInput" placeholder="Type your English sentence…" aria-label="Your message"><button class="btn primary">Send ➤</button></form><div class="coach-tools"><button class="btn outline" id="chatMic" type="button">🎙️ माइक से बोलें</button><button class="btn gold" id="voiceMode" type="button" aria-pressed="true">🔊 Voice Reply: ON</button></div></section></main><footer>© Z2H English · Learn at your pace, speak with confidence.</footer><script>document.addEventListener("DOMContentLoaded",function(){
 // Z2H English starter: bilingual speaking practice and expandable lesson data.
 const $=id=>document.getElementById(id);
+const safeNoop=()=>{};
+const safeStyle=new Proxy({}, {get:()=>safeNoop,set:()=>true});
+const safeClassList=new Proxy({}, {get:()=>safeNoop});
+const safeElement=new Proxy({}, {get:(_t,p)=>p==="style"?safeStyle:p==="classList"?safeClassList:p==="dataset"?{}:p==="querySelectorAll"?()=>[]:p==="querySelector"?()=>safeElement:p==="closest"?()=>null:p==="value"?"":p==="hidden"||p==="disabled"?false:safeNoop,set:()=>true});
+const $safe=id=>$(id)||safeElement;
 const bindClick=(id,handler)=>{const el=$(id);if(el)el.addEventListener("click",handler)};
+ /* One delegated click handler keeps home cards and level buttons reliable after DOM updates. */
+ document.addEventListener("click",function(event){
+  const node=event.target&&event.target.closest?event.target.closest("[data-open-voice],[data-voice-home],[data-stage],[data-target]"):null;
+  if(!node)return;
+  if(node.matches("[data-open-voice]")){
+   event.preventDefault();
+   if(typeof window.openView==="function")window.openView(node.dataset.openVoice);
+   return;
+  }
+  if(node.matches("[data-voice-home]")){
+   event.preventDefault();
+   if(typeof window.closeVoiceView==="function")window.closeVoiceView();
+   return;
+  }
+  if(node.matches("[data-stage]")){
+   event.preventDefault();
+   if(typeof window.openLevel==="function")window.openLevel(node.dataset.stage,node.textContent.trim());
+   return;
+  }
+  if(node.matches("[data-target]")){
+   const target=node.dataset.target;
+   if(target&&typeof window.openView==="function")window.openView(target);
+  }
+ },true);
+
 const lessons={
 zero:{label:"LEVEL 1 · ZERO",title:"Lesson 1: Greetings — अभिवादन",intro:"आज आप अभिवादन और अपना परिचय देना सीखेंगे।",phrases:[["Hello!","नमस्ते!"],["Good morning.","सुप्रभात।"],["How are you?","आप कैसे हैं?"],["I am fine, thank you.","मैं ठीक हूँ, धन्यवाद।"],["My name is Rahul.","मेरा नाम राहुल है।"]],words:["My","name","is","Rahul"],answer:"My name is Rahul",quiz:[["Good morning का अर्थ?",["सुप्रभात","शुभ रात्रि","धन्यवाद"],0,"Good morning = सुप्रभात।"],["I ___ fine.",["is","am","are"],1,"I के साथ am आता है।"],["How are you? कब बोलते हैं?",["हालचाल पूछने","विदा लेने","माफी माँगने"],0,"यह हालचाल पूछने का वाक्य है।"],["My name is का अर्थ?",["मेरा घर","मेरा नाम है","मैं ठीक हूँ"],1,"My name is = मेरा नाम है।"],["You के साथ कौन-सा verb?",["is","am","are"],2,"You के साथ are आता है।"]]},
 beginner:{label:"LEVEL 2 · BEGINNER",title:"Lesson 1: Simple Present",intro:"रोज़ की आदतों के बारे में बोलना सीखें।",phrases:[["I study every day.","मैं रोज़ पढ़ता हूँ।"],["She works in a bank.","वह बैंक में काम करती है।"],["Do you speak English?","क्या आप अंग्रेज़ी बोलते हैं?"]],words:["I","study","English","every","day"],answer:"I study English every day",quiz:[["I ___ English.",["study","studies","studying"],0,"I के साथ base verb आती है।"],["He ___ to school.",["go","goes","going"],1,"He के साथ goes।"],["Do you study? का अर्थ?",["क्या तुम पढ़ते हो","तुम पढ़ोगे","तुम पढ़ रहे थे"],0,"Do you study? वर्तमान आदत पूछता है।"],["She ___ tea.",["like","likes","liking"],1,"She के साथ likes।"],["Simple Present किसके लिए?",["आदत","अभी जारी काम","बीता कल"],0,"आदत और सामान्य तथ्य।"]]},
@@ -338,8 +372,8 @@ hero:{name:"Hero · Confident & Fluent",intro:"बिना रुके स्�
 function renderLevelCurriculum(key){
  const root=$("levelCurriculum"),data=levelCurriculumData[key];if(!root||!data)return;
  root.innerHTML='<div class="curriculum-head"><span>YOUR LEARNING PATH</span><h2>'+data.name+'</h2><p>'+data.intro+'</p></div><div class="curriculum-grid">'+data.units.map((u,i)=>'<button type="button" class="curriculum-unit" data-unit="'+i+'"><span>UNIT '+u[0]+'</span><b>'+u[1]+'</b><small>'+u[2]+'</small><em>खोलें →</em></button>').join('')+'</div><div class="curriculum-detail" id="curriculumDetail"><span>UNIT 1</span><h3>'+data.units[0][1]+'</h3><p><b>क्या सीखेंगे:</b> '+data.units[0][2]+'</p><p><b>बोलने के उदाहरण:</b> '+data.units[0][3]+'</p><p><b>आपका speaking task:</b> '+data.units[0][4]+'</p><button type="button" class="btn primary" id="curriculumSpeak">🔊 उदाहरण सुनें</button></div>';
- root.querySelectorAll('[data-unit]').forEach(btn=>btn.addEventListener('click',()=>{const u=data.units[+btn.dataset.unit];root.querySelectorAll('[data-unit]').forEach(x=>x.classList.toggle('selected',x===btn));const d=$("curriculumDetail");if(!d)return;d.innerHTML='<span>UNIT '+u[0]+'</span><h3>'+u[1]+'</h3><p><b>क्या सीखेंगे:</b> '+u[2]+'</p><p><b>बोलने के उदाहरण:</b> '+u[3]+'</p><p><b>आपका speaking task:</b> '+u[4]+'</p><button type="button" class="btn primary" id="curriculumSpeak">🔊 उदाहरण सुनें</button>';d.querySelector('#curriculumSpeak').onclick=()=>say(u[3].split(' / ')[0]);}));
- root.querySelector('#curriculumSpeak').onclick=()=>say(data.units[0][3].split(' / ')[0]);
+ root.querySelectorAll('[data-unit]').forEach(btn=>btn.addEventListener('click',()=>{const u=data.units[+btn.dataset.unit];root.querySelectorAll('[data-unit]').forEach(x=>x.classList.toggle('selected',x===btn));const d=$("curriculumDetail");if(!d)return;d.innerHTML='<span>UNIT '+u[0]+'</span><h3>'+u[1]+'</h3><p><b>क्या सीखेंगे:</b> '+u[2]+'</p><p><b>बोलने के उदाहरण:</b> '+u[3]+'</p><p><b>आपका speaking task:</b> '+u[4]+'</p><button type="button" class="btn primary" id="curriculumSpeak">🔊 उदाहरण सुनें</button>';const speakButton=d.querySelector("#curriculumSpeak");if(speakButton)speakButton.onclick=()=>say(u[3].split(" / ")[0]);}));
+ const initialSpeak=root.querySelector("#curriculumSpeak");if(initialSpeak)initialSpeak.onclick=()=>say(data.units[0][3].split(" / ")[0]);
 }
 function closeLevel(){document.body.classList.remove("level-focus");levelDashboard.hidden=true;$("lessonArea").hidden=true;window.scrollTo({top:0,behavior:"smooth"})}
 window.closeLevel=closeLevel;
@@ -357,7 +391,7 @@ stats();render("zero");
  const root=document.getElementById("spokenGuru"); if(!root)return;
  const el=id=>document.getElementById(id), SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  let callActive=false,recognition=null,listening=false,speaking=false,processing=false,restartTimer=null,listenTimer=null,pendingTranscript="",chatHistory=[];
- function setState(s,msg){root.dataset.state=s;const map={ready:"कॉल शुरू करने के लिए तैयार",listening:"आप बोलिए 🎙️",thinking:"Gemini जवाब तैयार कर रहा है…",speaking:"Guru बोल रहे हैं 🔊"};el("guruState").textContent=msg||map[s];el("guruHint").textContent=s==="listening"?"माइक चालू है — अंग्रेज़ी में बोलिए।":s==="speaking"?"Guru की बात सुनिए…":" "}
+ function setState(s,msg){root.dataset.state=s;const map={ready:"कॉल शुरू करने के लिए तैयार",listening:"आप बोलिए 🎙️",thinking:"Gemini जवाब तैयार कर रहा है…",speaking:"Guru बोल रहे हैं 🔊"};el("guruState").textContent=msg||map[s];$safe("guruHint").textContent=s==="listening"?"माइक चालू है — अंग्रेज़ी में बोलिए।":s==="speaking"?"Guru की बात सुनिए…":" "}
  function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
  function bubble(who,txt,isError=false){const d=document.createElement("div");d.className="guru-message "+(who==="You"?"guru-user":"guru-reply")+(isError?" guru-error":"");const b=document.createElement("b");b.textContent=who;const p=document.createElement("p");p.textContent=txt;if(isError){p.style.color="#dc2626";p.style.fontWeight="700"}d.append(b,p);el("guruChat").append(d);el("guruChat").scrollTop=el("guruChat").scrollHeight}
  function stopMic(){if(restartTimer){clearTimeout(restartTimer);restartTimer=null}if(listenTimer){clearTimeout(listenTimer);listenTimer=null}pendingTranscript="";if(recognition){try{recognition.abort()}catch(e){}recognition=null}listening=false}
@@ -374,13 +408,13 @@ stats();render("zero");
   try{const r=new SR();recognition=r;pendingTranscript="";r.lang="en-IN";r.continuous=true;r.interimResults=true;r.onstart=()=>{listening=true;setState("listening","आराम से पूरा बोलिए — मैं सुन रहा हूँ…")};r.onresult=e=>{let finalText="";for(let i=e.resultIndex;i<e.results.length;i++){const part=e.results[i][0]?.transcript||"";if(e.results[i].isFinal)finalText+=part+" "}if(finalText.trim()){pendingTranscript=(pendingTranscript+" "+finalText).trim();if(listenTimer)clearTimeout(listenTimer);listenTimer=setTimeout(()=>{const spoken=pendingTranscript.trim();pendingTranscript="";listenTimer=null;if(spoken&&callActive&&!processing)handleSpeech(spoken)},2200)}};r.onerror=e=>{if(!callActive)return;if(e.error==="no-speech")return;setState("ready","माइक समस्या: "+e.error+" — Microphone permission और internet जाँचें।")};r.onend=()=>{listening=false;if(recognition===r)recognition=null;if(listenTimer)clearTimeout(listenTimer);if(pendingTranscript.trim()){listenTimer=setTimeout(()=>{const spoken=pendingTranscript.trim();pendingTranscript="";listenTimer=null;if(spoken&&callActive&&!processing)handleSpeech(spoken)},1800)}else if(callActive&&!processing&&!speaking&&!restartTimer){restartTimer=setTimeout(()=>{restartTimer=null;startListening()},700)}};r.start()}
   catch(e){listening=false;setState("ready","माइक चालू नहीं हुआ। Chrome में Microphone permission Allow करें।")}
  }
- async function startCall(){if(callActive)return;callActive=true;chatHistory=[];el("guruStart").disabled=true;el("guruStop").disabled=false;setState("thinking","Gemini कॉल शुरू हो रही है…");if("speechSynthesis"in window)window.speechSynthesis.cancel();const greeting="Hello! I am your Z2H Spoken Guru. How are you feeling today?";bubble("Guru",greeting);chatHistory.push({role:"model",parts:[{text:greeting}]});await speak(greeting);if(callActive){if(!SR){setState("ready","Android Chrome में Microphone permission Allow करें।");el("guruStart").disabled=false;el("guruStop").disabled=true;callActive=false;return}restartTimer=setTimeout(()=>{restartTimer=null;startListening()},400)}}
- function endCall(){callActive=false;stopMic();processing=false;speaking=false;if("speechSynthesis"in window)speechSynthesis.cancel();el("guruStart").disabled=false;el("guruStart").textContent="📞 Start Call (बात शुरू करें)";el("guruStop").disabled=true;setState("ready","कॉल समाप्त हो गई।")}
- el("guruStart").addEventListener("click",startCall);el("guruStop").addEventListener("click",endCall);
+ async function startCall(){if(callActive)return;callActive=true;chatHistory=[];$safe("guruStart").disabled=true;$safe("guruStop").disabled=false;setState("thinking","Gemini कॉल शुरू हो रही है…");if("speechSynthesis"in window)window.speechSynthesis.cancel();const greeting="Hello! I am your Z2H Spoken Guru. How are you feeling today?";bubble("Guru",greeting);chatHistory.push({role:"model",parts:[{text:greeting}]});await speak(greeting);if(callActive){if(!SR){setState("ready","Android Chrome में Microphone permission Allow करें।");$safe("guruStart").disabled=false;$safe("guruStop").disabled=true;callActive=false;return}restartTimer=setTimeout(()=>{restartTimer=null;startListening()},400)}}
+ function endCall(){callActive=false;stopMic();processing=false;speaking=false;if("speechSynthesis"in window)speechSynthesis.cancel();$safe("guruStart").disabled=false;$safe("guruStart").textContent="📞 Start Call (बात शुरू करें)";$safe("guruStop").disabled=true;setState("ready","कॉल समाप्त हो गई।")}
+ $safe("guruStart").addEventListener("click",startCall);$safe("guruStop").addEventListener("click",endCall);
  el("guruAskForm")?.addEventListener("submit",e=>{e.preventDefault();const input=el("guruAskInput");const value=input?.value?.trim();if(!value)return;input.value="";handleSpeech(value,true)});
- el("testVoice")?.addEventListener("click",async()=>{const b=el("testVoice");b.disabled=true;const ok=await speakText("Voice is working perfectly!",({in:"en-IN",us:"en-US",uk:"en-GB"})[el("guruAccent")?.value]||"en-IN",1);b.disabled=false;if(!ok)el("guruHint").textContent="Voice output unavailable — phone media volume और browser settings जाँचें।"});
- el("guruMode")?.addEventListener("change",()=>{const labels={zero:"Beginner-friendly English",routine:"Daily Routine",interview:"Job Interview Practice",free:"Ask me anything · Free Talk"};el("guruHint").textContent=labels[el("guruMode").value]+" mode चुना गया।";});
- el("guruAccent")?.addEventListener("change",()=>{el("guruHint").textContent="Voice output के लिए चुना गया accent इस्तेमाल होगा।"});
+ el("testVoice")?.addEventListener("click",async()=>{const b=el("testVoice");b.disabled=true;const ok=await speakText("Voice is working perfectly!",({in:"en-IN",us:"en-US",uk:"en-GB"})[el("guruAccent")?.value]||"en-IN",1);b.disabled=false;if(!ok)$safe("guruHint").textContent="Voice output unavailable — phone media volume और browser settings जाँचें।"});
+ el("guruMode")?.addEventListener("change",()=>{const labels={zero:"Beginner-friendly English",routine:"Daily Routine",interview:"Job Interview Practice",free:"Ask me anything · Free Talk"};$safe("guruHint").textContent=labels[$safe("guruMode").value]+" mode चुना गया।";});
+ el("guruAccent")?.addEventListener("change",()=>{$safe("guruHint").textContent="Voice output के लिए चुना गया accent इस्तेमाल होगा।"});
  setState("ready");
 })();
 /* Quick Access opens a clean, voice-only practice screen; Back returns home. */
@@ -434,19 +468,18 @@ stats();render("zero");
   const panes={guru:guruPane,coach:coachPane,picture:document.getElementById("voicePicturePane"),comic:document.getElementById("voiceComicPane"),days:document.getElementById("voiceDaysPane")};
   Object.entries(panes).forEach(([key,pane])=>{if(pane)pane.hidden=key!==which});
   const labels={guru:"Spoken Guru",coach:"Speaking Coach",picture:"Picture Talk",comic:"Comic Strip Roleplay",days:"90-Day Action & Shadowing"};
-  const bar=dashboard.querySelector(".voice-dashboard-bar span:nth-child(2)");
+  const bar=dashboard?dashboard.querySelector(".voice-dashboard-bar span:nth-child(2)"):null;
   if(bar)bar.textContent=labels[which]||"Speaking Studio";
   window.scrollTo(0,0);
  }
- window.openView=open;window.openVoicePane=open;window.openSection=open;
+ window.openView=open;window.openVoicePane=open;window.openSection=open;window.closeVoiceView=close;
  function close(){
   dashboard.hidden=true;
   guruPane.hidden=true;
   coachPane.hidden=true;
   window.scrollTo(0,0);
  }
- document.querySelectorAll("[data-open-voice]").forEach(b=>b.addEventListener("click",()=>open(b.dataset.openVoice)));
- document.querySelectorAll("[data-voice-home]").forEach(b=>b.addEventListener("click",close));
+ /* Home navigation is handled by the document-level delegated click listener below. */
 })();
 
 /* Z2H unified Zero-to-Hero adaptive speaking tools */
@@ -462,11 +495,11 @@ stats();render("zero");
  const dashboard=$id("voiceDashboard");
  const panes={guru:$id("voiceGuruPane"),coach:$id("voiceCoachPane"),picture:$id("voicePicturePane"),comic:$id("voiceComicPane"),days:$id("voiceDaysPane"),autoTeacher:$id("voiceAutoTeacherPane"),progress:$id("voiceProgressPane")};
  const titles={guru:"Spoken Guru",coach:"Speaking Coach",picture:"Picture Talk",comic:"Comic Strip Roleplay",days:"90-Day Action & Shadowing",autoTeacher:"Auto-Pilot Daily AI Teacher",progress:"My Progress"};
- document.querySelectorAll("[data-open-voice]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.openVoice;Object.entries(panes).forEach(([name,p])=>{if(p)p.hidden=name!==k});dashboard.hidden=false;const bar=dashboard.querySelector(".voice-dashboard-bar span:nth-child(2)");if(bar)bar.textContent=titles[k]||"Speaking Studio";if(k==="autoTeacher")loadAutoLesson();window.scrollTo(0,0)}));
+ document.querySelectorAll("[data-open-voice]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.openVoice;Object.entries(panes).forEach(([name,p])=>{if(p)p.hidden=name!==k});dashboard.hidden=false;const bar=dashboard?dashboard.querySelector(".voice-dashboard-bar span:nth-child(2)"):null;if(bar)bar.textContent=titles[k]||"Speaking Studio";if(k==="autoTeacher")loadAutoLesson();window.scrollTo(0,0)}));
  document.querySelectorAll("[data-voice-home]").forEach(b=>b.addEventListener("click",()=>{dashboard.hidden=true;Object.values(panes).forEach(p=>{if(p)p.hidden=true});window.scrollTo(0,0)}));
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  function listenOnce(status,lang="en-IN"){return new Promise((resolve,reject)=>{if(!SR){status.textContent="इस browser में Speech Recognition उपलब्ध नहीं है। Android Chrome में microphone permission जाँचें।";reject(new Error("Speech recognition unavailable"));return}const r=new SR();r.lang=lang;r.continuous=false;r.interimResults=false;r.onstart=()=>status.textContent="सुन रहा हूँ… अब बोलिए।";r.onresult=e=>{const t=e.results?.[0]?.[0]?.transcript||"";status.textContent="आपने कहा: "+t;resolve(t)};r.onerror=e=>{status.textContent="माइक समस्या: "+e.error;reject(new Error(e.error))};r.onend=()=>{};r.start()})}
- const progressKey="z2h_speaking_progress_v1";let progressData={attempts:0,estimatedSeconds:0};try{progressData={...progressData,...JSON.parse(localStorage.getItem(progressKey)||"{}")}}catch(e){}function renderProgress(){const count=JSON.parse(localStorage.getItem("z2h_90_done")||"[]").length;if($id("reportDays"))$id("reportDays").textContent=count+" / 90";if($id("reportAttempts"))$id("reportAttempts").textContent=progressData.attempts||0;if($id("reportMinutes"))$id("reportMinutes").textContent=Math.round((progressData.estimatedSeconds||0)/60)+" min";if($id("reportPercent"))$id("reportPercent").textContent=Math.round(count/90*100)+"%";if($id("reportBar"))$id("reportBar").style.width=(count/90*100)+"%";if($id("reportProfile"))$id("reportProfile").textContent="Zero to Hero";if($id("reportMessage"))$id("reportMessage").textContent=count===90?"शानदार! आपने सभी 90 दिन पूरे कर लिए हैं।":count?("बहुत अच्छा! आपने "+count+" दिन पूरे किए हैं। अगला दिन जारी रखें।"):"आज पहला अभ्यास शुरू करें। हर छोटा प्रयास मायने रखता है।"}async function aiFeedback(raw,kind,context){const mode=profileText[profile];const prompt="You are a practical spoken-English coach. Learner profile: "+mode+" Task: "+kind+". Context: "+context+". The learner said: "+raw+". Give compact feedback: first acknowledge meaning, then one natural corrected sentence if needed, then one very specific tip. Use concise Hindi support only when the learner needs clarification; otherwise practise in natural English. Do not invent what is not in the learner's speech. Keep it under 90 words.";const answer=await askGemini(raw,prompt);progressData.attempts=(progressData.attempts||0)+1;progressData.estimatedSeconds=(progressData.estimatedSeconds||0)+(String(raw).trim().split(/\s+/).filter(Boolean).length/130)*60;localStorage.setItem(progressKey,JSON.stringify(progressData));renderProgress();return answer}
+ const progressKey="z2h_speaking_progress_v1";let progressData={attempts:0,estimatedSeconds:0};try{progressData={...progressData,...JSON.parse(localStorage.getItem(progressKey)||"{}")}}catch(e){}function renderProgress(){const count=JSON.parse(localStorage.getItem("z2h_90_done")||"[]").length;if($id("reportDays"))$safe("reportDays").textContent=count+" / 90";if($id("reportAttempts"))$safe("reportAttempts").textContent=progressData.attempts||0;if($id("reportMinutes"))$safe("reportMinutes").textContent=Math.round((progressData.estimatedSeconds||0)/60)+" min";if($id("reportPercent"))$safe("reportPercent").textContent=Math.round(count/90*100)+"%";if($id("reportBar"))$safe("reportBar").style.width=(count/90*100)+"%";if($id("reportProfile"))$safe("reportProfile").textContent="Zero to Hero";if($id("reportMessage"))$safe("reportMessage").textContent=count===90?"शानदार! आपने सभी 90 दिन पूरे कर लिए हैं।":count?("बहुत अच्छा! आपने "+count+" दिन पूरे किए हैं। अगला दिन जारी रखें।"):"आज पहला अभ्यास शुरू करें। हर छोटा प्रयास मायने रखता है।"}async function aiFeedback(raw,kind,context){const mode=profileText[profile];const prompt="You are a practical spoken-English coach. Learner profile: "+mode+" Task: "+kind+". Context: "+context+". The learner said: "+raw+". Give compact feedback: first acknowledge meaning, then one natural corrected sentence if needed, then one very specific tip. Use concise Hindi support only when the learner needs clarification; otherwise practise in natural English. Do not invent what is not in the learner's speech. Keep it under 90 words.";const answer=await askGemini(raw,prompt);progressData.attempts=(progressData.attempts||0)+1;progressData.estimatedSeconds=(progressData.estimatedSeconds||0)+(String(raw).trim().split(/\s+/).filter(Boolean).length/130)*60;localStorage.setItem(progressKey,JSON.stringify(progressData));renderProgress();return answer}
 
  /* Auto-Pilot Daily AI Teacher — generated lessons are cached locally per day and learner profile. */
  const autoDayKey="z2h_auto_teacher_day_v1";
@@ -478,14 +511,14 @@ stats();render("zero");
  const autoCacheKey=()=>autoLessonPrefix+profile+"_day_"+autoDay;
  function autoStatus(message){const el=$id("autoTeacherStatus");if(el)el.textContent=message}
  function autoPaint(lesson){
-  autoLesson=lesson;$id("autoTeacherDay").textContent="DAY "+autoDay;
-  $id("autoTeacherTitle").textContent=lesson.topic;
-  $id("autoTeacherGoal").textContent=lesson.goal;
-  $id("autoTeacherEmoji").textContent=lesson.visual_emoji||"🎯";
-  $id("autoTeacherChallenge").textContent=lesson.visual_challenge;
-  $id("autoTeacherSentences").innerHTML=lesson.sentences.map((x,i)=>'<div class="auto-sentence"><span>'+(i+1)+'</span><div><b>'+String(x.en).replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]))+'</b><small>'+String(x.hi||"").replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]))+'</small></div><button type="button" class="outline auto-say-one" data-auto-say="'+i+'">🔊</button></div>').join("");
-  $id("autoTeacherSentences").querySelectorAll("[data-auto-say]").forEach(b=>b.onclick=()=>speakText(autoLesson.sentences[+b.dataset.autoSay].en,"en-IN",.88));
-  $id("autoTeacherMic").disabled=false;$id("autoTeacherNext").disabled=false;
+  autoLesson=lesson;$safe("autoTeacherDay").textContent="DAY "+autoDay;
+  $safe("autoTeacherTitle").textContent=lesson.topic;
+  $safe("autoTeacherGoal").textContent=lesson.goal;
+  $safe("autoTeacherEmoji").textContent=lesson.visual_emoji||"🎯";
+  $safe("autoTeacherChallenge").textContent=lesson.visual_challenge;
+  $safe("autoTeacherSentences").innerHTML=lesson.sentences.map((x,i)=>'<div class="auto-sentence"><span>'+(i+1)+'</span><div><b>'+String(x.en).replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]))+'</b><small>'+String(x.hi||"").replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]))+'</small></div><button type="button" class="outline auto-say-one" data-auto-say="'+i+'">🔊</button></div>').join("");
+  $safe("autoTeacherSentences").querySelectorAll("[data-auto-say]").forEach(b=>b.onclick=()=>speakText(autoLesson.sentences[+b.dataset.autoSay].en,"en-IN",.88));
+  $safe("autoTeacherMic").disabled=false;$safe("autoTeacherNext").disabled=false;
  }
  function parseAutoLesson(raw){
   let clean=String(raw||"").trim().replace(/^```(?:json)?/i,"").replace(/```$/,"").trim();
@@ -500,18 +533,18 @@ stats();render("zero");
   const cached=localStorage.getItem(autoCacheKey());
   if(!force&&cached){try{autoPaint(parseAutoLesson(cached));autoStatus("आज का सेव किया हुआ पाठ तैयार है — Gemini API दोबारा कॉल नहीं हुई।");return autoLesson}catch(e){localStorage.removeItem(autoCacheKey())}}
   autoStatus("Gemini "+autoLabels[profile]+" के लिए Day "+autoDay+" का नया पाठ बना रहा है…");
-  $id("autoTeacherStart").disabled=true;
+  $safe("autoTeacherStart").disabled=true;
   const prompt="Create a fresh spoken English lesson for Day "+autoDay+" of one adaptive Zero-to-Hero course: Basic to Advanced Fluent Speaking. There are no learner categories. Infer current ability from previous lesson performance and the learner responses; start at zero only when needed, skip basic repetition when the learner already knows it, increase challenge gradually when ready, revisit weak skills supportively, and progress toward natural advanced fluency. Use Hindi support only when useful. Progression: days 1-10 foundations and introductions; 11-20 daily routines and home; 21-30 shopping, food, travel and directions; 31-40 past/future stories, phone calls and interviews; 41-55 workplace, social situations and longer answers; 56-70 opinions, storytelling, problem solving and fluency; 71-90 advanced natural conversation, interviews, presentations and spontaneous speaking; after 90 continue with fresh advanced real-life scenarios and avoid repeating prior topics. Make a unique lesson appropriate to day "+autoDay+". Return ONLY valid JSON with keys topic (short title), goal (one or two simple sentences in Hindi), sentences (exactly 3 objects with en and hi), visual_emoji (one emoji), visual_challenge (a concrete real-life scene and what learner should say), voice_question (one clear question/task to answer aloud), teacher_intro (short encouraging spoken explanation in simple English/Hindi mix), and speaking_tip (one short tip). No markdown. Keep each sentence natural and useful. Avoid duplicate sentences.";
   try{
    const raw=await askGemini("Generate today's complete lesson now.",prompt,[],650);
    const lesson=parseAutoLesson(raw);lesson.teacher_intro=lesson.teacher_intro||lesson.goal;lesson.speaking_tip=lesson.speaking_tip||"Speak slowly and complete your thought.";
    localStorage.setItem(autoCacheKey(),JSON.stringify(lesson));autoPaint(lesson);
    autoStatus("Day "+autoDay+" का नया पाठ तैयार और इस डिवाइस में सेव हो गया है।");
-  }catch(e){autoStatus("पाठ नहीं बन पाया: "+e.message+" — API key / internet जाँचकर फिर कोशिश करें।");$id("autoTeacherFeedback").textContent="आपका मौजूदा Gemini setup सुरक्षित है। नीचे बटन दबाकर दोबारा कोशिश करें।"}
-  finally{$id("autoTeacherStart").disabled=false}
+  }catch(e){autoStatus("पाठ नहीं बन पाया: "+e.message+" — API key / internet जाँचकर फिर कोशिश करें।");$safe("autoTeacherFeedback").textContent="आपका मौजूदा Gemini setup सुरक्षित है। नीचे बटन दबाकर दोबारा कोशिश करें।"}
+  finally{$safe("autoTeacherStart").disabled=false}
  }
  async function startAutoClass(){
-  if(autoClassRunning)return;autoClassRunning=true;$id("autoTeacherStart").disabled=true;$id("autoTeacherMic").disabled=true;$id("autoTeacherNext").disabled=true;$id("autoTeacherFeedback").textContent="";
+  if(autoClassRunning)return;autoClassRunning=true;$safe("autoTeacherStart").disabled=true;$safe("autoTeacherMic").disabled=true;$safe("autoTeacherNext").disabled=true;$safe("autoTeacherFeedback").textContent="";
   try{
    if(!autoLesson)await loadAutoLesson();
    if(!autoLesson)throw new Error("आज का पाठ उपलब्ध नहीं है।");
@@ -525,35 +558,35 @@ stats();render("zero");
    }
    await speakText("Now your situation challenge. "+autoLesson.visual_challenge+" "+autoLesson.voice_question,"en-IN",.88);
    autoStatus("Class explanation complete. अब Voice Check में अपना जवाब बोलिए।");
-   $id("autoTeacherMic").disabled=false;$id("autoTeacherNext").disabled=false;
-  }catch(e){autoStatus("Class playback में समस्या: "+e.message);$id("autoTeacherMic").disabled=false;$id("autoTeacherNext").disabled=false}
-  finally{autoClassRunning=false;$id("autoTeacherStart").disabled=false}
+   $safe("autoTeacherMic").disabled=false;$safe("autoTeacherNext").disabled=false;
+  }catch(e){autoStatus("Class playback में समस्या: "+e.message);$safe("autoTeacherMic").disabled=false;$safe("autoTeacherNext").disabled=false}
+  finally{autoClassRunning=false;$safe("autoTeacherStart").disabled=false}
  }
  async function runAutoVoiceCheck(){
-  if(!autoLesson)return;const mic=$id("autoTeacherMic");mic.disabled=true;$id("autoTeacherFeedback").textContent="";
+  if(!autoLesson)return;const mic=$safe("autoTeacherMic");mic.disabled=true;$safe("autoTeacherFeedback").textContent="";
   try{
    const raw=await listenOnce($id("autoTeacherStatus"),"en-IN");
    if(!raw.trim())throw new Error("आवाज़ समझ नहीं आई। फिर बोलकर देखें।");
    autoStatus("आपका जवाब Gemini Teacher जाँच रहा है…");
    const feedback=await aiFeedback(raw,"Day "+autoDay+" daily voice check",autoLesson.voice_question+" Situation: "+autoLesson.visual_challenge);
-   $id("autoTeacherFeedback").textContent=feedback+"\n\nTeacher's tip: "+autoLesson.speaking_tip;
+   $safe("autoTeacherFeedback").textContent=feedback+"\n\nTeacher's tip: "+autoLesson.speaking_tip;
    const completedDay=autoDay;autoStatus("Voice Check पूरा! आपका Day "+completedDay+" अभ्यास पूरा हुआ। अगले दिन का पाठ अपने आप खुलेगा।");
    let completed=[];try{completed=JSON.parse(localStorage.getItem("z2h_auto_teacher_completed_v1")||"[]")}catch(e){}if(!completed.includes(completedDay))completed.push(completedDay);localStorage.setItem("z2h_auto_teacher_completed_v1",JSON.stringify(completed));
    await speakText(feedback,"en-IN",.92);
-   $id("autoTeacherNext").disabled=false;setTimeout(()=>{if(autoDay===completedDay)advanceAutoDay()},2200);
-  }catch(e){autoStatus("Voice Check: "+e.message);$id("autoTeacherMic").disabled=false}
+   $safe("autoTeacherNext").disabled=false;setTimeout(()=>{if(autoDay===completedDay)advanceAutoDay()},2200);
+  }catch(e){autoStatus("Voice Check: "+e.message);$safe("autoTeacherMic").disabled=false}
  }
  function advanceAutoDay(){
   if(autoClassRunning)return;
   autoDay+=1;localStorage.setItem(autoDayKey,String(autoDay));autoLesson=null;
-  $id("autoTeacherFeedback").textContent="";$id("autoTeacherMic").disabled=true;$id("autoTeacherNext").disabled=true;
-  $id("autoTeacherStart").textContent="▶️ आज की क्लास शुरू करें (Start Today's Auto-Class)";
+  $safe("autoTeacherFeedback").textContent="";$safe("autoTeacherMic").disabled=true;$safe("autoTeacherNext").disabled=true;
+  $safe("autoTeacherStart").textContent="▶️ आज की क्लास शुरू करें (Start Today's Auto-Class)";
   autoStatus("Day "+autoDay+" चुना गया। नया पाठ तैयार किया जा रहा है…");
   loadAutoLesson();
  }
- $id("autoTeacherStart").addEventListener("click",startAutoClass);
- $id("autoTeacherMic").addEventListener("click",runAutoVoiceCheck);
- $id("autoTeacherNext").addEventListener("click",advanceAutoDay);
+ $safe("autoTeacherStart").addEventListener("click",startAutoClass);
+ $safe("autoTeacherMic").addEventListener("click",runAutoVoiceCheck);
+ $safe("autoTeacherNext").addEventListener("click",advanceAutoDay);
  const scenes=[
   {title:"At the Market",prompt:"Describe what is happening at the market.",svg:'<svg viewBox="0 0 620 300" role="img" aria-label="A fruit market with a seller, customer and fruit stalls"><rect width="620" height="300" fill="#18304a"/><path d="M0 210H620V300H0Z" fill="#34465a"/><path d="M35 85H260L240 42H55Z" fill="#d45c4d"/><path d="M35 85H260V205H35Z" fill="#e8b45d"/><path d="M350 85H585L565 42H370Z" fill="#438f75"/><path d="M350 85H585V205H350Z" fill="#e2b55b"/><circle cx="135" cy="120" r="22" fill="#e8b98b"/><path d="M112 148H158L168 205H102Z" fill="#3979a8"/><circle cx="445" cy="120" r="22" fill="#e8b98b"/><path d="M420 148H470L482 205H408Z" fill="#8d6bc4"/><g fill="#e45d50"><circle cx="75" cy="175" r="13"/><circle cx="110" cy="175" r="13"/><circle cx="145" cy="175" r="13"/></g><g fill="#e9c34e"><circle cx="185" cy="175" r="13"/><circle cx="220" cy="175" r="13"/></g><g fill="#65b77b"><circle cx="390" cy="175" r="13"/><circle cx="425" cy="175" r="13"/><circle cx="460" cy="175" r="13"/></g><text x="310" y="265" text-anchor="middle" fill="#fff" font-size="20">FRUIT MARKET</text></svg>'},
   {title:"At the Railway Station",prompt:"Tell me what the people might be doing at the station.",svg:'<svg viewBox="0 0 620 300" role="img" aria-label="Railway station platform with train and passengers"><rect width="620" height="300" fill="#19334b"/><rect y="185" width="620" height="115" fill="#4c5665"/><rect x="0" y="105" width="620" height="80" fill="#477f91"/><rect x="35" y="122" width="550" height="63" rx="8" fill="#d7e3e7"/><rect x="60" y="135" width="90" height="35" fill="#31516a"/><rect x="165" y="135" width="90" height="35" fill="#31516a"/><rect x="270" y="135" width="90" height="35" fill="#31516a"/><rect x="375" y="135" width="90" height="35" fill="#31516a"/><rect x="480" y="135" width="75" height="35" fill="#31516a"/><g fill="#e9bb8c"><circle cx="110" cy="75" r="17"/><circle cx="300" cy="80" r="17"/><circle cx="500" cy="75" r="17"/></g><g fill="#e4b95f"><path d="M90 95h40l10 85H80Z"/><path d="M280 100h40l10 80h-60Z"/></g><path d="M480 95h40l10 85h-60Z" fill="#7b75bd"/><path d="M0 198H620" stroke="#f6c85f" stroke-width="5"/><text x="310" y="35" text-anchor="middle" fill="#fff" font-size="22">RAILWAY STATION</text></svg>'},
@@ -561,26 +594,26 @@ stats();render("zero");
   {title:"At the Office",prompt:"Explain what the people are doing at the office.",svg:'<svg viewBox="0 0 620 300" role="img" aria-label="Office desk with two coworkers and computer"><rect width="620" height="300" fill="#1b2c45"/><rect x="70" y="155" width="480" height="20" rx="6" fill="#b17b50"/><path d="M105 175v95M515 175v95" stroke="#9b6a43" stroke-width="13"/><rect x="235" y="80" width="150" height="80" rx="8" fill="#91a9ba"/><rect x="248" y="92" width="124" height="55" fill="#294b68"/><path d="M310 160v20" stroke="#d6e2e8" stroke-width="8"/><circle cx="150" cy="80" r="22" fill="#e8b98b"/><path d="M120 108h60l12 48h-84Z" fill="#4b9b79"/><circle cx="465" cy="80" r="22" fill="#e8b98b"/><path d="M435 108h60l12 48h-84Z" fill="#8769b4"/><text x="310" y="35" text-anchor="middle" fill="#fff" font-size="22">OFFICE</text></svg>'}
  ];
  let sceneIndex=0;
- function showScene(){const a=scenes[sceneIndex];$id("pictureTitle").textContent=a.title;$id("picturePrompt").textContent=a.prompt;$id("pictureScene").innerHTML=a.svg;$id("pictureFeedback").textContent=""}
- $id("picturePrev").onclick=()=>{sceneIndex=(sceneIndex+scenes.length-1)%scenes.length;showScene()};$id("pictureNext").onclick=()=>{sceneIndex=(sceneIndex+1)%scenes.length;showScene()};showScene();
- $id("pictureMic").onclick=async()=>{try{const raw=await listenOnce($id("pictureStatus"));if(!raw)return;$id("pictureStatus").textContent="Gemini आपकी बात जाँच रहा है…";const fb=await aiFeedback(raw,"Picture Talk",scenes[sceneIndex].title+"; prompt: "+scenes[sceneIndex].prompt);$id("pictureFeedback").textContent=fb;await say(fb)}catch(e){$id("pictureFeedback").textContent=e.message}};
+ function showScene(){const a=scenes[sceneIndex];$safe("pictureTitle").textContent=a.title;$safe("picturePrompt").textContent=a.prompt;$safe("pictureScene").innerHTML=a.svg;$safe("pictureFeedback").textContent=""}
+ $safe("picturePrev").onclick=()=>{sceneIndex=(sceneIndex+scenes.length-1)%scenes.length;showScene()};$safe("pictureNext").onclick=()=>{sceneIndex=(sceneIndex+1)%scenes.length;showScene()};showScene();
+ $safe("pictureMic").onclick=async()=>{try{const raw=await listenOnce($id("pictureStatus"));if(!raw)return;$safe("pictureStatus").textContent="Gemini आपकी बात जाँच रहा है…";const fb=await aiFeedback(raw,"Picture Talk",scenes[sceneIndex].title+"; prompt: "+scenes[sceneIndex].prompt);$safe("pictureFeedback").textContent=fb;await say(fb)}catch(e){$safe("pictureFeedback").textContent=e.message}};
  const comics=[
   {a:"Maya",b:"You",line:"Hi! Is this seat free?",prompt:"Reply naturally to Maya."},
   {a:"Maya",b:"You",line:"Great! Are you waiting for the train too?",prompt:"Tell Maya where you are going."},
   {a:"Maya",b:"You",line:"I am going to Delhi for a job interview. What about you?",prompt:"Share your plan in one or two sentences."},
   {a:"Maya",b:"You",line:"That sounds exciting. Good luck! Would you like some water?",prompt:"Respond politely and continue the conversation."}
  ];let comicIndex=0;
- function showComic(){const c=comics[comicIndex];$id("comicScene").innerHTML='<div class="comic-person"><span>👩🏻</span><b>'+c.a+'</b></div><div class="comic-person"><span>🙂</span><b>'+c.b+'</b></div>';$id("comicLine").textContent=c.a+": “"+c.line+"”";$id("comicNext").hidden=true;$id("comicFeedback").textContent=""}
- $id("comicHear").onclick=()=>say(comics[comicIndex].line);
- $id("comicMic").onclick=async()=>{try{const raw=await listenOnce($id("comicStatus"));if(!raw)return;$id("comicStatus").textContent="AI कहानी आगे बढ़ा रहा है…";const fb=await aiFeedback(raw,"Comic conversation roleplay",comics[comicIndex].prompt+" Character said: "+comics[comicIndex].line);$id("comicFeedback").textContent=fb;await say(fb);$id("comicNext").hidden=false}catch(e){$id("comicFeedback").textContent=e.message}};
- $id("comicNext").onclick=()=>{comicIndex=(comicIndex+1)%comics.length;showComic()};showComic();
+ function showComic(){const c=comics[comicIndex];$safe("comicScene").innerHTML='<div class="comic-person"><span>👩🏻</span><b>'+c.a+'</b></div><div class="comic-person"><span>🙂</span><b>'+c.b+'</b></div>';$safe("comicLine").textContent=c.a+": “"+c.line+"”";$safe("comicNext").hidden=true;$safe("comicFeedback").textContent=""}
+ $safe("comicHear").onclick=()=>say(comics[comicIndex].line);
+ $safe("comicMic").onclick=async()=>{try{const raw=await listenOnce($id("comicStatus"));if(!raw)return;$safe("comicStatus").textContent="AI कहानी आगे बढ़ा रहा है…";const fb=await aiFeedback(raw,"Comic conversation roleplay",comics[comicIndex].prompt+" Character said: "+comics[comicIndex].line);$safe("comicFeedback").textContent=fb;await say(fb);$safe("comicNext").hidden=false}catch(e){$safe("comicFeedback").textContent=e.message}};
+ $safe("comicNext").onclick=()=>{comicIndex=(comicIndex+1)%comics.length;showComic()};showComic();
  const dayDone=JSON.parse(localStorage.getItem("z2h_90_done")||"[]");let day=1;
  const dayLines=["Hello, my name is ___.","I live in ___.","I am learning English every day.","I usually wake up at ___.","Today I feel happy because ___.","I would like a cup of tea, please.","Could you help me, please?","I am going to the market.","I think this is a good idea.","Let me explain my point.","Describe your morning routine.","Tell me about your family.","Order your favourite breakfast.","Ask someone for directions.","Introduce yourself to a new neighbour.","Talk about your favourite food.","Describe the weather today.","Explain what you do every day.","Tell a friend about your weekend.","Ask a shopkeeper for the price.","Describe your room in five sentences.","Talk about your favourite movie.","Explain how you travel to work or school.","Invite a friend for tea.","Politely refuse an invitation.","Tell someone about your hometown.","Describe a busy street.","Ask a colleague for help.","Talk about a skill you want to learn.","Explain your daily goals.","Tell a short story about yesterday.","Describe a memorable journey.","Explain why exercise is important.","Compare two places you know.","Talk about a problem you solved.","Give your opinion about online learning.","Describe a person who inspires you.","Explain your plans for next week.","Ask three follow-up questions in a conversation.","Summarise a news story in your own words.","Explain how to make your favourite dish.","Talk about a challenge you overcame.","Describe your ideal job.","Give directions from your home to a shop.","Explain the benefits of reading.","Talk about a useful mobile app.","Describe a festival you enjoy.","Share an experience that made you laugh.","Explain a choice you recently made.","Speak for one minute about your ambitions.","Handle a job interview introduction.","Explain your strengths with an example.","Describe a mistake and what it taught you.","Make a polite complaint at a restaurant.","Ask for clarification during a meeting.","Explain a process step by step.","Agree and disagree politely.","Describe a place you would recommend.","Talk about a change you want in your city.","Give a short presentation about a hobby.","Tell a story using past, present and future.","Explain both sides of a common issue.","Describe a difficult decision.","Give advice to a new English learner.","Talk about technology in daily life.","Explain how you manage your time.","Describe a team project.","Discuss a healthy daily routine.","Explain what makes a good friend.","Speak for two minutes about your future.","Describe a picture without naming every object.","Tell a story with a clear beginning and ending.","Explain an idea using an example.","Respond calmly to an unexpected question.","Describe a goal and your action plan.","Talk about a person you admire and why.","Explain a recent achievement.","Compare studying alone and in a group.","Describe a service you would improve.","Give a one-minute opinion with reasons.","Speak about a topic for two minutes without stopping.","Retell a short story in your own words.","Explain a complex idea in simple English.","Handle a phone conversation politely.","Describe a situation and suggest a solution.","Talk about a lesson life has taught you.","Give a confident self-introduction.","Summarise your week and next week's plan.","Speak freely about a topic you choose.","Record your final three-minute English speech."];
  function dayLine(n){return dayLines[(n-1)%dayLines.length]}
- function renderDays(){const grid=$id("dayGrid");grid.innerHTML="";for(let i=1;i<=90;i++){const b=document.createElement("button");b.className="day-chip"+(day===i?" active":"")+(dayDone.includes(i)?" done":"");b.textContent=i;b.onclick=()=>{day=i;renderDays()};grid.append(b)}$id("dayTitle").textContent="Day "+day+" · "+(day<=15?"Build the habit":day<=45?"Speak with confidence":day<=70?"Think in English":"Fluent expression");$id("dayProgress").textContent=dayDone.length+" / 90 completed";const visuals=["🪞 Morning mirror","🏠 My home","☕ Breakfast table","🛍️ Local market","🚉 Railway platform","🏢 Office desk","🍽️ Restaurant","🌳 City park","🚌 Bus stop","📚 Study table"];const visual=visuals[(day-1)%visuals.length];$id("dayTask").innerHTML="<b>15-minute plan</b><br><div style='font-size:34px;margin:8px 0'>"+visual+"</div>1. Visual Action (5 min): picture this scene and describe what you see, what is happening and what you would say.<br>2. Shadowing (5 min): listen, then repeat the sentence with the same rhythm and stress.<br>3. Free speaking (5 min): speak without stopping about today's topic.<br><br><b>Today's shadowing line:</b><br>"+dayLine(day);$id("shadowFeedback").textContent=""}
- $id("shadowHear").onclick=()=>say(dayLine(day));
- $id("shadowMic").onclick=async()=>{try{const raw=await listenOnce($id("shadowStatus"));if(!raw)return;const expected=dayLine(day);const fb=await aiFeedback(raw,"Shadowing practice","Target sentence: "+expected+". Compare the learner's spoken sentence with the target. Comment on missing words, clarity and natural rhythm. Do not claim to measure accent acoustically.");$id("shadowFeedback").textContent="Target: "+expected+"\n"+fb;await say(fb)}catch(e){$id("shadowFeedback").textContent=e.message}};
- $id("dayComplete").onclick=()=>{if(!dayDone.includes(day)){dayDone.push(day);localStorage.setItem("z2h_90_done",JSON.stringify(dayDone))}renderDays();renderProgress()};renderDays();renderProgress();
+ function renderDays(){const grid=$id("dayGrid");grid.innerHTML="";for(let i=1;i<=90;i++){const b=document.createElement("button");b.className="day-chip"+(day===i?" active":"")+(dayDone.includes(i)?" done":"");b.textContent=i;b.onclick=()=>{day=i;renderDays()};grid.append(b)}$safe("dayTitle").textContent="Day "+day+" · "+(day<=15?"Build the habit":day<=45?"Speak with confidence":day<=70?"Think in English":"Fluent expression");$safe("dayProgress").textContent=dayDone.length+" / 90 completed";const visuals=["🪞 Morning mirror","🏠 My home","☕ Breakfast table","🛍️ Local market","🚉 Railway platform","🏢 Office desk","🍽️ Restaurant","🌳 City park","🚌 Bus stop","📚 Study table"];const visual=visuals[(day-1)%visuals.length];$safe("dayTask").innerHTML="<b>15-minute plan</b><br><div style='font-size:34px;margin:8px 0'>"+visual+"</div>1. Visual Action (5 min): picture this scene and describe what you see, what is happening and what you would say.<br>2. Shadowing (5 min): listen, then repeat the sentence with the same rhythm and stress.<br>3. Free speaking (5 min): speak without stopping about today's topic.<br><br><b>Today's shadowing line:</b><br>"+dayLine(day);$safe("shadowFeedback").textContent=""}
+ $safe("shadowHear").onclick=()=>say(dayLine(day));
+ $safe("shadowMic").onclick=async()=>{try{const raw=await listenOnce($id("shadowStatus"));if(!raw)return;const expected=dayLine(day);const fb=await aiFeedback(raw,"Shadowing practice","Target sentence: "+expected+". Compare the learner's spoken sentence with the target. Comment on missing words, clarity and natural rhythm. Do not claim to measure accent acoustically.");$safe("shadowFeedback").textContent="Target: "+expected+"\n"+fb;await say(fb)}catch(e){$safe("shadowFeedback").textContent=e.message}};
+ $safe("dayComplete").onclick=()=>{if(!dayDone.includes(day)){dayDone.push(day);localStorage.setItem("z2h_90_done",JSON.stringify(dayDone))}renderDays();renderProgress()};renderDays();renderProgress();
  /* Keep the single adaptive Zero-to-Hero profile active for all existing speaking tools. */
  window.z2hLearnerProfile=()=>profile;
 })();
