@@ -1696,8 +1696,11 @@ function restoreScreenHistory(snapshot){
  navScreens.forEach(id=>{if($(id))hide(id)});
  snapshot.screens.forEach(id=>{if($(id))reveal(id)});
  board=snapshot.board||"";window.__cgSelectedBoard=board;exam=snapshot.exam||"";subject=snapshot.subject||"";topic=snapshot.topic||"";test=snapshot.test||"";
- if(board){if($("workspaceHeading"))$("workspaceHeading").textContent=board+" — तैयारी";if($("activeBoardPill"))$("activeBoardPill").textContent="चयनित बोर्ड: "+board;}
- if(exam){examList=exams[board]||[];renderExamOptions();$("exam").value=exam;}
+ const boardChildScreens=["boardModeChoice","examPanel","prelimsPaperStep","fullMockStepView","subjectStepView","topicStepView","subtopicStepView","topicTestSettingsView","generatedTestModeView","testTypeStep","examDashboard","aiTestView","papersView","syllabusView","topicsView","patternView","testPanel"];
+ const hasBoardChild=boardChildScreens.some(id=>snapshot.screens.includes(id));
+ if(snapshot.screens.includes("boardWorkspace")&&!hasBoardChild){boardChildScreens.forEach(id=>hide(id));reveal("boardModeChoice");}
+ if(board){if($("workspaceHeading"))$("workspaceHeading").textContent=board+" — तैयारी";if($("activeBoardPill"))$("activeBoardPill").textContent="चयनित बोर्ड: "+board;if($("activeBoardPill"))$("activeBoardPill").classList.remove("hidden");}
+ examList=exams[board]||[];try{renderExamOptions();}catch(err){console.warn("Could not rebuild board exam list",err);}if(exam&&$("exam"))$("exam").value=exam;
  window.scrollTo({top:snapshot.scroll||0,behavior:"auto"});
 }
 window.addEventListener("popstate",event=>{
