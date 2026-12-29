@@ -501,6 +501,43 @@ a{color:#087653}
 
 
 </head><body>
+<style>
+#examAstraHub{max-width:1050px;margin:0 auto;padding:34px 18px 50px;min-height:100vh;background:#f8fafc;color:#172554;font-family:Arial,'Noto Sans Devanagari',sans-serif}
+#examAstraHub .hub-brand{text-align:center;margin:10px auto 34px}
+#examAstraHub .hub-brand h1{margin:0;font-size:30px;font-weight:950;letter-spacing:.04em;color:#172554}
+#examAstraHub .hub-brand p{margin:8px 0;color:#64748b}
+#examAstraHub .hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:760px;margin:auto}
+#examAstraHub .hub-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:12px;min-height:190px;padding:24px;border:1px solid #dbe3ef;border-radius:20px;background:#fff;box-shadow:0 12px 30px #0f172a12;cursor:pointer;color:#172554}
+#examAstraHub .hub-card:active{transform:scale(.99)}
+#examAstraHub .hub-icon{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:27px;background:#fff1df}
+#examAstraHub .hub-card strong{font-size:20px}
+#examAstraHub .hub-card small{font-size:13px;line-height:1.55;color:#64748b}
+#examAstraHub .hub-card.central .hub-icon{background:#e8efff}
+#examAstraHub .hub-card .hub-arrow{margin-top:auto;font-weight:800;color:#b45309}
+#examAstraHub .hub-card.central .hub-arrow{color:#1d4ed8}
+#centralLevelApp{display:none}
+#centralLevelApp.is-open{display:block}
+#centralLevelApp .hub-back{max-width:1050px;margin:12px auto 0;padding:0 14px}
+#centralLevelApp .hub-back button{border:1px solid #cbd5e1;border-radius:10px;background:#fff;padding:9px 13px;font-weight:700;color:#172554;cursor:pointer}
+@media(max-width:560px){#examAstraHub{padding:28px 14px}#examAstraHub .hub-grid{grid-template-columns:1fr;gap:13px}#examAstraHub .hub-card{min-height:150px;padding:19px;flex-direction:row;flex-wrap:wrap;align-items:center}#examAstraHub .hub-card small{flex-basis:100%}#examAstraHub .hub-card .hub-arrow{margin-left:auto}}
+</style>
+<section id="examAstraHub" aria-label="Exam Astra sections">
+ <div class="hub-brand"><h1>EXAM ASTRA</h1><p>Choose your preparation space</p></div>
+ <div class="hub-grid">
+  <button class="hub-card" type="button" onclick="window.location.href='cgpsc.html'">
+   <span class="hub-icon">🏛️</span><strong>CGPSC</strong>
+   <small>छत्तीसगढ़ लोक सेवा आयोग की तैयारी के लिए अलग सेक्शन</small>
+   <span class="hub-arrow">Open CGPSC →</span>
+  </button>
+  <button class="hub-card central" type="button" onclick="openCentralLevelExams()">
+   <span class="hub-icon">🎓</span><strong>Central Level Exams</strong>
+   <small>SSC, Railway, CTET/TET और Exam Astra का मौजूदा पूरा इंटरफेस</small>
+   <span class="hub-arrow">Continue preparation →</span>
+  </button>
+ </div>
+</section>
+<div id="centralLevelApp">
+ <div class="hub-back"><button type="button" onclick="backToExamAstraHub()">← Main Sections</button></div>
 <header class="astra-hero">
  <div class="app-top"><div class="app-brand"><span class="app-logo">A</span><span><b>EXAM ASTRA</b><small>AI EXAM PREPARATION</small></span></div><span class="app-live"><i></i> LIVE</span></div>
  <div class="app-welcome"><div><small>YOUR DAILY PREPARATION</small><h1>आज क्या <em>जीतना है?</em></h1><p>हर सवाल की तैयारी, हर परीक्षा पर वार!</p></div><div class="app-astrabadge">✦<small>AI</small></div></div>
@@ -517,6 +554,7 @@ a{color:#087653}
 </div><p id="instantStatus" class="status" aria-live="polite">बिना लॉगिन AI टेस्ट बनाएँ और CBT परीक्षा दें। आपका परिणाम इस डिवाइस में सेव होगा।</p>
 </section><p id="loadStatus" class="status">विषय और अध्याय चुनकर AI टेस्ट बनाएँ। टेस्ट तैयार होते ही अपने-आप शुरू होगा।</p><section class="test-section astra-panel" id="testsPanel"><div class="section-heading"><h3>आपके तैयार टेस्ट</h3><span class="type-badge" style="background:#ede9fe;color:#5b21b6">AI GENERATED</span></div><div id="aiGeneratedTestList" class="test-grid"></div><p id="aiGeneratedEmpty" class="muted">ऊपर विषय और अध्याय चुनकर AI टेस्ट बनाएँ। तैयार टेस्ट यहीं दिखाई देगा।</p></section></section><section class="card astra-panel" id="attemptHistory"><h2 style="margin:0 0 8px">📊 आपका प्रदर्शन</h2><p class="muted">इस डिवाइस पर आपके हाल के टेस्ट परिणाम सेव रहेंगे।</p><div id="attemptHistoryList" class="grid"></div></section>
 <p style="text-align:center;color:#64748b">EXAM ASTRA AI · Smart Exam Practice</p></main>
+</div>
 <div id="pickerSheet" aria-modal="true" role="dialog" aria-labelledby="pickerTitle"><div class="picker-panel"><div class="picker-grip"></div><div class="picker-top"><h3 id="pickerTitle">विकल्प चुनें</h3><button type="button" class="picker-close" id="pickerClose" aria-label="बंद करें">×</button></div><input id="pickerSearch" type="search" placeholder="🔎 खोजें..." autocomplete="off"><div id="pickerOptions"></div></div></div>
 <div id="testRunner" aria-modal="true" role="dialog"><div class="runner-head"><strong id="runnerTitle">EXAM ASTRA CBT Test</strong><div style="display:flex;align-items:center;gap:8px"><button class="btn gray" id="togglePalette" type="button" aria-expanded="false" aria-controls="palettePanel">☰ प्रश्न सूची</button><span class="timer" id="timer">10:00</span><button class="btn gray" id="exitTest">बंद करें</button></div></div><div class="runner-wrap"><div class="runner-grid"><section class="card question"><div class="toolbar"><b id="questionCount">प्रश्न 1 / 10</b><span class="muted" id="progress">उत्तर दिए: 0</span></div><div id="questionArea"></div><div class="actions"><button class="btn gray" id="previous">Previous</button><button class="btn gray" id="clear">Clear Response</button><button class="btn purple" id="mark">Mark for Review &amp; Next</button><button class="btn green" id="saveNext">Save &amp; Next</button></div></section><aside class="card palette-card" id="palettePanel" aria-label="प्रश्न सूची"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">सभी प्रश्न</h3><button class="btn gray" id="closePalette" type="button">✕</button></div><div id="palette" class="palette"></div><p class="legend"><span class="dot" style="background:#059669"></span>उत्तर दिया<br><span class="dot" style="background:#ef4444"></span>देखा / छोड़ा<br><span class="dot" style="background:#7c3aed"></span>Review के लिए मार्क<br><span class="dot" style="background:#e2e8f0"></span>नहीं देखा</p><button class="btn orange" style="width:100%" id="submit">टेस्ट सबमिट करें</button></aside></div></div></div>
 <div id="practiceSaveDialog" class="hidden" role="dialog" aria-modal="true" aria-labelledby="practiceSaveTitle" style="position:fixed;inset:0;z-index:100010;background:#0f172acc;display:flex;align-items:center;justify-content:center;padding:18px"><div style="background:#fff;color:#172554;width:min(420px,100%);border-radius:18px;padding:20px;box-shadow:0 20px 60px #0005"><div style="display:flex;justify-content:space-between;align-items:center"><h3 id="practiceSaveTitle" style="margin:0">टेस्ट जोन में जोड़ें</h3><button type="button" class="btn gray" id="closePracticeSave">✕</button></div><p class="muted">यह टेस्ट अपने चुने हुए विषय और अध्याय के टेस्ट जोन सेक्शन में स्थायी रूप से प्रकाशित होगा।</p><p id="practiceSaveTarget" class="status"></p><button class="btn green" id="confirmPracticeUpload" type="button" style="width:100%">✓ अभी अपलोड करें</button><p id="practiceSaveStatus" class="status" aria-live="polite"></p></div></div>
@@ -1226,4 +1264,20 @@ html body #testRunner .runner-head *{color:#ffffff!important}
 html body .runner-head .timer,
 html body #testRunner .runner-head .timer{color:#ffe7a0!important}
 </style>
+<script>
+function openCentralLevelExams(){
+ const hub=document.getElementById('examAstraHub');
+ const app=document.getElementById('centralLevelApp');
+ if(hub) hub.style.display='none';
+ if(app) app.classList.add('is-open');
+ window.scrollTo(0,0);
+}
+function backToExamAstraHub(){
+ const hub=document.getElementById('examAstraHub');
+ const app=document.getElementById('centralLevelApp');
+ if(app) app.classList.remove('is-open');
+ if(hub) hub.style.display='block';
+ window.scrollTo(0,0);
+}
+</script>
 </body></html>
