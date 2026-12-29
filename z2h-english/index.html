@@ -253,12 +253,12 @@ footer{color:#779080!important}@media(max-width:650px){.curriculum-grid{grid-tem
 
 <p class="guru-privacy">माइक केवल कॉल के दौरान सुनता है। Speech recognition browser support और internet availability पर निर्भर करती है।</p></section><button class="btn outline z2h-back" type="button" data-z2h-back hidden>← वापस Home</button><section class="section-head" id="speakingCoachHeading"><h2>Speaking Coach</h2><p>बोलकर English conversation practice</p></section><section class="coach panel" id="speakingCoach"><div class="coach-top"><b>Coach · Practice Partner</b><span>● Ready</span></div><div class="chat" id="chat" aria-live="polite"><div class="bubble coach-bubble"><b>Coach</b><p>Hello! अपना नाम बताइए: “My name is …”</p></div></div><form id="chatForm" class="chat-form"><input id="chatInput" placeholder="Type your English sentence…" aria-label="Your message"><button class="btn primary">Send ➤</button></form><div class="coach-tools"><button class="btn outline" id="chatMic" type="button">🎙️ माइक से बोलें</button><button class="btn gold" id="voiceMode" type="button" aria-pressed="true">🔊 Voice Reply: ON</button></div></section></main><footer>© Z2H English · Learn at your pace, speak with confidence.</footer><script>document.addEventListener("DOMContentLoaded",function(){
 // Z2H English starter: bilingual speaking practice and expandable lesson data.
-const $=id=>document.getElementById(id);
 const safeNoop=()=>{};
 const safeStyle=new Proxy({}, {get:()=>safeNoop,set:()=>true});
 const safeClassList=new Proxy({}, {get:()=>safeNoop});
 const safeElement=new Proxy({}, {get:(_t,p)=>p==="style"?safeStyle:p==="classList"?safeClassList:p==="dataset"?{}:p==="querySelectorAll"?()=>[]:p==="querySelector"?()=>safeElement:p==="closest"?()=>null:p==="value"?"":p==="hidden"||p==="disabled"?false:safeNoop,set:()=>true});
-const $safe=id=>$(id)||safeElement;
+const $=id=>document.getElementById(id)||safeElement;
+const $safe=id=>$(id);
 const bindClick=(id,handler)=>{const el=$(id);if(el)el.addEventListener("click",handler)};
  /* One delegated click handler keeps home cards and level buttons reliable after DOM updates. */
  document.addEventListener("click",function(event){
