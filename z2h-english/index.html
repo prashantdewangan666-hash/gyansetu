@@ -458,11 +458,11 @@ stats();render("zero");
  const guruMount=document.getElementById("voiceGuruMount");
  const coachMount=document.getElementById("voiceCoachMount");
  if(!dashboard||!guru||!coach||!guruMount||!coachMount)return;
- /* Move the original sections immediately, so they never appear as duplicate blocks below the home screen. */
- if(guruHead)guruMount.appendChild(guruHead);
+ /* Mount each tool once. Its dedicated pane already provides the single page heading. */
  guruMount.appendChild(guru);
- if(coachHead)coachMount.appendChild(coachHead);
  coachMount.appendChild(coach);
+ if(guruHead)guruHead.remove();
+ if(coachHead)coachHead.remove();
  const allPanes={guru:guruPane,coach:coachPane,picture:document.getElementById("voicePicturePane"),comic:document.getElementById("voiceComicPane"),days:document.getElementById("voiceDaysPane"),autoTeacher:document.getElementById("voiceAutoTeacherPane"),progress:document.getElementById("voiceProgressPane")};
  const paneTitles={guru:"Spoken Guru",coach:"Speaking Coach",picture:"Picture Talk",comic:"Comic Strip Roleplay",days:"90-Day Action & Shadowing",autoTeacher:"Auto-Pilot Daily AI Teacher",progress:"My Progress"};
  function open(which){
@@ -529,19 +529,38 @@ stats();render("zero");
   if(data.sentences.some(x=>!x.en))throw new Error("AI ने तीनों English sentences नहीं दिए।");
   return data;
  }
+ const autoDayOneFallback={
+  topic:"Day 1 · Introduce Yourself",
+  goal:"आज आप अपना नाम बताना, कहाँ रहते हैं यह कहना और अपनी English learning के बारे में बोलना सीखेंगे। आत्मविश्वास से छोटे और साफ़ वाक्य बोलें।",
+  sentences:[
+   {en:"Hello, my name is Rahul.",hi:"नमस्ते, मेरा नाम राहुल है।"},
+   {en:"I live in India.",hi:"मैं भारत में रहता/रहती हूँ।"},
+   {en:"I am learning English every day.",hi:"मैं हर दिन अंग्रेज़ी सीख रहा/रही हूँ।"}
+  ],
+  visual_emoji:"👋",
+  visual_challenge:"कल्पना कीजिए कि आप पहली बार किसी नए व्यक्ति से मिल रहे हैं। मुस्कुराकर अपना परिचय दीजिए—अपना नाम, आप कहाँ रहते हैं और आप क्या सीख रहे हैं।",
+  voice_question:"Please introduce yourself in three simple English sentences.",
+  teacher_intro:"Welcome! आज हम अपना छोटा-सा परिचय देना सीखेंगे। Listen, repeat, and then speak confidently.",
+  speaking_tip:"धीरे बोलें, हर वाक्य पूरा करें और सामने वाले की ओर देखकर बात करने की कल्पना करें।"
+ };
  async function loadAutoLesson(force=false){
   const cached=localStorage.getItem(autoCacheKey());
   if(!force&&cached){try{autoPaint(parseAutoLesson(cached));autoStatus("आज का सेव किया हुआ पाठ तैयार है — Gemini API दोबारा कॉल नहीं हुई।");return autoLesson}catch(e){localStorage.removeItem(autoCacheKey())}}
-  autoStatus("Gemini "+autoLabels[profile]+" के लिए Day "+autoDay+" का नया पाठ बना रहा है…");
+  /* Paint a complete lesson synchronously so the page is useful even without an API key. */
+  const fallback=autoDay===1?autoDayOneFallback:{...autoDayOneFallback,topic:"Day "+autoDay+" · Daily Speaking Practice",goal:"आज के अभ्यास में छोटे, स्पष्ट और आत्मविश्वास से भरे English वाक्य बोलें।",visual_challenge:"किसी नए व्यक्ति से मिलकर अपना परिचय दें और उससे एक सवाल पूछें।",voice_question:"Introduce yourself and ask one friendly question."};
+  autoPaint(fallback);
+  autoStatus("आज का तैयार पाठ दिखाया गया है। Gemini से नया पाठ लोड हो रहा है…");
   $safe("autoTeacherStart").disabled=true;
   const prompt="Create a fresh spoken English lesson for Day "+autoDay+" of one adaptive Zero-to-Hero course: Basic to Advanced Fluent Speaking. There are no learner categories. Infer current ability from previous lesson performance and the learner responses; start at zero only when needed, skip basic repetition when the learner already knows it, increase challenge gradually when ready, revisit weak skills supportively, and progress toward natural advanced fluency. Use Hindi support only when useful. Progression: days 1-10 foundations and introductions; 11-20 daily routines and home; 21-30 shopping, food, travel and directions; 31-40 past/future stories, phone calls and interviews; 41-55 workplace, social situations and longer answers; 56-70 opinions, storytelling, problem solving and fluency; 71-90 advanced natural conversation, interviews, presentations and spontaneous speaking; after 90 continue with fresh advanced real-life scenarios and avoid repeating prior topics. Make a unique lesson appropriate to day "+autoDay+". Return ONLY valid JSON with keys topic (short title), goal (one or two simple sentences in Hindi), sentences (exactly 3 objects with en and hi), visual_emoji (one emoji), visual_challenge (a concrete real-life scene and what learner should say), voice_question (one clear question/task to answer aloud), teacher_intro (short encouraging spoken explanation in simple English/Hindi mix), and speaking_tip (one short tip). No markdown. Keep each sentence natural and useful. Avoid duplicate sentences.";
   try{
    const raw=await askGemini("Generate today's complete lesson now.",prompt,[],650);
    const lesson=parseAutoLesson(raw);lesson.teacher_intro=lesson.teacher_intro||lesson.goal;lesson.speaking_tip=lesson.speaking_tip||"Speak slowly and complete your thought.";
    localStorage.setItem(autoCacheKey(),JSON.stringify(lesson));autoPaint(lesson);
-   autoStatus("Day "+autoDay+" का नया पाठ तैयार और इस डिवाइस में सेव हो गया है।");
-  }catch(e){autoStatus("पाठ नहीं बन पाया: "+e.message+" — API key / internet जाँचकर फिर कोशिश करें।");$safe("autoTeacherFeedback").textContent="आपका मौजूदा Gemini setup सुरक्षित है। नीचे बटन दबाकर दोबारा कोशिश करें।"}
-  finally{$safe("autoTeacherStart").disabled=false}
+   autoStatus("Day "+autoDay+" का नया AI पाठ तैयार और इस डिवाइस में सेव हो गया है।");
+  }catch(e){
+   autoStatus("तैयार Day "+autoDay+" पाठ उपलब्ध है। Gemini अभी कनेक्ट नहीं है — API key सेव होने पर नया AI पाठ अपने आप आ जाएगा।");
+   $safe("autoTeacherFeedback").textContent="अभी आप ऊपर दिए गए पाठ से अभ्यास शुरू कर सकते हैं।";
+  }finally{$safe("autoTeacherStart").disabled=false}
  }
  async function startAutoClass(){
   if(autoClassRunning)return;autoClassRunning=true;$safe("autoTeacherStart").disabled=true;$safe("autoTeacherMic").disabled=true;$safe("autoTeacherNext").disabled=true;$safe("autoTeacherFeedback").textContent="";
