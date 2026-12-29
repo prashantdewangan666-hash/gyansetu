@@ -1999,12 +1999,13 @@ function submitExam(auto=false){
  $("aiQuestions").classList.add("result-review-hidden");
  $("paperQuestionDrawer").classList.add("hidden");
  $("aiResult").innerHTML='<h3 style="margin:0 0 12px">रिजल्ट और एनालिसिस कार्ड '+(auto?'— समय समाप्त':'')+'</h3><div class="result-grid"><div class="result-stat"><strong>'+correct+'/'+activeAiQuestions.length+'</strong><small>कुल स्कोर</small></div><div class="result-stat"><strong>'+correct+'</strong><small>सही उत्तर</small></div><div class="result-stat"><strong>'+wrong+'</strong><small>गलत उत्तर</small></div><div class="result-stat"><strong>'+skipped+'</strong><small>छोड़े गए</small></div><div class="result-stat"><strong>'+accuracy+'%</strong><small>Accuracy</small></div></div><p><b>हल किए:</b> '+attempted+' &nbsp; <b>समय:</b> '+fmt(elapsed)+'</p><div class="result-actions"><button type="button" class="primary" id="toggleAnswerReview">उत्तरों की समीक्षा करें (Review Answers)</button><button type="button" class="secondary-action" id="backToDashboardResult">डैशबोर्ड</button></div><div id="answerReviewPanel" class="hidden"><h3>उत्तर और व्याख्या की समीक्षा</h3><div class="result-review-list">'+review+'</div><div class="result-actions"><button type="button" class="secondary-action" id="reviewWrong">केवल गलत / छोड़े प्रश्न देखें</button><button type="button" class="secondary-action" id="showAllReview">सभी प्रश्न दिखाएँ</button></div></div>';
- $("aiResult").classList.remove("hidden");$("aiResult").classList.add("result-screen");$("aiTestView").classList.add("result-mode");$("answerReviewPanel").classList.remove("hidden");$("toggleAnswerReview").textContent="उत्तर समीक्षा छिपाएँ";
+ $("aiResult").classList.remove("hidden");$("aiResult").classList.add("result-screen");$("answerReviewPanel").classList.remove("hidden");$("toggleAnswerReview").textContent="उत्तर समीक्षा छिपाएँ";
+ let solutionScreen=$("solutionScreen");if(!solutionScreen){solutionScreen=document.createElement("section");solutionScreen.id="solutionScreen";solutionScreen.setAttribute("aria-label","टेस्ट रिजल्ट और विस्तृत समाधान");document.body.appendChild(solutionScreen);}solutionScreen.classList.remove("hidden");solutionScreen.appendChild($("aiResult"));$("aiTestView").classList.remove("result-mode");$("aiTestView").classList.add("hidden");window.scrollTo({top:0,behavior:"instant"});
  setElementDisabled("submitAiTest",true);
  $("toggleAnswerReview").addEventListener("click",()=>{const panel=$("answerReviewPanel");const opening=panel.classList.contains("hidden");panel.classList.toggle("hidden");$("toggleAnswerReview").textContent=opening?"समीक्षा छिपाएँ":"उत्तरों की समीक्षा करें (Review Answers)";if(opening)panel.scrollIntoView({behavior:"smooth",block:"start"});});
  $("reviewWrong").addEventListener("click",()=>{$("aiResult").querySelectorAll(".offline-question").forEach((el,i)=>el.classList.toggle("hidden",answers[i]!==null&&answers[i]!==undefined&&answers[i]===correctAnswerIndex(activeAiQuestions[i])));});
  $("showAllReview").addEventListener("click",()=>{$("aiResult").querySelectorAll(".offline-question").forEach(el=>el.classList.remove("hidden"));});
- $("backToDashboardResult").addEventListener("click",()=>{hide("aiTestView");reveal("testTypeStep");goTo("testTypeStep");});
+ $("backToDashboardResult").addEventListener("click",()=>{hide("solutionScreen");hide("aiTestView");reveal("testTypeStep");goTo("testTypeStep");});
  $("aiResult").scrollIntoView({behavior:"smooth",block:"start"});
 }
 async function generateAiTest(){
@@ -2929,6 +2930,14 @@ html.native-app .cbt-option.selected{border-color:#9a2824!important;background:#
 #aiTestView.result-mode #answerReviewPanel{display:block!important}
 #aiTestView.result-mode .result-review-list{display:grid!important;gap:12px!important}
 #aiTestView.result-mode .offline-question{break-inside:avoid;line-height:1.55!important}
+
+/* Dedicated next-screen interface for submitted test solutions. */
+#solutionScreen{position:fixed!important;inset:0!important;z-index:100900!important;display:block!important;overflow-y:auto!important;overflow-x:hidden!important;box-sizing:border-box!important;width:100%!important;height:100dvh!important;min-height:100vh!important;padding:calc(14px + env(safe-area-inset-top)) 12px calc(20px + env(safe-area-inset-bottom))!important;background:#f2f6f1!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior:contain!important}
+#solutionScreen.hidden{display:none!important}
+#solutionScreen>#aiResult{display:block!important;position:relative!important;width:100%!important;max-width:900px!important;margin:0 auto!important;padding:14px!important;box-sizing:border-box!important;overflow:visible!important}
+#solutionScreen #answerReviewPanel{display:block!important}
+#solutionScreen .result-review-list{display:grid!important;gap:12px!important}
+#solutionScreen .offline-question{break-inside:avoid!important;line-height:1.55!important}
 </style>
 <script id="cg-native-android-back-handler">
 (function(){
