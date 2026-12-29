@@ -1728,6 +1728,7 @@ function renderSubtopicChoices(){
 function refreshSubtopicNotice(){
  const n=selectedTopics.length;
  $("subtopicSelectionNotice").textContent=n?n+" सबटॉपिक चुने गए • "+selectedSubjects.length+" विषय":"कम से कम एक सबटॉपिक चुनें।";
+ setElementDisabled("continueToTopicTestSettings",n===0);
  setElementDisabled("start",n===0);
 }
 $("subjectWiseChoice").addEventListener("click",()=>{
