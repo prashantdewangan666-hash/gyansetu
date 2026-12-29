@@ -463,23 +463,24 @@ stats();render("zero");
  guruMount.appendChild(guru);
  if(coachHead)coachMount.appendChild(coachHead);
  coachMount.appendChild(coach);
+ const allPanes={guru:guruPane,coach:coachPane,picture:document.getElementById("voicePicturePane"),comic:document.getElementById("voiceComicPane"),days:document.getElementById("voiceDaysPane"),autoTeacher:document.getElementById("voiceAutoTeacherPane"),progress:document.getElementById("voiceProgressPane")};
+ const paneTitles={guru:"Spoken Guru",coach:"Speaking Coach",picture:"Picture Talk",comic:"Comic Strip Roleplay",days:"90-Day Action & Shadowing",autoTeacher:"Auto-Pilot Daily AI Teacher",progress:"My Progress"};
  function open(which){
+  if(!dashboard||!allPanes[which])return;
+  Object.entries(allPanes).forEach(([key,pane])=>{if(pane)pane.hidden=key!==which});
   dashboard.hidden=false;
-  const panes={guru:guruPane,coach:coachPane,picture:document.getElementById("voicePicturePane"),comic:document.getElementById("voiceComicPane"),days:document.getElementById("voiceDaysPane")};
-  Object.entries(panes).forEach(([key,pane])=>{if(pane)pane.hidden=key!==which});
-  const labels={guru:"Spoken Guru",coach:"Speaking Coach",picture:"Picture Talk",comic:"Comic Strip Roleplay",days:"90-Day Action & Shadowing"};
-  const bar=dashboard?dashboard.querySelector(".voice-dashboard-bar span:nth-child(2)"):null;
-  if(bar)bar.textContent=labels[which]||"Speaking Studio";
-  window.scrollTo(0,0);
+  const bar=dashboard.querySelector(".voice-dashboard-bar span:nth-child(2)");
+  if(bar)bar.textContent=paneTitles[which]||"Speaking Studio";
+  if(which==="autoTeacher"&&typeof loadAutoLesson==="function")loadAutoLesson();
+  window.scrollTo({top:0,behavior:"smooth"});
  }
  window.openView=open;window.openVoicePane=open;window.openSection=open;window.closeVoiceView=close;
  function close(){
+  Object.values(allPanes).forEach(pane=>{if(pane)pane.hidden=true});
   dashboard.hidden=true;
-  guruPane.hidden=true;
-  coachPane.hidden=true;
-  window.scrollTo(0,0);
+  window.scrollTo({top:0,behavior:"smooth"});
  }
- /* Home navigation is handled by the document-level delegated click listener below. */
+ /* Home navigation is handled only by the document-level delegated click listener. */
 })();
 
 /* Z2H unified Zero-to-Hero adaptive speaking tools */
@@ -495,8 +496,7 @@ stats();render("zero");
  const dashboard=$id("voiceDashboard");
  const panes={guru:$id("voiceGuruPane"),coach:$id("voiceCoachPane"),picture:$id("voicePicturePane"),comic:$id("voiceComicPane"),days:$id("voiceDaysPane"),autoTeacher:$id("voiceAutoTeacherPane"),progress:$id("voiceProgressPane")};
  const titles={guru:"Spoken Guru",coach:"Speaking Coach",picture:"Picture Talk",comic:"Comic Strip Roleplay",days:"90-Day Action & Shadowing",autoTeacher:"Auto-Pilot Daily AI Teacher",progress:"My Progress"};
- document.querySelectorAll("[data-open-voice]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.openVoice;Object.entries(panes).forEach(([name,p])=>{if(p)p.hidden=name!==k});dashboard.hidden=false;const bar=dashboard?dashboard.querySelector(".voice-dashboard-bar span:nth-child(2)"):null;if(bar)bar.textContent=titles[k]||"Speaking Studio";if(k==="autoTeacher")loadAutoLesson();window.scrollTo(0,0)}));
- document.querySelectorAll("[data-voice-home]").forEach(b=>b.addEventListener("click",()=>{dashboard.hidden=true;Object.values(panes).forEach(p=>{if(p)p.hidden=true});window.scrollTo(0,0)}));
+ /* All home and pane navigation uses the single delegated click handler. */
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  function listenOnce(status,lang="en-IN"){return new Promise((resolve,reject)=>{if(!SR){status.textContent="इस browser में Speech Recognition उपलब्ध नहीं है। Android Chrome में microphone permission जाँचें।";reject(new Error("Speech recognition unavailable"));return}const r=new SR();r.lang=lang;r.continuous=false;r.interimResults=false;r.onstart=()=>status.textContent="सुन रहा हूँ… अब बोलिए।";r.onresult=e=>{const t=e.results?.[0]?.[0]?.transcript||"";status.textContent="आपने कहा: "+t;resolve(t)};r.onerror=e=>{status.textContent="माइक समस्या: "+e.error;reject(new Error(e.error))};r.onend=()=>{};r.start()})}
  const progressKey="z2h_speaking_progress_v1";let progressData={attempts:0,estimatedSeconds:0};try{progressData={...progressData,...JSON.parse(localStorage.getItem(progressKey)||"{}")}}catch(e){}function renderProgress(){const count=JSON.parse(localStorage.getItem("z2h_90_done")||"[]").length;if($id("reportDays"))$safe("reportDays").textContent=count+" / 90";if($id("reportAttempts"))$safe("reportAttempts").textContent=progressData.attempts||0;if($id("reportMinutes"))$safe("reportMinutes").textContent=Math.round((progressData.estimatedSeconds||0)/60)+" min";if($id("reportPercent"))$safe("reportPercent").textContent=Math.round(count/90*100)+"%";if($id("reportBar"))$safe("reportBar").style.width=(count/90*100)+"%";if($id("reportProfile"))$safe("reportProfile").textContent="Zero to Hero";if($id("reportMessage"))$safe("reportMessage").textContent=count===90?"शानदार! आपने सभी 90 दिन पूरे कर लिए हैं।":count?("बहुत अच्छा! आपने "+count+" दिन पूरे किए हैं। अगला दिन जारी रखें।"):"आज पहला अभ्यास शुरू करें। हर छोटा प्रयास मायने रखता है।"}async function aiFeedback(raw,kind,context){const mode=profileText[profile];const prompt="You are a practical spoken-English coach. Learner profile: "+mode+" Task: "+kind+". Context: "+context+". The learner said: "+raw+". Give compact feedback: first acknowledge meaning, then one natural corrected sentence if needed, then one very specific tip. Use concise Hindi support only when the learner needs clarification; otherwise practise in natural English. Do not invent what is not in the learner's speech. Keep it under 90 words.";const answer=await askGemini(raw,prompt);progressData.attempts=(progressData.attempts||0)+1;progressData.estimatedSeconds=(progressData.estimatedSeconds||0)+(String(raw).trim().split(/\s+/).filter(Boolean).length/130)*60;localStorage.setItem(progressKey,JSON.stringify(progressData));renderProgress();return answer}
