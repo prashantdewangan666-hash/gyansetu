@@ -15,7 +15,7 @@ function speakText(text,lang="en-US",rate=.9){return new Promise(async resolve=>
 function say(t){const lang=({in:"en-IN",us:"en-US",uk:"en-GB"})[$("guruAccent")?.value]||"en-US";return speakText(t,lang,.9)}
 const GEMINI_KEY_STORAGE="z2h_gemini_api_key";
 function getGeminiKey(){return localStorage.getItem(GEMINI_KEY_STORAGE)||""}
-async function askGemini(userText,systemInstruction){const key=getGeminiKey();if(!key)return null;try{const response=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({system_instruction:{parts:[{text:systemInstruction}]},contents:[{role:"user",parts:[{text:userText}]}],generationConfig:{temperature:.7,maxOutputTokens:180}})});if(!response.ok){let detail="";try{detail=(await response.json()).error?.message||""}catch(e){}throw new Error(detail||("HTTP "+response.status))}const data=await response.json();return data.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("").trim()||null}catch(err){console.warn("Gemini request failed:",err.message);return null}}
+async function askGemini(userText,systemInstruction,history=[]){const key=getGeminiKey();if(!key)throw new Error("Gemini API Key नहीं मिली। Save Key से पहले API Key सेव करें।");const contents=[...history,{role:"user",parts:[{text:userText}]}];const url="https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key="+encodeURIComponent(key);const response=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({system_instruction:{parts:[{text:systemInstruction}]},contents,generationConfig:{temperature:.8,maxOutputTokens:160}})});let data={};try{data=await response.json()}catch(e){throw new Error("Gemini ने valid JSON response नहीं दिया।")}if(!response.ok)throw new Error(data.error?.message||("Gemini API Error: HTTP "+response.status));const reply=data.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("").trim();if(!reply)throw new Error(data.promptFeedback?.blockReason?"Gemini response blocked: "+data.promptFeedback.blockReason:"Gemini से खाली जवाब मिला।");return reply}
 function initGeminiSettings(){const input=$("geminiApiKey"),status=$("geminiKeyStatus"),panel=$("geminiSetupPanel");if(!input||!status||!panel)return;const saved=getGeminiKey();if(saved){panel.hidden=true;return}$("saveGeminiKey").onclick=()=>{const key=input.value.trim();if(key.length<20||/\s/.test(key)){status.textContent="कृपया पूरी Gemini API key डालें (कम-से-कम 20 अक्षर, बिना खाली जगह के)।";return}localStorage.setItem(GEMINI_KEY_STORAGE,key);input.value="";panel.hidden=true};$("clearGeminiKey").onclick=()=>{localStorage.removeItem(GEMINI_KEY_STORAGE);input.value="";status.textContent="Key हट गई। Smart AI के लिए अपनी Free Gemini API key डालें।"}}
 initGeminiSettings();
 $("listenAll").onclick=()=>{let a=lessons[stage].phrases.map(x=>x[0]),i=0;function n(){if(i<a.length){let u=new SpeechSynthesisUtterance(a[i++]);u.lang="en-US";u.rate=.86;u.onend=n;speechSynthesis.speak(u)}}speechSynthesis.cancel();n()};
@@ -23,78 +23,39 @@ $("clearSentence").onclick=()=>render(stage);$("checkSentence").onclick=()=>{$("
 $("submitQuiz").onclick=()=>{let d=lessons[stage],score=0;d.quiz.forEach((q,i)=>{let v=document.querySelector('input[name="q'+i+'"]:checked'),ok=v&&+v.value===q[2];if(ok)score++;$("why"+i).textContent=(ok?"✓ सही! ":"सही जवाब: "+q[1][q[2]]+". ")+q[3]});$("quizResult").textContent="आपका स्कोर: "+score+"/5"};
 $("completeLesson").onclick=()=>{if(!done.includes(stage)){done.push(stage);xp+=20;localStorage.setItem("z2h_xp",xp);localStorage.setItem("z2h_done",JSON.stringify(done));stats()}};
 document.querySelectorAll(".stage").forEach(b=>b.onclick=()=>{render(b.dataset.stage);const area=$("lessonArea");area.hidden=false;area.scrollIntoView({behavior:"smooth",block:"start"})});
-async function feedback(raw){bubble("user","<b>You</b><p>"+safe(raw)+"</p>");const system="You are Z2H Speaking Coach, a friendly English speaking coach for Indian learners. Understand any user message. Reply in short, natural spoken English. If there is a grammar mistake, gently show the corrected sentence first, briefly explain the correction in simple English, then answer naturally and ask one simple follow-up question. Keep it encouraging and concise.";const ai=await askGemini(raw,system);if(ai){bubble("coach","<b>Gemini Coach</b><p>"+safe(ai).replace(/\n/g,"<br>")+"</p>");await say(ai);return}let corrected=raw.trim(),explain="अच्छा प्रयास! आपकी बात समझ में आ रही है।";let fixes=[[/\bi am agree\b/i,"I agree.","Agree verb है, इसलिए am agree नहीं कहते।"],[/\bi has\b/i,"I have","I के साथ have आता है।"],[/\byou is\b/i,"You are","You के साथ are आता है।"],[/\bhe go to\b/i,"He goes to…","He के साथ verb में s/es आता है।"],[/\bi fine\b/i,"I am fine.","I के बाद am लगाएँ।"]];for(let [p,r,e] of fixes)if(p.test(corrected)){corrected=corrected.replace(p,r);explain=e;break}let reply=/name|called/i.test(raw)?"Nice to meet you! Tell me about yourself.":/fine|good|well/i.test(raw)?"Great! What did you do today?":"That is interesting. Can you tell me more?";let next=rank()==="Zero"||rank()==="Beginner"?'Say: “I live in …” (मैं … में रहता/रहती हूँ)।':"Explain your answer in two more sentences.";bubble("coach","<b>Correction</b><p><b>"+safe(corrected)+"</b><br>"+safe(explain)+"</p><b>Reply</b><p>"+reply+"</p><b>Next Challenge</b><p>"+next+"</p>");await say(reply+" "+next)}
+async function feedback(raw){bubble("user","<b>You</b><p>"+safe(raw)+"</p>");const system="You are Z2H Speaking Coach, a friendly English speaking coach for Indian learners. Understand any user message. Reply in short, natural spoken English. If there is a grammar mistake, gently show the corrected sentence first, briefly explain the correction in simple English, then answer naturally and ask one simple follow-up question. Keep it encouraging and concise.";try{const ai=await askGemini(raw,system);bubble("coach","<b>Gemini Coach</b><p>"+safe(ai).replace(/\n/g,"<br>")+"</p>");await say(ai)}catch(err){bubble("coach","<b>Gemini Error</b><p style='color:#dc2626'>"+safe(err.message)+"</p>")}}
 function safe(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}function bubble(w,h){let d=document.createElement("div");d.className="bubble "+(w==="user"?"user-bubble":"coach-bubble");d.innerHTML=h;$("chat").appendChild(d);$("chat").scrollTop=$("chat").scrollHeight}
 $("chatForm").onsubmit=e=>{e.preventDefault();let v=$("chatInput").value.trim();if(v){$("chatInput").value="";feedback(v)}};
 $("voiceMode").onclick=()=>{voiceOn=true;$("voiceMode").textContent="🔊 Voice Reply: ON";$("voiceMode").setAttribute("aria-pressed","true")};
 function listen(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$("speechStatus").textContent="इस browser में voice recognition उपलब्ध नहीं है। Chrome में कोशिश करें।";return}let r=new SR();r.lang="en-US";r.interimResults=false;r.onstart=()=>$("speechStatus").textContent="सुन रहा हूँ… अंग्रेज़ी में बोलिए।";r.onresult=e=>{let t=e.results[0][0].transcript;$("speechStatus").textContent="आपने कहा: "+t;if($("chatMic").dataset.mode==="chat")feedback(t);else $("chatInput").value=t};r.onerror=e=>$("speechStatus").textContent="माइक समस्या: "+e.error;r.start()}
 $("micBtn").onclick=()=>{ $("chatMic").dataset.mode="lesson";listen()};$("chatMic").onclick=()=>{ $("chatMic").dataset.mode="chat";listen()};
 stats();render("zero");
-/* Z2H SPOKEN GURU — automatic voice-to-voice phone-call loop.
-   No text input in Spoken Guru. Recognition is stopped before Guru speaks. */
+/* Z2H SPOKEN GURU — Gemini-only voice conversation with five-turn context. */
 (()=>{
  const root=document.getElementById("spokenGuru"); if(!root)return;
- const el=id=>document.getElementById(id);
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- let callActive=false,recognition=null,listening=false,speaking=false,processing=false,restartTimer=null;
- const questions=[
-  {test:/how are you|how're you|how r u/i,reply:"I am fine, thank you! How are you today?"},
-  {test:/what is your name|what's your name|your name/i,reply:"My name is Spoken Guru. What is your name?"},
-  {test:/where are you from|which city.*from|where.*live/i,reply:"I am an AI speaking partner, and I am here with you. Which city are you from?"},
-  {test:/what are you doing|what do you do/i,reply:"I am talking with you and helping you practise English. What are you doing right now?"},
-  {test:/tell me about yourself|about yourself/i,reply:"I am your friendly English speaking partner. I can help you speak with confidence. Please tell me a little about yourself."},
-  {test:/good morning/i,reply:"Good morning! How are you today?"},
-  {test:/good evening/i,reply:"Good evening! How was your day?"},
-  {test:/thank you|thanks/i,reply:"You are most welcome! What are you going to do today?"},
-  {test:/i am fine|i'm fine|i am good|i'm good/i,reply:"That is great to hear! What did you do today?"},
-  {test:/my name is (.+)/i,reply:"Nice to meet you! Which city are you from?"},
-  {test:/i am from (.+)|i live in (.+)/i,reply:"That sounds lovely! What do you like about your city?"},
-  {test:/i don't know|i do not know/i,reply:"That is okay. Take your time. Can you tell me about your daily routine?"},
-  {test:/bye|goodbye|see you/i,reply:"It was nice talking with you. Keep practising English. Goodbye!"}
- ];
- function setState(s,msg){root.dataset.state=s;const map={ready:"कॉल शुरू करने के लिए तैयार",listening:"आप बोलिए 🎙️",thinking:"Guru सोच रहे हैं 🤔",speaking:"Guru बोल रहे हैं 🔊"};el("guruState").textContent=msg||map[s];el("guruHint").textContent=s==="listening"?"माइक चालू है — अंग्रेज़ी में बोलिए।":s==="speaking"?"Guru की बात सुनिए…":" "}
+ const el=id=>document.getElementById(id), SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ let callActive=false,recognition=null,listening=false,speaking=false,processing=false,restartTimer=null,chatHistory=[];
+ function setState(s,msg){root.dataset.state=s;const map={ready:"कॉल शुरू करने के लिए तैयार",listening:"आप बोलिए 🎙️",thinking:"Gemini जवाब तैयार कर रहा है…",speaking:"Guru बोल रहे हैं 🔊"};el("guruState").textContent=msg||map[s];el("guruHint").textContent=s==="listening"?"माइक चालू है — अंग्रेज़ी में बोलिए।":s==="speaking"?"Guru की बात सुनिए…":" "}
  function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
- function bubble(who,txt){const d=document.createElement("div");d.className="guru-message "+(who==="You"?"guru-user":"guru-reply");const b=document.createElement("b");b.textContent=who;const p=document.createElement("p");p.textContent=txt;d.append(b,p);el("guruChat").append(d);el("guruChat").scrollTop=el("guruChat").scrollHeight}
+ function bubble(who,txt,isError=false){const d=document.createElement("div");d.className="guru-message "+(who==="You"?"guru-user":"guru-reply")+(isError?" guru-error":"");const b=document.createElement("b");b.textContent=who;const p=document.createElement("p");p.textContent=txt;if(isError){p.style.color="#dc2626";p.style.fontWeight="700"}d.append(b,p);el("guruChat").append(d);el("guruChat").scrollTop=el("guruChat").scrollHeight}
  function stopMic(){if(restartTimer){clearTimeout(restartTimer);restartTimer=null}if(recognition){try{recognition.abort()}catch(e){}recognition=null}listening=false}
  function speak(text){stopMic();speaking=true;setState("speaking");const lang=({in:"en-IN",us:"en-US",uk:"en-GB"})[el("guruAccent")?.value]||"en-IN";return speakText(text,lang,Number(el("guruSpeed")?.value||1)).then(ok=>{speaking=false;if(!ok)setState("ready","Voice playback उपलब्ध नहीं हो पाया।");return ok})}
- function answerFor(text){const s=text.trim();for(const q of questions)if(q.test.test(s))return q.reply;
-  if(/^(yes|yeah|yep)\b/i.test(s))return "Great! Can you tell me a little more?";
-  if(/^(no|nope)\b/i.test(s))return "Alright, that is okay. What would you like to talk about?";
-  if(/\b(i am|i'm)\b/i.test(s))return "Good! Can you tell me why, or give me one more detail?";
-  if(/\b(i like|i love)\b/i.test(s))return "That is interesting! Why do you like it?";
-  return "I understand. That is interesting. Can you tell me a little more about it?";
- }
  async function handleSpeech(text){if(!callActive||processing)return;processing=true;stopMic();setState("thinking");bubble("You",text);
-  const system="You are Z2H Spoken Guru, a friendly English speaking partner. Reply in short, natural spoken English (maximum 2-3 sentences). If the user makes a grammar mistake, gently correct it first, then answer their question, and ask a simple follow-up question so the conversation continues.";const ai=await askGemini(text,system);const reply=ai||answerFor(text);bubble("Guru",reply);await speak(reply);processing=false;
-  if(callActive){restartTimer=setTimeout(()=>{restartTimer=null;startListening()},500)}
+  const system="You are Z2H Spoken Guru. Reply naturally to what the user just said in 2 short English sentences. Do not repeat canned phrases. End with a relevant question. Keep the conversation connected to the previous turns. Use simple, natural English suitable for an Indian English learner.";
+  try{const reply=await askGemini(text,system,chatHistory.slice(-10));chatHistory.push({role:"user",parts:[{text}]},{role:"model",parts:[{text:reply}]});chatHistory=chatHistory.slice(-10);bubble("Guru",reply);await speak(reply)}
+  catch(err){const message=err?.message||"Unknown Gemini API error";bubble("Gemini API Error",message,true);setState("ready","Gemini Error: "+message)}
+  finally{processing=false;if(callActive){restartTimer=setTimeout(()=>{restartTimer=null;startListening()},700)}}
  }
- function startListening(){if(!callActive||speaking||processing||listening)return;
-  if(!SR){setState("ready","यह सुविधा Android Chrome में खोलें; webkitSpeechRecognition उपलब्ध नहीं है।");return}
-  try{const r=new SR();recognition=r;r.lang="en-IN";r.continuous=false;r.interimResults=false;
-   r.onstart=()=>{listening=true;setState("listening")};
-   r.onresult=e=>{const spoken=e.results?.[0]?.[0]?.transcript?.trim();if(spoken)handleSpeech(spoken)};
-   r.onerror=e=>{listening=false;if(!callActive)return;setState("ready","माइक समस्या: "+e.error+" — अनुमति और internet जाँचें।");if(e.error!=="not-allowed"&&e.error!=="service-not-allowed"){restartTimer=setTimeout(()=>{restartTimer=null;startListening()},900)}};
-   r.onend=()=>{listening=false;if(recognition===r)recognition=null;if(callActive&&!processing&&!speaking&&!restartTimer){restartTimer=setTimeout(()=>{restartTimer=null;startListening()},500)}};
-   r.start();
-  }catch(e){listening=false;setState("ready","माइक चालू नहीं हुआ। Chrome में Microphone permission Allow करें।")}
+ function startListening(){if(!callActive||speaking||processing||listening)return;if(!SR){setState("ready","इस browser में Speech Recognition उपलब्ध नहीं है। Android Chrome में खोलें।");return}
+  try{const r=new SR();recognition=r;r.lang="en-IN";r.continuous=false;r.interimResults=false;r.onstart=()=>{listening=true;setState("listening")};r.onresult=e=>{const spoken=e.results?.[0]?.[0]?.transcript?.trim();if(spoken)handleSpeech(spoken)};r.onerror=e=>{listening=false;if(!callActive)return;setState("ready","माइक समस्या: "+e.error+" — Microphone permission और internet जाँचें।");if(e.error!=="not-allowed"&&e.error!=="service-not-allowed")restartTimer=setTimeout(()=>{restartTimer=null;startListening()},1000)};r.onend=()=>{listening=false;if(recognition===r)recognition=null;if(callActive&&!processing&&!speaking&&!restartTimer)restartTimer=setTimeout(()=>{restartTimer=null;startListening()},600)};r.start()}
+  catch(e){listening=false;setState("ready","माइक चालू नहीं हुआ। Chrome में Microphone permission Allow करें।")}
  }
- async function startCall(){if(callActive)return;
-  callActive=true;el("guruStart").disabled=true;el("guruStop").disabled=false;setState("thinking","कॉल शुरू हो रही है…");
-  if("speechSynthesis" in window){try{window.speechSynthesis.cancel()}catch(err){}}
-  const greeting="Namaste! I am your Spoken Guru. How are you today?";
-  bubble("Guru",greeting);
-  try{await speak(greeting)}catch(err){}
-  if(callActive){
-   if(!SR){setState("ready","आपका browser voice सुनने को support नहीं करता। Android Chrome में खोलें और Microphone permission Allow करें।");el("guruStart").disabled=false;el("guruStop").disabled=true;callActive=false;return}
-   restartTimer=setTimeout(()=>{restartTimer=null;startListening()},350);
-  }
- }
+ async function startCall(){if(callActive)return;callActive=true;chatHistory=[];el("guruStart").disabled=true;el("guruStop").disabled=false;setState("thinking","Gemini कॉल शुरू हो रही है…");if("speechSynthesis"in window)window.speechSynthesis.cancel();const greeting="Hello! I am your Z2H Spoken Guru. How are you feeling today?";bubble("Guru",greeting);chatHistory.push({role:"model",parts:[{text:greeting}]});await speak(greeting);if(callActive){if(!SR){setState("ready","Android Chrome में Microphone permission Allow करें।");el("guruStart").disabled=false;el("guruStop").disabled=true;callActive=false;return}restartTimer=setTimeout(()=>{restartTimer=null;startListening()},400)}}
  function endCall(){callActive=false;stopMic();processing=false;speaking=false;if("speechSynthesis"in window)speechSynthesis.cancel();el("guruStart").disabled=false;el("guruStart").textContent="📞 Start Call (बात शुरू करें)";el("guruStop").disabled=true;setState("ready","कॉल समाप्त हो गई।")}
  el("guruStart").addEventListener("click",startCall);el("guruStop").addEventListener("click",endCall);
  el("testVoice")?.addEventListener("click",async()=>{const b=el("testVoice");b.disabled=true;const ok=await speakText("Voice is working perfectly!",({in:"en-IN",us:"en-US",uk:"en-GB"})[el("guruAccent")?.value]||"en-IN",1);b.disabled=false;if(!ok)el("guruHint").textContent="Voice output unavailable — phone media volume और browser settings जाँचें।"});
-
- el("guruMode")?.addEventListener("change",()=>{const labels={zero:"Zero Level",routine:"Daily Routine",interview:"Job Interview",roleplay:"Real-Life Roleplay",free:"Free Talk"};el("guruHint").textContent=labels[el("guruMode").value]+" mode चुना गया। बातचीत में सामान्य सवाल पूछें।"});
- el("guruAccent")?.addEventListener("change",()=>{el("guruHint").textContent="Voice recognition हमेशा en-IN में रहेगा। Voice output के लिए browser उपलब्ध English voice चुनेगा।"});
+ el("guruMode")?.addEventListener("change",()=>{const labels={zero:"Zero Level",routine:"Daily Routine",interview:"Job Interview",roleplay:"Real-Life Roleplay",free:"Free Talk"};el("guruHint").textContent=labels[el("guruMode").value]+" mode चुना गया।"});
+ el("guruAccent")?.addEventListener("change",()=>{el("guruHint").textContent="Voice output के लिए चुना गया accent इस्तेमाल होगा।"});
  setState("ready");
 })();
 /* Quick Access opens a clean, voice-only practice screen; Back returns home. */
