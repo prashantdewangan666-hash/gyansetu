@@ -108,3 +108,7 @@ body.z2h-focus #chatMic{width:100%;max-width:360px;padding:16px;font-size:17px;b
 .studio-launch-card b{font-size:15px;line-height:1.25}
 .studio-launch-card small{font-size:12px}
 @media(max-width:520px){.studio-launch-grid{gap:10px}.studio-launch-card{min-height:142px}.studio-launch-icon{width:70px;height:70px;font-size:40px}}
+
+/* Clean Speaking Studio landing screen: header, promise, two large launch cards only. */
+main.layout{display:none!important}
+footer{display:none!important}
