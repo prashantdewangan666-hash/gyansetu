@@ -97,3 +97,31 @@ stats();render("zero");
  el("guruAccent")?.addEventListener("change",()=>{el("guruHint").textContent="Voice recognition हमेशा en-IN में रहेगा। Voice output के लिए browser उपलब्ध English voice चुनेगा।"});
  setState("ready");
 })();
+/* Quick Access opens a clean, voice-only practice screen; Back returns home. */
+(()=>{
+ const body=document.body;
+ const guru=document.getElementById("spokenGuru");
+ const coach=document.getElementById("speakingCoach");
+ const cards=document.querySelectorAll(".quick-ai-card");
+ const back=document.querySelectorAll("[data-z2h-back]");
+ const heads=[document.getElementById("spokenGuruHeading"),coach?.previousElementSibling];
+ function open(which){
+  body.classList.add("z2h-focus");
+  const isGuru=which==="guru";
+  guru.style.display=isGuru?"block":"none";
+  coach.style.display=isGuru?"none":"block";
+  heads.forEach((h,i)=>{if(h)h.classList.toggle("z2h-active-head",i===(isGuru?0:1));});
+  back.forEach(b=>b.hidden=false);
+  (isGuru?guru:coach).scrollIntoView({behavior:"smooth",block:"start"});
+ }
+ function home(){
+  body.classList.remove("z2h-focus");
+  guru.style.display="";coach.style.display="";
+  heads.forEach(h=>h?.classList.remove("z2h-active-head"));
+  back.forEach(b=>b.hidden=true);
+  window.scrollTo({top:0,behavior:"smooth"});
+ }
+ cards[0]?.addEventListener("click",e=>{e.preventDefault();open("guru")});
+ cards[1]?.addEventListener("click",e=>{e.preventDefault();open("coach")});
+ back.forEach(b=>b.addEventListener("click",home));
+})();
