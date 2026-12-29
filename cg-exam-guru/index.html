@@ -2591,6 +2591,40 @@ html.native-app .cbt-option.selected{border-color:#9a2824!important;background:#
  #aiTestView.cbt-fullscreen #cbtInterface #aiQuestions{padding:15px 12px!important}
  #aiTestView.cbt-fullscreen #paperQuestionDrawer{width:min(330px,90vw)!important;padding-left:13px!important;padding-right:13px!important}
 }
+
+/* Final compact mobile CBT polish — intentionally scoped to CBT only */
+#aiTestView.cbt-fullscreen{box-sizing:border-box!important;min-height:100dvh!important;height:100dvh!important;overflow-x:hidden!important;overflow-y:auto!important;padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
+#aiTestView.cbt-fullscreen #examToolbar{box-sizing:border-box!important;min-height:54px!important;height:54px!important;padding:5px 10px!important;gap:8px!important;display:flex!important;flex-wrap:nowrap!important;align-items:center!important}
+#aiTestView.cbt-fullscreen #examToolbar .paper-menu-wrap{flex:0 0 42px!important;width:42px!important;min-width:42px!important}
+#aiTestView.cbt-fullscreen #examToolbar #paperQuestionMenu{width:40px!important;height:40px!important;min-height:40px!important;padding:0!important;border-radius:10px!important;font-size:0!important;line-height:1!important}
+#aiTestView.cbt-fullscreen #examToolbar #paperQuestionMenu:before{content:"⋮"!important;font-size:27px!important;line-height:1!important}
+#aiTestView.cbt-fullscreen #examToolbar #paperQuestionMenu:after{content:none!important;display:none!important}
+#aiTestView.cbt-fullscreen #examToolbar #cbtToolbarTitle{display:none!important}
+#aiTestView.cbt-fullscreen #examToolbar #cbtExitButton{min-width:78px!important;min-height:38px!important;padding:6px 12px!important;font-size:14px!important;border-radius:22px!important}
+#aiTestView.cbt-fullscreen #examToolbar #paperTopTimer{margin-left:auto!important;padding:3px 5px!important;font-size:16px!important;line-height:1.1!important}
+#aiTestView.cbt-fullscreen #cbtInterface{box-sizing:border-box!important;width:100%!important;max-width:680px!important;margin:0 auto!important;padding:8px 8px calc(82px + env(safe-area-inset-bottom))!important}
+#aiTestView.cbt-fullscreen #cbtTop{box-sizing:border-box!important;min-height:42px!important;margin:7px 0 9px!important;padding:8px 10px!important;gap:6px!important;border-radius:10px!important;font-size:12px!important;line-height:1.25!important}
+#aiTestView.cbt-fullscreen #cbtTop>*{min-width:0!important}
+#aiTestView.cbt-fullscreen #cbtMain{box-sizing:border-box!important;width:100%!important;margin:0!important;padding:5px!important;border-radius:14px!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#aiTestView.cbt-fullscreen #cbtInterface #aiQuestions{box-sizing:border-box!important;width:100%!important;max-width:100%!important;margin:0!important;padding:12px!important;border-radius:14px!important;background:#fffefa!important}
+#aiTestView.cbt-fullscreen #cbtInterface .question-card{width:100%!important;min-width:0!important;padding:0!important}
+#aiTestView.cbt-fullscreen #cbtInterface .cbt-question-meta{gap:5px!important;margin:0 0 9px!important}
+#aiTestView.cbt-fullscreen #cbtInterface .cbt-question-meta span{padding:4px 8px!important;font-size:10px!important;line-height:1.2!important}
+#aiTestView.cbt-fullscreen #cbtInterface .question-card h3{margin:0 0 12px!important;font-size:clamp(16px,4.7vw,20px)!important;line-height:1.42!important;font-weight:750!important;letter-spacing:0!important;word-spacing:0!important;overflow-wrap:anywhere!important}
+#aiTestView.cbt-fullscreen #cbtInterface .cbt-option{box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:44px!important;display:flex!important;align-items:center!important;gap:9px!important;margin:7px 0!important;padding:8px 10px!important;border-radius:12px!important;font-size:clamp(14px,3.8vw,16px)!important;line-height:1.35!important;word-spacing:0!important;letter-spacing:0!important}
+#aiTestView.cbt-fullscreen #cbtInterface .cbt-option input{width:17px!important;height:17px!important;flex:0 0 17px!important;margin:0!important}
+#aiTestView.cbt-fullscreen #cbtInterface #cbtActions{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:100000!important;box-sizing:border-box!important;width:100%!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;margin:0!important;padding:7px 8px calc(8px + env(safe-area-inset-bottom))!important;background:#fffdf7!important;border-top:1px solid #d4a017!important;box-shadow:0 -4px 14px #17203312!important}
+#aiTestView.cbt-fullscreen #aiQuestions.a4-paper{column-count:initial!important;columns:initial!important}
+#aiTestView.cbt-fullscreen #cbtInterface #cbtActions button{box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;width:100%!important;min-height:44px!important;padding:6px 4px!important;margin:0!important;border-radius:10px!important;font-size:clamp(10px,2.9vw,12px)!important;line-height:1.2!important;white-space:normal!important;overflow-wrap:anywhere!important}
+#aiTestView.cbt-fullscreen #cbtInterface #clearResponse{display:none!important}
+#aiTestView.cbt-fullscreen #cbtInterface #submitAiTest{display:none!important}
+#aiTestView.cbt-fullscreen #cbtPalette{display:none!important}
+@media(min-width:700px){
+ #aiTestView.cbt-fullscreen #cbtInterface{padding:18px 18px 90px!important}
+ #aiTestView.cbt-fullscreen #cbtInterface .question-card h3{font-size:22px!important}
+ #aiTestView.cbt-fullscreen #cbtInterface .cbt-option{font-size:16px!important;min-height:48px!important}
+ #aiTestView.cbt-fullscreen #cbtInterface #cbtActions{max-width:680px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;border-radius:12px 12px 0 0!important}
+}
 </style>
 <script id="cg-native-android-back-handler">
 (function(){
