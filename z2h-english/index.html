@@ -146,6 +146,17 @@ html,body{background:#f3faf5!important;color:#183528!important}body{background:l
 .curriculum-detail{margin-top:13px;padding:16px;border:1px solid #cfe5d5;border-radius:16px;background:linear-gradient(145deg,#f3fbf5,#e9f7ee)}.curriculum-detail h3{margin:5px 0 10px;color:#17633f}.curriculum-detail p{margin:8px 0;color:#315c43;font-size:13px;line-height:1.6}
 .day-task,.visual-scene,.comic-person{background:#f3faf5!important;border-color:#d9eadf!important;color:#183528!important}.tool-prompt{color:#12885a!important}.comic-bubble{background:#eaf8ef!important;color:#183528!important;border-color:#bfe4cb!important}.day-task b{color:#12885a!important}
 footer{color:#779080!important}@media(max-width:650px){.curriculum-grid{grid-template-columns:1fr}.curriculum-unit{min-height:105px}.level-curriculum{padding:14px}.profile-grid{grid-template-columns:1fr}}
+
+/* Auto-Pilot Daily AI Teacher */
+.auto-teacher-card{max-width:760px;margin:12px auto 28px;padding:clamp(16px,4vw,26px);border:1px solid #d9eadf;border-radius:24px;background:#fff;color:#183528;box-shadow:0 14px 38px #174b2c10}
+.auto-teacher-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.auto-teacher-chip{padding:7px 11px;border-radius:30px;background:#e8f7ed;color:#12885a;font-size:10px;font-weight:900;letter-spacing:1px}.auto-teacher-top>b{color:#159b68;font-size:13px}
+.auto-teacher-card h2{margin:18px 0 6px;color:#173b2a;font-size:clamp(22px,5vw,30px)}.auto-teacher-card>p{color:#668071;line-height:1.6}
+.auto-teacher-sentences{display:grid;gap:9px;margin:18px 0}.auto-sentence{display:flex;align-items:center;gap:11px;padding:13px;border:1px solid #dcebe1;border-radius:15px;background:#f8fcf9}.auto-sentence>span{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:50%;background:#dff4e6;color:#12885a;font-weight:900}.auto-sentence>div{flex:1;min-width:0}.auto-sentence b{display:block;color:#183528;font-size:15px}.auto-sentence small{display:block;margin-top:4px;color:#668071;font-size:12px}.auto-sentence button{flex:0 0 auto;padding:8px 10px;border-radius:10px}
+.auto-visual-card{display:flex;align-items:center;gap:13px;margin:15px 0;padding:15px;border:1px solid #cfe5d5;border-radius:17px;background:linear-gradient(135deg,#f2fbf5,#e7f7ed)}.auto-visual-card>span{font-size:36px}.auto-visual-card b{color:#17633f}.auto-visual-card p{margin:5px 0 0;color:#315c43;font-size:13px;line-height:1.55}
+.auto-teacher-status{margin:14px 0;padding:12px 14px;border-radius:12px;background:#f1f8f3;color:#315c43;font-size:13px;line-height:1.5}
+.auto-start-btn,.auto-mic-btn,.auto-next-btn{display:block;width:100%;min-height:52px;margin-top:10px;border-radius:15px;font-weight:800}.auto-mic-btn:disabled,.auto-next-btn:disabled{opacity:.48;cursor:not-allowed}
+.auto-teacher-feedback{margin-top:13px;padding:14px;border:1px solid #d9eadf;border-radius:14px;background:#f8fcf9;color:#234a33;white-space:pre-wrap;line-height:1.65;font-size:14px}
+@media(max-width:560px){.auto-teacher-card{padding:15px;border-radius:19px}.auto-sentence{padding:10px}.auto-teacher-card h2{font-size:23px}}
 /* Speaking progress dashboard */
 .progress-report-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}.progress-report-card{display:flex;flex-direction:column;gap:5px;padding:17px 13px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#192641ed,#10182bed);text-align:center}.progress-report-card span{font-size:25px}.progress-report-card b{font-size:clamp(19px,4vw,27px);color:var(--gold)}.progress-report-card small{color:var(--muted);font-size:10px;line-height:1.4}.progress-report-panel{margin-top:14px}.progress-report-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.progress-report-head strong{color:var(--mint)}.report-track{height:12px;margin:12px 0;border-radius:20px;background:#ffffff18;overflow:hidden}.report-track i{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#4ee0b0,#f6c85f);transition:width .25s}.progress-report-panel p{color:var(--muted);font-size:12px}.progress-report-note{padding-top:12px;border-top:1px solid var(--line)}@media(max-width:560px){.progress-report-grid{grid-template-columns:1fr}.progress-report-card{display:grid;grid-template-columns:38px 1fr;align-items:center;text-align:left;padding:12px}.progress-report-card span{grid-row:span 2}.progress-report-card small{grid-column:2}}
 </style></head>
@@ -165,7 +176,8 @@ footer{color:#779080!important}@media(max-width:650px){.curriculum-grid{grid-tem
   <button class="studio-launch-card" type="button" data-open-voice="picture"><span class="studio-launch-icon">🖼️</span><span><b>Picture Talk</b><small>तस्वीर देखकर बोलें</small></span></button>
   <button class="studio-launch-card" type="button" data-open-voice="comic"><span class="studio-launch-icon">💬</span><span><b>Comic Roleplay</b><small>किरदारों से बातचीत</small></span></button>
   <button class="studio-launch-card" type="button" data-open-voice="days"><span class="studio-launch-icon">🎯</span><span><b>90-Day Action & Shadowing</b><small>रोज़ 15 मिनट का अभ्यास</small></span></button>
-   <button class="studio-launch-card" type="button" data-open-voice="progress"><span class="studio-launch-icon">📊</span><span><b>My Progress</b><small>अपनी Speaking Practice की रिपोर्ट</small></span></button>
+   <button class="studio-launch-card auto-teacher-launch" type="button" data-open-voice="autoTeacher"><span class="studio-launch-icon">🤖</span><span><b>Auto-Pilot Daily AI Teacher</b><small>Day 1 to Day 90+ · रोज़ नई AI क्लास</small></span></button>
+  <button class="studio-launch-card" type="button" data-open-voice="progress"><span class="studio-launch-icon">📊</span><span><b>My Progress</b><small>अपनी Speaking Practice की रिपोर्ट</small></span></button>
  </div>
 </section>
 <section id="voiceDashboard" class="voice-dashboard" hidden>
@@ -189,6 +201,21 @@ footer{color:#779080!important}@media(max-width:650px){.curriculum-grid{grid-tem
   <div id="voiceDaysPane" class="voice-practice-pane" hidden>
    <div class="voice-screen-title"><span>🎯</span><h1>90-Day Action & Shadowing</h1><p>रोज़ सिर्फ 15 मिनट — सोचिए नहीं, सीधे बोलिए</p></div>
    <div class="tool-panel"><div class="day-summary"><b id="dayTitle">Day 1 · Start speaking</b><span id="dayProgress">0 / 90 completed</span></div><div class="day-grid" id="dayGrid"></div><div class="day-task" id="dayTask"></div><div class="tool-row"><button class="btn gold" id="shadowHear">🔊 पहले सुनें</button><button class="btn primary" id="shadowMic">🎙️ दोहराकर बोलें</button></div><p class="tool-status" id="shadowStatus">पहले गुरु को सुनें, फिर उसी वाक्य को बोलें।</p><div id="shadowFeedback" class="tool-feedback"></div><button class="btn outline" id="dayComplete">✓ आज का अभ्यास पूरा</button></div>
+  </div>
+  <div id="voiceAutoTeacherPane" class="voice-practice-pane" hidden>
+   <div class="voice-screen-title"><span>🤖</span><h1>Auto-Pilot Daily AI Teacher</h1><p>Day 1 से Day 90+ तक — आपकी रोज़ की AI English Class</p></div>
+   <div class="auto-teacher-card">
+    <div class="auto-teacher-top"><span class="auto-teacher-chip">PERSONAL AI TEACHER</span><b id="autoTeacherDay">DAY 1</b></div>
+    <h2 id="autoTeacherTitle">आज की क्लास तैयार हो रही है…</h2>
+    <p id="autoTeacherGoal">Gemini आपकी category के अनुसार आज का नया पाठ बनाएगा।</p>
+    <div class="auto-teacher-sentences" id="autoTeacherSentences"></div>
+    <div class="auto-visual-card"><span id="autoTeacherEmoji">🎯</span><div><b>Visual / Situation Challenge</b><p id="autoTeacherChallenge">आज की परिस्थिति तैयार हो रही है…</p></div></div>
+    <div class="auto-teacher-status" id="autoTeacherStatus" aria-live="polite">आज का पाठ लोड करने के लिए बटन दबाएँ।</div>
+    <button class="btn primary auto-start-btn" id="autoTeacherStart">▶️ आज की क्लास शुरू करें (Start Today's Auto-Class)</button>
+    <button class="btn gold auto-mic-btn" id="autoTeacherMic" disabled>🎙️ Voice Check — अपना जवाब बोलें</button>
+    <div class="auto-teacher-feedback" id="autoTeacherFeedback" aria-live="polite"></div>
+    <button class="btn outline auto-next-btn" id="autoTeacherNext" disabled>Next Day Lesson ➡️</button>
+   </div>
   </div>
   <div id="voiceProgressPane" class="voice-practice-pane" hidden>
    <div class="voice-screen-title"><span>📊</span><h1>My Speaking Progress</h1><p>आपकी मेहनत और 90-Day Challenge की रिपोर्ट</p></div>
@@ -233,7 +260,7 @@ function voiceGender(v){const n=String(v.name||"").toLowerCase();if(v.gender==="
 function say(t){const lang=({in:"en-IN",us:"en-US",uk:"en-GB"})[$("guruAccent")?.value]||"en-US";return speakText(t,lang,.9)}
 const GEMINI_KEY_STORAGE="z2h_gemini_key";
 function getGeminiKey(){let key=localStorage.getItem(GEMINI_KEY_STORAGE)||"";if(!key){key=localStorage.getItem("z2h_gemini_api_key")||"";if(key)localStorage.setItem(GEMINI_KEY_STORAGE,key)}return key}
-async function askGemini(userText,systemInstruction,history=[]){
+async function askGemini(userText,systemInstruction,history=[],maxOutputTokens=240){
  const key=getGeminiKey();
  if(!key)throw new Error("Gemini API Key इस ब्राउज़र में उपलब्ध नहीं है।");
  const contents=[...history,{role:"user",parts:[{text:userText}]}];
@@ -244,7 +271,7 @@ async function askGemini(userText,systemInstruction,history=[]){
   const timer=setTimeout(()=>controller.abort(),30000);
   try{
    const url="https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent?key="+encodeURIComponent(key);
-   const response=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},signal:controller.signal,body:JSON.stringify({system_instruction:{parts:[{text:systemInstruction}]},contents,generationConfig:{maxOutputTokens:240,thinkingConfig:{thinkingLevel:"minimal"}}})});
+   const response=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},signal:controller.signal,body:JSON.stringify({system_instruction:{parts:[{text:systemInstruction}]},contents,generationConfig:{maxOutputTokens:maxOutputTokens,thinkingConfig:{thinkingLevel:"minimal"}}})});
    let data={};try{data=await response.json()}catch(e){throw new Error("Gemini ने valid JSON response नहीं दिया।")}
    if(!response.ok){
     lastError=data.error?.message||("Gemini API Error: HTTP "+response.status);
@@ -419,13 +446,99 @@ stats();render("zero");
  function setProfile(p){profile=p;localStorage.setItem(profileKey,p);document.querySelectorAll("[data-profile]").forEach(b=>b.classList.toggle("active",b.dataset.profile===p));const labels={beginner:"Beginner",medium:"Medium Level",understand:"Understand Only"};$id("profileStatus").textContent="Active mode: "+labels[p]+" — Spoken Guru और सभी practice tools इसी स्तर के अनुसार चलेंगे।";const mode=$id("guruMode");if(mode)mode.value=p==="beginner"?"zero":"free";const rp=$id("reportProfile");if(rp)rp.textContent=labels[p];}
  document.querySelectorAll("[data-profile]").forEach(b=>b.addEventListener("click",()=>setProfile(b.dataset.profile)));setProfile(profile);
  const dashboard=$id("voiceDashboard");
- const panes={guru:$id("voiceGuruPane"),coach:$id("voiceCoachPane"),picture:$id("voicePicturePane"),comic:$id("voiceComicPane"),days:$id("voiceDaysPane"),progress:$id("voiceProgressPane")};
- const titles={guru:"Spoken Guru",coach:"Speaking Coach",picture:"Picture Talk",comic:"Comic Strip Roleplay",days:"90-Day Action & Shadowing",progress:"My Progress"};
+ const panes={guru:$id("voiceGuruPane"),coach:$id("voiceCoachPane"),picture:$id("voicePicturePane"),comic:$id("voiceComicPane"),days:$id("voiceDaysPane"),autoTeacher:$id("voiceAutoTeacherPane"),progress:$id("voiceProgressPane")};
+ const titles={guru:"Spoken Guru",coach:"Speaking Coach",picture:"Picture Talk",comic:"Comic Strip Roleplay",days:"90-Day Action & Shadowing",autoTeacher:"Auto-Pilot Daily AI Teacher",progress:"My Progress"};
  document.querySelectorAll("[data-open-voice]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.openVoice;Object.entries(panes).forEach(([name,p])=>{if(p)p.hidden=name!==k});dashboard.hidden=false;dashboard.querySelector(".voice-dashboard-bar span:nth-child(2)").textContent=titles[k]||"Speaking Studio";window.scrollTo(0,0)}));
  document.querySelectorAll("[data-voice-home]").forEach(b=>b.addEventListener("click",()=>{dashboard.hidden=true;Object.values(panes).forEach(p=>{if(p)p.hidden=true});window.scrollTo(0,0)}));
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  function listenOnce(status,lang="en-IN"){return new Promise((resolve,reject)=>{if(!SR){status.textContent="इस browser में Speech Recognition उपलब्ध नहीं है। Android Chrome में microphone permission जाँचें।";reject(new Error("Speech recognition unavailable"));return}const r=new SR();r.lang=lang;r.continuous=false;r.interimResults=false;r.onstart=()=>status.textContent="सुन रहा हूँ… अब बोलिए।";r.onresult=e=>{const t=e.results?.[0]?.[0]?.transcript||"";status.textContent="आपने कहा: "+t;resolve(t)};r.onerror=e=>{status.textContent="माइक समस्या: "+e.error;reject(new Error(e.error))};r.onend=()=>{};r.start()})}
  const progressKey="z2h_speaking_progress_v1";let progressData={attempts:0,estimatedSeconds:0};try{progressData={...progressData,...JSON.parse(localStorage.getItem(progressKey)||"{}")}}catch(e){}function renderProgress(){const count=JSON.parse(localStorage.getItem("z2h_90_done")||"[]").length;const labels={beginner:"Beginner",medium:"Medium Level",understand:"Understand Only"};if($id("reportDays"))$id("reportDays").textContent=count+" / 90";if($id("reportAttempts"))$id("reportAttempts").textContent=progressData.attempts||0;if($id("reportMinutes"))$id("reportMinutes").textContent=Math.round((progressData.estimatedSeconds||0)/60)+" min";if($id("reportPercent"))$id("reportPercent").textContent=Math.round(count/90*100)+"%";if($id("reportBar"))$id("reportBar").style.width=(count/90*100)+"%";if($id("reportProfile"))$id("reportProfile").textContent=labels[profile];if($id("reportMessage"))$id("reportMessage").textContent=count===90?"शानदार! आपने सभी 90 दिन पूरे कर लिए हैं।":count?("बहुत अच्छा! आपने "+count+" दिन पूरे किए हैं। अगला दिन जारी रखें।"):"आज पहला अभ्यास शुरू करें। हर छोटा प्रयास मायने रखता है।"}async function aiFeedback(raw,kind,context){const mode=profileText[profile];const prompt="You are a practical spoken-English coach. Learner profile: "+mode+" Task: "+kind+". Context: "+context+". The learner said: "+raw+". Give compact feedback: first acknowledge meaning, then one natural corrected sentence if needed, then one very specific tip. Use Hindi only if beginner profile needs it; otherwise simple English. Do not invent what is not in the learner's speech. Keep it under 90 words.";const answer=await askGemini(raw,prompt);progressData.attempts=(progressData.attempts||0)+1;progressData.estimatedSeconds=(progressData.estimatedSeconds||0)+(String(raw).trim().split(/\s+/).filter(Boolean).length/130)*60;localStorage.setItem(progressKey,JSON.stringify(progressData));renderProgress();return answer}
+
+ /* Auto-Pilot Daily AI Teacher — generated lessons are cached locally per day and learner profile. */
+ const autoDayKey="z2h_auto_teacher_day_v1";
+ const autoLessonPrefix="z2h_auto_teacher_lesson_v1_";
+ let autoDay=Math.max(1,Number(localStorage.getItem(autoDayKey)||1)||1);
+ let autoLesson=null,autoClassRunning=false;
+ const autoPane=$id("voiceAutoTeacherPane");
+ const autoLabels={beginner:"Beginner",medium:"Medium Level",understand:"Understand Only"};
+ const autoCacheKey=()=>autoLessonPrefix+profile+"_day_"+autoDay;
+ function autoStatus(message){const el=$id("autoTeacherStatus");if(el)el.textContent=message}
+ function autoPaint(lesson){
+  autoLesson=lesson;$id("autoTeacherDay").textContent="DAY "+autoDay;
+  $id("autoTeacherTitle").textContent=lesson.topic;
+  $id("autoTeacherGoal").textContent=lesson.goal;
+  $id("autoTeacherEmoji").textContent=lesson.visual_emoji||"🎯";
+  $id("autoTeacherChallenge").textContent=lesson.visual_challenge;
+  $id("autoTeacherSentences").innerHTML=lesson.sentences.map((x,i)=>'<div class="auto-sentence"><span>'+(i+1)+'</span><div><b>'+String(x.en).replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]))+'</b><small>'+String(x.hi||"").replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]))+'</small></div><button type="button" class="outline auto-say-one" data-auto-say="'+i+'">🔊</button></div>').join("");
+  $id("autoTeacherSentences").querySelectorAll("[data-auto-say]").forEach(b=>b.onclick=()=>speakText(autoLesson.sentences[+b.dataset.autoSay].en,"en-IN",.88));
+  $id("autoTeacherMic").disabled=false;$id("autoTeacherNext").disabled=false;
+ }
+ function parseAutoLesson(raw){
+  let clean=String(raw||"").trim().replace(/^```(?:json)?/i,"").replace(/```$/,"").trim();
+  const first=clean.indexOf("{"),last=clean.lastIndexOf("}");if(first>=0&&last>first)clean=clean.slice(first,last+1);
+  const data=JSON.parse(clean);
+  if(!data.topic||!data.goal||!Array.isArray(data.sentences)||data.sentences.length!==3||!data.visual_challenge||!data.voice_question)throw new Error("AI lesson format incomplete. दोबारा कोशिश करें।");
+  data.sentences=data.sentences.map(x=>({en:String(x.en||""),hi:String(x.hi||"")}));
+  if(data.sentences.some(x=>!x.en))throw new Error("AI ने तीनों English sentences नहीं दिए।");
+  return data;
+ }
+ async function loadAutoLesson(force=false){
+  const cached=localStorage.getItem(autoCacheKey());
+  if(!force&&cached){try{autoPaint(parseAutoLesson(cached));autoStatus("आज का सेव किया हुआ पाठ तैयार है — Gemini API दोबारा कॉल नहीं हुई।");return autoLesson}catch(e){localStorage.removeItem(autoCacheKey())}}
+  autoStatus("Gemini "+autoLabels[profile]+" के लिए Day "+autoDay+" का नया पाठ बना रहा है…");
+  $id("autoTeacherStart").disabled=true;
+  const prompt="Create a fresh spoken English lesson for Day "+autoDay+" of a 90+ day course. Learner category: "+autoLabels[profile]+". Adapt level: Beginner uses very simple English, short phrases and Hindi support; Medium uses practical natural conversation and gentle grammar; Understand Only assumes listening comprehension but speaking hesitation, so use spontaneous speaking and confidence tasks with minimal grammar explanation. Progression: days 1-10 foundations and introductions; 11-20 daily routines and home; 21-30 shopping, food, travel and directions; 31-40 past/future stories, phone calls and interviews; 41-55 workplace, social situations and longer answers; 56-70 opinions, storytelling, problem solving and fluency; 71-90 advanced natural conversation, interviews, presentations and spontaneous speaking; after 90 continue with fresh advanced real-life scenarios and avoid repeating prior topics. Make a unique lesson appropriate to day "+autoDay+". Return ONLY valid JSON with keys topic (short title), goal (one or two simple sentences in Hindi), sentences (exactly 3 objects with en and hi), visual_emoji (one emoji), visual_challenge (a concrete real-life scene and what learner should say), voice_question (one clear question/task to answer aloud), teacher_intro (short encouraging spoken explanation in simple English/Hindi mix), and speaking_tip (one short tip). No markdown. Keep each sentence natural and useful. Avoid duplicate sentences.";
+  try{
+   const raw=await askGemini("Generate today's complete lesson now.",prompt,[],650);
+   const lesson=parseAutoLesson(raw);lesson.teacher_intro=lesson.teacher_intro||lesson.goal;lesson.speaking_tip=lesson.speaking_tip||"Speak slowly and complete your thought.";
+   localStorage.setItem(autoCacheKey(),JSON.stringify(lesson));autoPaint(lesson);
+   autoStatus("Day "+autoDay+" का नया पाठ तैयार और इस डिवाइस में सेव हो गया है।");
+  }catch(e){autoStatus("पाठ नहीं बन पाया: "+e.message+" — API key / internet जाँचकर फिर कोशिश करें।");$id("autoTeacherFeedback").textContent="आपका मौजूदा Gemini setup सुरक्षित है। नीचे बटन दबाकर दोबारा कोशिश करें।"}
+  finally{$id("autoTeacherStart").disabled=false}
+ }
+ async function startAutoClass(){
+  if(autoClassRunning)return;autoClassRunning=true;$id("autoTeacherStart").disabled=true;$id("autoTeacherMic").disabled=true;$id("autoTeacherNext").disabled=true;$id("autoTeacherFeedback").textContent="";
+  try{
+   if(!autoLesson)await loadAutoLesson();
+   if(!autoLesson)throw new Error("आज का पाठ उपलब्ध नहीं है।");
+   autoStatus("AI Teacher बोल रहा है — ध्यान से सुनिए और साथ-साथ दोहराइए।");
+   await speakText("Welcome to day "+autoDay+" of your English speaking class. "+autoLesson.teacher_intro,"en-IN",.9);
+   await speakText("Today's goal. "+autoLesson.goal,"en-IN",.88);
+   for(let i=0;i<autoLesson.sentences.length;i++){
+    autoStatus("Sentence "+(i+1)+" of 3 — पहले सुनिए, फिर बोलकर दोहराइए।");
+    await speakText("Repeat after me. "+autoLesson.sentences[i].en,"en-IN",.86);
+    await new Promise(resolve=>setTimeout(resolve,500));
+   }
+   await speakText("Now your situation challenge. "+autoLesson.visual_challenge+" "+autoLesson.voice_question,"en-IN",.88);
+   autoStatus("Class explanation complete. अब Voice Check में अपना जवाब बोलिए।");
+   $id("autoTeacherMic").disabled=false;$id("autoTeacherNext").disabled=false;
+  }catch(e){autoStatus("Class playback में समस्या: "+e.message);$id("autoTeacherMic").disabled=false;$id("autoTeacherNext").disabled=false}
+  finally{autoClassRunning=false;$id("autoTeacherStart").disabled=false}
+ }
+ async function runAutoVoiceCheck(){
+  if(!autoLesson)return;const mic=$id("autoTeacherMic");mic.disabled=true;$id("autoTeacherFeedback").textContent="";
+  try{
+   const raw=await listenOnce($id("autoTeacherStatus"),"en-IN");
+   if(!raw.trim())throw new Error("आवाज़ समझ नहीं आई। फिर बोलकर देखें।");
+   autoStatus("आपका जवाब Gemini Teacher जाँच रहा है…");
+   const feedback=await aiFeedback(raw,"Day "+autoDay+" daily voice check",autoLesson.voice_question+" Situation: "+autoLesson.visual_challenge);
+   $id("autoTeacherFeedback").textContent=feedback+"\n\nTeacher's tip: "+autoLesson.speaking_tip;
+   autoStatus("Voice Check पूरा! आपका आज का अभ्यास पूरा माना गया।");
+   await speakText(feedback,"en-IN",.92);
+   $id("autoTeacherNext").disabled=false;
+  }catch(e){autoStatus("Voice Check: "+e.message);$id("autoTeacherMic").disabled=false}
+ }
+ function advanceAutoDay(){
+  if(autoClassRunning)return;
+  autoDay+=1;localStorage.setItem(autoDayKey,String(autoDay));autoLesson=null;
+  $id("autoTeacherFeedback").textContent="";$id("autoTeacherMic").disabled=true;$id("autoTeacherNext").disabled=true;
+  $id("autoTeacherStart").textContent="▶️ आज की क्लास शुरू करें (Start Today's Auto-Class)";
+  autoStatus("Day "+autoDay+" चुना गया। नया पाठ तैयार किया जा रहा है…");
+  loadAutoLesson();
+ }
+ $id("autoTeacherStart").addEventListener("click",startAutoClass);
+ $id("autoTeacherMic").addEventListener("click",runAutoVoiceCheck);
+ $id("autoTeacherNext").addEventListener("click",advanceAutoDay);
  const scenes=[
   {title:"At the Market",prompt:"Describe what is happening at the market.",svg:'<svg viewBox="0 0 620 300" role="img" aria-label="A fruit market with a seller, customer and fruit stalls"><rect width="620" height="300" fill="#18304a"/><path d="M0 210H620V300H0Z" fill="#34465a"/><path d="M35 85H260L240 42H55Z" fill="#d45c4d"/><path d="M35 85H260V205H35Z" fill="#e8b45d"/><path d="M350 85H585L565 42H370Z" fill="#438f75"/><path d="M350 85H585V205H350Z" fill="#e2b55b"/><circle cx="135" cy="120" r="22" fill="#e8b98b"/><path d="M112 148H158L168 205H102Z" fill="#3979a8"/><circle cx="445" cy="120" r="22" fill="#e8b98b"/><path d="M420 148H470L482 205H408Z" fill="#8d6bc4"/><g fill="#e45d50"><circle cx="75" cy="175" r="13"/><circle cx="110" cy="175" r="13"/><circle cx="145" cy="175" r="13"/></g><g fill="#e9c34e"><circle cx="185" cy="175" r="13"/><circle cx="220" cy="175" r="13"/></g><g fill="#65b77b"><circle cx="390" cy="175" r="13"/><circle cx="425" cy="175" r="13"/><circle cx="460" cy="175" r="13"/></g><text x="310" y="265" text-anchor="middle" fill="#fff" font-size="20">FRUIT MARKET</text></svg>'},
   {title:"At the Railway Station",prompt:"Tell me what the people might be doing at the station.",svg:'<svg viewBox="0 0 620 300" role="img" aria-label="Railway station platform with train and passengers"><rect width="620" height="300" fill="#19334b"/><rect y="185" width="620" height="115" fill="#4c5665"/><rect x="0" y="105" width="620" height="80" fill="#477f91"/><rect x="35" y="122" width="550" height="63" rx="8" fill="#d7e3e7"/><rect x="60" y="135" width="90" height="35" fill="#31516a"/><rect x="165" y="135" width="90" height="35" fill="#31516a"/><rect x="270" y="135" width="90" height="35" fill="#31516a"/><rect x="375" y="135" width="90" height="35" fill="#31516a"/><rect x="480" y="135" width="75" height="35" fill="#31516a"/><g fill="#e9bb8c"><circle cx="110" cy="75" r="17"/><circle cx="300" cy="80" r="17"/><circle cx="500" cy="75" r="17"/></g><g fill="#e4b95f"><path d="M90 95h40l10 85H80Z"/><path d="M280 100h40l10 80h-60Z"/></g><path d="M480 95h40l10 85h-60Z" fill="#7b75bd"/><path d="M0 198H620" stroke="#f6c85f" stroke-width="5"/><text x="310" y="35" text-anchor="middle" fill="#fff" font-size="22">RAILWAY STATION</text></svg>'},
