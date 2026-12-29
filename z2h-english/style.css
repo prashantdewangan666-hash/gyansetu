@@ -8,3 +8,10 @@
 #spokenGuru .handsfree{color:#16845a;font-weight:750}
 #spokenGuru[data-state="speaking"] .guru-wave i{animation:guruPulse .55s ease-in-out infinite alternate}
 #spokenGuru[data-state="listening"] .guru-wave i{animation:guruPulse .55s ease-in-out infinite alternate}
+
+/* Gemini AI setup */
+.gemini-setup{display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid #e8d39f;background:#fffdf6;margin-bottom:14px}
+.gemini-setup h3{margin:0 0 3px;color:var(--navy)}.gemini-setup p{margin:0 0 4px;color:var(--muted);font-size:13px}.gemini-setup small{display:block;color:#8a6b2a;font-size:11px;max-width:230px}
+.gemini-key-row{display:flex;gap:7px;flex:1;max-width:590px}.gemini-key-row input{flex:1;min-width:80px;border:1px solid #d7dce5;border-radius:9px;padding:11px;font:inherit}
+#testVoice{border-radius:30px;font-weight:800}
+@media(max-width:650px){.gemini-setup{display:block}.gemini-key-row{margin:10px 0;max-width:none;flex-wrap:wrap}.gemini-key-row input{flex-basis:100%}.gemini-setup small{max-width:none}}
