@@ -74,7 +74,7 @@ jobs:
                   flags=re.IGNORECASE
               )
               for ref in local_refs:
-                  if (not ref or ref.startswith(("#", "https://", "http://", "mailto:", "tel:", "//"))
+                  if (not ref or ref.startswith(("#", "https://", "http://", "mailto:", "tel:", "data:", "blob:", "//"))
                           or "${" in ref):
                       continue
                   target = ref.split("?", 1)[0].split("#", 1)[0]
