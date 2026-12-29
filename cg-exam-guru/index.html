@@ -2804,6 +2804,68 @@ html.native-app .cbt-option.selected{border-color:#9a2824!important;background:#
  #aiTestView.cbt-fullscreen #cbtInterface #cbtActions{grid-template-columns:repeat(4,minmax(0,1fr))!important}
  #aiTestView.cbt-fullscreen #cbtInterface #cbtActions #submitAiTest{grid-column:1/-1!important}
 }
+
+/* Definitive CBT structure: only the question panel scrolls; action row stays in the viewport. */
+#aiTestView.cbt-fullscreen{
+ position:fixed!important;inset:0!important;z-index:99990!important;
+ display:flex!important;flex-direction:column!important;
+ width:100vw!important;height:100dvh!important;min-height:0!important;max-height:100dvh!important;
+ overflow:hidden!important;padding:0!important;margin:0!important;
+}
+#aiTestView.cbt-fullscreen>#examToolbar{
+ position:relative!important;top:auto!important;flex:0 0 54px!important;
+ height:54px!important;min-height:54px!important;width:100%!important;
+}
+#aiTestView.cbt-fullscreen>#cbtInterface{
+ display:flex!important;flex:1 1 0!important;flex-direction:column!important;
+ width:100%!important;max-width:760px!important;min-width:0!important;
+ height:0!important;min-height:0!important;max-height:none!important;
+ overflow:hidden!important;margin:0 auto!important;padding:6px 8px 8px!important;
+}
+#aiTestView.cbt-fullscreen>#cbtInterface>#cbtTop{
+ display:flex!important;flex:0 0 auto!important;min-height:38px!important;
+ margin:2px 0 6px!important;padding:7px 9px!important;
+}
+#aiTestView.cbt-fullscreen #cbtShell{
+ display:flex!important;flex:1 1 0!important;flex-direction:column!important;
+ min-height:0!important;height:0!important;overflow:hidden!important;
+ width:100%!important;margin:0!important;
+}
+#aiTestView.cbt-fullscreen #cbtMain{
+ display:flex!important;flex:1 1 0!important;flex-direction:column!important;
+ min-height:0!important;height:0!important;overflow:hidden!important;
+ width:100%!important;margin:0!important;padding:3px!important;
+}
+#aiTestView.cbt-fullscreen #cbtMain>#aiQuestions{
+ display:block!important;flex:1 1 0!important;min-height:0!important;
+ height:0!important;max-height:none!important;width:100%!important;max-width:100%!important;
+ overflow-x:hidden!important;overflow-y:auto!important;
+ -webkit-overflow-scrolling:touch!important;overscroll-behavior:contain!important;
+ margin:0!important;padding:12px 12px 18px!important;
+}
+#aiTestView.cbt-fullscreen #cbtMain>#cbtActions{
+ position:static!important;inset:auto!important;transform:none!important;
+ display:grid!important;flex:0 0 auto!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ width:100%!important;max-width:none!important;min-height:0!important;
+ gap:7px!important;margin:7px 0 0!important;padding:7px!important;
+ background:#fffdf7!important;border:1px solid #e5d6aa!important;
+ border-radius:12px!important;box-shadow:0 -3px 10px #17203310!important;
+}
+#aiTestView.cbt-fullscreen #cbtMain>#cbtActions button{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ box-sizing:border-box!important;width:100%!important;min-width:0!important;
+ min-height:38px!important;height:auto!important;margin:0!important;padding:5px 4px!important;
+ font-size:clamp(10px,2.8vw,12px)!important;line-height:1.15!important;
+ white-space:normal!important;overflow-wrap:anywhere!important;
+}
+#aiTestView.cbt-fullscreen #cbtMain>#cbtActions #submitAiTest{
+ display:flex!important;grid-column:1/-1!important;min-height:38px!important;
+}
+#aiTestView.cbt-fullscreen #cbtPalette{display:none!important}
+@media(min-width:700px){
+ #aiTestView.cbt-fullscreen #cbtMain>#cbtActions{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ #aiTestView.cbt-fullscreen #cbtMain>#cbtActions #submitAiTest{grid-column:1/-1!important}
+}
 </style>
 <script id="cg-native-android-back-handler">
 (function(){
