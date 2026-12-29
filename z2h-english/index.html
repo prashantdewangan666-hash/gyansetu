@@ -249,6 +249,27 @@ footer{color:#779080!important}@media(max-width:650px){.curriculum-grid{grid-tem
 .vault-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}.vault-tab{min-height:58px;padding:10px;border:1px solid #cfe5d5;border-radius:13px;background:#f5fbf6;color:#24563a;font-size:12px;font-weight:800;text-align:left}.vault-tab.active{background:linear-gradient(135deg,#dff5e6,#bce8cc);border-color:#159b68;color:#105b38;box-shadow:0 0 0 2px #159b6815}.vault-tab small{font-weight:600}
 .vault-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.vault-word-card{min-width:0;padding:12px;border:1px solid #dcebe1;border-radius:17px;background:#fff;box-shadow:0 7px 20px #174b2c08}.vault-photo-wrap{position:relative;height:180px;margin-bottom:11px;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#dcefe3,#a8d6b7);display:grid;place-items:center}.vault-photo{width:100%;height:180px;object-fit:cover;border-radius:12px;display:block}.vault-photo-fallback{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,#e4f4e9,#b8dec5);font-size:48px}.vault-word-head{display:flex;align-items:center;justify-content:space-between;gap:7px}.vault-word-head h3{margin:0;color:#145c3a;font-size:17px;overflow-wrap:anywhere}.vault-audio,.vault-mic{flex:0 0 39px;width:39px;height:39px;border:1px solid #bfe2cb;border-radius:12px;background:#eaf8ee;color:#12623e;font-size:18px}.vault-meaning{margin:8px 0;color:#234d35;font-weight:800}.vault-detail{margin:7px 0;color:#526c5b;font-size:12px;line-height:1.55}.vault-detail b{color:#17633f}.vault-example{padding:9px;margin-top:9px;border-left:3px solid #20a66b;border-radius:8px;background:#f2faf4;color:#294f38;font-size:12px}.vault-example button{float:right;border:0;background:transparent;color:#168353;font-size:17px}.vault-practice{display:flex;align-items:center;gap:8px;margin-top:9px}.vault-check{font-size:11px;color:#607a69;flex:1}.vault-check.good{color:#087a45;font-weight:800}.vault-check.bad{color:#a14b20}.vault-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:10px 0}.vault-status{color:#648171;font-size:11px}.vault-disclaimer{margin:14px 0 0;color:#667b6d;font-size:11px;line-height:1.5}
 @media(max-width:560px){.vault-grid{grid-template-columns:1fr}.vault-tabs{gap:7px}.vault-tab{font-size:11px}.vault-photo-wrap,.vault-photo{height:180px}}
+
+/* Z2H Academy enhancements — existing home layout intentionally untouched */
+.voice-practice-pane .tool-panel,.voice-practice-pane .auto-teacher-card,.voice-practice-pane .progress-report-panel{border-radius:22px;box-shadow:0 16px 42px #0003}
+.voice-screen-title{margin-bottom:18px}
+.voice-screen-title h1{letter-spacing:-.5px}
+.tool-panel .tool-row{flex-wrap:wrap}
+.tool-panel button,.auto-teacher-card button{touch-action:manipulation}
+.vault-word-actions{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+.vault-word-actions button{flex:1;min-width:0;padding:9px 8px;border:1px solid #cfe5d5;border-radius:10px;background:#f4faf5;color:#185c3a;font-size:11px;font-weight:800}
+.vault-word-actions button.active{background:#d8f3e1;border-color:#159b68;color:#075b35}
+.vault-focus-panel{margin-top:14px;padding:16px;border:1px solid #ffffff24;border-radius:18px;background:linear-gradient(145deg,#182743,#10192b)}
+.vault-focus-panel h3{margin:0 0 8px;font-size:16px}
+.vault-focus-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.vault-focus-item{padding:10px;border:1px solid #ffffff1c;border-radius:12px;background:#ffffff09}
+.vault-focus-item b{display:block;color:var(--gold)}
+.vault-focus-item small{display:block;color:var(--muted);font-size:11px}
+.academy-insight-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px}
+.academy-insight{padding:12px;border:1px solid #ffffff1c;border-radius:14px;background:#ffffff09}
+.academy-insight b{display:block;font-size:20px;color:var(--gold)}
+.academy-insight small{color:var(--muted);font-size:10px}
+@media(max-width:560px){.vault-focus-list{grid-template-columns:1fr}.academy-insight-grid{grid-template-columns:1fr}.vault-word-actions button{font-size:10px}}
 </style></head>
 <body><header class="topbar"><a class="brand" href="#"><span class="brand-mark">Z2H</span><span>Z2H <b>ENGLISH</b><small>ZERO TO HERO</small></span></a><div class="top-stats"><span id="xp">0 XP</span><span id="streak">🔥 1 day</span><span id="rank">Zero</span></div></header><section class="welcome panel"><p class="eyebrow">YOUR ENGLISH JOURNEY STARTS HERE</p><h1>सीखो। बोलो। <em>आत्मविश्वास बढ़ाओ।</em></h1><p>Zero से शुरू करें और रोज़ अभ्यास के साथ Advanced Fluent Speaking तक पहुँचें।</p><div class="level-line"><span id="levelLabel">Zero Level</span><span id="progressText">0% completed</span></div><div class="progress"><i id="progressBar"></i></div></section>
 <section class="profile-picker panel unified-mode" id="profilePicker" aria-label="Unified learning mode">
@@ -841,4 +862,43 @@ stats();render("zero");
 })();
 
 });
+</script>
+<script>
+/* Z2H Academy: saved/focus vocabulary + honest local practice analytics */
+(function(){
+ "use strict";
+ const STORE="z2h_academy_tracker_v1", WORDS="z2h_vocab_personal_v1";
+ const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))||fallback}catch(e){return fallback}};
+ let tracker=read(STORE,{total:0,days:{}}), words=read(WORDS,{saved:[],difficult:[]});
+ const today=()=>new Date().toLocaleDateString("en-CA");
+ const persist=()=>{try{localStorage.setItem(STORE,JSON.stringify(tracker));localStorage.setItem(WORDS,JSON.stringify(words))}catch(e){}};
+ function track(kind){const d=today();tracker.total=(tracker.total||0)+1;tracker.days[d]=(tracker.days[d]||0)+1;tracker.last=d;persist();renderInsights()}
+ function streak(){let n=0,dt=new Date();for(let i=0;i<365;i++){const k=dt.toLocaleDateString("en-CA");if(!tracker.days[k])break;n++;dt.setDate(dt.getDate()-1)}return n}
+ function renderInsights(){
+  const pane=document.getElementById("voiceProgressPane");if(!pane)return;
+  let box=document.getElementById("academyInsights");if(!box){box=document.createElement("section");box.id="academyInsights";box.className="vault-focus-panel";box.innerHTML='<h3>✨ Your Learning Insights</h3><div class="academy-insight-grid"><div class="academy-insight"><b id="academyStreak">0 days</b><small>Current practice streak</small></div><div class="academy-insight"><b id="academyTotal">0</b><small>Practice actions recorded</small></div><div class="academy-insight"><b id="academySaved">0</b><small>Saved vocabulary words</small></div></div><h3 style="margin-top:16px">⭐ Saved & Difficult Words</h3><div class="vault-focus-list" id="academyWordList"></div><p style="color:var(--muted);font-size:11px;margin-bottom:0">यह आँकड़े इसी ब्राउज़र में सेव होते हैं। Practice actions गिने जाते हैं; इन्हें AI accuracy या fluency score न समझें।</p>';pane.appendChild(box)}
+  const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v};
+  set("academyStreak",streak()+" days");set("academyTotal",tracker.total||0);set("academySaved",(words.saved||[]).length);
+  const list=document.getElementById("academyWordList");if(list){const all=[...(words.saved||[]).map(w=>({...w,tag:"Saved"})),...(words.difficult||[]).map(w=>({...w,tag:"Revise"}))];list.innerHTML=all.length?all.slice(-20).reverse().map(w=>'<div class="vault-focus-item"><b>'+esc(w.word)+'</b><small>'+esc(w.meaning||"")+' · '+w.tag+'</small></div>').join(""):'<small style="color:var(--muted)">Vault में ⭐ Save या 🔁 Difficult चुनें।</small>'}
+ }
+ function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+ function enhanceCards(){
+  document.querySelectorAll(".vault-word-card").forEach(card=>{
+   if(card.querySelector(".vault-word-actions"))return;
+   const title=card.querySelector(".vault-word-head h3")?.textContent?.trim();if(!title)return;
+   const meaning=card.querySelector(".vault-meaning")?.textContent?.trim()||"";
+   const actions=document.createElement("div");actions.className="vault-word-actions";
+   const saved=(words.saved||[]).some(x=>x.word===title),hard=(words.difficult||[]).some(x=>x.word===title);
+   actions.innerHTML='<button type="button" data-vocab-mark="saved" class="'+(saved?"active":"")+'">⭐ '+(saved?"Saved":"Save")+'</button><button type="button" data-vocab-mark="difficult" class="'+(hard?"active":"")+'">🔁 '+(hard?"Revise":"Difficult")+'</button>';
+   card.appendChild(actions);
+   actions.addEventListener("click",e=>{const b=e.target.closest("[data-vocab-mark]");if(!b)return;const type=b.dataset.vocabMark,arr=words[type]||(words[type]=[]),idx=arr.findIndex(x=>x.word===title);if(idx>=0)arr.splice(idx,1);else arr.push({word:title,meaning});persist();enhanceCards();renderInsights()});
+  });
+ }
+ const observer=new MutationObserver(enhanceCards);
+ function start(){const host=document.getElementById("vaultWords"),hist=document.getElementById("vaultHistoryContent");if(host)observer.observe(host,{childList:true,subtree:true});if(hist)observer.observe(hist,{childList:true,subtree:true});enhanceCards();renderInsights()}
+ document.addEventListener("click",e=>{const t=e.target.closest("#guruStart,#testVoice,#chatMic,#pictureMic,#comicMic,#shadowMic,#autoTeacherMic,[data-vault-mic]");if(t)track("voice")});
+ document.addEventListener("submit",e=>{if(e.target.matches("#guruAskForm,#chatForm"))track("conversation")},true);
+ document.addEventListener("click",e=>{if(e.target.closest("#completeLesson,#dayComplete,#submitQuiz"))track("lesson")},true);
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
+})();
 </script></body></html>
