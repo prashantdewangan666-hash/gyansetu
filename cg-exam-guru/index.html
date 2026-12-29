@@ -1726,10 +1726,13 @@ function renderSubtopicChoices(){
  refreshSubtopicNotice();
 }
 function refreshSubtopicNotice(){
- const n=selectedTopics.length;
+ const domSelected=$("subtopicChoiceList")?.querySelectorAll(".subtopic-pick.active").length||0;
+ const n=Math.max(selectedTopics.length,domSelected);
  $("subtopicSelectionNotice").textContent=n?n+" सबटॉपिक चुने गए • "+selectedSubjects.length+" विषय":"कम से कम एक सबटॉपिक चुनें।";
- setElementDisabled("continueToTopicTestSettings",n===0);
- setElementDisabled("start",n===0);
+ const next=$("continueToTopicTestSettings");
+ if(next){next.disabled=n===0;if(n>0)next.removeAttribute("disabled");else next.setAttribute("disabled","");}
+ const generate=$("start");
+ if(generate){generate.disabled=n===0;if(n>0)generate.removeAttribute("disabled");else generate.setAttribute("disabled","");}
 }
 $("subjectWiseChoice").addEventListener("click",()=>{
  board=window.__cgSelectedBoard||board;subjects=getSubjectsForBoard(board);
