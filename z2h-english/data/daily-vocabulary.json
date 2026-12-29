@@ -1,8 +1,0 @@
-{
-  "day": 1,
-  "date": "2026-12-29",
-  "updated_at": "2026-12-29T00:00:00+05:30",
-  "categories": {},
-  "history": {},
-  "note": "Initial feed. The scheduled generator will publish all five complete categories after the first successful Gemini run."
-}
