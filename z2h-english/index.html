@@ -781,7 +781,7 @@ stats();render("zero");
  function current(tab){return Array.isArray(sets[tab])&&sets[tab].length===10?sets[tab]:initial(tab)}
  function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
  function paint(){document.querySelectorAll("[data-vault-tab]").forEach(b=>b.classList.toggle("active",b.dataset.vaultTab===active));const items=current(active);host.innerHTML=items.map((x,i)=>'<article class="vault-word-card"><div class="vault-visual" aria-label="Visual memory scene">'+esc(x.visual||"💡")+'</div><div class="vault-word-head"><h3>'+esc(x.word)+'</h3><button class="vault-audio" type="button" data-vault-say="'+i+'" aria-label="Pronounce '+esc(x.word)+'">🔊</button></div><p class="vault-meaning">'+esc(x.meaning)+'</p><p class="vault-detail"><b>🧠 Memory Trick:</b> '+esc(x.trick)+'</p><p class="vault-detail"><b>Synonyms:</b> '+esc(x.synonyms||"—")+'<br><b>Antonyms:</b> '+esc(x.antonyms||"—")+'</p><div class="vault-example"><b>Spoken example:</b><br>“'+esc(x.example)+'” <button type="button" data-vault-example="'+i+'" aria-label="Speak example">🔊</button></div></article>').join("");const d=days[active]||1;status.textContent="Day "+d+" · "+categories[active].label+" · 10 शब्द"}
- document.querySelectorAll("[data-vault-tab]").forEach(b=>b.addEventListener("click",()=>{active=b.dataset.vaultTab;paint();if(days[active]&&days[active]!==1&&sets[active])return;const today=dayKey();if(days[active]===undefined)days[active]=1;if(days[active]===1&&localStorage.getItem(key+"_date")&&localStorage.getItem(key+"_date")!==today)loadNext(false)}));
+ document.querySelectorAll("[data-vault-tab]").forEach(b=>b.addEventListener("click",()=>{active=b.dataset.vaultTab;paint();const today=dayKey();if(days[active]===undefined)days[active]=1;const dateKey=key+"_date_"+active;const lastDate=localStorage.getItem(dateKey);if(!lastDate)localStorage.setItem(dateKey,today);else if(lastDate!==today&&typeof getGeminiKey==="function"&&getGeminiKey())loadNext(false)}));
  host.addEventListener("click",e=>{const b=e.target.closest("[data-vault-say],[data-vault-example]");if(!b)return;const item=current(active)[Number(b.dataset.vaultSay??b.dataset.vaultExample)];const text=b.hasAttribute("data-vault-example")?item.example:item.word;if("speechSynthesis"in window){window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-IN";u.rate=.88;window.speechSynthesis.speak(u)}});
  async function loadNext(manual=true){
   if(busy)return;busy=true;next.disabled=true;status.textContent="Gemini नए, बिना दोहराए शब्द तैयार कर रहा है…";
@@ -794,7 +794,7 @@ stats();render("zero");
    const oldWords=new Set([...seen,...old.map(x=>x.word.toLowerCase())]);const valid=parsed.filter(x=>x&&typeof x.word==="string"&&x.word.trim()&&!oldWords.has(x.word.trim().toLowerCase()));
    if(valid.length!==10)throw new Error("नए सेट में दोहराए गए शब्द मिले। फिर से प्रयास करें।");
    sets[active]=valid.map(x=>({word:x.word.trim(),meaning:String(x.meaning||""),trick:String(x.trick||""),visual:String(x.visual||"📘"),example:String(x.example||""),synonyms:String(x.synonyms||"—"),antonyms:String(x.antonyms||"—")}));
-   days[active]=(days[active]||1)+1;localStorage.setItem(key+"_date",dayKey());save();paint();status.textContent="Day "+days[active]+" · नया सेट सेव हो गया ✓";
+   days[active]=(days[active]||1)+1;localStorage.setItem(key+"_date_"+active,dayKey());save();paint();status.textContent="Day "+days[active]+" · नया सेट सेव हो गया ✓";
   }catch(err){status.textContent=(manual?"नया सेट नहीं बन पाया: ":"आज का ऑटो-अपडेट नहीं हुआ: ")+err.message+" · API Key/नेटवर्क जाँचें।"}
   finally{busy=false;next.disabled=false}
  }
@@ -803,8 +803,8 @@ stats();render("zero");
  if(!sets[active])sets[active]=initial(active);
  if(!days[active])days[active]=1;
  paint();save();
- const savedDate=localStorage.getItem(key+"_date");
- if(savedDate&&savedDate!==dayKey()&&typeof getGeminiKey==="function"&&getGeminiKey())loadNext(false);
+ const dateKey=key+"_date_"+active;const savedDate=localStorage.getItem(dateKey);
+ if(!savedDate)localStorage.setItem(dateKey,dayKey());else if(savedDate!==dayKey()&&typeof getGeminiKey==="function"&&getGeminiKey())loadNext(false);
 })();
 
 });
