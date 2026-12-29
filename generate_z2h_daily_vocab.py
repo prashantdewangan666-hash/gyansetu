@@ -7,7 +7,7 @@ from zoneinfo import ZoneInfo
 import requests
 
 IST = ZoneInfo("Asia/Kolkata")
-MODEL = "gemini-3.5-flash-lite"
+MODELS = ("gemini-3.5-flash-lite", "gemini-3.8-flash")
 OUTPUT = Path("z2h-english/data/daily-vocabulary.json")
 START_DATE = date(2026, 12, 29)
 CATEGORIES = {
@@ -34,20 +34,32 @@ For each entry provide: concise Hindi meaning; memorable, accurate Hindi mnemoni
 synonyms and antonyms/contrast (for idioms/phrasal verbs give equivalent/opposite expressions where sensible).
 For confusing words, make each entry a clear pair and explain the distinction. No invented etymology or misleading tricks.
 Use a short relevant emoji in visual. photoIndex integer 0-7. Return only JSON matching the schema."""
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
     payload = {"contents":[{"role":"user","parts":[{"text":prompt}]}],
                "generationConfig":{"temperature":0.25,"responseMimeType":"application/json","responseSchema":schema}}
     last = None
-    for attempt in range(4):
-        try:
-            r=requests.post(url,headers={"x-goog-api-key":api_key},json=payload,timeout=120)
-            if r.ok: break
-            last=f"Gemini HTTP {r.status_code}: {r.text[:1000]}"
-            if r.status_code not in (429,500,502,503,504) or attempt==3: raise RuntimeError(last)
-        except requests.RequestException as exc:
-            last=str(exc)
-            if attempt==3: raise RuntimeError(last)
-        time.sleep(12*(2**attempt))
+    r = None
+    for model in MODELS:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+        print(f"Trying Gemini model {model} for {category}...", flush=True)
+        for attempt in range(5):
+            try:
+                r=requests.post(url,headers={"x-goog-api-key":api_key},json=payload,timeout=180)
+                if r.ok:
+                    break
+                last=f"{model} HTTP {r.status_code}: {r.text[:1000]}"
+                if r.status_code not in (429,500,502,503,504):
+                    raise RuntimeError(last)
+            except requests.RequestException as exc:
+                last=f"{model}: {exc}"
+            if attempt < 4:
+                wait = (20, 40, 60, 90)[attempt]
+                print(f"Temporary Gemini error; retrying in {wait}s ({attempt+1}/4): {last}", flush=True)
+                time.sleep(wait)
+        if r is not None and r.ok:
+            break
+        print(f"{model} unavailable after retries; trying fallback model.", flush=True)
+    else:
+        raise RuntimeError(f"All Gemini models failed for {category}. Last error: {last}")
     try:
         raw=r.json()["candidates"][0]["content"]["parts"][0]["text"]
         items=json.loads(raw)
