@@ -1,0 +1,29 @@
+{
+  "id": "./",
+  "name": "CG Exam Guru — सीजी एग्जाम गुरु",
+  "short_name": "CG Exam Guru",
+  "description": "छत्तीसगढ़ प्रतियोगी परीक्षाओं की स्मार्ट तैयारी — Topic Test, Full Mock Test और CBT Practice.",
+  "lang": "hi-IN",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
+  "background_color": "#faf6ed",
+  "theme_color": "#7d191e",
+  "categories": [
+    "education",
+    "learning"
+  ],
+  "icons": [
+    {
+      "src": "cg-exam-guru-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

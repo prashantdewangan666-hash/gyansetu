@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b93a32"/><stop offset="1" stop-color="#64151b"/></linearGradient><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe9a6"/><stop offset="1" stop-color="#d69d32"/></linearGradient></defs>
+<rect width="512" height="512" rx="112" fill="#faf3df"/><circle cx="256" cy="244" r="211" fill="url(#r)" stroke="#d8a941" stroke-width="17"/><circle cx="256" cy="244" r="183" fill="none" stroke="#ffe7a0" stroke-width="5"/>
+<path d="M256 105c-44-32-96-33-143-12v133c48-20 100-17 143 14 43-31 95-34 143-14V93c-47-21-99-20-143 12z" fill="url(#g)" stroke="#fff0bd" stroke-width="7" stroke-linejoin="round"/>
+<path d="M256 109v130M130 132v79c42-14 84-8 126 18 42-26 84-32 126-18v-79c-40-12-83-7-126 20-43-27-86-32-126-20z" fill="none" stroke="#7b2420" stroke-width="8" stroke-linejoin="round"/>
+<text x="256" y="300" text-anchor="middle" font-family="Arial,sans-serif" font-size="77" font-weight="900" fill="#fff4d4" stroke="#65201c" stroke-width="2" paint-order="stroke">CG</text>
+<path d="M74 331h364l-24 73H98z" fill="url(#g)" stroke="#7b241e" stroke-width="7" stroke-linejoin="round"/>
+<text x="256" y="380" text-anchor="middle" font-family="Arial,sans-serif" font-size="36" font-weight="900" fill="#65191a">EXAM GURU</text>
+<text x="256" y="446" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#fff0c5">ज्ञान से सफलता तक</text>
+</svg>
