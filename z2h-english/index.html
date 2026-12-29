@@ -448,7 +448,7 @@ stats();render("zero");
  const dashboard=$id("voiceDashboard");
  const panes={guru:$id("voiceGuruPane"),coach:$id("voiceCoachPane"),picture:$id("voicePicturePane"),comic:$id("voiceComicPane"),days:$id("voiceDaysPane"),autoTeacher:$id("voiceAutoTeacherPane"),progress:$id("voiceProgressPane")};
  const titles={guru:"Spoken Guru",coach:"Speaking Coach",picture:"Picture Talk",comic:"Comic Strip Roleplay",days:"90-Day Action & Shadowing",autoTeacher:"Auto-Pilot Daily AI Teacher",progress:"My Progress"};
- document.querySelectorAll("[data-open-voice]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.openVoice;Object.entries(panes).forEach(([name,p])=>{if(p)p.hidden=name!==k});dashboard.hidden=false;dashboard.querySelector(".voice-dashboard-bar span:nth-child(2)").textContent=titles[k]||"Speaking Studio";window.scrollTo(0,0)}));
+ document.querySelectorAll("[data-open-voice]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.openVoice;Object.entries(panes).forEach(([name,p])=>{if(p)p.hidden=name!==k});dashboard.hidden=false;dashboard.querySelector(".voice-dashboard-bar span:nth-child(2)").textContent=titles[k]||"Speaking Studio";if(k==="autoTeacher")loadAutoLesson();window.scrollTo(0,0)}));
  document.querySelectorAll("[data-voice-home]").forEach(b=>b.addEventListener("click",()=>{dashboard.hidden=true;Object.values(panes).forEach(p=>{if(p)p.hidden=true});window.scrollTo(0,0)}));
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  function listenOnce(status,lang="en-IN"){return new Promise((resolve,reject)=>{if(!SR){status.textContent="इस browser में Speech Recognition उपलब्ध नहीं है। Android Chrome में microphone permission जाँचें।";reject(new Error("Speech recognition unavailable"));return}const r=new SR();r.lang=lang;r.continuous=false;r.interimResults=false;r.onstart=()=>status.textContent="सुन रहा हूँ… अब बोलिए।";r.onresult=e=>{const t=e.results?.[0]?.[0]?.transcript||"";status.textContent="आपने कहा: "+t;resolve(t)};r.onerror=e=>{status.textContent="माइक समस्या: "+e.error;reject(new Error(e.error))};r.onend=()=>{};r.start()})}
@@ -523,9 +523,10 @@ stats();render("zero");
    autoStatus("आपका जवाब Gemini Teacher जाँच रहा है…");
    const feedback=await aiFeedback(raw,"Day "+autoDay+" daily voice check",autoLesson.voice_question+" Situation: "+autoLesson.visual_challenge);
    $id("autoTeacherFeedback").textContent=feedback+"\n\nTeacher's tip: "+autoLesson.speaking_tip;
-   autoStatus("Voice Check पूरा! आपका आज का अभ्यास पूरा माना गया।");
+   autoStatus("Voice Check पूरा! आपका Day "+autoDay+" अभ्यास पूरा हुआ। अगले दिन का पाठ अपने आप खुलेगा।");
+   let completed=[];try{completed=JSON.parse(localStorage.getItem("z2h_auto_teacher_completed_v1")||"[]")}catch(e){}if(!completed.includes(autoDay))completed.push(autoDay);localStorage.setItem("z2h_auto_teacher_completed_v1",JSON.stringify(completed));
    await speakText(feedback,"en-IN",.92);
-   $id("autoTeacherNext").disabled=false;
+   $id("autoTeacherNext").disabled=false;setTimeout(()=>{if(autoLesson&&autoDay===Number($id("autoTeacherDay").textContent.replace(/\\D/g,"")))advanceAutoDay()},2200);
   }catch(e){autoStatus("Voice Check: "+e.message);$id("autoTeacherMic").disabled=false}
  }
  function advanceAutoDay(){
