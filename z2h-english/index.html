@@ -433,6 +433,7 @@ stats();render("zero");
   if(bar)bar.textContent=labels[which]||"Speaking Studio";
   window.scrollTo(0,0);
  }
+ window.openView=open;window.openVoicePane=open;
  function close(){
   dashboard.hidden=true;
   guruPane.hidden=true;
@@ -454,7 +455,7 @@ stats();render("zero");
  const dashboard=$id("voiceDashboard");
  const panes={guru:$id("voiceGuruPane"),coach:$id("voiceCoachPane"),picture:$id("voicePicturePane"),comic:$id("voiceComicPane"),days:$id("voiceDaysPane"),autoTeacher:$id("voiceAutoTeacherPane"),progress:$id("voiceProgressPane")};
  const titles={guru:"Spoken Guru",coach:"Speaking Coach",picture:"Picture Talk",comic:"Comic Strip Roleplay",days:"90-Day Action & Shadowing",autoTeacher:"Auto-Pilot Daily AI Teacher",progress:"My Progress"};
- document.querySelectorAll("[data-open-voice]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.openVoice;Object.entries(panes).forEach(([name,p])=>{if(p)p.hidden=name!==k});dashboard.hidden=false;dashboard.querySelector(".voice-dashboard-bar span:nth-child(2)").textContent=titles[k]||"Speaking Studio";if(k==="autoTeacher")loadAutoLesson();window.scrollTo(0,0)}));
+ document.querySelectorAll("[data-open-voice]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.openVoice;Object.entries(panes).forEach(([name,p])=>{if(p)p.hidden=name!==k});dashboard.hidden=false;const bar=dashboard.querySelector(".voice-dashboard-bar span:nth-child(2)");if(bar)bar.textContent=titles[k]||"Speaking Studio";if(k==="autoTeacher")loadAutoLesson();window.scrollTo(0,0)}));
  document.querySelectorAll("[data-voice-home]").forEach(b=>b.addEventListener("click",()=>{dashboard.hidden=true;Object.values(panes).forEach(p=>{if(p)p.hidden=true});window.scrollTo(0,0)}));
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  function listenOnce(status,lang="en-IN"){return new Promise((resolve,reject)=>{if(!SR){status.textContent="इस browser में Speech Recognition उपलब्ध नहीं है। Android Chrome में microphone permission जाँचें।";reject(new Error("Speech recognition unavailable"));return}const r=new SR();r.lang=lang;r.continuous=false;r.interimResults=false;r.onstart=()=>status.textContent="सुन रहा हूँ… अब बोलिए।";r.onresult=e=>{const t=e.results?.[0]?.[0]?.transcript||"";status.textContent="आपने कहा: "+t;resolve(t)};r.onerror=e=>{status.textContent="माइक समस्या: "+e.error;reject(new Error(e.error))};r.onend=()=>{};r.start()})}
