@@ -3050,6 +3050,54 @@ html.native-app .cbt-option.selected{border-color:#9a2824!important;background:#
   box.innerHTML='<h3 style="margin:0 0 5px">📢 भर्ती अपडेट — नमूना डेटा</h3><p style="font-size:11px;margin:0 0 10px">ये केवल UI डेमो कार्ड हैं; वास्तविक/लाइव रिक्तियाँ नहीं।</p>'+[["CGPSC राज्य सेवा","नमूना अपडेट: अधिसूचना लिंक जोड़ा जाना बाकी"],["CG व्यापम भर्ती","नमूना अपडेट: पद एवं आवेदन तिथि सत्यापन बाकी"],["CG चयन मंडल","नमूना अपडेट: आधिकारिक सूचना की प्रतीक्षा"]].map(x=>'<article style="padding:10px;margin-top:7px;background:#fff;border:1px solid #eadfca;border-radius:10px"><b>'+x[0]+'</b><div style="font-size:12px;margin-top:4px">'+x[1]+'</div><small style="color:#8b5d16;font-weight:800">नमूना • सत्यापित नहीं</small></article>').join("");
   recruitment.appendChild(box);
  }
+
+ // Restore the last screen after a refresh, including an in-progress CBT session.
+ const CG_REFRESH_KEY="cgExamGuruRefreshStateV1";
+ function saveRefreshState(){
+  try{
+   const snapshot={
+    screens:navScreens.filter(id=>$(id)&&!$(id).classList.contains("hidden")),
+    board,exam,subject,topic,test,scroll:window.scrollY,
+    activeAiQuestions:activeAiQuestions.length?activeAiQuestions:null,
+    answers:activeAiQuestions.length?answers:null,
+    reviewFlags:activeAiQuestions.length?reviewFlags:null,
+    currentQuestion,paperMode,
+    remainingSeconds:activeAiQuestions.length?remainingSeconds:null,
+    testSubmitted
+   };
+   sessionStorage.setItem(CG_REFRESH_KEY,JSON.stringify(snapshot));
+  }catch(err){console.warn("Could not save refresh state",err);}
+ }
+ window.addEventListener("pagehide",saveRefreshState);
+ window.addEventListener("beforeunload",saveRefreshState);
+ try{
+  const saved=JSON.parse(sessionStorage.getItem(CG_REFRESH_KEY)||"null");
+  if(saved&&Array.isArray(saved.screens)&&saved.screens.length){
+   board=saved.board||board;exam=saved.exam||"";subject=saved.subject||"";topic=saved.topic||"";test=saved.test||"";
+   if(Array.isArray(saved.activeAiQuestions)&&saved.activeAiQuestions.length){
+    activeAiQuestions=saved.activeAiQuestions;
+    answers=Array.isArray(saved.answers)?saved.answers:Array(activeAiQuestions.length).fill(null);
+    reviewFlags=Array.isArray(saved.reviewFlags)?saved.reviewFlags:Array(activeAiQuestions.length).fill(false);
+    currentQuestion=Math.max(0,Math.min(Number(saved.currentQuestion)||0,activeAiQuestions.length-1));
+    testSubmitted=!!saved.testSubmitted;
+    launchGeneratedTest(saved.paperMode?"paper":"cbt");
+    answers.length=activeAiQuestions.length;reviewFlags.length=activeAiQuestions.length;
+    currentQuestion=Math.max(0,Math.min(Number(saved.currentQuestion)||0,activeAiQuestions.length-1));
+    if(!saved.paperMode){renderQuestion();renderPalette();updateExamStatus();}
+    if(elapsedTimer)clearInterval(elapsedTimer);
+    remainingSeconds=Math.max(0,Number(saved.remainingSeconds)||0);
+    if(!testSubmitted&&remainingSeconds>0){
+     const timerEl=$("paperTopTimer")||$("sideTimerValue");
+     const tick=()=>{const m=Math.floor(remainingSeconds/60),sec=remainingSeconds%60;if(timerEl)timerEl.textContent=String(m).padStart(2,"0")+":"+String(sec).padStart(2,"0");if(remainingSeconds<=0){clearInterval(elapsedTimer);submitExam(true);return;}remainingSeconds--;};
+     tick();elapsedTimer=setInterval(tick,1000);
+    }
+   }else{
+    restoreScreenHistory(saved);
+    if(saved.scroll)window.scrollTo({top:saved.scroll,behavior:"auto"});
+   }
+   sessionStorage.removeItem(CG_REFRESH_KEY);
+  }
+ }catch(err){console.warn("Could not restore last screen",err);}
  // Result scorecard: 1 mark per correct answer, no negative marking in practice score.
  const result=$("aiResult");
  if(result){const observer=new MutationObserver(()=>{
