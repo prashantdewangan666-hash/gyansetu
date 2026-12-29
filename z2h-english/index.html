@@ -858,7 +858,34 @@ stats();render("zero");
  if(historyBtn)historyBtn.addEventListener("click",showHistory);if(historyBack)historyBack.addEventListener("click",hideHistory);if(historyDay)historyDay.addEventListener("change",renderHistory);
  Object.keys(categories).forEach(tab=>{if(!data.days[tab])data.days[tab]=1;if(Number(data.days[tab])===1&&Array.isArray(data.sets[tab])&&data.sets[tab].length>5)data.sets[tab]=data.sets[tab].slice(0,5);if(!data.sets[tab]||!data.sets[tab].length)data.sets[tab]=initial(tab);if(!Array.isArray(data.history[tab]))data.history[tab]=initial(tab).map(x=>x.word);data.archive[1]=data.archive[1]||{};if(!data.archive[1][tab])data.archive[1][tab]=initial(tab);data.archive[1]._date=data.archive[1]._date||today()});
  Object.keys(data.archive).forEach(d=>{const groups=data.archive[d]||{};Object.keys(categories).forEach(tab=>{if(Array.isArray(groups[tab])&&groups[tab].length){try{const saved=JSON.parse(localStorage.getItem(historyKey)||'{"days":{}}');saved.days=saved.days||{};saved.days[d]=saved.days[d]||{date:groups._date||today(),categories:{}};saved.days[d].categories=saved.days[d].categories||{};saved.days[d].categories[tab]=groups[tab];localStorage.setItem(historyKey,JSON.stringify(saved))}catch(e){}}})});
- persist();paint();
+ async function loadSharedDailyVault(){
+  try{
+   const response=await fetch("./data/daily-vocabulary.json?date="+encodeURIComponent(today()),{cache:"no-store"});
+   if(!response.ok)throw new Error("Daily vocabulary feed unavailable");
+   const shared=await response.json();
+   if(!shared||!Number.isFinite(Number(shared.day))||!shared.categories)return;
+   let changed=false;
+   for(const tab of Object.keys(categories)){
+    const incoming=shared.categories[tab];
+    if(!Array.isArray(incoming)||incoming.length!==10)continue;
+    const incomingDay=Number(shared.day),localDay=day(tab);
+    if(incomingDay<localDay)continue;
+    if(incomingDay===localDay&&data.sets[tab]&&data.sets[tab].length===10)continue;
+    archiveCurrent(tab);
+    const normalized=incoming.map((x,i)=>({word:String(x.word||"").trim(),meaning:String(x.meaning||""),trick:String(x.trick||""),visual:String(x.visual||"📘"),example:String(x.example||""),synonyms:String(x.synonyms||"—"),antonyms:String(x.antonyms||"—"),photo:photos[Math.max(0,Math.min(7,Number(x.photoIndex)||i%8))]}));
+    if(normalized.some(x=>!x.word))continue;
+    data.days[tab]=incomingDay;data.sets[tab]=normalized;
+    const prior=Array.isArray(data.history[tab])?data.history[tab]:[];
+    data.history[tab]=Array.from(new Set(prior.concat(normalized.map(x=>x.word))));
+    data.archive[incomingDay]=data.archive[incomingDay]||{};
+    data.archive[incomingDay][tab]=normalized.map(x=>({...x}));
+    data.archive[incomingDay]._date=shared.date||today();
+    changed=true;
+   }
+   if(changed){persist();paint();status.textContent="✓ Daily SSC Vocabulary · Day "+shared.day+" · पाँचों कैटेगरी अपडेट"}
+  }catch(err){console.warn("Shared daily vocabulary:",err)}
+ }
+ persist();paint();loadSharedDailyVault();
 })();
 
 });
