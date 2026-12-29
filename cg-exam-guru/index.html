@@ -302,20 +302,27 @@ body.notification-screen-open #notificationPanel{display:block!important;visibil
 body.cbt-running>header,body.cbt-running>main>.hero,body.cbt-running>footer{display:none!important}
 body.cbt-running>main{max-width:none!important;margin:0!important;padding:0!important}
 #aiTestView.cbt-fullscreen #examToolbar{position:sticky;top:0;z-index:1000;border-radius:0;margin:0;padding:8px 12px}
-#cbtInterface{display:block!important;padding:12px;max-width:1200px;margin:0 auto}
-#cbtInterface #cbtShell{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:12px;margin-top:12px}
-#cbtInterface #cbtMain,#cbtInterface #cbtPalette{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px}
-#cbtInterface #aiQuestions{display:block!important;width:100%;max-width:none;margin:0;padding:8px 2px;background:transparent;border:0;box-shadow:none}
-#cbtInterface .question-card{padding:8px 2px}
-#cbtInterface .question-card h3{font-size:clamp(17px,2.2vw,22px);line-height:1.65}
-#cbtInterface .cbt-option{font-size:15px;padding:13px;margin-top:10px}
-#cbtInterface #cbtActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-#cbtInterface #cbtActions button{flex:1;min-width:100px}
-#cbtInterface #cbtPaletteGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:12px}
-#aiTestView.cbt-fullscreen #aiQuestions.a4-paper{display:none!important}
+/* Keep CBT and A4 strictly isolated: the shared question node is moved into only the active mode. */
+#aiTestView.cbt-fullscreen #cbtInterface{display:block!important;padding:12px;max-width:1200px;margin:0 auto}
+#aiTestView.cbt-fullscreen #cbtInterface.hidden{display:block!important}
+#aiTestView.paper-fullscreen #cbtInterface,#aiTestView.paper-fullscreen #cbtInterface.hidden{display:none!important}
+#aiTestView.cbt-fullscreen #cbtInterface #cbtShell{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:12px;margin-top:12px}
+#aiTestView.cbt-fullscreen #cbtInterface #cbtMain,#aiTestView.cbt-fullscreen #cbtInterface #cbtPalette{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px}
+#aiTestView.cbt-fullscreen #cbtInterface #aiQuestions{display:block!important;width:100%;max-width:none;margin:0;padding:8px 2px;background:transparent;border:0;box-shadow:none}
+#aiTestView.cbt-fullscreen #aiQuestions.a4-paper{display:block!important}
+#aiTestView.cbt-fullscreen #cbtInterface .question-card{padding:8px 2px}
+#aiTestView.cbt-fullscreen #cbtInterface .question-card h3{font-size:clamp(17px,2.2vw,22px);line-height:1.65}
+#aiTestView.cbt-fullscreen #cbtInterface .cbt-option{font-size:15px;padding:13px;margin-top:10px}
+#aiTestView.cbt-fullscreen #cbtInterface #cbtActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+#aiTestView.cbt-fullscreen #cbtInterface #cbtActions button{flex:1;min-width:100px}
+#aiTestView.cbt-fullscreen #cbtInterface #cbtPaletteGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:12px}
+#aiTestView.cbt-fullscreen #paperQuestionMenu,#aiTestView.cbt-fullscreen #downloadTestPaper,#aiTestView.cbt-fullscreen #paperQuestionDrawer{display:none!important}
+#aiTestView.paper-fullscreen #examToolbar{display:flex!important}
+#aiTestView.paper-fullscreen #paperQuestionDrawer.hidden{display:none!important}
+#aiTestView.paper-fullscreen #cbtTop,#aiTestView.paper-fullscreen #cbtActions,#aiTestView.paper-fullscreen #cbtPalette{display:none!important}
 #aiTestView.paper-fullscreen{position:fixed!important;inset:0!important;z-index:99999!important;width:100vw!important;height:100dvh!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;overflow-y:auto!important;background:#e8e5df!important}
 body.paper-running>header,body.paper-running>main>.hero,body.paper-running>footer{display:none!important}body.paper-running>main{max-width:none!important;margin:0!important;padding:0!important}
-@media(max-width:700px){#cbtInterface #cbtShell{grid-template-columns:1fr}#cbtInterface #cbtPalette{order:-1;padding:10px}#cbtInterface #cbtPaletteGrid{grid-template-columns:repeat(8,minmax(0,1fr))}#cbtInterface #cbtMain{padding:11px}}
+@media(max-width:700px){#aiTestView.cbt-fullscreen #cbtInterface #cbtShell{grid-template-columns:1fr}#aiTestView.cbt-fullscreen #cbtInterface #cbtPalette{order:-1;padding:10px}#aiTestView.cbt-fullscreen #cbtInterface #cbtPaletteGrid{grid-template-columns:repeat(8,minmax(0,1fr))}#aiTestView.cbt-fullscreen #cbtInterface #cbtMain{padding:11px}}
 </style><style>
 .bottom-actionbar{position:sticky;bottom:8px;z-index:20;display:flex;align-items:center;gap:10px;margin:16px -5px -5px;padding:10px;background:rgba(255,252,244,.97);border:1px solid #e7d8b6;border-radius:15px;box-shadow:0 5px 22px rgba(50,30,10,.14);backdrop-filter:blur(8px)}
 .bottom-actionbar>.primary{flex:1;min-height:48px}
