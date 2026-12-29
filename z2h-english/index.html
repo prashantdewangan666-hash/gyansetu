@@ -468,7 +468,6 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{
  <button class="studio-launch-card" type="button" data-open-voice="vocabulary"><span class="studio-launch-icon">📚</span><span><b>SSC PYQ Vocabulary Vault</b><small>रोज़ 10 नए शब्द · CGL, CHSL, MTS, CPO</small></span></button>
   <button class="studio-launch-card" type="button" data-open-voice="guru"><span class="studio-launch-icon">🎧</span><span><b>Spoken Guru</b><small>Spoken Guru · AI से बातचीत करें</small></span></button>
   <button class="studio-launch-card" type="button" data-open-voice="coach"><span class="studio-launch-icon">🗣️</span><span><b>Speaking Coach</b><small>AI के साथ बोलने का अभ्यास करें</small></span></button>
-  <button class="studio-launch-card" type="button" data-open-voice="picture"><span class="studio-launch-icon">🖼️</span><span><b>Picture Talk</b><small>तस्वीर देखकर बोलें</small></span></button>
   <button class="studio-launch-card" type="button" data-open-voice="comic"><span class="studio-launch-icon">💬</span><span><b>Comic Roleplay</b><small>किरदारों से बातचीत</small></span></button>
   <button class="studio-launch-card" type="button" data-open-voice="days"><span class="studio-launch-icon">🎯</span><span><b>90-Day Action & Shadowing</b><small>रोज़ 15 मिनट का अभ्यास</small></span></button>
    <button class="studio-launch-card auto-teacher-launch" type="button" data-open-voice="autoTeacher"><span class="studio-launch-icon">🤖</span><span><b>Auto-Pilot Daily AI Teacher</b><small>Day 1 to Day 90+ · रोज़ नई AI क्लास</small></span></button>
@@ -492,10 +491,6 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{
   <div id="voiceCoachPane" class="voice-practice-pane" hidden>
    <div class="voice-screen-title"><span>🗣️</span><h1>Speaking Coach</h1><p>माइक से बोलिए और सुधार सुनिए</p></div>
    <div id="voiceCoachMount"><section class="coach panel" id="speakingCoach"><div class="coach-top"><b>Coach · Practice Partner</b><span>● Ready</span></div><div class="chat" id="chat" aria-live="polite"><div class="bubble coach-bubble"><b>Coach</b><p>Hello! अपना नाम बताइए: “My name is …”</p></div></div><form id="chatForm" class="chat-form"><input id="chatInput" placeholder="Type your English sentence…" aria-label="Your message"><button class="btn primary">Send ➤</button></form><div class="coach-tools"><button class="btn outline" id="chatMic" type="button">🎙️ माइक से बोलें</button><button class="btn gold" id="voiceMode" type="button" aria-pressed="true">🔊 Voice Reply: ON</button></div></section></div>
-  </div>
-  <div id="voicePicturePane" class="voice-practice-pane" hidden>
-   <div class="voice-screen-title"><span>🖼️</span><h1>Picture Talk</h1><p>दृश्य देखिए, अंग्रेज़ी में बोलिए और AI से feedback लीजिए</p></div>
-   <div class="tool-panel"><div class="tool-row"><button class="btn outline" id="picturePrev">← पिछला दृश्य</button><b id="pictureTitle">At the Market</b><button class="btn outline" id="pictureNext">अगला दृश्य →</button></div><div class="visual-scene" id="pictureScene" aria-live="polite"></div><div class="picture-hints" id="pictureHints" aria-label="Helpful speaking words"></div><p class="tool-prompt" id="picturePrompt">What can you see in this picture?</p><button class="btn primary tool-mic" id="pictureMic">🎙️ बोलना शुरू करें</button><p id="pictureStatus" class="tool-status">माइक दबाकर 1–3 वाक्य बोलें।</p><div id="pictureFeedback" class="tool-feedback" aria-live="polite"></div></div>
   </div>
   <div id="voiceComicPane" class="voice-practice-pane" hidden>
    <div class="voice-screen-title"><span>💬</span><h1>Comic Strip Roleplay</h1><p>किरदार की बात सुनिए और अपना जवाब बोलकर अगला दृश्य खोलिए</p></div>
@@ -745,8 +740,8 @@ stats();render("zero");
  coachMount.appendChild(coach);
  if(guruHead)guruHead.remove();
  if(coachHead)coachHead.remove();
- const allPanes={guru:guruPane,coach:coachPane,picture:document.getElementById("voicePicturePane"),comic:document.getElementById("voiceComicPane"),days:document.getElementById("voiceDaysPane"),autoTeacher:document.getElementById("voiceAutoTeacherPane"),progress:document.getElementById("voiceProgressPane"),vocabulary:document.getElementById("voiceVocabularyPane")};
- const paneTitles={guru:"Spoken Guru",coach:"Speaking Coach",picture:"Picture Talk",comic:"Comic Strip Roleplay",days:"90-Day Action & Shadowing",autoTeacher:"Auto-Pilot Daily AI Teacher",progress:"My Progress",vocabulary:"SSC PYQ Vocabulary Vault"};
+ const allPanes={guru:guruPane,coach:coachPane,comic:document.getElementById("voiceComicPane"),days:document.getElementById("voiceDaysPane"),autoTeacher:document.getElementById("voiceAutoTeacherPane"),progress:document.getElementById("voiceProgressPane"),vocabulary:document.getElementById("voiceVocabularyPane")};
+ const paneTitles={guru:"Spoken Guru",coach:"Speaking Coach",comic:"Comic Strip Roleplay",days:"90-Day Action & Shadowing",autoTeacher:"Auto-Pilot Daily AI Teacher",progress:"My Progress",vocabulary:"SSC PYQ Vocabulary Vault"};
  function open(which){
   if(!dashboard||!allPanes[which])return;
   Object.entries(allPanes).forEach(([key,pane])=>{if(pane)pane.hidden=key!==which});
@@ -776,7 +771,7 @@ stats();render("zero");
  setProfile();
  window.z2hLearnerProfile=()=>profile;
  const dashboard=$id("voiceDashboard");
- const panes={guru:$id("voiceGuruPane"),coach:$id("voiceCoachPane"),picture:$id("voicePicturePane"),comic:$id("voiceComicPane"),days:$id("voiceDaysPane"),autoTeacher:$id("voiceAutoTeacherPane"),progress:$id("voiceProgressPane")};
+ const panes={guru:$id("voiceGuruPane"),coach:$id("voiceCoachPane"),comic:$id("voiceComicPane"),days:$id("voiceDaysPane"),autoTeacher:$id("voiceAutoTeacherPane"),progress:$id("voiceProgressPane")};
  const titles={guru:"Spoken Guru",coach:"Speaking Coach",picture:"Picture Talk",comic:"Comic Strip Roleplay",days:"90-Day Action & Shadowing",autoTeacher:"Auto-Pilot Daily AI Teacher",progress:"My Progress"};
  /* All home and pane navigation uses the single delegated click handler. */
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -881,6 +876,7 @@ stats();render("zero");
  /* Paint Day 1 immediately on page load without an API wait. */
   loadAutoLesson(false);
   window.loadAutoLesson=loadAutoLesson;window.startAutoClass=startAutoClass;window.runAutoVoiceCheck=runAutoVoiceCheck;window.advanceAutoDay=advanceAutoDay;
+  if($id("voicePicturePane")){
   const scenes=[
   {title:"Crowded Street Market",prompt:"Describe the busy street market. What are the shoppers buying? What might they say to the shopkeeper?",image:"https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1400&q=85",alt:"Fresh vegetables and produce displayed at a busy street market",hints:["crowded market","buying vegetables","shopkeeper","fresh produce","bargaining"]},
   {title:"Office Team Meeting",prompt:"Describe the office team meeting. What are the colleagues discussing and presenting?",image:"https://images.unsplash.com/photo-1758873269320-372f7ad170f0?auto=format&fit=crop&w=1400&q=85",alt:"Colleagues collaborating during an office team meeting",hints:["team meeting","colleagues","sharing ideas","presentation","working together"]},
@@ -916,6 +912,7 @@ stats();render("zero");
    await say(fb);
   }catch(e){$safe("pictureStatus").textContent="Feedback नहीं मिल पाया।";$safe("pictureFeedback").textContent=e.message}
  };
+  }
  const comics=[
   {a:"Maya",b:"You",line:"Hi! Is this seat free?",prompt:"Reply naturally to Maya."},
   {a:"Maya",b:"You",line:"Great! Are you waiting for the train too?",prompt:"Tell Maya where you are going."},
