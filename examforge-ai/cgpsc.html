@@ -8,18 +8,7 @@
 </style></head><body>
 <header class="no-print"><div class="top"><b>EXAM ASTRA · CGPSC</b><button class="back" onclick="location.href='index.html'">← Exam Astra</button></div><div class="hero"><small>CHHATTISGARH PUBLIC SERVICE COMMISSION</small><h1>CGPSC AI Test Generator</h1><p>CGPSC के दोनों पेपर और Full Mock Test का अभ्यास करें।</p></div></header>
 <main><section class="panel no-print" id="mockChoices"><h2>📚 CGPSC मॉक टेस्ट सीरीज़</h2><p class="hint">हर पेपर में 100 प्रश्न होंगे। पूरे सिलेबस से CGPSC Prelims के स्तर के नए अभ्यास प्रश्न तैयार होंगे।</p><div class="mock-cards"><button class="mock-card" onclick="startMock('paper1')"><span>📘</span><b>Paper 1</b><small>सामान्य अध्ययन · 100 प्रश्न</small></button><button class="mock-card" onclick="startMock('paper2')"><span>📗</span><b>Paper 2</b><small>अभिक्षमता एवं तर्कशक्ति · 100 प्रश्न</small></button></div><p class="hint" id="selectedPaper">पहले Paper 1 या Paper 2 चुनें।</p><button class="btn primary" id="generate" onclick="generate()">✨ चुना हुआ पेपर जनरेट करें</button></section>
-<section class="panel no-print"><h2>🔑 Gemini API सेटअप</h2><div class="fields">
-<div class="field"><label for="subject">विषय</label><select id="subject"><option>छत्तीसगढ़ का इतिहास</option><option>छत्तीसगढ़ का भूगोल</option><option>छत्तीसगढ़ की कला, संस्कृति एवं जनजातियाँ</option><option>छत्तीसगढ़ की अर्थव्यवस्था</option><option>छत्तीसगढ़ की राजव्यवस्था</option><option>भारत का इतिहास</option><option>भारत एवं विश्व का भूगोल</option><option>भारतीय संविधान एवं राजव्यवस्था</option><option>भारतीय अर्थव्यवस्था</option><option>सामान्य विज्ञान एवं तकनीक</option><option>पर्यावरण एवं जैव विविधता</option><option>राष्ट्रीय एवं अंतरराष्ट्रीय समसामयिकी</option><option>छत्तीसगढ़ समसामयिकी</option><option>मिश्रित सामान्य अध्ययन</option></select></div>
-<div class="field"><label for="topic">टॉपिक चुनें</label><select id="topic"><option value="">पहले विषय चुनें</option></select></div>
-<div class="field"><label for="subtopic">सब-टॉपिक चुनें</label><select id="subtopic" disabled><option value="">पहले टॉपिक चुनें</option></select></div>
-<div class="field wide"><label for="customTopic">अपना टॉपिक / सब-टॉपिक (वैकल्पिक)</label><input id="customTopic" placeholder="यदि सूची में नहीं है तो यहाँ लिखें"></div>
-<div class="field"><label for="count">प्रश्नों की संख्या</label><select id="count"><option>10</option><option selected>25</option><option>50</option><option>75</option><option>100</option></select></div>
-<div class="field"><label for="level">कठिनाई स्तर</label><select id="level"><option value="मिश्रित">मिश्रित (CGPSC स्तर)</option><option>आसान</option><option>मध्यम</option><option>कठिन</option></select></div>
-<div class="field wide"><label for="style">प्रश्न शैली</label><select id="style"><option>CGPSC Prelims मिश्रित पैटर्न (कथन आधारित, सही युग्म, कालक्रम, तथ्यात्मक)</option><option>अधिक कथन-आधारित एवं विश्लेषणात्मक</option><option>तथ्यात्मक एवं वन-लाइनर</option><option>कथन I-II / सही कूट आधारित</option></select></div>
-</div>
-<div class="keybox"><b>Gemini API Key</b><p class="hint">अपनी Gemini API key दर्ज करें। यह इसी ब्राउज़र में सेव होगी; इसे किसी के साथ साझा न करें।</p><input id="apiKey" type="password" autocomplete="off" placeholder="Gemini API key"><label style="display:flex;gap:8px;align-items:center;margin-top:9px;font-size:12px"><input id="rememberKey" type="checkbox" checked style="width:auto"> इस डिवाइस पर key सेव रखें</label></div>
-<div class="actions"><button class="btn primary" id="generate">✨ CGPSC टेस्ट जनरेट करें</button><button class="btn gold" id="clearKey" type="button">Key हटाएँ</button></div><div id="status" class="status" role="status">प्रश्न AI द्वारा नए बनाए जाएँगे। इन्हें PYQ-पैटर्न अभ्यास प्रश्न माना जाएगा, वास्तविक PYQ नहीं।</div>
-</section>
+<section class="panel no-print"><div id="status" class="status" role="status">सेव की गई API key से प्रश्न जनरेट होंगे। ये नए PYQ-पैटर्न अभ्यास प्रश्न होंगे, वास्तविक PYQ नहीं।</div></section>
 <section id="output" class="panel hidden"><div class="paper-head"><h2>छत्तीसगढ़ लोक सेवा आयोग</h2><b>प्रारंभिक परीक्षा — अभ्यास प्रश्नपत्र</b><div id="paperTitle"></div><div class="paper-meta"><span>समय: __________</span><span>पूर्णांक: __________</span><span>नाम: __________________</span></div></div><div class="paper-actions no-print"><button class="btn primary" onclick="window.print()">🖨️ A4 प्रिंट / Save PDF</button><button class="btn gold" id="toggleKey">उत्तर कुंजी दिखाएँ</button><button class="btn" style="background:#e2e8f0" onclick="location.reload()">टेस्ट चुनें</button></div><div class="page-nav no-print"><button id="prevPage" class="btn primary">← पिछला पेज</button><b id="pageCounter">पेज 1 / 25</b><button id="nextPage" class="btn primary">अगला पेज →</button></div><p class="hint screen-only">हर A4 पेज पर 2 कॉलम में 4 प्रश्न हैं। विकल्प के गोले पर टैप करके अपना उत्तर टिक करें। मोबाइल पर दाएँ/बाएँ स्वाइप करके पेज बदलें।</p><div id="questions"></div><div id="keySection" class="hidden"><hr><h3>उत्तर कुंजी एवं व्याख्या</h3><div id="answers"></div></div><p class="hint no-print">नोट: ये AI-निर्मित PYQ-पैटर्न अभ्यास प्रश्न हैं, वास्तविक PYQ नहीं।</p></section>
 </main>
 <script>
@@ -49,8 +38,9 @@ $('prevPage').onclick=()=>showPage(currentPage-1); $('nextPage').onclick=()=>sho
 $('toggleKey').onclick=()=>{const box=$('keySection');box.classList.toggle('hidden');$('toggleKey').textContent=box.classList.contains('hidden')?'उत्तर कुंजी दिखाएँ':'उत्तर कुंजी छिपाएँ'};
 function cleanJson(t){t=t.replace(/^```(?:json)?/i,'').replace(/```$/,'').trim();const a=t.indexOf('['),b=t.lastIndexOf(']');if(a>=0&&b>a)t=t.slice(a,b+1);return JSON.parse(t)}
 async function generate(){
- if(!activeMock){$('status').textContent='पहले Paper 1 या Paper 2 चुनें।';return}\n const key=$('apiKey').value.trim();if(!key){$('status').textContent='पहले Gemini API key दर्ज करें।';$('apiKey').focus();return}
- if($('rememberKey').checked){try{localStorage.setItem('cgpsc_gemini_key_v1',key)}catch(e){}}else{try{localStorage.removeItem('cgpsc_gemini_key_v1')}catch(e){}}
+ if(!activeMock){$('status').textContent='पहले Paper 1 या Paper 2 चुनें।';return}
+ let key='';try{key=localStorage.getItem('cgpsc_gemini_key_v1')||''}catch(e){}
+ if(!key){$('status').textContent='इस ब्राउज़र में API key सेव नहीं मिली। पहले इस्तेमाल किए गए उसी ब्राउज़र/डिवाइस से खोलें।';return}
  const subject=$('subject').value,topic=$('topic').value,subtopic=$('subtopic').value,customTopic=$('customTopic').value.trim(),count=100,level=$('level').value,style=$('style').value;
  const chosenTopic=customTopic||[topic,subtopic].filter(Boolean).join(' → ');
  $('generate').disabled=true;$('generate').textContent='प्रश्न तैयार हो रहे हैं…';$('status').textContent='AI प्रश्न बना रहा है। इसमें थोड़ा समय लग सकता है।';
@@ -100,7 +90,7 @@ CGPSC के उपलब्ध नवीनतम आधिकारिक syll
  if(!lastQuestions.length)throw new Error('प्रश्नों का प्रारूप सही नहीं है। दोबारा प्रयास करें।');
  renderPaper(subject,chosenTopic,lastQuestions);$('output').classList.remove('hidden');$('keySection').classList.add('hidden');$('toggleKey').textContent='उत्तर कुंजी दिखाएँ';$('status').textContent=lastQuestions.length+' प्रश्न तैयार हैं।';$('output').scrollIntoView({behavior:'smooth'});
  }catch(e){$('status').textContent='टेस्ट नहीं बन पाया: '+(e.message||'अज्ञात त्रुटि')+'। API key और इंटरनेट कनेक्शन जाँचें।'}
- finally{$('generate').disabled=false;$('generate').textContent='✨ CGPSC टेस्ट जनरेट करें'}
+ finally{$('generate').disabled=false;$('generate').textContent='✨ चुना हुआ पेपर जनरेट करें'}
 }
 function renderPaper(subject,topic,qs){
  const title=activeMock==='paper2'?'पेपर 2 — सामान्य अभिक्षमता एवं तर्कशक्ति':'पेपर 1 — सामान्य अध्ययन';
