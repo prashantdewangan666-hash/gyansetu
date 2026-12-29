@@ -296,6 +296,26 @@ body.notification-screen-open #notificationPanel{display:block!important;visibil
 /* Keep A4 answer-option typography exactly matched to its question text */
 .printed-option{font-size:inherit!important;line-height:inherit!important}
 @media(max-width:600px){.printed-option{font-size:inherit!important;line-height:inherit!important}}
+
+/* CBT is a true full-screen exam workspace; A4 stays a clean paper view. */
+#aiTestView.cbt-fullscreen{position:fixed!important;inset:0!important;z-index:99999!important;width:100vw!important;height:100dvh!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;overflow-y:auto!important;overflow-x:hidden!important;background:#f7f3eb!important}
+body.cbt-running>header,body.cbt-running>main>.hero,body.cbt-running>footer{display:none!important}
+body.cbt-running>main{max-width:none!important;margin:0!important;padding:0!important}
+#aiTestView.cbt-fullscreen #examToolbar{position:sticky;top:0;z-index:1000;border-radius:0;margin:0;padding:8px 12px}
+#cbtInterface{display:block!important;padding:12px;max-width:1200px;margin:0 auto}
+#cbtInterface #cbtShell{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:12px;margin-top:12px}
+#cbtInterface #cbtMain,#cbtInterface #cbtPalette{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px}
+#cbtInterface #aiQuestions{display:block!important;width:100%;max-width:none;margin:0;padding:8px 2px;background:transparent;border:0;box-shadow:none}
+#cbtInterface .question-card{padding:8px 2px}
+#cbtInterface .question-card h3{font-size:clamp(17px,2.2vw,22px);line-height:1.65}
+#cbtInterface .cbt-option{font-size:15px;padding:13px;margin-top:10px}
+#cbtInterface #cbtActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+#cbtInterface #cbtActions button{flex:1;min-width:100px}
+#cbtInterface #cbtPaletteGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:12px}
+#aiTestView.cbt-fullscreen #aiQuestions.a4-paper{display:none!important}
+#aiTestView.paper-fullscreen{position:fixed!important;inset:0!important;z-index:99999!important;width:100vw!important;height:100dvh!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;overflow-y:auto!important;background:#e8e5df!important}
+body.paper-running>header,body.paper-running>main>.hero,body.paper-running>footer{display:none!important}body.paper-running>main{max-width:none!important;margin:0!important;padding:0!important}
+@media(max-width:700px){#cbtInterface #cbtShell{grid-template-columns:1fr}#cbtInterface #cbtPalette{order:-1;padding:10px}#cbtInterface #cbtPaletteGrid{grid-template-columns:repeat(8,minmax(0,1fr))}#cbtInterface #cbtMain{padding:11px}}
 </style><style>
 .bottom-actionbar{position:sticky;bottom:8px;z-index:20;display:flex;align-items:center;gap:10px;margin:16px -5px -5px;padding:10px;background:rgba(255,252,244,.97);border:1px solid #e7d8b6;border-radius:15px;box-shadow:0 5px 22px rgba(50,30,10,.14);backdrop-filter:blur(8px)}
 .bottom-actionbar>.primary{flex:1;min-height:48px}
@@ -1009,7 +1029,7 @@ main{max-width:1120px}
 <section class="panel hidden" id="aiTestView">
 <div id="examToolbar" class="paper-toolbar"><div class="paper-menu-wrap"><button type="button" class="secondary-action paper-menu-button" id="paperQuestionMenu" aria-label="मेन्यू खोलें">⋮</button></div><button type="button" id="downloadTestPaper" class="mini-download-btn toolbar-download-btn" title="पूरा प्रश्नपत्र डाउनलोड करें" aria-label="पूरा प्रश्नपत्र डाउनलोड करें">↓ डाउनलोड</button><div id="paperTopTimer" class="paper-top-timer">⏱ <b id="sideTimerValue">--:--</b></div></div><div id="paperQuestionDrawer" class="paper-question-drawer hidden"><div class="drawer-head"><b>पेपर मेन्यू</b></div><div class="drawer-actions"><button type="button" class="secondary-action" id="showQuestionNumbers">प्रश्न नंबर चुनें</button><button type="button" class="secondary-action" id="exitAiTest">टेस्ट बंद करें ✕</button></div><div id="paperSectionTabs" class="paper-section-tabs"></div><div id="paperQuestionNumbers" class="paper-number-grid hidden"></div><p class="hint">प्रश्न नंबर पर टैप करके सीधे उस प्रश्न वाले पेज पर जाएँ। हरे नंबरों के उत्तर चुने जा चुके हैं।</p></div>
 
-<div id="aiQuestions" class="a4-paper"></div>
+<div id="cbtInterface" class="hidden"><div id="cbtTop"><span id="currentQuestionLabel">प्रश्न 1</span><span id="currentQuestionStatus">अनुत्तरित</span><span>हल किए: <b id="answeredCount">0</b>/<b id="totalCount">0</b></span></div><div id="cbtShell"><div id="cbtMain"><div id="aiQuestions"></div><div id="cbtActions"><button type="button" class="secondary-action" id="prevQuestion">← पिछला</button><button type="button" class="secondary-action" id="markReview">☆ Mark for Review</button><button type="button" class="primary" id="nextQuestion">अगला प्रश्न →</button></div><button type="button" class="primary" id="submitAiTest" style="width:100%;margin-top:14px">टेस्ट सबमिट करें</button></div><aside id="cbtPalette"><b>प्रश्न सूची</b><div id="cbtPaletteGrid"></div><div class="palette-legend">हरे: उत्तर दिया गया • बैंगनी: रिव्यू</div></aside></div></div><div id="aiQuestions" class="a4-paper"></div>
 <div id="aiResult" class="selection hidden"></div></section>
 <section class="panel hidden" id="papersView"><button class="primary" data-back="dashboard">← परीक्षा डैशबोर्ड</button><h2 style="margin-top:14px">इस परीक्षा के सभी पेपर</h2><div id="papersContent" class="notice">इस परीक्षा के आधिकारिक पेपर विवरण की पुष्टि होने पर यहाँ सभी पेपर एक ही सूची में दिखेंगे। पेपरों को अलग-अलग सेक्शन में नहीं बाँटा जाएगा।</div></section>
 <section class="panel hidden" id="syllabusView"><button class="primary" data-back="dashboard">← परीक्षा डैशबोर्ड</button><h2 style="margin-top:14px">नमूना सिलेबस</h2><p class="hint">चयनित परीक्षा के अभ्यास हेतु विषय सूची।</p><div id="syllabusContent" class="grid"></div><div id="syllabusNotice" class="notice">यह अभ्यास हेतु नमूना सूची है, आधिकारिक सिलेबस नहीं।</div></section>
@@ -1960,7 +1980,7 @@ async function generateAiTest(){
 }
 if($("submitAiTest"))$("submitAiTest").addEventListener("click",()=>submitExam(false));
 $("exitAiTest").addEventListener("click",()=>{if(!confirm("क्या आप टेस्ट बंद करना चाहते हैं? अभी तक के उत्तर और टेस्ट प्रगति इस टेस्ट से बाहर निकलने पर सुरक्षित नहीं रहेंगे।"))return;if(elapsedTimer)clearInterval(elapsedTimer);elapsedTimer=null;testStartedAt=0;testSubmitted=false;$("paperQuestionDrawer").classList.add("hidden");$("paperQuestionNumbers").classList.add("hidden");hide("aiTestView");const target=test==="full"?"fullMockStepView":"subtopicStepView";reveal(target);goTo(target);});
-function launchGeneratedTest(mode){if(!activeAiQuestions.length)return;hide("generatedTestModeView");reveal("aiTestView");paperMode=mode==="paper";currentQuestion=0;paperPageIndex=0;if(paperMode)renderOffline();else{renderQuestion();renderPalette();updateExamStatus();}startExamTimer();goTo("aiTestView");}
+function launchGeneratedTest(mode){if(!activeAiQuestions.length)return;hide("generatedTestModeView");reveal("aiTestView");const view=$("aiTestView"),cbt=$("cbtInterface"),paperQuestions=$("aiQuestions");paperMode=mode==="paper";currentQuestion=0;paperPageIndex=0;document.body.classList.remove("cbt-running","paper-running");view.classList.remove("cbt-fullscreen","paper-fullscreen");if(paperMode){cbt.classList.add("hidden");paperQuestions.classList.remove("hidden");view.classList.add("paper-fullscreen");document.body.classList.add("paper-running");renderOffline();}else{paperQuestions.classList.add("hidden");cbt.classList.remove("hidden");view.classList.add("cbt-fullscreen");document.body.classList.add("cbt-running");renderQuestion();renderPalette();updateExamStatus();}startExamTimer();goTo("aiTestView");}
 $("launchCbtMode").addEventListener("click",()=>launchGeneratedTest("cbt"));
 $("launchPaperMode").addEventListener("click",()=>launchGeneratedTest("paper"));
 $("backToGeneratedSettings").addEventListener("click",()=>{hide("generatedTestModeView");const target=test==="full"?"fullMockStepView":"topicTestSettingsView";reveal(target);goTo(target);});
