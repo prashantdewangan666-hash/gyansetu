@@ -2206,6 +2206,7 @@ window.__cgExamGuruActions={
    render();
   }catch(e){rows=sampleRows;document.getElementById("notifyUpdated").textContent="लाइव अपडेट उपलब्ध नहीं — नीचे 3 नमूना कार्ड दिखाए गए हैं।";render();}
  }
+ window.__cgLoadNotifications=load;
  const panelHome=panel.parentNode, panelNext=panel.nextSibling;
   panel.classList.add("hidden");
   document.body.classList.remove("notification-screen-open");
