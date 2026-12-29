@@ -975,7 +975,7 @@ main{max-width:1120px}
 <div id="fullMockNotice" class="notice">पूरी परीक्षा के सभी विषयों को शामिल करके अभ्यास टेस्ट तैयार होगा।</div>
 <label for="fullMockLanguage"><b>प्रश्नों की भाषा चुनें</b></label><select id="fullMockLanguage" class="question-language" style="margin:7px 0 10px"><option value="hi" selected>हिंदी</option><option value="en">English</option></select>
 <button id="fullMockGenerate" type="button" class="primary" style="width:100%;margin-top:10px">✨ Full Mock Test Generate करें</button>
-<label for="fullMockDisplayMode" class="ai-display-mode-label"><b>टेस्ट देने का फॉर्मेट चुनें</b><select id="fullMockDisplayMode" class="question-language ai-display-mode"><option value="cbt" selected>CBT Mode — ऑनलाइन परीक्षा</option><option value="paper">A4 Paper Mode — प्रश्नपत्र</option></select></label>
+
 </div></section>
 <section class="panel hidden syllabus-builder" id="subjectStepView">
  <div class="builder-head"><button type="button" class="secondary-action" data-stepback="dashboard">← बोर्ड विकल्प</button><h2>विषय चुनें</h2><p>एक या एक से अधिक विषय चुनें। फिर टॉपिक पेज पर जाएँ।</p></div>
@@ -996,15 +996,16 @@ main{max-width:1120px}
  <div class="bottom-actionbar"><button id="continueToTopicTestSettings" class="primary" disabled>आगे बढ़ें →</button></div>
 </section>
 <section class="panel hidden syllabus-builder" id="topicTestSettingsView">
- <div class="builder-head"><button type="button" class="secondary-action" id="backToSubtopicSelection">← सबटॉपिक बदलें</button><h2>टेस्ट सेटिंग चुनें</h2><p>आपके चुने हुए सबटॉपिक सुरक्षित हैं। अब टेस्ट की तीन सेटिंग चुनें।</p></div>
+ <div class="builder-head"><button type="button" class="secondary-action" id="backToSubtopicSelection">← सबटॉपिक बदलें</button><h2>टेस्ट सेटिंग चुनें</h2><p>आपके चुने हुए सबटॉपिक सुरक्षित हैं। भाषा और प्रश्न संख्या चुनें; टेस्ट जनरेट होने के बाद अगली स्क्रीन पर CBT या A4 Paper चुनें।</p></div>
  <div class="topic-test-settings-grid">
   <label>प्रश्नों की भाषा<select id="topicLanguage" class="question-language"><option value="hi" selected>हिंदी</option><option value="en">English</option></select></label>
   <label>प्रश्न संख्या<select id="topicQuestionCount" class="question-language"><option value="10">10</option><option value="25" selected>25</option><option value="50">50</option><option value="75">75</option><option value="100">100</option></select></label>
-  <label>टेस्ट देने का फॉर्मेट<select id="topicDisplayMode" class="question-language ai-display-mode"><option value="cbt" selected>CBT Mode — ऑनलाइन परीक्षा</option><option value="paper">A4 Paper Mode — प्रश्नपत्र</option></select></label>
+  
  </div>
  <div id="topicTestSettingsNotice" class="notice">चुने हुए सबटॉपिक से टेस्ट तैयार होगा।</div>
  <button id="start" class="primary" disabled style="width:100%;margin-top:14px">✨ टेस्ट जनरेट करें</button>
 </section>
+<section class="panel hidden" id="generatedTestModeView"><div class="builder-head"><h2>टेस्ट तैयार है!</h2><p id="generatedTestModeSummary">अब टेस्ट देने का तरीका चुनें।</p></div><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px"><button type="button" class="tile" id="launchCbtMode"><div class="emoji">💻</div><b>CBT Mode</b><small>ऑनलाइन परीक्षा इंटरफेस में टेस्ट दें।</small></button><button type="button" class="tile" id="launchPaperMode"><div class="emoji">📄</div><b>A4 Paper Mode</b><small>चार प्रश्न प्रति पेज वाले पेपर में टेस्ट दें।</small></button></div><button type="button" class="secondary-action" id="backToGeneratedSettings" style="margin-top:16px">← सेटिंग बदलें</button></section>
 <section class="panel hidden" id="aiTestView">
 <div id="examToolbar" class="paper-toolbar"><div class="paper-menu-wrap"><button type="button" class="secondary-action paper-menu-button" id="paperQuestionMenu" aria-label="मेन्यू खोलें">⋮</button></div><button type="button" id="downloadTestPaper" class="mini-download-btn toolbar-download-btn" title="पूरा प्रश्नपत्र डाउनलोड करें" aria-label="पूरा प्रश्नपत्र डाउनलोड करें">↓ डाउनलोड</button><div id="paperTopTimer" class="paper-top-timer">⏱ <b id="sideTimerValue">--:--</b></div></div><div id="paperQuestionDrawer" class="paper-question-drawer hidden"><div class="drawer-head"><b>पेपर मेन्यू</b></div><div class="drawer-actions"><button type="button" class="secondary-action" id="showQuestionNumbers">प्रश्न नंबर चुनें</button><button type="button" class="secondary-action" id="exitAiTest">टेस्ट बंद करें ✕</button></div><div id="paperSectionTabs" class="paper-section-tabs"></div><div id="paperQuestionNumbers" class="paper-number-grid hidden"></div><p class="hint">प्रश्न नंबर पर टैप करके सीधे उस प्रश्न वाले पेज पर जाएँ। हरे नंबरों के उत्तर चुने जा चुके हैं।</p></div>
 
@@ -1581,7 +1582,7 @@ let board=window.__cgSelectedBoard||"",exam="",subject="",topic="",test="",examL
 const $=id=>document.getElementById(id);
 const setElementDisabled=(id,value)=>{const el=$(id);if(el)el.disabled=!!value;};
 const reveal=id=>{const el=$(id);if(el)el.classList.remove("hidden");};
-const navScreens=["boardPanel","boardWorkspace","examPanel","prelimsPaperStep","fullMockStepView","subjectStepView","topicStepView","subtopicStepView","aiTestView","papersView","syllabusView","topicsView","patternView","testPanel"];
+const navScreens=["boardPanel","boardWorkspace","examPanel","prelimsPaperStep","fullMockStepView","subjectStepView","topicStepView","subtopicStepView","topicTestSettingsView","generatedTestModeView","aiTestView","papersView","syllabusView","topicsView","patternView","testPanel"];
 function saveScreenHistory(){
  const snapshot={screens:navScreens.filter(id=>$(id)&&!$(id).classList.contains("hidden")),board,exam,subject,topic,test,scroll:window.scrollY};
  if(history.state&&history.state.cgExamGuru&&JSON.stringify(history.state.snapshot)===JSON.stringify(snapshot))return;
@@ -1620,7 +1621,7 @@ function openBoard(selectedBoard){
 $("boards").querySelectorAll("[data-board]").forEach(btn=>{btn.style.pointerEvents="auto";btn.style.position="relative";btn.style.zIndex="2";});
 $("backBoards").addEventListener("click",()=>{board=exam=subject=topic=test="";resetFrom("examPanel");hide("boardWorkspace");reveal("boardPanel");goTo("boardPanel")});
 
-const hideExamViews=()=>{const workspace=$("boardWorkspace");if(workspace)workspace.querySelectorAll(":scope > .panel").forEach(e=>{if(e.id!=="boardIntro")hide(e.id)});["boardModeChoice","examPanel","prelimsPaperStep","fullMockStepView","subjectStepView","topicStepView","subtopicStepView","topicTestSettingsView","testTypeStep","examDashboard","aiTestView","papersView","syllabusView","topicsView","patternView","testPanel"].forEach(hide)};
+const hideExamViews=()=>{const workspace=$("boardWorkspace");if(workspace)workspace.querySelectorAll(":scope > .panel").forEach(e=>{if(e.id!=="boardIntro")hide(e.id)});["boardModeChoice","examPanel","prelimsPaperStep","fullMockStepView","subjectStepView","topicStepView","subtopicStepView","topicTestSettingsView","generatedTestModeView","testTypeStep","examDashboard","aiTestView","papersView","syllabusView","topicsView","patternView","testPanel"].forEach(hide)};
 $("exam").addEventListener("change",e=>{exam=e.target.value;subject=topic=test="";hideExamViews();setElementDisabled("start",true);if(!exam)return;$("selectedExamTitle").textContent=exam+" — Full Mock Test";$("paperName").innerHTML='<option value="सम्पूर्ण परीक्षा">सम्पूर्ण परीक्षा</option>'+(board==="CGPSC"&&/राज्य सेवा परीक्षा/.test(exam)?'<option value="Tier-I — Prelims Paper-I (General Studies)">Prelims Paper-I — General Studies</option><option value="Tier-II — Prelims Paper-II (Aptitude Test)">Prelims Paper-II — Aptitude Test</option><option value="दोनों पेपर — Full Prelims">दोनों Prelims पेपर</option>':"");hide("examPanel");hide("boardIntro");subjects=getSubjectsForExam();if(board==="CGPSC"&&/राज्य सेवा परीक्षा/.test(exam)){reveal("prelimsPaperStep");goTo("prelimsPaperStep");return;}reveal("fullMockStepView");$("fullMockNotice").textContent=exam+" के लिए परीक्षा-विशिष्ट सिलेबस और उपलब्ध आधिकारिक पैटर्न के अनुसार Full Mock तैयार होगा।";goTo("fullMockStepView")});
 $("prelimsPaperCards").addEventListener("click",e=>{const card=e.target.closest("[data-prelims-paper]");if(!card)return;const paper=card.dataset.prelimsPaper;$("paperName").innerHTML="";$("paperName").append(new Option(paper,paper));$("paperName").append(new Option("दोनों पेपर — Full Prelims","दोनों पेपर — Full Prelims"));$("selectedExamTitle").textContent=exam+" — "+paper;subjects=getSubjectsForExam();hide("prelimsPaperStep");reveal("fullMockStepView");$("fullMockNotice").textContent="CGPSC Prelims के चुने हुए पेपर का आधिकारिक 100 प्रश्न / 200 अंक / 2 घंटे वाला पैटर्न लागू होगा।";goTo("fullMockStepView")});
 $("backPrelimsExam").addEventListener("click",()=>{hide("prelimsPaperStep");reveal("examPanel");reveal("boardIntro");goTo("examPanel")});
@@ -1951,15 +1952,18 @@ async function generateAiTest(){
   if(aiMetaEl)aiMetaEl.textContent=activeAiQuestions.length+" प्रश्न • चयनित विषय: "+(test==="full"?"सभी विषय":selectedSubjects.join(", "))+" • चयनित टॉपिक: "+(test==="full"?"पूरा परीक्षा सिलेबस":selectedTopics.join(", "))+" • अभ्यास पेपर";
   setElementDisabled("submitAiTest",false);$("aiResult").classList.add("hidden");
   hide("examDashboard");hide("fullMockStepView");hide("subjectStepView");hide("topicStepView");hide("subtopicStepView");reveal("aiTestView");
-  const displayMode=$(test==="full"?"fullMockDisplayMode":"topicDisplayMode")?.value||"cbt";
-  if(displayMode==="paper"){paperMode=true;paperPageIndex=0;renderOffline();}
-  else{paperMode=false;currentQuestion=0;renderQuestion();renderPalette();updateExamStatus();}
-  startExamTimer();goTo("aiTestView");
+  if(elapsedTimer)clearInterval(elapsedTimer);elapsedTimer=null;testStartedAt=0;testSubmitted=false;
+  const modeSummary=$("generatedTestModeSummary");if(modeSummary)modeSummary.textContent=activeAiQuestions.length+" प्रश्न तैयार हैं। अब CBT Mode या A4 Paper Mode चुनें।";
+  hide("aiTestView");hide("topicTestSettingsView");hide("fullMockStepView");hide("subjectStepView");hide("topicStepView");hide("subtopicStepView");reveal("generatedTestModeView");goTo("generatedTestModeView");
  }catch(err){notice.textContent="प्रश्नपत्र तैयार नहीं हो पाया: "+(err.message||"कनेक्शन में समस्या")+". आपका चयन सुरक्षित है—फिर से Generate करें।";}
  finally{btn.disabled=false;btn.textContent=test==="full"?"✨ Full Mock Test Generate करें":"✨ AI टेस्ट जनरेट करें";}
 }
 if($("submitAiTest"))$("submitAiTest").addEventListener("click",()=>submitExam(false));
 $("exitAiTest").addEventListener("click",()=>{if(!confirm("क्या आप टेस्ट बंद करना चाहते हैं? अभी तक के उत्तर और टेस्ट प्रगति इस टेस्ट से बाहर निकलने पर सुरक्षित नहीं रहेंगे।"))return;if(elapsedTimer)clearInterval(elapsedTimer);elapsedTimer=null;testStartedAt=0;testSubmitted=false;$("paperQuestionDrawer").classList.add("hidden");$("paperQuestionNumbers").classList.add("hidden");hide("aiTestView");const target=test==="full"?"fullMockStepView":"subtopicStepView";reveal(target);goTo(target);});
+function launchGeneratedTest(mode){if(!activeAiQuestions.length)return;hide("generatedTestModeView");reveal("aiTestView");paperMode=mode==="paper";currentQuestion=0;paperPageIndex=0;if(paperMode)renderOffline();else{renderQuestion();renderPalette();updateExamStatus();}startExamTimer();goTo("aiTestView");}
+$("launchCbtMode").addEventListener("click",()=>launchGeneratedTest("cbt"));
+$("launchPaperMode").addEventListener("click",()=>launchGeneratedTest("paper"));
+$("backToGeneratedSettings").addEventListener("click",()=>{hide("generatedTestModeView");const target=test==="full"?"fullMockStepView":"topicTestSettingsView";reveal(target);goTo(target);});
 $("start").addEventListener("click",generateAiTest);
 $("fullMockGenerate").addEventListener("click",e=>{e.preventDefault();if($("fullMockGenerate").dataset.busy==="1")return;test="full";activeMode="full";subject=topic="";setElementDisabled("fullMockGenerate",false);generateAiTest()});
 window.__cgExamGuruActions={
