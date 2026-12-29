@@ -93,3 +93,6 @@ body.z2h-focus #chatMic{width:100%;max-width:360px;padding:16px;font-size:17px;b
 #voiceCoachMount .coach-tools{justify-content:center}
 #voiceCoachMount #chatMic{width:100%;max-width:340px;min-height:54px;background:#16845a;color:white;border:0;font-size:16px}
 @media(max-width:520px){.studio-launch-card{padding:13px 5px}.voice-dashboard-content{padding:14px 12px}}
+
+/* The old inline section headings are replaced by the dedicated dashboard titles. */
+#spokenGuruHeading,.section-head:has(+ #speakingCoach){display:none!important}
