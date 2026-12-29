@@ -88,7 +88,7 @@ stats();render("zero");
  back.forEach(b=>b.addEventListener("click",home));
 })();
 
-/* Dedicated Speaking Studio navigation. Original app sections remain untouched outside this screen. */
+/* Dedicated Speaking Studio: keep both practice panels off the home page and mount them in their own screen. */
 (()=>{
  const dashboard=document.getElementById("voiceDashboard");
  const guru=document.getElementById("spokenGuru");
@@ -100,23 +100,23 @@ stats();render("zero");
  const guruMount=document.getElementById("voiceGuruMount");
  const coachMount=document.getElementById("voiceCoachMount");
  if(!dashboard||!guru||!coach||!guruMount||!coachMount)return;
- const guruHome=guru.parentNode, guruNext=guru.nextSibling;
- const coachHome=coach.parentNode, coachNext=coach.nextSibling;
+ /* Move the original sections immediately, so they never appear as duplicate blocks below the home screen. */
+ if(guruHead)guruMount.appendChild(guruHead);
+ guruMount.appendChild(guru);
+ if(coachHead)coachMount.appendChild(coachHead);
+ coachMount.appendChild(coach);
  function open(which){
   dashboard.hidden=false;
-  if(which==="guru"){
-   guruPane.hidden=false;coachPane.hidden=true;
-   guruMount.appendChild(guru);
-  }else{
-   coachPane.hidden=false;guruPane.hidden=true;
-   coachMount.appendChild(coach);
-  }
+  const isGuru=which==="guru";
+  guruPane.hidden=!isGuru;
+  coachPane.hidden=isGuru;
   window.scrollTo(0,0);
  }
  function close(){
-  if(guruHome)guruHome.insertBefore(guru,guruNext);
-  if(coachHome)coachHome.insertBefore(coach,coachNext);
-  dashboard.hidden=true;guruPane.hidden=true;coachPane.hidden=true;
+  dashboard.hidden=true;
+  guruPane.hidden=true;
+  coachPane.hidden=true;
+  window.scrollTo(0,0);
  }
  document.querySelectorAll("[data-open-voice]").forEach(b=>b.addEventListener("click",()=>open(b.dataset.openVoice)));
  document.querySelectorAll("[data-voice-home]").forEach(b=>b.addEventListener("click",close));
