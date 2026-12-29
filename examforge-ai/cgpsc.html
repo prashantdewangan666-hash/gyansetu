@@ -32,8 +32,6 @@ function fillTopics(){const subject=$('subject').value,topic=$('topic'),sub=$('s
 $('subject').addEventListener('change',fillTopics);
 $('topic').addEventListener('change',()=>{const list=topicMap[$('subject').value]?.[$('topic').value]||[];$('subtopic').innerHTML='<option value="">सभी सब-टॉपिक</option>'+list.map(x=>'<option>'+esc(x)+'</option>').join('');$('subtopic').disabled=!list.length});
 fillTopics();
-try{$('apiKey').value=localStorage.getItem('cgpsc_gemini_key_v1')||''}catch(e){}
-$('clearKey').onclick=()=>{try{localStorage.removeItem('cgpsc_gemini_key_v1')}catch(e){}$('apiKey').value='';$('status').textContent='सेव की गई API key हटा दी गई।'};
 $('prevPage').onclick=()=>showPage(currentPage-1); $('nextPage').onclick=()=>showPage(currentPage+1);
 $('toggleKey').onclick=()=>{const box=$('keySection');box.classList.toggle('hidden');$('toggleKey').textContent=box.classList.contains('hidden')?'उत्तर कुंजी दिखाएँ':'उत्तर कुंजी छिपाएँ'};
 function cleanJson(t){t=t.replace(/^```(?:json)?/i,'').replace(/```$/,'').trim();const a=t.indexOf('['),b=t.lastIndexOf(']');if(a>=0&&b>a)t=t.slice(a,b+1);return JSON.parse(t)}
