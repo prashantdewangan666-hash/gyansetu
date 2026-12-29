@@ -112,3 +112,6 @@ body.z2h-focus #chatMic{width:100%;max-width:360px;padding:16px;font-size:17px;b
 /* Clean Speaking Studio landing screen: header, promise, two large launch cards only. */
 main.layout{display:none!important}
 footer{display:none!important}
+
+/* Compact Gemini key control inside the Spoken Guru conversation card */
+.guru-key-panel{padding:10px 12px;margin:0 0 12px;border:1px solid #e4d7b5;border-radius:12px;background:#fffdf7}.guru-key-panel>label{display:block;font-size:12px;font-weight:800;color:var(--navy);margin-bottom:7px}.guru-key-row{display:flex;gap:8px;align-items:center}.guru-key-row input{flex:1;min-width:0;width:100%;padding:10px 11px;border:1px solid #d8dce5;border-radius:9px;font-size:13px;background:#fff;color:#17233b}.guru-key-row .btn{padding:9px 12px;white-space:nowrap;font-size:12px}.guru-key-panel small{display:block;min-height:16px;margin-top:6px;font-size:12px;font-weight:750}@media(max-width:420px){.guru-key-row{align-items:stretch}.guru-key-row .btn{padding:8px}}
