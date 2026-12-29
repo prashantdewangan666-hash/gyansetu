@@ -1,6 +1,13 @@
 name: Z2H Daily SSC Vocabulary
 
 on:
+  # Run immediately when the generator/workflow is changed, without looping
+  # when the generated JSON feed itself is committed.
+  push:
+    branches: [main]
+    paths:
+      - "generate_z2h_daily_vocab.py"
+      - ".github/workflows/z2h_daily_vocabulary.yml"
   schedule:
     - cron: "15 0 * * *" # 05:45 AM Asia/Kolkata
   workflow_dispatch:
