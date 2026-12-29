@@ -1999,7 +1999,7 @@ function submitExam(auto=false){
  $("aiQuestions").classList.add("result-review-hidden");
  $("paperQuestionDrawer").classList.add("hidden");
  $("aiResult").innerHTML='<h3 style="margin:0 0 12px">रिजल्ट और एनालिसिस कार्ड '+(auto?'— समय समाप्त':'')+'</h3><div class="result-grid"><div class="result-stat"><strong>'+correct+'/'+activeAiQuestions.length+'</strong><small>कुल स्कोर</small></div><div class="result-stat"><strong>'+correct+'</strong><small>सही उत्तर</small></div><div class="result-stat"><strong>'+wrong+'</strong><small>गलत उत्तर</small></div><div class="result-stat"><strong>'+skipped+'</strong><small>छोड़े गए</small></div><div class="result-stat"><strong>'+accuracy+'%</strong><small>Accuracy</small></div></div><p><b>हल किए:</b> '+attempted+' &nbsp; <b>समय:</b> '+fmt(elapsed)+'</p><div class="result-actions"><button type="button" class="primary" id="toggleAnswerReview">उत्तरों की समीक्षा करें (Review Answers)</button><button type="button" class="secondary-action" id="backToDashboardResult">डैशबोर्ड</button></div><div id="answerReviewPanel" class="hidden"><h3>उत्तर और व्याख्या की समीक्षा</h3><div class="result-review-list">'+review+'</div><div class="result-actions"><button type="button" class="secondary-action" id="reviewWrong">केवल गलत / छोड़े प्रश्न देखें</button><button type="button" class="secondary-action" id="showAllReview">सभी प्रश्न दिखाएँ</button></div></div>';
- $("aiResult").classList.remove("hidden");$("aiResult").classList.add("result-screen");
+ $("aiResult").classList.remove("hidden");$("aiResult").classList.add("result-screen");$("aiTestView").classList.add("result-mode");$("answerReviewPanel").classList.remove("hidden");$("toggleAnswerReview").textContent="उत्तर समीक्षा छिपाएँ";
  setElementDisabled("submitAiTest",true);
  $("toggleAnswerReview").addEventListener("click",()=>{const panel=$("answerReviewPanel");const opening=panel.classList.contains("hidden");panel.classList.toggle("hidden");$("toggleAnswerReview").textContent=opening?"समीक्षा छिपाएँ":"उत्तरों की समीक्षा करें (Review Answers)";if(opening)panel.scrollIntoView({behavior:"smooth",block:"start"});});
  $("reviewWrong").addEventListener("click",()=>{$("aiResult").querySelectorAll(".offline-question").forEach((el,i)=>el.classList.toggle("hidden",answers[i]!==null&&answers[i]!==undefined&&answers[i]===correctAnswerIndex(activeAiQuestions[i])));});
@@ -2919,6 +2919,16 @@ html.native-app .cbt-option.selected{border-color:#9a2824!important;background:#
  }
  #aiTestView.cbt-fullscreen #cbtMain>#cbtActions #submitAiTest{grid-column:1/-1!important}
 }
+
+/* Submission opens a clean, full result-and-explanation screen. */
+#aiTestView.result-mode{position:relative!important;display:block!important;min-height:100vh!important;height:auto!important;max-height:none!important;overflow:visible!important;padding:12px!important;background:#f3f7f3!important}
+#aiTestView.result-mode>#examToolbar,
+#aiTestView.result-mode>#cbtInterface,
+#aiTestView.result-mode>#aiQuestions{display:none!important}
+#aiTestView.result-mode>#aiResult{display:block!important;width:100%!important;max-width:900px!important;margin:0 auto!important;padding:16px!important;overflow:visible!important}
+#aiTestView.result-mode #answerReviewPanel{display:block!important}
+#aiTestView.result-mode .result-review-list{display:grid!important;gap:12px!important}
+#aiTestView.result-mode .offline-question{break-inside:avoid;line-height:1.55!important}
 </style>
 <script id="cg-native-android-back-handler">
 (function(){
@@ -3114,7 +3124,7 @@ html.native-app .cbt-option.selected{border-color:#9a2824!important;background:#
   const score=document.createElement("div");score.className="score-total";score.textContent="कुल अंक: "+correct+" / "+total+" (अभ्यास स्कोर: प्रति सही उत्तर 1 अंक; नेगेटिव मार्किंग नहीं)";
   stats.before(score);
   const list=result.querySelector(".result-review-list");
-  if(list){list.classList.add("cg-review-collapsed");const btn=document.createElement("button");btn.type="button";btn.className="primary";btn.textContent="उत्तर देखें (Review)";btn.style.marginTop="12px";btn.addEventListener("click",()=>{list.classList.toggle("cg-review-collapsed");btn.textContent=list.classList.contains("cg-review-collapsed")?"उत्तर देखें (Review)":"उत्तर छिपाएँ";if(!list.classList.contains("cg-review-collapsed"))list.scrollIntoView({behavior:"smooth",block:"start"});});const actions=result.querySelector(".result-actions");if(actions)actions.before(btn);else stats.after(btn);}
+  if(list){list.classList.remove("cg-review-collapsed");}
 
  });observer.observe(result,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});}
 })();
