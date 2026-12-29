@@ -71,7 +71,8 @@ stats();render("zero");
  function endCall(){callActive=false;listening=false;speaking=false;waiting=false;try{recognition&&recognition.stop()}catch(e){}if("speechSynthesis"in window)speechSynthesis.cancel();el("guruStart").textContent="📞 Start Call";el("guruStop").disabled=true;state("ready","Call ended");}
  el("guruStart").addEventListener("click",()=>{if(!callActive)startCall();else startListening()});el("guruStop").addEventListener("click",endCall);
  el("guruMode").addEventListener("change",()=>{nextIndex=0;let m=topics[el("guruMode").value];el("guruHint").textContent=m.hint;let greet=el("guruMode").value==="roleplay"?"Roleplay scene चुनें, फिर Start Call दबाएँ।":m.first;addBubble("Guru","Practice mode changed. "+escapeHtml(greet))});
- el("guruScenario").addEventListener("change",()=>{if(el("guruMode").value==="roleplay")el("guruHint").textContent="अब "+el("guruScenario").selectedOptions[0].text+" roleplay तैयार है।"});\n el("guruHandsFree").addEventListener("change",()=>{if(callActive&&el("guruHandsFree").checked&&!speaking&&!waiting)startListening()});
+ el("guruScenario").addEventListener("change",()=>{if(el("guruMode").value==="roleplay")el("guruHint").textContent="अब "+el("guruScenario").selectedOptions[0].text+" roleplay तैयार है।"});
+ el("guruHandsFree").addEventListener("change",()=>{if(callActive&&el("guruHandsFree").checked&&!speaking&&!waiting)startListening()});
  el("guruSaveEndpoint").addEventListener("click",()=>{let val=el("guruEndpoint").value.trim();if(val&&!/^https:\/\//i.test(val)){el("guruEndpointStatus").textContent="सुरक्षा के लिए HTTPS endpoint URL डालें।";return}endpoint=val;el("guruEndpointStatus").textContent=endpoint?"Secure endpoint set. API key server पर सुरक्षित रखें।":"Free practice engine active.";el("guruEngine").textContent=endpoint?"Pro AI Endpoint":"Free Practice Engine"});
  if("speechSynthesis"in window)speechSynthesis.onvoiceschanged=()=>{};
 })();
