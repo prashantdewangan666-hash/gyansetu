@@ -412,7 +412,8 @@ function renderLevelCurriculum(key){
  root.querySelectorAll('[data-unit]').forEach(btn=>btn.addEventListener('click',()=>{const u=data.units[+btn.dataset.unit];root.querySelectorAll('[data-unit]').forEach(x=>x.classList.toggle('selected',x===btn));const d=$("curriculumDetail");if(!d)return;d.innerHTML='<span>UNIT '+u[0]+'</span><h3>'+u[1]+'</h3><p><b>क्या सीखेंगे:</b> '+u[2]+'</p><p><b>बोलने के उदाहरण:</b> '+u[3]+'</p><p><b>आपका speaking task:</b> '+u[4]+'</p><button type="button" class="btn primary" id="curriculumSpeak">🔊 उदाहरण सुनें</button>';const speakButton=d.querySelector("#curriculumSpeak");if(speakButton)speakButton.onclick=()=>say(u[3].split(" / ")[0]);}));
  const initialSpeak=root.querySelector("#curriculumSpeak");if(initialSpeak)initialSpeak.onclick=()=>say(data.units[0][3].split(" / ")[0]);
 }
-function closeLevel(){document.body.classList.remove("level-focus");levelDashboard.hidden=true;$("lessonArea").hidden=true;window.scrollTo({top:0,behavior:"smooth"})}
+window.renderLevelCurriculum=renderLevelCurriculum;
+ function closeLevel(){document.body.classList.remove("level-focus");levelDashboard.hidden=true;$("lessonArea").hidden=true;window.scrollTo({top:0,behavior:"smooth"})}
 window.closeLevel=closeLevel;
 /* Back button is handled by document-level event delegation. */
 /* Stage buttons are routed by the document-level delegated listener. */
@@ -422,6 +423,7 @@ $("chatForm").onsubmit=e=>{e.preventDefault();let v=$("chatInput").value.trim();
 bindClick("voiceMode",()=>{voiceOn=true;$("voiceMode").textContent="🔊 Voice Reply: ON";$("voiceMode").setAttribute("aria-pressed","true")});
 function listen(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$("speechStatus").textContent="इस browser में voice recognition उपलब्ध नहीं है। Chrome में कोशिश करें।";return}let r=new SR();r.lang="en-US";r.interimResults=false;r.onstart=()=>$("speechStatus").textContent="सुन रहा हूँ… अंग्रेज़ी में बोलिए।";r.onresult=e=>{let t=e.results[0][0].transcript;$("speechStatus").textContent="आपने कहा: "+t;if($("chatMic").dataset.mode==="chat")feedback(t);else $("chatInput").value=t};r.onerror=e=>$("speechStatus").textContent="माइक समस्या: "+e.error;r.start()}
 bindClick("micBtn",()=>{const mic=$("chatMic");if(mic){mic.dataset.mode="lesson";listen()}});bindClick("chatMic",()=>{const mic=$("chatMic");if(mic){mic.dataset.mode="chat";listen()}});
+window.renderLesson=render;window.feedback=feedback;window.listen=listen;
 stats();render("zero");
 /* Z2H SPOKEN GURU — Gemini-only voice conversation with five-turn context. */
 (()=>{
