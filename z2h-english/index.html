@@ -378,7 +378,7 @@ function renderLevelCurriculum(key){
 function closeLevel(){document.body.classList.remove("level-focus");levelDashboard.hidden=true;$("lessonArea").hidden=true;window.scrollTo({top:0,behavior:"smooth"})}
 window.closeLevel=closeLevel;
 $("levelHome")?.addEventListener("click",closeLevel);
-document.querySelectorAll(".stage").forEach(b=>b.onclick=()=>openLevel(b.dataset.stage,b.textContent.trim()));
+/* Stage buttons are routed by the document-level delegated listener. */
 async function feedback(raw){bubble("user","<b>You</b><p>"+safe(raw)+"</p>");const system="You are Z2H Speaking Coach, a friendly English speaking coach for Indian learners. Understand any user message. Reply in short, natural spoken English. If there is a grammar mistake, gently show the corrected sentence first, briefly explain the correction in simple English, then answer naturally and ask one simple follow-up question. Keep it encouraging and concise.";try{const ai=await askGemini(raw,system);bubble("coach","<b>Gemini Coach</b><p>"+safe(ai).replace(/\n/g,"<br>")+"</p>");await say(ai)}catch(err){bubble("coach","<b>Gemini Error</b><p style='color:#dc2626'>"+safe(err.message)+"</p>")}}
 function safe(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}function bubble(w,h){let d=document.createElement("div");d.className="bubble "+(w==="user"?"user-bubble":"coach-bubble");d.innerHTML=h;$("chat").appendChild(d);$("chat").scrollTop=$("chat").scrollHeight}
 $("chatForm").onsubmit=e=>{e.preventDefault();let v=$("chatInput").value.trim();if(v){$("chatInput").value="";feedback(v)}};
