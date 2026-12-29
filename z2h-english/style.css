@@ -52,3 +52,10 @@ body.z2h-focus .coach-top{justify-content:center;font-size:18px}
 body.z2h-focus .coach-tools{justify-content:center}
 body.z2h-focus #chatMic{width:100%;max-width:360px;padding:16px;font-size:17px;background:#16845a;color:white;border:0}
 @media(max-width:520px){.quick-ai-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-ai-card{padding:11px 8px;gap:6px}.quick-ai-card b{font-size:11px}}
+
+/* Force the Quick Access cards into the first screen below the header */
+.quick-ai-section{display:block!important;position:relative;z-index:2;margin:12px auto 14px;max-width:1050px;padding:0 16px}
+.quick-ai-heading h2{font-size:16px}
+.quick-ai-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.quick-ai-card{min-height:58px}
+@media(max-width:520px){.quick-ai-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
