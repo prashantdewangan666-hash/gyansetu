@@ -1684,17 +1684,20 @@ let board=window.__cgSelectedBoard||"",exam="",subject="",topic="",test="",examL
 const $=id=>document.getElementById(id);
 const setElementDisabled=(id,value)=>{const el=$(id);if(el)el.disabled=!!value;};
 const reveal=id=>{const el=$(id);if(el)el.classList.remove("hidden");};
-const navScreens=["boardPanel","boardWorkspace","examPanel","prelimsPaperStep","fullMockStepView","subjectStepView","topicStepView","subtopicStepView","topicTestSettingsView","generatedTestModeView","aiTestView","papersView","syllabusView","topicsView","patternView","testPanel"];
+const navScreens=["boardPanel","boardWorkspace","boardModeChoice","examPanel","prelimsPaperStep","fullMockStepView","subjectStepView","topicStepView","subtopicStepView","topicTestSettingsView","generatedTestModeView","aiTestView","papersView","syllabusView","topicsView","patternView","testPanel"];
 function saveScreenHistory(){
  const snapshot={screens:navScreens.filter(id=>$(id)&&!$(id).classList.contains("hidden")),board,exam,subject,topic,test,scroll:window.scrollY};
  if(history.state&&history.state.cgExamGuru&&JSON.stringify(history.state.snapshot)===JSON.stringify(snapshot))return;
  history.pushState({cgExamGuru:true,snapshot},"","#cg-"+(snapshot.screens[snapshot.screens.length-1]||"home"));
+ try{saveRefreshState()}catch(err){console.warn("Refresh state save deferred:",err)}
 }
 function restoreScreenHistory(snapshot){
  if(!snapshot)return;
  navScreens.forEach(id=>{if($(id))hide(id)});
  snapshot.screens.forEach(id=>{if($(id))reveal(id)});
- board=snapshot.board||"";exam=snapshot.exam||"";subject=snapshot.subject||"";topic=snapshot.topic||"";test=snapshot.test||"";
+ board=snapshot.board||"";window.__cgSelectedBoard=board;exam=snapshot.exam||"";subject=snapshot.subject||"";topic=snapshot.topic||"";test=snapshot.test||"";
+ if(board){if($("workspaceHeading"))$("workspaceHeading").textContent=board+" — तैयारी";if($("activeBoardPill"))$("activeBoardPill").textContent="चयनित बोर्ड: "+board;}
+ if(exam){examList=exams[board]||[];renderExamOptions();$("exam").value=exam;}
  window.scrollTo({top:snapshot.scroll||0,behavior:"auto"});
 }
 window.addEventListener("popstate",event=>{
