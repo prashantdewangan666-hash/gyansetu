@@ -221,6 +221,27 @@ footer{color:#779080!important}@media(max-width:650px){.curriculum-grid{grid-tem
 @media(max-width:560px){.auto-teacher-card{padding:15px;border-radius:19px}.auto-sentence{padding:10px}.auto-teacher-card h2{font-size:23px}}
 /* Speaking progress dashboard */
 .progress-report-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}.progress-report-card{display:flex;flex-direction:column;gap:5px;padding:17px 13px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#192641ed,#10182bed);text-align:center}.progress-report-card span{font-size:25px}.progress-report-card b{font-size:clamp(19px,4vw,27px);color:var(--gold)}.progress-report-card small{color:var(--muted);font-size:10px;line-height:1.4}.progress-report-panel{margin-top:14px}.progress-report-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.progress-report-head strong{color:var(--mint)}.report-track{height:12px;margin:12px 0;border-radius:20px;background:#ffffff18;overflow:hidden}.report-track i{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#4ee0b0,#f6c85f);transition:width .25s}.progress-report-panel p{color:var(--muted);font-size:12px}.progress-report-note{padding-top:12px;border-top:1px solid var(--line)}@media(max-width:560px){.progress-report-grid{grid-template-columns:1fr}.progress-report-card{display:grid;grid-template-columns:38px 1fr;align-items:center;text-align:left;padding:12px}.progress-report-card span{grid-row:span 2}.progress-report-card small{grid-column:2}}
+
+/* SSC PYQ Vocabulary Vault */
+.vault-panel{padding:18px;border:1px solid #d7e9dc;border-radius:22px;background:linear-gradient(145deg,#fff,#f1faf4);color:#183528;box-shadow:0 12px 30px #174b2c0c}
+.vault-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:16px 0}
+.vault-tab{min-height:54px;padding:10px;border:1px solid #cfe5d5;border-radius:13px;background:#f5fbf6;color:#24563a;font-size:12px;font-weight:800;text-align:left}
+.vault-tab.active{background:linear-gradient(135deg,#dff5e6,#bce8cc);border-color:#159b68;color:#105b38;box-shadow:0 0 0 2px #159b6815}
+.vault-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.vault-word-card{min-width:0;padding:14px;border:1px solid #dcebe1;border-radius:17px;background:#fff;box-shadow:0 7px 20px #174b2c08}
+.vault-visual{display:grid;place-items:center;min-height:105px;margin-bottom:10px;border-radius:13px;background:radial-gradient(circle at 25% 20%,#fff 0,#e5f7eb 45%,#ccebd6 100%);font-size:47px}
+.vault-word-head{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.vault-word-head h3{margin:0;color:#145c3a;font-size:17px;overflow-wrap:anywhere}
+.vault-audio{flex:0 0 39px;width:39px;height:39px;border:1px solid #bfe2cb;border-radius:12px;background:#eaf8ee;color:#12623e;font-size:18px}
+.vault-meaning{margin:8px 0;color:#234d35;font-weight:800}
+.vault-detail{margin:7px 0;color:#526c5b;font-size:12px;line-height:1.55}
+.vault-detail b{color:#17633f}
+.vault-example{padding:9px;margin-top:9px;border-left:3px solid #20a66b;border-radius:8px;background:#f2faf4;color:#294f38;font-size:12px}
+.vault-example button{float:right;border:0;background:transparent;color:#168353;font-size:17px}
+.vault-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:14px 0}
+.vault-status{color:#648171;font-size:11px}
+.vault-empty{padding:14px;border-radius:12px;background:#f3faf5;color:#587563}
+@media(max-width:560px){.vault-grid{grid-template-columns:1fr}.vault-tabs{gap:7px}.vault-tab{font-size:11px}.vault-visual{min-height:90px}}
 </style></head>
 <body><header class="topbar"><a class="brand" href="#"><span class="brand-mark">Z2H</span><span>Z2H <b>ENGLISH</b><small>ZERO TO HERO</small></span></a><div class="top-stats"><span id="xp">0 XP</span><span id="streak">🔥 1 day</span><span id="rank">Zero</span></div></header><section class="welcome panel"><p class="eyebrow">YOUR ENGLISH JOURNEY STARTS HERE</p><h1>सीखो। बोलो। <em>आत्मविश्वास बढ़ाओ।</em></h1><p>Zero से शुरू करें और रोज़ अभ्यास के साथ Advanced Fluent Speaking तक पहुँचें।</p><div class="level-line"><span id="levelLabel">Zero Level</span><span id="progressText">0% completed</span></div><div class="progress"><i id="progressBar"></i></div></section>
 <section class="profile-picker panel unified-mode" id="profilePicker" aria-label="Unified learning mode">
@@ -230,6 +251,8 @@ footer{color:#779080!important}@media(max-width:650px){.curriculum-grid{grid-tem
 <section class="speaking-studio-launch" aria-label="Speaking Studio">
  
  <div class="studio-launch-grid">
+ 
+ <button class="studio-launch-card" type="button" data-open-voice="vocabulary"><span class="studio-launch-icon">📚</span><span><b>SSC PYQ Vocabulary Vault</b><small>रोज़ 10 नए शब्द · CGL, CHSL, MTS, CPO</small></span></button>
   <button class="studio-launch-card" type="button" data-open-voice="guru"><span class="studio-launch-icon">🎧</span><span><b>Spoken Guru</b><small>Spoken Guru · AI से बातचीत करें</small></span></button>
   <button class="studio-launch-card" type="button" data-open-voice="coach"><span class="studio-launch-icon">🗣️</span><span><b>Speaking Coach</b><small>AI के साथ बोलने का अभ्यास करें</small></span></button>
   <button class="studio-launch-card" type="button" data-open-voice="picture"><span class="studio-launch-icon">🖼️</span><span><b>Picture Talk</b><small>तस्वीर देखकर बोलें</small></span></button>
@@ -288,6 +311,21 @@ footer{color:#779080!important}@media(max-width:650px){.curriculum-grid{grid-tem
    <div class="voice-screen-title"><span>📊</span><h1>My Speaking Progress</h1><p>आपकी मेहनत और 90-Day Challenge की रिपोर्ट</p></div>
    <div class="progress-report-grid"><div class="progress-report-card"><span>🎯</span><b id="reportDays">0 / 90</b><small>90-Day Challenges पूरे</small></div><div class="progress-report-card"><span>🎙️</span><b id="reportAttempts">0</b><small>AI-reviewed speaking attempts</small></div><div class="progress-report-card"><span>⏱️</span><b id="reportMinutes">0 min</b><small>अनुमानित बोलने का समय</small></div></div>
    <div class="tool-panel progress-report-panel"><div class="progress-report-head"><b>90-Day Journey</b><strong id="reportPercent">0%</strong></div><div class="report-track"><i id="reportBar"></i></div><p id="reportMessage">आज पहला अभ्यास शुरू करें। हर छोटा प्रयास मायने रखता है।</p><div class="progress-report-head"><b>आपका Adaptive Speaking Level</b><strong id="reportProfile">Zero to Hero</strong></div><p class="progress-report-note">आपकी प्रगति इसी ब्राउज़र में सेव होती है। Accuracy या accent का अनुमान नहीं लगाया जाता; रिपोर्ट अभ्यास और पूरे किए गए दिनों पर आधारित है।</p></div>
+  </div>
+
+  <div id="voiceVocabularyPane" class="voice-practice-pane" hidden>
+   <div class="voice-screen-title"><span>📚</span><h1>SSC PYQ Vocabulary Vault</h1><p>रोज़ 10 नए शब्द · अर्थ, ट्रिक, विजुअल और बोलचाल के उदाहरण</p></div>
+   <section class="vault-panel" id="sscVocabularyVault">
+    <div class="vault-tabs" role="tablist" aria-label="Vocabulary categories">
+     <button class="vault-tab active" type="button" data-vault-tab="idioms">🔥 Idioms &amp; Phrases<br><small>मुहावरे</small></button>
+     <button class="vault-tab" type="button" data-vault-tab="synonyms">🔄 Synonyms &amp; Antonyms<br><small>पर्यायवाची और विलोम</small></button>
+     <button class="vault-tab" type="button" data-vault-tab="phrasal">🚀 Phrasal Verbs<br><small>फ्रेज़ल वर्ब्स</small></button>
+     <button class="vault-tab" type="button" data-vault-tab="oneword">📖 One-Word / High-Freq<br><small>एक शब्द में</small></button>
+    </div>
+    <div class="vault-actions"><span class="vault-status" id="vaultStatus" aria-live="polite">Day 1 · हर कैटेगरी में 10 शब्द</span><button class="btn gold" id="vaultNext" type="button">🔄 अगले 10 नए SSC PYQ लोड करें</button></div>
+    <div class="vault-grid" id="vaultWords" aria-live="polite"></div>
+    <p class="vault-status">नोट: शुरुआती सेट SSC परीक्षा-उपयोगी शब्दों पर आधारित हैं; इन्हें आधिकारिक वर्ष/शिफ्ट-टैग वाले प्रमाणित PYQs न समझें। Gemini से बने अगले सेट को भी PYQ-style practice के रूप में देखें।</p>
+   </section>
   </div>
  </div>
 </section>
@@ -488,8 +526,8 @@ stats();render("zero");
  coachMount.appendChild(coach);
  if(guruHead)guruHead.remove();
  if(coachHead)coachHead.remove();
- const allPanes={guru:guruPane,coach:coachPane,picture:document.getElementById("voicePicturePane"),comic:document.getElementById("voiceComicPane"),days:document.getElementById("voiceDaysPane"),autoTeacher:document.getElementById("voiceAutoTeacherPane"),progress:document.getElementById("voiceProgressPane")};
- const paneTitles={guru:"Spoken Guru",coach:"Speaking Coach",picture:"Picture Talk",comic:"Comic Strip Roleplay",days:"90-Day Action & Shadowing",autoTeacher:"Auto-Pilot Daily AI Teacher",progress:"My Progress"};
+ const allPanes={guru:guruPane,coach:coachPane,picture:document.getElementById("voicePicturePane"),comic:document.getElementById("voiceComicPane"),days:document.getElementById("voiceDaysPane"),autoTeacher:document.getElementById("voiceAutoTeacherPane"),progress:document.getElementById("voiceProgressPane"),vocabulary:document.getElementById("voiceVocabularyPane")};
+ const paneTitles={guru:"Spoken Guru",coach:"Speaking Coach",picture:"Picture Talk",comic:"Comic Strip Roleplay",days:"90-Day Action & Shadowing",autoTeacher:"Auto-Pilot Daily AI Teacher",progress:"My Progress",vocabulary:"SSC PYQ Vocabulary Vault"};
  function open(which){
   if(!dashboard||!allPanes[which])return;
   Object.entries(allPanes).forEach(([key,pane])=>{if(pane)pane.hidden=key!==which});
@@ -678,6 +716,95 @@ stats();render("zero");
  $safe("dayComplete").onclick=()=>{if(!dayDone.includes(day)){dayDone.push(day);localStorage.setItem("z2h_90_done",JSON.stringify(dayDone))}renderDays();renderProgress()};renderDays();renderProgress();
  /* Keep the single adaptive Zero-to-Hero profile active for all existing speaking tools. */
  window.z2hLearnerProfile=()=>profile;
+})();
+
+
+/* SSC PYQ Vocabulary Vault — isolated feature; existing AI and navigation remain intact. */
+(()=>{
+ const host=document.getElementById("vaultWords"),status=document.getElementById("vaultStatus"),next=document.getElementById("vaultNext");
+ if(!host||!status||!next)return;
+ const categories={
+ idioms:{label:"Idioms & Phrases",items:[
+ ["A blessing in disguise","अभी बुरा दिखे, पर आगे चलकर अच्छा परिणाम","मुसीबत का भेष बदला आशीर्वाद","🌧️","A setback may be a blessing in disguise.","fortunate accident","misfortune"],
+ ["Once in a blue moon","बहुत कम / कभी-कभार","नीला चाँद रोज़ नहीं दिखता","🌙","We eat out once in a blue moon.","rarely","often"],
+ ["A piece of cake","बहुत आसान काम","केक का टुकड़ा खाना आसान","🍰","This question is a piece of cake.","very easy","difficult"],
+ ["Break the ice","बातचीत की झिझक दूर करना","बर्फ तोड़ो, चुप्पी टूटेगी","🧊","A smile helped break the ice.","start a conversation","create tension"],
+ ["Spill the beans","राज़ खोल देना","बीन्स बिखरीं तो राज़ बाहर","🫘","He spilled the beans about the surprise.","reveal a secret","keep a secret"],
+ ["Hit the nail on the head","बिल्कुल सही बात कहना","कील पर सही चोट = सही बात","🔨","You hit the nail on the head.","be exactly right","miss the point"],
+ ["At the eleventh hour","आखिरी समय पर","ग्यारहवाँ घंटा यानी बिल्कुल अंत","⏰","She submitted the form at the eleventh hour.","at the last moment","well in advance"],
+ ["Burn the midnight oil","देर रात तक पढ़ना/काम करना","आधी रात में तेल जलाकर पढ़ना","🪔","I burned the midnight oil before the exam.","work late","休息 करना"],
+ ["A hard nut to crack","कठिन समस्या/व्यक्ति","कठोर अखरोट तोड़ना मुश्किल","🥜","This puzzle is a hard nut to crack.","difficult problem","easy task"],
+ ["Turn a blind eye","जानबूझकर अनदेखा करना","आँख होते हुए भी बंद रखना","🙈","The guard turned a blind eye to the mistake.","ignore deliberately","pay attention"]
+ ]},
+ synonyms:{label:"Synonyms & Antonyms",items:[
+ ["Abundant","प्रचुर / बहुत अधिक","Abundant = abundance की भरमार","🌾","The region has abundant rainfall.","plentiful, ample","scarce, meagre"],
+ ["Candid","स्पष्टवादी / साफ़-साफ़ बोलने वाला","कैंडिड बात = बिना घुमाए सच","🗣️","Please give me your candid opinion.","frank, honest","evasive, dishonest"],
+ ["Diligent","मेहनती / परिश्रमी","दिल लगाकर काम = diligent","📚","She is a diligent student.","hard-working, industrious","lazy, idle"],
+ ["Fragile","नाज़ुक / आसानी से टूटने वाला","फ्रैजाइल सामान संभालकर","🥚","Handle this fragile glass carefully.","delicate, breakable","sturdy, strong"],
+ ["Hostile","शत्रुतापूर्ण / विरोधी","Hostile माहौल में दोस्ती नहीं","⚡","The crowd became hostile.","unfriendly, antagonistic","friendly, cordial"],
+ ["Mitigate","कम करना / प्रभाव घटाना","मिट्टी डालकर आग कम करना","🧯","Trees can mitigate air pollution.","alleviate, lessen","aggravate, intensify"],
+ ["Obsolete","अप्रचलित / पुराना पड़ चुका","अब सोले नहीं—पुराना हो गया","📼","This machine is now obsolete.","outdated, archaic","modern, current"],
+ ["Prudent","समझदार / विवेकपूर्ण","प्रूडेंट व्यक्ति पहले सोचता है","🧠","It is prudent to save money.","wise, sensible","reckless, imprudent"],
+ ["Reluctant","अनिच्छुक / मन न होना","मन reluctant = मन राज़ी नहीं","🚪","He was reluctant to leave.","unwilling, hesitant","eager, willing"],
+ ["Vivid","स्पष्ट और जीवंत","Vivid picture आँखों में साफ़","🎨","She gave a vivid description.","clear, graphic","dull, vague"]
+ ]},
+ phrasal:{label:"Phrasal Verbs",items:[
+ ["Abide by","पालन करना","नियम के साथ abide = पालन","📜","You must abide by the rules.","comply with, follow","disobey"],
+ ["Bring about","घटित करना / बदलाव लाना","बदलाव को bring करके लाना","🌱","The reform brought about major changes.","cause, produce","prevent"],
+ ["Call off","रद्द करना","फोन करके ऑफ = कार्यक्रम बंद","📅","They called off the match.","cancel, abandon","continue"],
+ ["Carry out","पूरा करना / अमल में लाना","काम को उठाकर अंत तक ले जाना","🧰","The team carried out the plan.","execute, perform","neglect"],
+ ["Come across","अचानक मिलना","रास्ते में across आ जाना","🤝","I came across an old friend.","encounter, find","avoid"],
+ ["Give in","हार मान लेना","अंदर से झुक जाना","🏳️","Never give in to fear.","surrender, yield","resist"],
+ ["Look into","जाँच करना","अंदर तक देखकर जाँच","🔍","The police will look into the matter.","investigate, examine","ignore"],
+ ["Put off","टालना / स्थगित करना","काम को आगे रखकर टालना","🗓️","Do not put off your preparation.","postpone, delay","bring forward"],
+ ["Run out of","खत्म हो जाना","दौड़ते-दौड़ते स्टॉक आउट","⛽","We have run out of milk.","exhaust, use up","replenish"],
+ ["Take after","किसी जैसा होना","after = पीछे; गुणों में पीछे चलना","👨‍👧","Riya takes after her mother.","resemble","differ from"]
+ ]},
+ oneword:{label:"One-Word / High-Frequency Vocabulary",items:[
+ ["Arbitrator","विवाद का निर्णय करने वाला मध्यस्थ","दो पक्षों के बीच फैसला करने वाला","⚖️","The arbitrator settled the dispute.","mediator","—"],
+ ["Bilingual","दो भाषाएँ जानने वाला","Bi = दो, lingual = भाषा","🗣️","My cousin is bilingual.","—","monolingual"],
+ ["Connoisseur","किसी कला/विषय का विशेषज्ञ पारखी","जो चीज़ की बारीकी पहचानता है","🖼️","He is a connoisseur of music.","expert, judge","novice"],
+ ["Eloquent","प्रभावशाली ढंग से बोलने वाला","ऐसा बोलना कि सब सुनें","🎤","She gave an eloquent speech.","articulate, expressive","inarticulate"],
+ ["Fastidious","बहुत बारीकी/सफाई पसंद","हर छोटी बात पर ध्यान","🧹","He is fastidious about cleanliness.","meticulous, fussy","careless"],
+ ["Gregarious","मिलनसार / लोगों में रहना पसंद","ग्रुप में रहने वाला","👥","My brother is very gregarious.","sociable, outgoing","reserved"],
+ ["Inaudible","जो सुनाई न दे","In = नहीं, audible = सुनाई देने योग्य","🔇","His voice was inaudible.","unheard","audible"],
+ ["Omnivorous","सब कुछ खाने वाला","Omni = सब, vorous = खाना","🍽️","Bears are omnivorous animals.","—","herbivorous"],
+ ["Pessimist","निराशावादी व्यक्ति","हर बात में बुरा सोचने वाला","🌧️","A pessimist expects the worst.","cynic","optimist"],
+ ["Sceptic","संदेह करने वाला व्यक्ति","हर बात पर शक करने वाला","🤔","A sceptic asks for proof.","doubter","believer"]
+ ]}
+ };
+ const key="z2h_ssc_vocab_vault_v1",dayKey=()=>new Date().toLocaleDateString("en-CA");
+ let active="idioms",sets={},days={},busy=false;
+ try{const saved=JSON.parse(localStorage.getItem(key)||"{}");sets=saved.sets||{};days=saved.days||{}}catch(e){}
+ function save(){try{localStorage.setItem(key,JSON.stringify({sets,days}))}catch(e){}}
+ function initial(tab){return categories[tab].items.map(x=>({word:x[0],meaning:x[1],trick:x[2],visual:x[3],example:x[4],synonyms:x[5],antonyms:x[6]}))}
+ function current(tab){return Array.isArray(sets[tab])&&sets[tab].length===10?sets[tab]:initial(tab)}
+ function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+ function paint(){document.querySelectorAll("[data-vault-tab]").forEach(b=>b.classList.toggle("active",b.dataset.vaultTab===active));const items=current(active);host.innerHTML=items.map((x,i)=>'<article class="vault-word-card"><div class="vault-visual" aria-label="Visual memory scene">'+esc(x.visual||"💡")+'</div><div class="vault-word-head"><h3>'+esc(x.word)+'</h3><button class="vault-audio" type="button" data-vault-say="'+i+'" aria-label="Pronounce '+esc(x.word)+'">🔊</button></div><p class="vault-meaning">'+esc(x.meaning)+'</p><p class="vault-detail"><b>🧠 Memory Trick:</b> '+esc(x.trick)+'</p><p class="vault-detail"><b>Synonyms:</b> '+esc(x.synonyms||"—")+'<br><b>Antonyms:</b> '+esc(x.antonyms||"—")+'</p><div class="vault-example"><b>Spoken example:</b><br>“'+esc(x.example)+'” <button type="button" data-vault-example="'+i+'" aria-label="Speak example">🔊</button></div></article>').join("");const d=days[active]||1;status.textContent="Day "+d+" · "+categories[active].label+" · 10 शब्द"}
+ document.querySelectorAll("[data-vault-tab]").forEach(b=>b.addEventListener("click",()=>{active=b.dataset.vaultTab;paint();if(days[active]&&days[active]!==1&&sets[active])return;const today=dayKey();if(days[active]===undefined)days[active]=1;if(days[active]===1&&localStorage.getItem(key+"_date")&&localStorage.getItem(key+"_date")!==today)loadNext(false)}));
+ host.addEventListener("click",e=>{const b=e.target.closest("[data-vault-say],[data-vault-example]");if(!b)return;const item=current(active)[Number(b.dataset.vaultSay??b.dataset.vaultExample)];const text=b.hasAttribute("data-vault-example")?item.example:item.word;if("speechSynthesis"in window){window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-IN";u.rate=.88;window.speechSynthesis.speak(u)}});
+ async function loadNext(manual=true){
+  if(busy)return;busy=true;next.disabled=true;status.textContent="Gemini नए, बिना दोहराए शब्द तैयार कर रहा है…";
+  const old=current(active),seen=Object.values(sets).flat().map(x=>x.word.toLowerCase());const base=initial(active);base.forEach(x=>seen.push(x.word.toLowerCase()));
+  const prompt="Create exactly 10 fresh SSC CGL CHSL MTS CPO vocabulary learning entries in category "+categories[active].label+". Exclude every word/phrase in this list: "+seen.join(", ")+". Return ONLY a JSON array of exactly 10 objects with keys word,meaning,trick,visual,example,synonyms,antonyms. Hindi meaning and memorable simple Hindi trick. visual must be one single suitable emoji. example must be a short natural spoken English sentence. Synonyms/antonyms as comma-separated strings or —. Prefer words and expressions commonly tested in SSC previous-year exam vocabulary, but never invent year/shift/source claims. Do not repeat any item.";
+  try{
+   const raw=await askGemini("Generate the next 10 unique "+categories[active].label+" items.",prompt,[],1800);
+   const cleaned=raw.replace(/^```(?:json)?/i,"").replace(/```$/,"").trim();const parsed=JSON.parse(cleaned);
+   if(!Array.isArray(parsed)||parsed.length!==10)throw new Error("Gemini ने 10 शब्दों का सही सेट नहीं दिया।");
+   const oldWords=new Set([...seen,...old.map(x=>x.word.toLowerCase())]);const valid=parsed.filter(x=>x&&typeof x.word==="string"&&x.word.trim()&&!oldWords.has(x.word.trim().toLowerCase()));
+   if(valid.length!==10)throw new Error("नए सेट में दोहराए गए शब्द मिले। फिर से प्रयास करें।");
+   sets[active]=valid.map(x=>({word:x.word.trim(),meaning:String(x.meaning||""),trick:String(x.trick||""),visual:String(x.visual||"📘"),example:String(x.example||""),synonyms:String(x.synonyms||"—"),antonyms:String(x.antonyms||"—")}));
+   days[active]=(days[active]||1)+1;localStorage.setItem(key+"_date",dayKey());save();paint();status.textContent="Day "+days[active]+" · नया सेट सेव हो गया ✓";
+  }catch(err){status.textContent=(manual?"नया सेट नहीं बन पाया: ":"आज का ऑटो-अपडेट नहीं हुआ: ")+err.message+" · API Key/नेटवर्क जाँचें।"}
+  finally{busy=false;next.disabled=false}
+ }
+ next.addEventListener("click",()=>loadNext(true));
+ // Day 1 is always instantly available offline. On a new calendar day, generate the active tab's next set when Gemini is configured.
+ if(!sets[active])sets[active]=initial(active);
+ if(!days[active])days[active]=1;
+ paint();save();
+ const savedDate=localStorage.getItem(key+"_date");
+ if(savedDate&&savedDate!==dayKey()&&typeof getGeminiKey==="function"&&getGeminiKey())loadNext(false);
 })();
 
 });
