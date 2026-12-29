@@ -1,5 +1,52 @@
 <!doctype html>
-<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#17233b"><title>Z2H English — Zero to Hero</title><link rel="stylesheet" href="style.css"></head>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#17233b"><title>Z2H English — Zero to Hero</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+:root{color-scheme:dark;--bg:#080d1b;--panel:#121d33;--line:#ffffff1c;--text:#f3f6ff;--muted:#9ba9c2;--gold:#f6c85f;--mint:#4ee0b0;--violet:#9385ff;--shadow:0 18px 50px #0006}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#28376b 0,transparent 35%),radial-gradient(ellipse at 90% 20%,#16404a 0,transparent 30%),var(--bg);color:var(--text);font:15px/1.6 'Plus Jakarta Sans',Inter,system-ui,'Noto Sans Devanagari',sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.topbar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:11px max(16px,calc((100% - 1080px)/2));background:#080d1be8;border-bottom:1px solid var(--line);backdrop-filter:blur(18px)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:800;line-height:1.2}.brand-mark{display:grid;place-items:center;width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,#f7d878,#e79b3b);color:#18213a;font-weight:900;box-shadow:0 8px 24px #e6aa4438}.brand small{display:block;margin-top:3px;color:var(--muted);font-size:9px;letter-spacing:2px}
+.top-stats{display:flex;flex-wrap:wrap;gap:7px}.top-stats span{padding:6px 10px;border:1px solid var(--line);border-radius:30px;background:#ffffff0b;color:#e8edff;font-size:11px;font-weight:700}
+.welcome,.panel,.lesson-card{border:1px solid var(--line);background:linear-gradient(145deg,#192641ed,#10182bed);box-shadow:var(--shadow);backdrop-filter:blur(16px)}
+.welcome{max-width:1048px;margin:20px auto 14px;padding:clamp(22px,5vw,38px);border-radius:25px;overflow:hidden;position:relative}.welcome:after{content:'✦';position:absolute;right:8%;top:12%;font-size:80px;color:#f6c85f18}.eyebrow{color:var(--mint);font-size:10px;font-weight:800;letter-spacing:1.8px}.welcome h1{max-width:760px;margin:10px 0;font-size:clamp(26px,5vw,43px);line-height:1.22;letter-spacing:-1px}.welcome h1 em{color:var(--gold);font-style:normal}.welcome p{color:#c1cce0}.level-line{display:flex;justify-content:space-between;gap:12px;margin:20px 0 8px;font-size:12px;font-weight:700}.progress{height:8px;overflow:hidden;border-radius:20px;background:#ffffff17}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--gold))}
+.layout{max-width:1080px;margin:22px auto;padding:0 16px}.panel{padding:clamp(16px,3vw,25px);margin-bottom:18px;border-radius:23px}.speaking-studio-launch{max-width:1080px;margin:15px auto 22px;padding:0 16px}.studio-launch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.studio-launch-card{display:flex;align-items:center;gap:12px;min-width:0;padding:16px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,#1d2b49,#111a2e);color:var(--text);text-align:left;box-shadow:0 12px 30px #0003}.studio-launch-icon{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#7969f7,#3c8acb);font-size:24px}.studio-launch-card b{display:block;font-size:13px}.studio-launch-card small{display:block;margin-top:3px;color:var(--muted);font-size:11px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:26px 2px 12px}.section-head h2{margin:0;font-size:clamp(18px,3vw,23px)}.section-head p{margin:0;color:var(--muted);font-size:12px}.roadmap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-bottom:18px}.stage{min-width:0;padding:14px 11px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#17233b,#10182a);color:#eaf0ff;text-align:left;font-size:12px;font-weight:800;line-height:1.5}.stage.active{border:1px solid var(--gold);background:linear-gradient(145deg,#493a24,#1b2234);box-shadow:0 0 0 2px #f6c85f19}
+.lesson-area{padding:20px}.lesson-area h2{margin:5px 0 10px}.lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.lesson-card{min-width:0;padding:16px;border-radius:17px;margin:12px 0}.lesson-card h3{margin:0 0 12px;font-size:15px}.phrase{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.phrase small{display:block;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:10px 15px;margin:5px 5px 5px 0;border:1px solid transparent;border-radius:13px;font-size:12px;font-weight:800}.primary{background:linear-gradient(135deg,#8e80ff,#5a76df);color:white}.gold{background:linear-gradient(135deg,#f6d77c,#e8a942);color:#20243a}.outline{border-color:#ffffff25;background:#ffffff0a;color:#eaf0ff}
+.word-bank{display:flex;flex-wrap:wrap;gap:8px}.word{padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#ffffff0c;color:var(--text)}.word:disabled{opacity:.35}.quiz-question{padding:12px 0;border-bottom:1px solid var(--line)}.quiz-question label{display:block;padding:5px;color:#dce4f7}
+.coach{padding:20px}.coach-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.coach-top span{color:var(--mint);font-size:12px}.chat{height:250px;overflow:auto;margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:16px;background:#080f20}.bubble{max-width:88%;padding:12px 14px;margin:8px 0;border:1px solid var(--line);border-radius:15px;background:#1a2943}.bubble p{margin:5px 0 0}.user-bubble{margin-left:auto;background:#403a2a}.chat-form{display:flex;gap:9px}.chat-form input{flex:1;min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:13px;background:#080f20;color:var(--text)}.coach-tools{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+footer{padding:25px 15px;text-align:center;color:#7888a6;font-size:11px}
+.spoken-guru{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#293b65,#111a2e 62%);border:1px solid var(--line);border-radius:25px}.guru-call-head{display:flex;align-items:center;gap:15px}.guru-call-head h2{margin:0;font-size:20px}.guru-call-head p{margin:3px 0;color:var(--mint);font-size:12px;font-weight:800}.guru-call-head small{color:var(--muted);font-size:11px}
+.guru-avatar{position:relative;display:grid;place-items:center;flex:0 0 65px;width:65px;height:65px;border-radius:22px;background:linear-gradient(145deg,#897bff,#36a9c6);box-shadow:0 0 35px #786aff55}.guru-avatar span{font-size:31px}.guru-avatar i{position:absolute;right:-3px;bottom:-3px;width:17px;height:17px;border:3px solid #17233b;border-radius:50%;background:#77849a}.spoken-guru[data-state="listening"] .guru-avatar i{background:var(--mint);box-shadow:0 0 0 6px #4ee0b033}.spoken-guru[data-state="thinking"] .guru-avatar i{background:var(--gold)}.spoken-guru[data-state="speaking"] .guru-avatar i{background:#62a6ff;box-shadow:0 0 0 6px #62a6ff33}
+.guru-wave{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;height:185px;margin:22px auto 18px;overflow:hidden;border:1px solid #ffffff10;border-radius:25px;background:radial-gradient(circle at center,#6c63d52c,transparent 52%),linear-gradient(135deg,#0b1326,#131f39)}.guru-wave:before,.guru-wave:after{content:'';position:absolute;left:50%;top:50%;width:125px;height:125px;border:1px solid #8d80ff55;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 35px #8174ff24,inset 0 0 25px #8174ff12}.guru-wave:after{width:160px;height:160px;border-color:#4ee0b033}.guru-wave i{z-index:1;display:block;width:5px;height:13px;border-radius:10px;background:linear-gradient(var(--mint),#8e80ff);box-shadow:0 0 12px #4ee0b088}.spoken-guru[data-state="listening"] .guru-wave i,.spoken-guru[data-state="speaking"] .guru-wave i{animation:orbWave .55s ease-in-out infinite alternate}.guru-wave i:nth-child(2n){animation-delay:.12s}.guru-wave i:nth-child(3n){animation-delay:.23s}.guru-wave i:nth-child(4n){animation-delay:.31s}@keyframes orbWave{to{height:65px;filter:brightness(1.5)}}
+.guru-controls{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px;margin:15px 0}.guru-controls .btn{width:100%;min-height:49px;margin:0;border-radius:15px}.guru-start{background:linear-gradient(135deg,#23c996,#118866);color:#041b18;box-shadow:0 9px 25px #23c99630}.guru-start:disabled{opacity:.5}.handsfree{grid-column:1/-1;color:var(--muted);font-size:11px;text-align:center}
+.guru-settings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:17px 0}.guru-settings label{display:grid;gap:7px;min-width:0;color:#b8c5dc;font-size:11px;font-weight:800}.guru-settings select{width:100%;min-width:0;padding:11px 10px;border:1px solid var(--line);border-radius:13px;background:#0b1427;color:#f1f5ff;font-size:12px}
+.guru-transcript-toggle{margin-top:15px;border:1px solid var(--line);border-radius:15px;background:#0b1427;overflow:hidden}.guru-transcript-toggle summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 15px;cursor:pointer;list-style:none;color:#eaf0ff;font-size:12px;font-weight:800}.guru-transcript-toggle summary::-webkit-details-marker{display:none}.guru-transcript-toggle summary:after{content:'＋';color:var(--gold);font-size:18px}.guru-transcript-toggle[open] summary:after{content:'−'}.guru-transcript-toggle summary span{margin-left:auto;color:var(--mint);font-size:10px}.guru-transcript{padding:0 13px 13px}.transcript-title{padding:8px 0;color:#aebbd3;font-size:11px;font-weight:800}.guru-chat{height:210px;overflow:auto;padding:7px 2px}.guru-message{max-width:88%;padding:11px 13px;margin:8px 0;border:1px solid var(--line);border-radius:14px;background:#1b2a45}.guru-message p{margin:4px 0 0;font-size:13px}.guru-user{margin-left:auto;background:#3a3457}.correction-card{padding:12px;margin-top:10px;border:1px solid #ef9a8977;border-left:4px solid #ff8879;border-radius:12px;background:#3b2530}.correction-card b{display:block}.correction-card .wrong{color:#ff9b92}.correction-card .right{color:var(--mint)}.guru-privacy{margin:14px 0 0;color:#8292ae;font-size:10px}.spoken-guru button:disabled{cursor:not-allowed;opacity:.5}
+.voice-dashboard{max-width:900px;margin:16px auto;padding:0 16px}.voice-dashboard-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 15px;border:1px solid var(--line);border-radius:15px;background:#111a2e}.voice-back{border:0;background:transparent;color:var(--text);font-weight:700}.voice-live-dot{color:var(--mint)}.voice-screen-title{text-align:center;margin:22px 0}.voice-screen-title>span{font-size:30px}.voice-screen-title h1{margin:4px;font-size:24px}.voice-screen-title p{margin:0;color:var(--muted);font-size:12px}
+.z2h-back{margin:8px 0 4px}body.z2h-focus .topbar,body.z2h-focus .welcome,body.z2h-focus .speaking-studio-launch,body.z2h-focus #roadmap,body.z2h-focus .section-head:not(.z2h-active-head),body.z2h-focus #lessonArea,body.z2h-focus footer{display:none!important}body.z2h-focus .layout{max-width:650px;margin:10px auto}body.z2h-focus .z2h-back{display:inline-flex!important}body.z2h-focus .guru-settings,body.z2h-focus .guru-transcript-toggle,body.z2h-focus .guru-privacy,body.z2h-focus #testVoice,body.z2h-focus .handsfree{display:none!important}body.z2h-focus .guru-controls{grid-template-columns:1fr;max-width:390px;margin:16px auto}body.z2h-focus .guru-call-head{justify-content:center;text-align:center;flex-direction:column}body.z2h-focus .guru-wave{height:210px;margin:24px 0}body.z2h-focus .coach .chat,body.z2h-focus .coach .chat-form,body.z2h-focus #voiceMode{display:none!important}body.z2h-focus .coach-top{justify-content:center;font-size:18px}body.z2h-focus .coach-tools{justify-content:center}body.z2h-focus #chatMic{width:100%;max-width:360px;min-height:55px;background:linear-gradient(135deg,#23c996,#118866);color:#061b18;border:0}
+@media(max-width:700px){.welcome{margin:13px 12px;padding:22px 18px}.layout{margin:14px auto;padding:0 12px}.roadmap{grid-template-columns:repeat(2,minmax(0,1fr))}.lesson-grid{grid-template-columns:1fr}.guru-settings{grid-template-columns:repeat(2,minmax(0,1fr))}.guru-controls{grid-template-columns:1fr 1fr}.guru-controls .guru-start{grid-column:1/-1}.guru-wave{height:155px}.topbar{padding:10px 13px}.top-stats{justify-content:flex-end}.top-stats span{font-size:10px;padding:6px 8px}}
+@media(max-width:420px){.topbar{align-items:flex-start}.brand-mark{width:40px;height:40px}.top-stats{max-width:150px}.studio-launch-grid{gap:9px}.studio-launch-card{padding:12px 9px;gap:8px}.studio-launch-icon{width:42px;height:42px;flex-basis:42px;font-size:21px}.studio-launch-card b{font-size:11px}.section-head{align-items:flex-start;flex-direction:column;gap:2px}.guru-controls{grid-template-columns:1fr 1fr}.guru-controls .guru-start{grid-column:1/-1}.guru-wave{height:140px}.guru-wave:before{width:105px;height:105px}.guru-wave:after{width:138px;height:138px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Z2H inline CSS reliability + requested premium dark layout */
+:root{--bg:#0b1120}
+html,body{background:#0b1120!important;color:#fff!important}
+body{background:#0b1120!important;color:#fff!important}
+.spoken-guru{background:#1e293b!important;border:1px solid #334155!important;border-radius:24px!important;padding:24px!important}
+.guru-settings{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+.guru-settings label{width:100%;min-width:0;color:#fff!important}
+.guru-settings select{width:100%!important;min-width:0!important;background:#0f172a!important;color:#fff!important;border:1px solid #475569!important;border-radius:13px!important;padding:13px 12px!important}
+.guru-controls{display:flex!important;flex-wrap:wrap!important;gap:12px!important}
+.guru-controls .btn{flex:1 1 100%!important;width:100%!important;min-height:52px!important;border-radius:999px!important;font-size:14px!important}
+.guru-start{background:linear-gradient(135deg,#22c55e,#059669)!important;color:#fff!important}
+#testVoice{background:linear-gradient(135deg,#6366f1,#8b5cf6)!important;color:#fff!important;border:0!important}
+#guruStop{background:linear-gradient(135deg,#ef4444,#b91c1c)!important;color:#fff!important;border:0!important}
+.guru-transcript-toggle{background:#0f172a!important;border:1px solid #475569!important;border-radius:16px!important}
+.guru-transcript-toggle summary{min-height:48px!important;border-radius:15px!important;color:#fff!important}
+@media(min-width:600px){.guru-controls{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}.guru-controls .btn{flex:auto!important}.guru-settings{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:480px){.spoken-guru{padding:18px!important}.guru-settings{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.guru-settings select{font-size:11px!important;padding:11px 8px!important}}
+
+</style></head>
 <body><header class="topbar"><a class="brand" href="#"><span class="brand-mark">Z2H</span><span>Z2H <b>ENGLISH</b><small>ZERO TO HERO</small></span></a><div class="top-stats"><span id="xp">0 XP</span><span id="streak">🔥 1 day</span><span id="rank">Zero</span></div></header><section class="welcome panel"><p class="eyebrow">YOUR ENGLISH JOURNEY STARTS HERE</p><h1>सीखो। बोलो। <em>आत्मविश्वास बढ़ाओ।</em></h1><p>अपना स्तर चुनें और रोज़ अभ्यास करें।</p><div class="level-line"><span id="levelLabel">Zero Level</span><span id="progressText">0% completed</span></div><div class="progress"><i id="progressBar"></i></div></section><section class="speaking-studio-launch" aria-label="Speaking Studio">
  
  <div class="studio-launch-grid">
@@ -32,4 +79,155 @@
 <div class="guru-settings"><label>Roleplay Scene<select id="guruScenario"><option value="restaurant">Restaurant</option><option value="shopping">Shopping</option><option value="doctor">Doctor</option><option value="office">Office</option></select></label><label>Practice Mode<select id="guruMode"><option value="zero">Zero Level · Daily Intro</option><option value="routine">Daily Routine & Casual Talk</option><option value="interview">Job Interview Practice</option><option value="roleplay">Real-Life Roleplay</option><option value="free">Free Talk</option></select></label><label>Voice Speed<select id="guruSpeed"><option value=".78">Slow</option><option value="1" selected>Normal</option><option value="1.2">Fast</option></select></label><label>Accent<select id="guruAccent"><option value="in">Indian English</option><option value="us">US English</option><option value="uk">UK English</option></select></label></div>
 <details class="guru-transcript-toggle"><summary>💬 Show / Hide Text <span id="guruEngine">Gemini AI</span></summary><div class="guru-transcript"><div class="transcript-title">Live Conversation</div><div id="guruChat" class="guru-chat" aria-live="polite"><div class="guru-message guru-reply"><b>Guru</b><p>Namaste! Let’s start with a simple introduction. What is your name?</p></div></div><div id="guruCorrection" class="correction-card" hidden></div></div></details>
 
-<p class="guru-privacy">माइक केवल कॉल के दौरान सुनता है। Speech recognition browser support और internet availability पर निर्भर करती है।</p></section><button class="btn outline z2h-back" type="button" data-z2h-back hidden>← वापस Home</button><section class="section-head"><h2>Z2H Speaking Coach</h2><p>बोलकर English conversation practice</p></section><section class="coach panel" id="speakingCoach"><div class="coach-top"><b>Z2H Coach · Practice Partner</b><span>● Ready</span></div><div class="chat" id="chat" aria-live="polite"><div class="bubble coach-bubble"><b>Coach</b><p>Hello! अपना नाम बताइए: “My name is …”</p></div></div><form id="chatForm" class="chat-form"><input id="chatInput" placeholder="Type your English sentence…" aria-label="Your message"><button class="btn primary">Send ➤</button></form><div class="coach-tools"><button class="btn outline" id="chatMic" type="button">🎙️ माइक से बोलें</button><button class="btn gold" id="voiceMode" type="button" aria-pressed="true">🔊 Voice Reply: ON</button></div></section></main><footer>© Z2H English · Learn at your pace, speak with confidence.</footer><script src="script.js?v=gemini-fast-fallback-8s-20261229"></script></body></html>
+<p class="guru-privacy">माइक केवल कॉल के दौरान सुनता है। Speech recognition browser support और internet availability पर निर्भर करती है।</p></section><button class="btn outline z2h-back" type="button" data-z2h-back hidden>← वापस Home</button><section class="section-head"><h2>Z2H Speaking Coach</h2><p>बोलकर English conversation practice</p></section><section class="coach panel" id="speakingCoach"><div class="coach-top"><b>Z2H Coach · Practice Partner</b><span>● Ready</span></div><div class="chat" id="chat" aria-live="polite"><div class="bubble coach-bubble"><b>Coach</b><p>Hello! अपना नाम बताइए: “My name is …”</p></div></div><form id="chatForm" class="chat-form"><input id="chatInput" placeholder="Type your English sentence…" aria-label="Your message"><button class="btn primary">Send ➤</button></form><div class="coach-tools"><button class="btn outline" id="chatMic" type="button">🎙️ माइक से बोलें</button><button class="btn gold" id="voiceMode" type="button" aria-pressed="true">🔊 Voice Reply: ON</button></div></section></main><footer>© Z2H English · Learn at your pace, speak with confidence.</footer><script>
+// Z2H English starter: bilingual speaking practice and expandable lesson data.
+const $=id=>document.getElementById(id);
+const lessons={
+zero:{label:"LEVEL 1 · ZERO",title:"Lesson 1: Greetings — अभिवादन",intro:"आज आप अभिवादन और अपना परिचय देना सीखेंगे।",phrases:[["Hello!","नमस्ते!"],["Good morning.","सुप्रभात।"],["How are you?","आप कैसे हैं?"],["I am fine, thank you.","मैं ठीक हूँ, धन्यवाद।"],["My name is Rahul.","मेरा नाम राहुल है।"]],words:["My","name","is","Rahul"],answer:"My name is Rahul",quiz:[["Good morning का अर्थ?",["सुप्रभात","शुभ रात्रि","धन्यवाद"],0,"Good morning = सुप्रभात।"],["I ___ fine.",["is","am","are"],1,"I के साथ am आता है।"],["How are you? कब बोलते हैं?",["हालचाल पूछने","विदा लेने","माफी माँगने"],0,"यह हालचाल पूछने का वाक्य है।"],["My name is का अर्थ?",["मेरा घर","मेरा नाम है","मैं ठीक हूँ"],1,"My name is = मेरा नाम है।"],["You के साथ कौन-सा verb?",["is","am","are"],2,"You के साथ are आता है।"]]},
+beginner:{label:"LEVEL 2 · BEGINNER",title:"Lesson 1: Simple Present",intro:"रोज़ की आदतों के बारे में बोलना सीखें।",phrases:[["I study every day.","मैं रोज़ पढ़ता हूँ।"],["She works in a bank.","वह बैंक में काम करती है।"],["Do you speak English?","क्या आप अंग्रेज़ी बोलते हैं?"]],words:["I","study","English","every","day"],answer:"I study English every day",quiz:[["I ___ English.",["study","studies","studying"],0,"I के साथ base verb आती है।"],["He ___ to school.",["go","goes","going"],1,"He के साथ goes।"],["Do you study? का अर्थ?",["क्या तुम पढ़ते हो","तुम पढ़ोगे","तुम पढ़ रहे थे"],0,"Do you study? वर्तमान आदत पूछता है।"],["She ___ tea.",["like","likes","liking"],1,"She के साथ likes।"],["Simple Present किसके लिए?",["आदत","अभी जारी काम","बीता कल"],0,"आदत और सामान्य तथ्य।"]]},
+intermediate:{label:"LEVEL 3 · INTERMEDIATE",title:"Natural Conversation",intro:"बातचीत को सहज और स्वाभाविक बनाइए।",phrases:[["Could you please explain that?","क्या आप समझा सकते हैं?"],["Let me think for a moment.","मुझे थोड़ा सोचने दें।"],["That makes sense.","यह बात समझ में आती है।"]],words:["Could","you","please","help","me"],answer:"Could you please help me",quiz:[["विनम्र अनुरोध?",["Help me!","Could you help me, please?","You help."],1,"Could you…please विनम्र है।"],["Let me think का अर्थ?",["मुझे सोचने दें","मुझे जाने दें","मुझे बताने दें"],0,"सोचने के लिए समय माँगना।"],["That makes sense?",["समझ में आता है","बहुत महँगा","गलत है"],0,"यह तर्कसंगत है।"],["Interview में बेहतर?",["Give me job","Thank you for having me","What's up"],1,"यह professional है।"],["Could का प्रयोग?",["polite request","plural only","past only"],0,"Could से विनम्र अनुरोध होता है।"]]},
+hero:{label:"LEVEL 4 · HERO",title:"Expressing an Opinion",intro:"अपनी राय स्पष्ट और प्रभावशाली ढंग से रखें।",phrases:[["In my opinion, practice is essential.","मेरी राय में अभ्यास ज़रूरी है।"],["I see your point, however…","मैं आपकी बात समझता हूँ, हालांकि…"],["Let me elaborate.","मुझे विस्तार से बताने दें।"]],words:["In","my","opinion","practice","matters"],answer:"In my opinion practice matters",quiz:[["Elaborate का अर्थ?",["विस्तार से बताना","छोड़ देना","जल्दी करना"],0,"Elaborate = विस्तार से बताना।"],["I see your point का अर्थ?",["मैं सहमत नहीं","मैं आपकी बात समझता हूँ","मुझे नहीं पता"],1,"यह दूसरे का दृष्टिकोण स्वीकारता है।"],["Essential का अर्थ?",["अनावश्यक","ज़रूरी","आसान"],1,"Essential = आवश्यक।"],["In my opinion का प्रयोग?",["राय देने","माफी","विदाई"],0,"अपनी राय बताने के लिए।"],["However का अर्थ?",["इसलिए","हालांकि","क्योंकि"],1,"However = हालांकि।"]]}
+};
+let stage="zero",picked=[],xp=Number(localStorage.getItem("z2h_xp")||0),done=JSON.parse(localStorage.getItem("z2h_done")||"[]"),voiceOn=true;
+function rank(){return xp>=300?"Hero":xp>=160?"Advanced":xp>=80?"Intermediate":xp>=20?"Beginner":"Zero"}
+function stats(){$("xp").textContent=xp+" XP";$("rank").textContent=rank();$("levelLabel").textContent=rank()+" Level";$("progressText").textContent=Math.round(done.length/4*100)+"% completed";$("progressBar").style.width=(done.length/4*100)+"%"}
+function render(s){stage=s;picked=[];let d=lessons[s];document.querySelectorAll(".stage").forEach(b=>b.classList.toggle("active",b.dataset.stage===s));$("lessonEyebrow").textContent=d.label;$("lessonTitle").textContent=d.title;$("lessonIntro").textContent=d.intro;$("learnContent").innerHTML=d.phrases.map(([e,h])=>'<div class="phrase"><div><b>'+e+'</b><small>'+h+'</small></div><button class="outline" data-say="'+e+'">🔊</button></div>').join("");$("speakContent").innerHTML=d.phrases.map(([e,h])=>'<div class="phrase"><div><b>'+e+'</b><small>'+h+'</small></div><button class="outline" data-say="'+e+'">▶</button></div>').join("");document.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>say(b.dataset.say));$("wordBank").innerHTML=d.words.map((w,i)=>'<button class="word" data-w="'+i+'">'+w+'</button>').join("");document.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{picked.push(+b.dataset.w);b.disabled=true;$("sentenceAnswer").textContent=picked.map(i=>d.words[i]).join(" ")});$("sentenceAnswer").textContent="आपका वाक्य यहाँ बनेगा…";$("builderFeedback").textContent="";$("quizContent").innerHTML=d.quiz.map((q,i)=>'<div class="quiz-question"><b>'+(i+1)+'. '+q[0]+'</b>'+q[1].map((a,j)=>'<label><input type="radio" name="q'+i+'" value="'+j+'"> '+a+'</label>').join("")+'<p id="why'+i+'"></p></div>').join("");$("quizResult").textContent=""}
+async function waitForVoices(){if(!("speechSynthesis" in window))return [];let voices=window.speechSynthesis.getVoices();if(voices.length)return voices;await new Promise(resolve=>{let settled=false;const done=()=>{if(settled)return;settled=true;resolve()};window.speechSynthesis.addEventListener?.("voiceschanged",done,{once:true});setTimeout(done,1000)});return window.speechSynthesis.getVoices()}
+function speakText(text,lang="en-US",rate=.9){return new Promise(async resolve=>{if(!("speechSynthesis"in window)||typeof SpeechSynthesisUtterance==="undefined"){resolve(false);return}try{const synth=window.speechSynthesis;synth.cancel();const voices=await waitForVoices();const u=new SpeechSynthesisUtterance(String(text));u.lang=lang;u.rate=rate;u.volume=1;const voice=voices.find(v=>v.lang.toLowerCase()===lang.toLowerCase())||voices.find(v=>v.lang.toLowerCase().startsWith(lang.slice(0,2).toLowerCase()));if(voice)u.voice=voice;let done=false;const finish=ok=>{if(done)return;done=true;resolve(ok)};u.onend=()=>finish(true);u.onerror=()=>finish(false);synth.speak(u)}catch(e){resolve(false)}})}
+function say(t){const lang=({in:"en-IN",us:"en-US",uk:"en-GB"})[$("guruAccent")?.value]||"en-US";return speakText(t,lang,.9)}
+const GEMINI_KEY_STORAGE="z2h_gemini_key";
+function getGeminiKey(){let key=localStorage.getItem(GEMINI_KEY_STORAGE)||"";if(!key){key=localStorage.getItem("z2h_gemini_api_key")||"";if(key)localStorage.setItem(GEMINI_KEY_STORAGE,key)}return key}
+async function askGemini(userText,systemInstruction,history=[]){
+ const key=getGeminiKey();
+ if(!key)throw new Error("Gemini API Key इस ब्राउज़र में उपलब्ध नहीं है।");
+ const contents=[...history,{role:"user",parts:[{text:userText}]}];
+ const models=["gemini-3.8-flash","gemini-3.5-flash-lite"];
+ let lastError="Gemini अभी व्यस्त है।";
+ for(const model of models){
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),8000);
+  try{
+   const url="https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent?key="+encodeURIComponent(key);
+   const response=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},signal:controller.signal,body:JSON.stringify({system_instruction:{parts:[{text:systemInstruction}]},contents,generationConfig:{maxOutputTokens:700}})});
+   let data={};try{data=await response.json()}catch(e){throw new Error("Gemini ने valid JSON response नहीं दिया।")}
+   if(!response.ok){
+    lastError=data.error?.message||("Gemini API Error: HTTP "+response.status);
+    if(response.status===429||response.status===503)continue;
+    throw new Error(lastError);
+   }
+   const reply=data.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("").trim();
+   if(!reply)throw new Error(data.promptFeedback?.blockReason?"Gemini response blocked: "+data.promptFeedback.blockReason:"Gemini से खाली जवाब मिला।");
+   return reply;
+  }catch(err){
+   lastError=err?.name==="AbortError"?"जवाब आने में 8 सेकंड से अधिक लगे।":(err?.message||String(err));
+   if(!/429|503|overload|high demand|resource exhausted|fetch|network|15 सेकंड/i.test(lastError))throw err;
+  }finally{clearTimeout(timer)}
+ }
+ throw new Error("Gemini के दोनों मॉडल अभी जवाब नहीं दे पा रहे हैं। कुछ सेकंड बाद दोबारा बोलें। ("+lastError+")");
+}
+function initGeminiSettings(){const badge=$("guruEngine");if(badge)badge.textContent=getGeminiKey()?"Gemini AI · Connected":"Gemini AI";}
+
+initGeminiSettings();
+$("listenAll").onclick=()=>{let a=lessons[stage].phrases.map(x=>x[0]),i=0;function n(){if(i<a.length){let u=new SpeechSynthesisUtterance(a[i++]);u.lang="en-US";u.rate=.86;u.onend=n;speechSynthesis.speak(u)}}speechSynthesis.cancel();n()};
+$("clearSentence").onclick=()=>render(stage);$("checkSentence").onclick=()=>{$("builderFeedback").textContent=picked.map(i=>lessons[stage].words[i]).join(" ").toLowerCase()===lessons[stage].answer.toLowerCase()?"शानदार! सही वाक्य।":"फिर कोशिश करें।"};
+$("submitQuiz").onclick=()=>{let d=lessons[stage],score=0;d.quiz.forEach((q,i)=>{let v=document.querySelector('input[name="q'+i+'"]:checked'),ok=v&&+v.value===q[2];if(ok)score++;$("why"+i).textContent=(ok?"✓ सही! ":"सही जवाब: "+q[1][q[2]]+". ")+q[3]});$("quizResult").textContent="आपका स्कोर: "+score+"/5"};
+$("completeLesson").onclick=()=>{if(!done.includes(stage)){done.push(stage);xp+=20;localStorage.setItem("z2h_xp",xp);localStorage.setItem("z2h_done",JSON.stringify(done));stats()}};
+document.querySelectorAll(".stage").forEach(b=>b.onclick=()=>{render(b.dataset.stage);const area=$("lessonArea");area.hidden=false;area.scrollIntoView({behavior:"smooth",block:"start"})});
+async function feedback(raw){bubble("user","<b>You</b><p>"+safe(raw)+"</p>");const system="You are Z2H Speaking Coach, a friendly English speaking coach for Indian learners. Understand any user message. Reply in short, natural spoken English. If there is a grammar mistake, gently show the corrected sentence first, briefly explain the correction in simple English, then answer naturally and ask one simple follow-up question. Keep it encouraging and concise.";try{const ai=await askGemini(raw,system);bubble("coach","<b>Gemini Coach</b><p>"+safe(ai).replace(/\n/g,"<br>")+"</p>");await say(ai)}catch(err){bubble("coach","<b>Gemini Error</b><p style='color:#dc2626'>"+safe(err.message)+"</p>")}}
+function safe(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}function bubble(w,h){let d=document.createElement("div");d.className="bubble "+(w==="user"?"user-bubble":"coach-bubble");d.innerHTML=h;$("chat").appendChild(d);$("chat").scrollTop=$("chat").scrollHeight}
+$("chatForm").onsubmit=e=>{e.preventDefault();let v=$("chatInput").value.trim();if(v){$("chatInput").value="";feedback(v)}};
+$("voiceMode").onclick=()=>{voiceOn=true;$("voiceMode").textContent="🔊 Voice Reply: ON";$("voiceMode").setAttribute("aria-pressed","true")};
+function listen(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$("speechStatus").textContent="इस browser में voice recognition उपलब्ध नहीं है। Chrome में कोशिश करें।";return}let r=new SR();r.lang="en-US";r.interimResults=false;r.onstart=()=>$("speechStatus").textContent="सुन रहा हूँ… अंग्रेज़ी में बोलिए।";r.onresult=e=>{let t=e.results[0][0].transcript;$("speechStatus").textContent="आपने कहा: "+t;if($("chatMic").dataset.mode==="chat")feedback(t);else $("chatInput").value=t};r.onerror=e=>$("speechStatus").textContent="माइक समस्या: "+e.error;r.start()}
+$("micBtn").onclick=()=>{ $("chatMic").dataset.mode="lesson";listen()};$("chatMic").onclick=()=>{ $("chatMic").dataset.mode="chat";listen()};
+stats();render("zero");
+/* Z2H SPOKEN GURU — Gemini-only voice conversation with five-turn context. */
+(()=>{
+ const root=document.getElementById("spokenGuru"); if(!root)return;
+ const el=id=>document.getElementById(id), SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ let callActive=false,recognition=null,listening=false,speaking=false,processing=false,restartTimer=null,chatHistory=[];
+ function setState(s,msg){root.dataset.state=s;const map={ready:"कॉल शुरू करने के लिए तैयार",listening:"आप बोलिए 🎙️",thinking:"Gemini जवाब तैयार कर रहा है…",speaking:"Guru बोल रहे हैं 🔊"};el("guruState").textContent=msg||map[s];el("guruHint").textContent=s==="listening"?"माइक चालू है — अंग्रेज़ी में बोलिए।":s==="speaking"?"Guru की बात सुनिए…":" "}
+ function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+ function bubble(who,txt,isError=false){const d=document.createElement("div");d.className="guru-message "+(who==="You"?"guru-user":"guru-reply")+(isError?" guru-error":"");const b=document.createElement("b");b.textContent=who;const p=document.createElement("p");p.textContent=txt;if(isError){p.style.color="#dc2626";p.style.fontWeight="700"}d.append(b,p);el("guruChat").append(d);el("guruChat").scrollTop=el("guruChat").scrollHeight}
+ function stopMic(){if(restartTimer){clearTimeout(restartTimer);restartTimer=null}if(recognition){try{recognition.abort()}catch(e){}recognition=null}listening=false}
+ function speak(text){stopMic();speaking=true;setState("speaking");const lang=({in:"en-IN",us:"en-US",uk:"en-GB"})[el("guruAccent")?.value]||"en-IN";return speakText(text,lang,Number(el("guruSpeed")?.value||1)).then(ok=>{speaking=false;if(!ok)setState("ready","Voice playback उपलब्ध नहीं हो पाया।");return ok})}
+ async function handleSpeech(text){if(!callActive||processing)return;processing=true;stopMic();setState("thinking");bubble("You",text);
+  const system="You are Z2H Spoken Guru, a friendly English tutor. Reply naturally to what the user said. Answer the actual question directly; never use canned or unrelated replies. If the user asks for a story, tell a complete engaging short story in simple English (about 120-180 words), then ask one relevant follow-up question. For ordinary conversation, use 2-3 short spoken English sentences. Use the recent conversation history to maintain context. If the user asks for an explanation, explain clearly in simple English.";
+  try{let reply=await askGemini(text,system,chatHistory.slice(-8));const generic=/^(that's interesting|that is interesting|i understand|tell me something|can you tell me more)[.!? ]*$/i.test(reply.trim())||/that's interesting[.! ]+tell me something/i.test(reply.trim());if(generic){const retrySystem=system+" Your previous draft was generic and did not respond to the user's actual words. Rewrite it with a concrete, specific response and a follow-up question that uses the user's exact topic. Do not use any generic filler.";reply=await askGemini(text,retrySystem,chatHistory.slice(-8))}chatHistory.push({role:"user",parts:[{text}]},{role:"model",parts:[{text:reply}]});chatHistory=chatHistory.slice(-8);bubble("Guru",reply);await speak(reply)}
+  catch(err){const message=err?.message||"Unknown Gemini API error";bubble("Gemini API Error",message,true);setState("ready","Gemini Error: "+message)}
+  finally{processing=false;if(callActive){restartTimer=setTimeout(()=>{restartTimer=null;startListening()},700)}}
+ }
+ function startListening(){if(!callActive||speaking||processing||listening)return;if(!SR){setState("ready","इस browser में Speech Recognition उपलब्ध नहीं है। Android Chrome में खोलें।");return}
+  try{const r=new SR();recognition=r;r.lang="en-IN";r.continuous=false;r.interimResults=false;r.onstart=()=>{listening=true;setState("listening")};r.onresult=e=>{const spoken=e.results?.[0]?.[0]?.transcript?.trim();if(spoken)handleSpeech(spoken)};r.onerror=e=>{listening=false;if(!callActive)return;setState("ready","माइक समस्या: "+e.error+" — Microphone permission और internet जाँचें।");if(e.error!=="not-allowed"&&e.error!=="service-not-allowed")restartTimer=setTimeout(()=>{restartTimer=null;startListening()},1000)};r.onend=()=>{listening=false;if(recognition===r)recognition=null;if(callActive&&!processing&&!speaking&&!restartTimer)restartTimer=setTimeout(()=>{restartTimer=null;startListening()},600)};r.start()}
+  catch(e){listening=false;setState("ready","माइक चालू नहीं हुआ। Chrome में Microphone permission Allow करें।")}
+ }
+ async function startCall(){if(callActive)return;callActive=true;chatHistory=[];el("guruStart").disabled=true;el("guruStop").disabled=false;setState("thinking","Gemini कॉल शुरू हो रही है…");if("speechSynthesis"in window)window.speechSynthesis.cancel();const greeting="Hello! I am your Z2H Spoken Guru. How are you feeling today?";bubble("Guru",greeting);chatHistory.push({role:"model",parts:[{text:greeting}]});await speak(greeting);if(callActive){if(!SR){setState("ready","Android Chrome में Microphone permission Allow करें।");el("guruStart").disabled=false;el("guruStop").disabled=true;callActive=false;return}restartTimer=setTimeout(()=>{restartTimer=null;startListening()},400)}}
+ function endCall(){callActive=false;stopMic();processing=false;speaking=false;if("speechSynthesis"in window)speechSynthesis.cancel();el("guruStart").disabled=false;el("guruStart").textContent="📞 Start Call (बात शुरू करें)";el("guruStop").disabled=true;setState("ready","कॉल समाप्त हो गई।")}
+ el("guruStart").addEventListener("click",startCall);el("guruStop").addEventListener("click",endCall);
+ el("testVoice")?.addEventListener("click",async()=>{const b=el("testVoice");b.disabled=true;const ok=await speakText("Voice is working perfectly!",({in:"en-IN",us:"en-US",uk:"en-GB"})[el("guruAccent")?.value]||"en-IN",1);b.disabled=false;if(!ok)el("guruHint").textContent="Voice output unavailable — phone media volume और browser settings जाँचें।"});
+ el("guruMode")?.addEventListener("change",()=>{const labels={zero:"Zero Level",routine:"Daily Routine",interview:"Job Interview",roleplay:"Real-Life Roleplay",free:"Free Talk"};el("guruHint").textContent=labels[el("guruMode").value]+" mode चुना गया।"});
+ el("guruAccent")?.addEventListener("change",()=>{el("guruHint").textContent="Voice output के लिए चुना गया accent इस्तेमाल होगा।"});
+ setState("ready");
+})();
+/* Quick Access opens a clean, voice-only practice screen; Back returns home. */
+(()=>{
+ const body=document.body;
+ const guru=document.getElementById("spokenGuru");
+ const coach=document.getElementById("speakingCoach");
+ const cards=document.querySelectorAll(".quick-ai-card");
+ const back=document.querySelectorAll("[data-z2h-back]");
+ const heads=[document.getElementById("spokenGuruHeading"),coach?.previousElementSibling];
+ function open(which){
+  body.classList.add("z2h-focus");
+  const isGuru=which==="guru";
+  guru.style.display=isGuru?"block":"none";
+  coach.style.display=isGuru?"none":"block";
+  heads.forEach((h,i)=>{if(h)h.classList.toggle("z2h-active-head",i===(isGuru?0:1));});
+  back.forEach(b=>b.hidden=false);
+  (isGuru?guru:coach).scrollIntoView({behavior:"smooth",block:"start"});
+ }
+ function home(){
+  body.classList.remove("z2h-focus");
+  guru.style.display="";coach.style.display="";
+  heads.forEach(h=>h?.classList.remove("z2h-active-head"));
+  back.forEach(b=>b.hidden=true);
+  window.scrollTo({top:0,behavior:"smooth"});
+ }
+ cards[0]?.addEventListener("click",e=>{e.preventDefault();open("guru")});
+ cards[1]?.addEventListener("click",e=>{e.preventDefault();open("coach")});
+ back.forEach(b=>b.addEventListener("click",home));
+})();
+
+/* Dedicated Speaking Studio: keep both practice panels off the home page and mount them in their own screen. */
+(()=>{
+ const dashboard=document.getElementById("voiceDashboard");
+ const guru=document.getElementById("spokenGuru");
+ const coach=document.getElementById("speakingCoach");
+ const guruHead=document.getElementById("spokenGuruHeading");
+ const coachHead=coach?.previousElementSibling;
+ const guruPane=document.getElementById("voiceGuruPane");
+ const coachPane=document.getElementById("voiceCoachPane");
+ const guruMount=document.getElementById("voiceGuruMount");
+ const coachMount=document.getElementById("voiceCoachMount");
+ if(!dashboard||!guru||!coach||!guruMount||!coachMount)return;
+ /* Move the original sections immediately, so they never appear as duplicate blocks below the home screen. */
+ if(guruHead)guruMount.appendChild(guruHead);
+ guruMount.appendChild(guru);
+ if(coachHead)coachMount.appendChild(coachHead);
+ coachMount.appendChild(coach);
+ function open(which){
+  dashboard.hidden=false;
+  const isGuru=which==="guru";
+  guruPane.hidden=!isGuru;
+  coachPane.hidden=isGuru;
+  window.scrollTo(0,0);
+ }
+ function close(){
+  dashboard.hidden=true;
+  guruPane.hidden=true;
+  coachPane.hidden=true;
+  window.scrollTo(0,0);
+ }
+ document.querySelectorAll("[data-open-voice]").forEach(b=>b.addEventListener("click",()=>open(b.dataset.openVoice)));
+ document.querySelectorAll("[data-voice-home]").forEach(b=>b.addEventListener("click",close));
+})();
+</script></body></html>
