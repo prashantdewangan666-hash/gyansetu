@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#17233b"><title>Z2H English — Zero to Hero</title><style>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071a33"><title>Z2H English — Zero to Hero</title><style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 :root{color-scheme:dark;--bg:#080d1b;--panel:#121d33;--line:#ffffff1c;--text:#f3f6ff;--muted:#9ba9c2;--gold:#f6c85f;--mint:#4ee0b0;--violet:#9385ff;--shadow:0 18px 50px #0006}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#28376b 0,transparent 35%),radial-gradient(ellipse at 90% 20%,#16404a 0,transparent 30%),var(--bg);color:var(--text);font:15px/1.6 'Plus Jakarta Sans',Inter,system-ui,'Noto Sans Devanagari',sans-serif}
@@ -270,7 +270,53 @@ footer{color:#779080!important}@media(max-width:650px){.curriculum-grid{grid-tem
 .academy-insight b{display:block;font-size:20px;color:var(--gold)}
 .academy-insight small{color:var(--muted);font-size:10px}
 @media(max-width:560px){.vault-focus-list{grid-template-columns:1fr}.academy-insight-grid{grid-template-columns:1fr}.vault-word-actions button{font-size:10px}}
-</style><style id="remove-vocabulary-section">.studio-launch-card[data-open-voice="vocabulary"],#voiceVocabularyPane{display:none!important}</style></head>
+</style><style id="remove-vocabulary-section">.studio-launch-card[data-open-voice="vocabulary"],#voiceVocabularyPane{display:none!important}</style>
+<style id="z2h-navy-orange-theme">
+:root{
+ color-scheme:dark;
+ --bg:#071a33;
+ --panel:#102746;
+ --line:#ffffff24;
+ --text:#f5f8ff;
+ --muted:#aabbd0;
+ --gold:#ff922e;
+ --mint:#ff922e;
+ --violet:#ffad55;
+ --shadow:0 18px 50px #020b18aa;
+}
+body{
+ background:
+ radial-gradient(ellipse at 12% 0%,#174477 0,transparent 38%),
+ radial-gradient(ellipse at 92% 18%,#8a451d55 0,transparent 30%),
+ var(--bg);
+}
+.topbar{background:#071a33ed;border-bottom-color:#ff922e55}
+.brand-mark{background:linear-gradient(135deg,#ffb45f,#f07818);color:#10213a;box-shadow:0 8px 24px #ff922e35}
+.welcome,.panel,.lesson-card,.stage,.studio-launch-card{
+ border-color:#ffffff20;
+ background:linear-gradient(145deg,#153456f2,#0b2039f2);
+}
+.welcome:after{color:#ff922e20}
+.eyebrow,.section-head p,.guru-call-head p,.coach-top span{color:#ffad55}
+.welcome h1 em{color:#ffad55}
+.progress i{background:linear-gradient(90deg,#ff7b1b,#ffbd68)}
+.stage.active{border-color:#ff922e;background:linear-gradient(145deg,#603516,#142b49);box-shadow:0 0 0 2px #ff922e24}
+.btn.gold,.gold{background:linear-gradient(135deg,#ffb45f,#f07818);color:#10213a;border-color:#ffb45f}
+.btn.primary,.primary{background:linear-gradient(135deg,#ff9d3d,#e86b12);color:#111d31}
+.outline{border-color:#ff922e66}
+button:focus-visible,select:focus-visible,input:focus-visible{outline-color:#ff9d3d}
+.studio-launch-icon{background:linear-gradient(135deg,#ffad55,#e86b12);color:#10213a}
+.guru-avatar{background:linear-gradient(145deg,#ffad55,#e86b12);box-shadow:0 0 35px #ff922e44}
+.guru-wave{background:radial-gradient(circle at center,#ff922e24,transparent 52%),linear-gradient(135deg,#091b34,#142e4d)}
+.guru-wave:before{border-color:#ffad5577;box-shadow:0 0 35px #ff922e24,inset 0 0 25px #ff922e12}
+.guru-wave:after{border-color:#ff922e55}
+.guru-wave i{background:linear-gradient(#ffd08b,#f07818);box-shadow:0 0 12px #ff922e88}
+.guru-start{background:linear-gradient(135deg,#ffb45f,#f07818);color:#10213a;box-shadow:0 9px 25px #ff922e30}
+.spoken-guru[data-state="listening"] .guru-avatar i,.spoken-guru[data-state="speaking"] .guru-avatar i{background:#ffad55;box-shadow:0 0 0 6px #ff922e33}
+.spoken-guru[data-state="thinking"] .guru-avatar i{background:#ffd08b}
+a{accent-color:#ff922e}
+::selection{background:#ff922e66;color:#fff}
+</style></head>
 <body><header class="topbar"><a class="brand" href="#"><span class="brand-mark">Z2H</span><span>Z2H <b>ENGLISH</b><small>ZERO TO HERO</small></span></a><div class="top-stats"><span id="xp">0 XP</span><span id="streak">🔥 1 day</span><span id="rank">Zero</span></div></header><section class="welcome panel"><p class="eyebrow">YOUR ENGLISH JOURNEY STARTS HERE</p><h1>सीखो। बोलो। <em>आत्मविश्वास बढ़ाओ।</em></h1><p>Zero से शुरू करें और रोज़ अभ्यास के साथ Advanced Fluent Speaking तक पहुँचें।</p><div class="level-line"><span id="levelLabel">Zero Level</span><span id="progressText">0% completed</span></div><div class="progress"><i id="progressBar"></i></div></section>
 <section class="profile-picker panel unified-mode" id="profilePicker" aria-label="Unified learning mode">
  <div class="unified-mode-badge"><span>🚀</span><div><b>Zero to Hero — Basic to Advanced Fluent Speaking</b><small>एक ही AI मोड · आपकी मौजूदा क्षमता के अनुसार अपने आप सीखने का स्तर बदलेगा</small></div></div>
