@@ -225,7 +225,7 @@ footer{color:#779080!important}@media(max-width:650px){.curriculum-grid{grid-tem
   <div id="voiceProgressPane" class="voice-practice-pane" hidden>
    <div class="voice-screen-title"><span>📊</span><h1>My Speaking Progress</h1><p>आपकी मेहनत और 90-Day Challenge की रिपोर्ट</p></div>
    <div class="progress-report-grid"><div class="progress-report-card"><span>🎯</span><b id="reportDays">0 / 90</b><small>90-Day Challenges पूरे</small></div><div class="progress-report-card"><span>🎙️</span><b id="reportAttempts">0</b><small>AI-reviewed speaking attempts</small></div><div class="progress-report-card"><span>⏱️</span><b id="reportMinutes">0 min</b><small>अनुमानित बोलने का समय</small></div></div>
-   <div class="tool-panel progress-report-panel"><div class="progress-report-head"><b>90-Day Journey</b><strong id="reportPercent">0%</strong></div><div class="report-track"><i id="reportBar"></i></div><p id="reportMessage">आज पहला अभ्यास शुरू करें। हर छोटा प्रयास मायने रखता है।</p><div class="progress-report-head"><b>आपकी Learner Category</b><strong id="reportProfile">Beginner</strong></div><p class="progress-report-note">आपकी प्रगति इसी ब्राउज़र में सेव होती है। Accuracy या accent का अनुमान नहीं लगाया जाता; रिपोर्ट अभ्यास और पूरे किए गए दिनों पर आधारित है।</p></div>
+   <div class="tool-panel progress-report-panel"><div class="progress-report-head"><b>90-Day Journey</b><strong id="reportPercent">0%</strong></div><div class="report-track"><i id="reportBar"></i></div><p id="reportMessage">आज पहला अभ्यास शुरू करें। हर छोटा प्रयास मायने रखता है।</p><div class="progress-report-head"><b>आपका Adaptive Speaking Level</b><strong id="reportProfile">Zero to Hero</strong></div><p class="progress-report-note">आपकी प्रगति इसी ब्राउज़र में सेव होती है। Accuracy या accent का अनुमान नहीं लगाया जाता; रिपोर्ट अभ्यास और पूरे किए गए दिनों पर आधारित है।</p></div>
   </div>
  </div>
 </section>
@@ -438,7 +438,7 @@ stats();render("zero");
   if(bar)bar.textContent=labels[which]||"Speaking Studio";
   window.scrollTo(0,0);
  }
- window.openView=open;window.openVoicePane=open;
+ window.openView=open;window.openVoicePane=open;window.openSection=open;
  function close(){
   dashboard.hidden=true;
   guruPane.hidden=true;
@@ -449,7 +449,7 @@ stats();render("zero");
  document.querySelectorAll("[data-voice-home]").forEach(b=>b.addEventListener("click",close));
 })();
 
-/* Z2H 3 learner profiles + interactive speaking tools */
+/* Z2H unified Zero-to-Hero adaptive speaking tools */
 (()=>{
  const $id=id=>document.getElementById(id);
  const profileKey="z2h_learner_profile";
@@ -581,7 +581,7 @@ stats();render("zero");
  $id("shadowHear").onclick=()=>say(dayLine(day));
  $id("shadowMic").onclick=async()=>{try{const raw=await listenOnce($id("shadowStatus"));if(!raw)return;const expected=dayLine(day);const fb=await aiFeedback(raw,"Shadowing practice","Target sentence: "+expected+". Compare the learner's spoken sentence with the target. Comment on missing words, clarity and natural rhythm. Do not claim to measure accent acoustically.");$id("shadowFeedback").textContent="Target: "+expected+"\n"+fb;await say(fb)}catch(e){$id("shadowFeedback").textContent=e.message}};
  $id("dayComplete").onclick=()=>{if(!dayDone.includes(day)){dayDone.push(day);localStorage.setItem("z2h_90_done",JSON.stringify(dayDone))}renderDays();renderProgress()};renderDays();renderProgress();
- /* Apply the chosen learner profile to the existing live Gemini call without changing its API/key plumbing. */
+ /* Keep the single adaptive Zero-to-Hero profile active for all existing speaking tools. */
  window.z2hLearnerProfile=()=>profile;
 })();
 
