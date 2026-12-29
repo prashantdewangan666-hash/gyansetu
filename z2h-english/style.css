@@ -22,3 +22,33 @@
 .quick-ai-card small{display:block;margin-top:4px;color:var(--muted);font-size:11px;line-height:1.35}
 .quick-ai-arrow{margin-left:auto;font-size:25px;color:#b48731}
 @media(max-width:520px){.quick-ai-grid{grid-template-columns:1fr}.quick-ai-card{padding:13px}}
+
+/* Compact two-card quick access and focused voice screens */
+.quick-ai-section{margin:14px 0 20px}
+.quick-ai-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.quick-ai-heading h2{font-size:17px}
+.quick-ai-heading p{display:none}
+.quick-ai-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.quick-ai-card{padding:12px 10px;gap:8px;border-radius:12px}
+.quick-ai-icon{width:35px;height:35px;flex-basis:35px;font-size:19px}
+.quick-ai-card b{font-size:12px}
+.quick-ai-card small{display:none}
+.quick-ai-arrow{font-size:20px}
+.z2h-back{margin:8px 0 4px}
+body.z2h-focus .topbar,body.z2h-focus .welcome,body.z2h-focus .quick-ai-section,
+body.z2h-focus #roadmap,body.z2h-focus .section-head:not(.z2h-active-head),
+body.z2h-focus #lessonArea,body.z2h-focus footer{display:none!important}
+body.z2h-focus .layout{max-width:620px;margin:12px auto}
+body.z2h-focus .z2h-back{display:inline-block!important}
+body.z2h-focus .spoken-guru,body.z2h-focus .coach{display:block!important}
+body.z2h-focus .guru-settings,body.z2h-focus .guru-transcript,body.z2h-focus .guru-privacy,
+body.z2h-focus #testVoice,body.z2h-focus .handsfree{display:none!important}
+body.z2h-focus .guru-controls{justify-content:center}
+body.z2h-focus .guru-start{width:100%;max-width:360px;min-width:0}
+body.z2h-focus .guru-call-head{justify-content:center;text-align:center;flex-direction:column}
+body.z2h-focus .guru-wave{height:70px}
+body.z2h-focus .coach .chat,body.z2h-focus .coach .chat-form,body.z2h-focus #voiceMode{display:none!important}
+body.z2h-focus .coach-top{justify-content:center;font-size:18px}
+body.z2h-focus .coach-tools{justify-content:center}
+body.z2h-focus #chatMic{width:100%;max-width:360px;padding:16px;font-size:17px;background:#16845a;color:white;border:0}
+@media(max-width:520px){.quick-ai-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-ai-card{padding:11px 8px;gap:6px}.quick-ai-card b{font-size:11px}}
