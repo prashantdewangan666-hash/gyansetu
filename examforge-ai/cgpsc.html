@@ -52,8 +52,9 @@ async function generate(){
  const key=$('apiKey').value.trim();if(!key){$('status').textContent='पहले Gemini API key दर्ज करें।';$('apiKey').focus();return}
  if($('rememberKey').checked){try{localStorage.setItem('cgpsc_gemini_key_v1',key)}catch(e){}}else{try{localStorage.removeItem('cgpsc_gemini_key_v1')}catch(e){}}
  const subject=$('subject').value,topic=$('topic').value,subtopic=$('subtopic').value,customTopic=$('customTopic').value.trim(),count=Number($('count').value),level=$('level').value,style=$('style').value;
+ const chosenTopic=customTopic||[topic,subtopic].filter(Boolean).join(' → ');
  $('generate').disabled=true;$('generate').textContent='प्रश्न तैयार हो रहे हैं…';$('status').textContent='AI प्रश्न बना रहा है। इसमें थोड़ा समय लग सकता है।';
- const prompt=`तुम CGPSC Prelims के अनुभवी प्रश्न-निर्माता हो। ${subject} ${topic?'के टॉपिक '+topic:''} पर ${count} मौलिक अभ्यास MCQ बनाओ। कठिनाई: ${level}। शैली: ${style}।
+ const prompt=`तुम CGPSC Prelims के अनुभवी प्रश्न-निर्माता हो। ${subject} ${chosenTopic?'के टॉपिक '+chosenTopic:''} पर ${count} मौलिक अभ्यास MCQ बनाओ। कठिनाई: ${level}। शैली: ${style}।
 CGPSC के वास्तविक पुराने प्रश्नों की सामान्य भाषा, अवधारणात्मक गहराई, तथ्यात्मक सटीकता और विकल्पों की गुणवत्ता का अनुकरण करो, लेकिन किसी प्रश्न को वास्तविक PYQ बताकर पेश मत करो। विषय के बाहर मत जाना। छत्तीसगढ़-विशिष्ट तथ्यों में विशेष सावधानी रखो। मनगढ़ंत तथ्य, अस्पष्ट प्रश्न, दो सही उत्तर और दोहराव न हों। कथन आधारित प्रश्नों में स्पष्ट कूट विकल्प दो। प्रत्येक प्रश्न के ठीक चार विकल्प हों और केवल एक सही उत्तर हो। सभी प्रश्न हिंदी में हों।
 केवल वैध JSON array लौटाओ, कोई Markdown नहीं। हर object का schema: {"question":"प्रश्न","options":["A","B","C","D"],"answer":0,"explanation":"सही उत्तर का स्पष्ट कारण","type":"statement_based या factual या chronology"}। answer शून्य-आधारित index हो।`;
  try{
