@@ -125,3 +125,37 @@ stats();render("zero");
  cards[1]?.addEventListener("click",e=>{e.preventDefault();open("coach")});
  back.forEach(b=>b.addEventListener("click",home));
 })();
+
+/* Dedicated Speaking Studio navigation. Original app sections remain untouched outside this screen. */
+(()=>{
+ const dashboard=document.getElementById("voiceDashboard");
+ const guru=document.getElementById("spokenGuru");
+ const coach=document.getElementById("speakingCoach");
+ const guruHead=document.getElementById("spokenGuruHeading");
+ const coachHead=coach?.previousElementSibling;
+ const guruPane=document.getElementById("voiceGuruPane");
+ const coachPane=document.getElementById("voiceCoachPane");
+ const guruMount=document.getElementById("voiceGuruMount");
+ const coachMount=document.getElementById("voiceCoachMount");
+ if(!dashboard||!guru||!coach||!guruMount||!coachMount)return;
+ const guruHome=guru.parentNode, guruNext=guru.nextSibling;
+ const coachHome=coach.parentNode, coachNext=coach.nextSibling;
+ function open(which){
+  dashboard.hidden=false;
+  if(which==="guru"){
+   guruPane.hidden=false;coachPane.hidden=true;
+   guruMount.appendChild(guru);
+  }else{
+   coachPane.hidden=false;guruPane.hidden=true;
+   coachMount.appendChild(coach);
+  }
+  window.scrollTo(0,0);
+ }
+ function close(){
+  if(guruHome)guruHome.insertBefore(guru,guruNext);
+  if(coachHome)coachHome.insertBefore(coach,coachNext);
+  dashboard.hidden=true;guruPane.hidden=true;coachPane.hidden=true;
+ }
+ document.querySelectorAll("[data-open-voice]").forEach(b=>b.addEventListener("click",()=>open(b.dataset.openVoice)));
+ document.querySelectorAll("[data-voice-home]").forEach(b=>b.addEventListener("click",close));
+})();
