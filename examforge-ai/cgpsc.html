@@ -11,6 +11,17 @@
 <section class="panel no-print"><div id="status" class="status" role="status">सेव की गई API key से प्रश्न जनरेट होंगे। ये नए PYQ-पैटर्न अभ्यास प्रश्न होंगे, वास्तविक PYQ नहीं।</div></section>
 <section id="output" class="panel hidden"><div class="paper-head"><h2>छत्तीसगढ़ लोक सेवा आयोग</h2><b>प्रारंभिक परीक्षा — अभ्यास प्रश्नपत्र</b><div id="paperTitle"></div><div class="paper-meta"><span>समय: __________</span><span>पूर्णांक: __________</span><span>नाम: __________________</span></div></div><div class="paper-actions no-print"><button class="btn primary" onclick="window.print()">🖨️ A4 प्रिंट / Save PDF</button><button class="btn gold" id="toggleKey">उत्तर कुंजी दिखाएँ</button><button class="btn" style="background:#e2e8f0" onclick="location.reload()">टेस्ट चुनें</button></div><div class="page-nav no-print"><button id="prevPage" class="btn primary">← पिछला पेज</button><b id="pageCounter">पेज 1 / 25</b><button id="nextPage" class="btn primary">अगला पेज →</button></div><p class="hint screen-only">हर A4 पेज पर 2 कॉलम में 4 प्रश्न हैं। विकल्प के गोले पर टैप करके अपना उत्तर टिक करें। मोबाइल पर दाएँ/बाएँ स्वाइप करके पेज बदलें।</p><div id="questions"></div><div id="keySection" class="hidden"><hr><h3>उत्तर कुंजी एवं व्याख्या</h3><div id="answers"></div></div><p class="hint no-print">नोट: ये AI-निर्मित PYQ-पैटर्न अभ्यास प्रश्न हैं, वास्तविक PYQ नहीं।</p></section>
 </main>
+<div class="fields" aria-hidden="true">
+<select id="subject">
+<option>मिश्रित सामान्य अध्ययन</option><option>छत्तीसगढ़ का इतिहास</option><option>छत्तीसगढ़ का भूगोल</option><option>छत्तीसगढ़ की कला, संस्कृति एवं जनजातियाँ</option><option>छत्तीसगढ़ की अर्थव्यवस्था</option><option>छत्तीसगढ़ की राजव्यवस्था</option><option>भारत का इतिहास</option><option>भारत एवं विश्व का भूगोल</option><option>भारतीय संविधान एवं राजव्यवस्था</option><option>भारतीय अर्थव्यवस्था</option><option>सामान्य विज्ञान एवं तकनीक</option><option>पर्यावरण एवं जैव विविधता</option><option>राष्ट्रीय एवं अंतरराष्ट्रीय समसामयिकी</option><option>छत्तीसगढ़ समसामयिकी</option>
+</select>
+<select id="topic"><option value="">सभी टॉपिक / मिश्रित</option></select>
+<select id="subtopic"><option value="">सभी सब-टॉपिक</option></select>
+<input id="customTopic" value="">
+<input id="count" value="100">
+<select id="level"><option>मिश्रित</option></select>
+<select id="style"><option>CGPSC Prelims PYQ-पैटर्न</option></select>
+</div>
 <script>
 const $=id=>document.getElementById(id);let lastQuestions=[],activeMock='',currentPage=0;
 const topicMap={
