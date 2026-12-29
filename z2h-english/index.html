@@ -102,6 +102,42 @@ footer{color:#779080!important}
 .voice-back{font-size:13px!important;padding:8px 12px!important;border-radius:11px!important;background:#eff9f2!important}
 
 
+/* Dedicated full-screen tool navigation: opened tools replace the home page instead of appearing below it. */
+#voiceDashboard:not([hidden]),
+#levelDashboard:not([hidden]){
+ position:fixed!important;
+ inset:0!important;
+ z-index:99999!important;
+ display:block!important;
+ width:100%!important;
+ height:100vh!important;
+ height:100dvh!important;
+ max-width:none!important;
+ margin:0!important;
+ padding:12px 14px max(24px,env(safe-area-inset-bottom))!important;
+ overflow-x:hidden!important;
+ overflow-y:auto!important;
+ overscroll-behavior:contain;
+ background:radial-gradient(ellipse at 15% 0%,#28376b 0,transparent 35%),radial-gradient(ellipse at 90% 20%,#16404a 0,transparent 30%),#080d1b!important;
+}
+#voiceDashboard[hidden],
+#levelDashboard[hidden]{display:none!important}
+#voiceDashboard .voice-dashboard-content,
+#levelDashboard #levelLessonMount,
+#levelDashboard .level-curriculum{width:100%;max-width:900px;margin-left:auto;margin-right:auto}
+body:has(#voiceDashboard:not([hidden]))>header,
+body:has(#voiceDashboard:not([hidden]))>.welcome,
+body:has(#voiceDashboard:not([hidden]))>.profile-picker,
+body:has(#voiceDashboard:not([hidden]))>.speaking-studio-launch,
+body:has(#voiceDashboard:not([hidden]))>main,
+body:has(#voiceDashboard:not([hidden]))>footer,
+body:has(#levelDashboard:not([hidden]))>header,
+body:has(#levelDashboard:not([hidden]))>.welcome,
+body:has(#levelDashboard:not([hidden]))>.profile-picker,
+body:has(#levelDashboard:not([hidden]))>.speaking-studio-launch,
+body:has(#levelDashboard:not([hidden]))>main,
+body:has(#levelDashboard:not([hidden]))>footer{visibility:hidden!important}
+
 /* Never show practice panels underneath the landing page, even before JS mounts them. */
 main.layout #spokenGuruHeading,
 main.layout #spokenGuru,
