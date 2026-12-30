@@ -8,7 +8,7 @@
 </style></head><body>
 <header class="no-print"><div class="top"><b>EXAM ASTRA · CGPSC</b><button class="back" onclick="location.href='index.html'">← Exam Astra</button></div><div class="hero"><small>CHHATTISGARH PUBLIC SERVICE COMMISSION</small><h1>CGPSC AI Test Generator</h1><p>CGPSC के दोनों पेपर और Full Mock Test का अभ्यास करें।</p></div></header>
 <main><section class="panel no-print" id="mockChoices"><h2>📚 CGPSC मॉक टेस्ट सीरीज़</h2><p class="hint">हर पेपर में 100 प्रश्न होंगे। पूरे सिलेबस से CGPSC Prelims के स्तर के नए अभ्यास प्रश्न तैयार होंगे।</p><div class="mock-cards"><button class="mock-card" onclick="startMock('paper1')"><span>📘</span><b>Paper 1</b><small>सामान्य अध्ययन · 100 प्रश्न</small></button><button class="mock-card" onclick="startMock('paper2')"><span>📗</span><b>Paper 2</b><small>अभिक्षमता एवं तर्कशक्ति · 100 प्रश्न</small></button></div><p class="hint" id="selectedPaper">पहले Paper 1 या Paper 2 चुनें।</p><button class="btn primary" id="generate" onclick="generate()">✨ चुना हुआ पेपर जनरेट करें</button></section>
-<section class="panel no-print"><div id="status" class="status" role="status">सेव की गई API key से प्रश्न जनरेट होंगे। ये नए PYQ-पैटर्न अभ्यास प्रश्न होंगे, वास्तविक PYQ नहीं।</div></section>
+<section class="panel no-print"><div id="status" class="status" role="status">सुरक्षित AI सर्वर से प्रश्न जनरेट होंगे। API key ब्राउज़र में सेव करने की आवश्यकता नहीं। ये नए PYQ-पैटर्न अभ्यास प्रश्न होंगे, वास्तविक PYQ नहीं।</div></section>
 <section id="output" class="panel hidden"><div class="paper-head"><h2>छत्तीसगढ़ लोक सेवा आयोग</h2><b>प्रारंभिक परीक्षा — अभ्यास प्रश्नपत्र</b><div id="paperTitle"></div><div class="paper-meta"><span>समय: __________</span><span>पूर्णांक: __________</span><span>नाम: __________________</span></div></div><div class="paper-actions no-print"><button class="btn primary" onclick="window.print()">🖨️ A4 प्रिंट / Save PDF</button><button class="btn gold" id="toggleKey">उत्तर कुंजी दिखाएँ</button><button class="btn" style="background:#e2e8f0" onclick="location.reload()">टेस्ट चुनें</button></div><div class="page-nav no-print"><button id="prevPage" class="btn primary">← पिछला पेज</button><b id="pageCounter">पेज 1 / 25</b><button id="nextPage" class="btn primary">अगला पेज →</button></div><p class="hint screen-only">2025 प्रश्नपत्र की तरह हिंदी बाईं ओर और अंग्रेज़ी दाईं ओर है। हर A4 पेज पर 5 प्रश्न हैं। मोबाइल पर हिंदी साफ़ दिखेगी; दाएँ/बाएँ स्वाइप करके पेज बदलें।</p><div id="questions"></div><div id="keySection" class="hidden"><hr><h3>उत्तर कुंजी एवं व्याख्या</h3><div id="answers"></div></div><p class="hint no-print">नोट: ये AI-निर्मित PYQ-पैटर्न अभ्यास प्रश्न हैं, वास्तविक PYQ नहीं।</p></section>
 </main>
 <div class="fields" aria-hidden="true">
@@ -48,68 +48,51 @@ $('toggleKey').onclick=()=>{const box=$('keySection');box.classList.toggle('hidd
 function cleanJson(t){t=t.replace(/^```(?:json)?/i,'').replace(/```$/,'').trim();const a=t.indexOf('['),b=t.lastIndexOf(']');if(a>=0&&b>a)t=t.slice(a,b+1);return JSON.parse(t)}
 async function generate(){
  if(!activeMock){$('status').textContent='पहले Paper 1 या Paper 2 चुनें।';return}
- let key='';try{key=localStorage.getItem('cgpsc_gemini_key_v1')||''}catch(e){}
- if(!key){$('status').textContent='इस ब्राउज़र में API key सेव नहीं मिली। पहले इस्तेमाल किए गए उसी ब्राउज़र/डिवाइस से खोलें।';return}
- const count=100,batchSize=10,totalBatches=10,allQuestions=[];
- const isPaper2=activeMock==='paper2';
+ const SUPABASE_URL='https://wxbwqjvhosjjdigyhmxa.supabase.co';
+ const SUPABASE_PUBLIC_KEY='sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk';
+ const count=100,totalBatches=10,allQuestions=new Array(totalBatches);
+ const paper=activeMock;let completed=0;
  $('generate').disabled=true;$('generate').textContent='प्रश्न तैयार हो रहे हैं…';
- $('status').textContent='AI से 100 प्रश्न 10 छोटे बैच में तैयार किए जा रहे हैं…';
- const models=['gemini-3.5-flash-lite','gemini-3.8-flash'];
- async function requestBatch(batchNo){
-  const first=batchNo*batchSize+1,last=first+batchSize-1;
-  let topicFocus='';
-  if(isPaper2) topicFocus='केवल सामान्य अभिक्षमता: comprehension, communication, logical reasoning, analytical ability, decision making, mental ability, basic numeracy और data interpretation। सामान्य अध्ययन के प्रश्न नहीं।';
-  else if(batchNo<5) topicFocus='केवल भारत सामान्य अध्ययन: भारतीय इतिहास/राष्ट्रीय आंदोलन, भूगोल, संविधान/राजव्यवस्था, अर्थव्यवस्था, विज्ञान-तकनीक, कला-संस्कृति, पर्यावरण एवं राष्ट्रीय समसामयिकी।';
-  else topicFocus='केवल छत्तीसगढ़ सामान्य ज्ञान: इतिहास/स्वतंत्रता आंदोलन, भूगोल, पुरातत्व/पर्यटन, साहित्य/कला/लोकसंस्कृति/जनजातियाँ, अर्थव्यवस्था/वन/कृषि, प्रशासन/पंचायती राज, उद्योग/ऊर्जा/खनिज एवं राज्य समसामयिकी।';
-  const prompt='तुम CGPSC Prelims के अनुभवी प्रश्न-निर्माता हो। CGPSC Prelims 2025 Set-D के प्रश्नपत्र की शैली अपनाओ: चार विकल्प A-D; सामान्य तथ्यात्मक प्रश्नों में सीधे विकल्प, कथन-आधारित में (i)(ii)(iii) के संयोजन, matching में List-I/List-II और Code के चार क्रम, तथा जहाँ उचित हो chronology/क्रम आधारित विकल्प। हर प्रश्न को जबरन statement या matching मत बनाओ। विकल्प विश्वसनीय और अलग हों; अस्पष्ट/दो सही उत्तर/दोहराव नहीं। ये मौलिक अभ्यास प्रश्न हैं, वास्तविक PYQ नहीं।\n'+topicFocus+'\nप्रश्न क्रमांक '+first+' से '+last+' तक ठीक 10 प्रश्न बनाओ। कठिनाई CGPSC वास्तविक स्तर, हिंदी में प्रश्न एवं विकल्प और उनका स्वाभाविक अंग्रेज़ी अनुवाद भी दो। प्रत्येक में 4 विकल्प और एक सही उत्तर।\nकेवल वैध JSON array लौटाओ। प्रत्येक object: {"question":"हिंदी प्रश्न","question_en":"English question","options":["हिंदी A","हिंदी B","हिंदी C","हिंदी D"],"options_en":["English A","English B","English C","English D"],"answer":0,"explanation":"हिंदी में संक्षिप्त स्पष्ट व्याख्या","type":"statement_based या matching या chronology या factual या aptitude या comprehension या data_interpretation"}। answer 0-आधारित index हो। कोई Markdown नहीं।';
+ $('status').textContent='सुरक्षित AI सर्वर से 100 प्रश्न तैयार हो रहे हैं… (0/100)';
+ async function requestBatch(batch){
   let lastError='AI अनुरोध विफल हुआ';
-  for(const model of models){
-   for(let attempt=0;attempt<3;attempt++){
-    try{
-     $('status').textContent='बैच '+(batchNo+1)+'/'+totalBatches+' तैयार हो रहा है · प्रश्न '+first+'–'+last+'…';
-     const response=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent?key='+encodeURIComponent(key),{
-      method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json',maxOutputTokens:8192}})
-     });
-     const data=await response.json();
-     if(!response.ok){
-      lastError=data.error?.message||('HTTP '+response.status);
-      const temporary=response.status===429||response.status>=500||/high demand|overload|temporarily unavailable|try again later|quota/i.test(lastError);
-      if(temporary&&attempt<2){await new Promise(resolve=>setTimeout(resolve,1800*Math.pow(2,attempt)));continue}
-      if(response.status===404||response.status===400||/model.*not found|not supported/i.test(lastError))break;
-      throw new Error(lastError);
-     }
-     const raw=data.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')||'';
-     const parsed=cleanJson(raw);
-     if(!Array.isArray(parsed))throw new Error('AI ने JSON सूची नहीं दी।');
-     const valid=parsed.filter(q=>q&&q.question&&q.question_en&&Array.isArray(q.options)&&q.options.length===4&&Array.isArray(q.options_en)&&q.options_en.length===4&&Number.isInteger(Number(q.answer))&&Number(q.answer)>=0&&Number(q.answer)<4);
-     if(valid.length!==batchSize)throw new Error('इस बैच में '+valid.length+'/10 सही फॉर्मेट के प्रश्न मिले। दोबारा बनाया जा रहा है।');
-     return valid;
-    }catch(err){
-     lastError=err.message||'अज्ञात त्रुटि';
-     if(attempt<2&&/JSON|फॉर्मेट|Unexpected|unterminated|अधूरा/i.test(lastError)){await new Promise(resolve=>setTimeout(resolve,700));continue}
-     if(attempt===2)break;
-     throw err;
+  for(let attempt=0;attempt<2;attempt++){
+   try{
+    const response=await fetch(SUPABASE_URL+'/functions/v1/cgpsc-paper-ai',{
+     method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLIC_KEY,'Authorization':'Bearer '+SUPABASE_PUBLIC_KEY},
+     body:JSON.stringify({paper,batch}),signal:AbortSignal.timeout(65000)
+    });
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok||!data.success){
+     lastError=data.error||('सर्वर त्रुटि (HTTP '+response.status+')');
+     if((response.status===429||response.status>=500)&&attempt===0){await new Promise(resolve=>setTimeout(resolve,1200));continue}
+     throw new Error(lastError);
     }
+    if(!Array.isArray(data.questions)||data.questions.length!==10)throw new Error('बैच '+(batch+1)+' में 10 प्रश्न पूरे नहीं मिले।');
+    const valid=data.questions.every(q=>q&&q.question&&q.question_en&&Array.isArray(q.options)&&q.options.length===4&&Array.isArray(q.options_en)&&q.options_en.length===4&&Number.isInteger(Number(q.answer))&&Number(q.answer)>=0&&Number(q.answer)<4);
+    if(!valid)throw new Error('AI ने प्रश्नों का प्रारूप सही नहीं भेजा।');
+    allQuestions[batch]=data.questions;completed+=10;
+    $('status').textContent='AI प्रश्न तैयार कर रहा है… '+completed+'/'+count+' प्रश्न पूरे।';return;
+   }catch(e){
+    lastError=e.message||'नेटवर्क त्रुटि';
+    if(attempt===0&&(/Failed to fetch|NetworkError|timeout|समय/i.test(lastError))){await new Promise(resolve=>setTimeout(resolve,1000));continue}
+    throw new Error('बैच '+(batch+1)+': '+lastError);
    }
   }
-  throw new Error('प्रश्न '+first+'–'+last+' तैयार नहीं हुए: '+lastError);
+  throw new Error('बैच '+(batch+1)+': '+lastError);
  }
  try{
-  for(let b=0;b<totalBatches;b++){
-   const batch=await requestBatch(b);
-   allQuestions.push(...batch);
-  }
-  lastQuestions=allQuestions.slice(0,count);
-  renderPaper(isPaper2?'सामान्य अभिक्षमता':'मिश्रित सामान्य अध्ययन','',lastQuestions);
+  let next=0,failed=null;
+  const worker=async()=>{while(next<totalBatches&&!failed){const batch=next++;try{await requestBatch(batch)}catch(e){failed=e;break}}};
+  await Promise.all([worker(),worker(),worker()]);
+  if(failed)throw failed;
+  lastQuestions=allQuestions.flat().slice(0,count);
+  if(lastQuestions.length!==count)throw new Error('पूरे 100 प्रश्न प्राप्त नहीं हुए।');
+  renderPaper(paper==='paper2'?'सामान्य अभिक्षमता':'मिश्रित सामान्य अध्ययन','',lastQuestions);
   $('output').classList.remove('hidden');$('keySection').classList.add('hidden');$('toggleKey').textContent='उत्तर कुंजी दिखाएँ';
-  $('status').textContent='सफलता! पूरे '+lastQuestions.length+' प्रश्न तैयार हैं।';
-  $('output').scrollIntoView({behavior:'smooth'});
- }catch(e){
-  $('status').textContent='टेस्ट पूरा नहीं बन पाया: '+(e.message||'अज्ञात त्रुटि')+'। API key/कोटा और इंटरनेट जाँचें; फिर दोबारा प्रयास करें।';
- }finally{
-  $('generate').disabled=false;$('generate').textContent='✨ चुना हुआ पेपर जनरेट करें';
- }
+  $('status').textContent='सफलता! पूरे 100 प्रश्न तैयार हैं।';$('output').scrollIntoView({behavior:'smooth'});
+ }catch(e){$('status').textContent='टेस्ट जनरेट नहीं हुआ: '+(e.message||'अज्ञात त्रुटि')+'। फिर प्रयास करें।'}
+ finally{$('generate').disabled=false;$('generate').textContent='✨ चुना हुआ पेपर जनरेट करें'}
 }
 function renderPaper(subject,topic,qs){
  const title=activeMock==='paper2'?'पेपर 2 — सामान्य अभिक्षमता एवं तर्कशक्ति':'पेपर 1 — सामान्य अध्ययन';
