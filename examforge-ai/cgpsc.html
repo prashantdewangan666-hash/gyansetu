@@ -49,7 +49,7 @@ function cleanJson(t){t=t.replace(/^```(?:json)?/i,'').replace(/```$/,'').trim()
 async function generate(){
  if(!activeMock){$('status').textContent='पहले Paper 1 या Paper 2 चुनें।';return}
  const SUPABASE_URL='https://wxbwqjvhosjjdigyhmxa.supabase.co',SUPABASE_PUBLIC_KEY='sb_publishable_ix3-l1d6g_JOJGXl9iXTlA_Dtk8ilwk';
- const count=100,batchSize=5,totalBatches=20,paper=activeMock,cacheKey='cgpsc_saved_batches_v2_'+paper;
+ const count=100,batchSize=10,totalBatches=10,paper=activeMock,cacheKey='cgpsc_saved_batches_v3_'+paper;
  let saved={};try{saved=JSON.parse(localStorage.getItem(cacheKey)||'{}')||{}}catch{saved={}}
  const allQuestions=new Array(totalBatches);
  for(let i=0;i<totalBatches;i++){const q=saved[i];if(Array.isArray(q)&&q.length===batchSize&&q.every(x=>x&&x.question&&x.question_en&&Array.isArray(x.options)&&x.options.length===4&&Array.isArray(x.options_en)&&x.options_en.length===4))allQuestions[i]=q}
@@ -60,7 +60,7 @@ async function generate(){
   const response=await fetch(SUPABASE_URL+'/functions/v1/cgpsc-paper-ai',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLIC_KEY,'Authorization':'Bearer '+SUPABASE_PUBLIC_KEY},body:JSON.stringify({paper,batch}),signal:AbortSignal.timeout(85000)});
   const data=await response.json().catch(()=>({}));
   if(!response.ok||!data.success){const message=data.error||('सर्वर त्रुटि (HTTP '+response.status+')');if(response.status===429||/quota|rate.?limit|free.?tier|daily request/i.test(message))throw new Error('GEMINI_QUOTA: '+message);throw new Error(message)}
-  if(!Array.isArray(data.questions)||data.questions.length!==batchSize)throw new Error('बैच '+(batch+1)+' में 5 प्रश्न पूरे नहीं मिले।');
+  if(!Array.isArray(data.questions)||data.questions.length!==batchSize)throw new Error('बैच '+(batch+1)+' में 10 प्रश्न पूरे नहीं मिले।');
   const valid=data.questions.every(q=>q&&q.question&&q.question_en&&Array.isArray(q.options)&&q.options.length===4&&Array.isArray(q.options_en)&&q.options_en.length===4&&Number.isInteger(Number(q.answer))&&Number(q.answer)>=0&&Number(q.answer)<4);
   if(!valid)throw new Error('AI ने प्रश्नों का प्रारूप सही नहीं भेजा।');
   allQuestions[batch]=data.questions;saved[batch]=data.questions;try{localStorage.setItem(cacheKey,JSON.stringify(saved))}catch(e){console.warn('Local cache unavailable',e)}
@@ -70,7 +70,7 @@ async function generate(){
   const pending=[];for(let i=0;i<totalBatches;i++)if(!allQuestions[i])pending.push(i);
   let next=0,failed=null;
   const worker=async()=>{while(next<pending.length&&!failed){const batch=pending[next++];try{await requestBatch(batch)}catch(e){failed=e;break}}};
-  await Promise.all([worker(),worker(),worker()]);if(failed)throw failed;
+  await Promise.all([worker(),worker()]);if(failed)throw failed;
   lastQuestions=allQuestions.flat().slice(0,count);if(lastQuestions.length!==count)throw new Error('पूरे 100 प्रश्न प्राप्त नहीं हुए।');
   renderPaper(paper==='paper2'?'सामान्य अभिक्षमता':'मिश्रित सामान्य अध्ययन','',lastQuestions);$('output').classList.remove('hidden');$('keySection').classList.add('hidden');$('toggleKey').textContent='उत्तर कुंजी दिखाएँ';$('status').textContent='सफलता! पूरे 100 प्रश्न तैयार हैं।';$('output').scrollIntoView({behavior:'smooth'});
  }catch(e){
