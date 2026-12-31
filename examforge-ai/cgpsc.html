@@ -24,6 +24,16 @@
 </div>
 <script>
 const $=id=>document.getElementById(id);let lastQuestions=[],activeMock='',currentPage=0;
+window.showPage=function(page){
+ const pages=[...document.querySelectorAll('#questions .a4page')];
+ if(!pages.length){currentPage=0;const counter=$('pageCounter');if(counter)counter.textContent='पेज 0 / 0';return}
+ currentPage=Math.max(0,Math.min(Number(page)||0,pages.length-1));
+ pages.forEach((el,i)=>el.classList.toggle('active',i===currentPage));
+ const counter=$('pageCounter');if(counter)counter.textContent='पेज '+(currentPage+1)+' / '+pages.length;
+ const prev=$('prevPage'),next=$('nextPage');
+ if(prev){prev.disabled=currentPage===0;prev.style.opacity=currentPage===0?'.45':'1'}
+ if(next){next.disabled=currentPage===pages.length-1;next.style.opacity=currentPage===pages.length-1?'.45':'1'}
+};
 const topicMap={
 "छत्तीसगढ़ का इतिहास":{"प्रागैतिहासिक एवं प्राचीन इतिहास":["शैलचित्र एवं पुरातात्विक स्थल","सिरपुर एवं दक्षिण कोसल","प्राचीन अभिलेख एवं मुद्राएँ"],"कलचुरी वंश":["रतनपुर शाखा","रायपुर शाखा","प्रमुख शासक एवं स्थापत्य"],"मराठा एवं ब्रिटिश काल":["मराठा शासन","ब्रिटिश प्रशासन","1857 एवं स्वतंत्रता आंदोलन"],"छत्तीसगढ़ राज्य निर्माण":["राज्य निर्माण आंदोलन","प्रमुख व्यक्तित्व","राज्य गठन की घटनाएँ"]},
 "छत्तीसगढ़ का भूगोल":{"भौतिक विभाग":["छत्तीसगढ़ का मैदान","मैकाल एवं बस्तर पठार","पर्वत एवं घाटियाँ"],"नदियाँ एवं जल संसाधन":["महानदी नदी तंत्र","शिवनाथ एवं उसकी सहायक नदियाँ","इंद्रावती एवं गोदावरी तंत्र","बाँध एवं जलाशय"],"जलवायु एवं मिट्टी":["मानसून एवं वर्षा","मृदा के प्रकार","वन एवं प्राकृतिक वनस्पति"],"खनिज एवं ऊर्जा":["कोयला","लौह अयस्क एवं बॉक्साइट","विद्युत परियोजनाएँ"]},
@@ -86,17 +96,7 @@ function renderPaper(subject,topic,qs){
  currentPage=0;window.showPage(0);
  $('answers').innerHTML=qs.map((q,i)=>'<div class="question"><b>'+(i+1)+'. '+esc(q.question)+'</b><div class="answer">सही उत्तर: '+String.fromCharCode(65+Number(q.answer))+'. '+esc(q.options[Number(q.answer)])+'</div><div>'+esc(q.explanation||'')+'</div></div>').join('');
 }
-window.showPage = function(page){
- const pages=[...document.querySelectorAll('#questions .a4page')];
- if(!pages.length){currentPage=0;$('pageCounter').textContent='पेज 0 / 0';return}
- currentPage=Math.max(0,Math.min(Number(page)||0,pages.length-1));
- pages.forEach((el,i)=>el.classList.toggle('active',i===currentPage));
- $('pageCounter').textContent='पेज '+(currentPage+1)+' / '+pages.length;
- $('prevPage').disabled=currentPage===0;
- $('nextPage').disabled=currentPage===pages.length-1;
- $('prevPage').style.opacity=currentPage===0?'.45':'1';
- $('nextPage').style.opacity=currentPage===pages.length-1?'.45':'1';
-}
+
 (function enablePaperSwipe(){
  const area=$('questions'); if(!area)return;
  let startX=0,startY=0;
