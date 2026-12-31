@@ -1863,7 +1863,13 @@ function refreshSubtopicNotice(){
  if(generate){generate.disabled=n===0;if(n>0)generate.removeAttribute("disabled");else generate.setAttribute("disabled","");}
 }
 $("subjectWiseChoice").addEventListener("click",()=>{
- board=window.__cgSelectedBoard||board;subjects=getSubjectsForBoard(board);
+ board=window.__cgSelectedBoard||board||"CG व्यापम";
+ let list=[];
+ try{list=getSubjectsForBoard(board)||[]}catch(err){console.error("getSubjectsForBoard failed",err)}
+ if(!Array.isArray(list)||!list.some(x=>typeof x==="string"&&x.trim())){
+  list=["छत्तीसगढ़ का प्राचीन इतिहास","छत्तीसगढ़ का मध्यकालीन इतिहास","छत्तीसगढ़ का आधुनिक इतिहास","छत्तीसगढ़ का भूगोल","छत्तीसगढ़ की जनजातियाँ","छत्तीसगढ़ की कला एवं संस्कृति","छत्तीसगढ़ की अर्थव्यवस्था","छत्तीसगढ़ समसामयिकी","छत्तीसगढ़ जिला दर्शन (33 जिले)","भारत का इतिहास","भारत का भूगोल","भारतीय संविधान एवं राजव्यवस्था","भारतीय अर्थव्यवस्था","सामान्य विज्ञान","गणित","तार्किक क्षमता","हिंदी व्याकरण","English Comprehension","कंप्यूटर एवं सूचना प्रौद्योगिकी"];
+ }
+ subjects=[...new Set(list.filter(x=>typeof x==="string"&&x.trim()))];
  activeMode="subject";test="topic";exam="";subject=topic="";selectedSubjects=[];selectedTopics=[];selectedParentTopics=[];
  renderSubjectChoices();hideExamViews();reveal("subjectStepView");goTo("subjectStepView");
 });
@@ -3359,64 +3365,8 @@ html.native-app .cbt-option.selected{border-color:#9a2824!important;background:#
 })();
 </script>
 
-<script id="cg-subject-topic-navigation-repair">
-(function(){
- const $=id=>document.getElementById(id);
- const fallback=["छत्तीसगढ़ का प्राचीन इतिहास","छत्तीसगढ़ का मध्यकालीन इतिहास","छत्तीसगढ़ का आधुनिक इतिहास","छत्तीसगढ़ का भूगोल","छत्तीसगढ़ की जनजातियाँ","छत्तीसगढ़ की कला एवं संस्कृति","छत्तीसगढ़ की अर्थव्यवस्था","छत्तीसगढ़ समसामयिकी","भारत का इतिहास","भारत का भूगोल","भारतीय संविधान एवं राजव्यवस्था","भारतीय अर्थव्यवस्था","सामान्य विज्ञान","गणित","तार्किक क्षमता","हिंदी व्याकरण","English Comprehension","कंप्यूटर एवं सूचना प्रौद्योगिकी","जिला दर्शन"];
- function showSubjects(){
-  board=window.__cgSelectedBoard||board||"अन्य CG परीक्षाएँ";window.__cgSelectedBoard=board;
-  let list=[];try{list=getSubjectsForBoard(board)||[]}catch(e){console.error(e)}
-  if(!Array.isArray(list)||!list.some(x=>typeof x==="string"&&x.trim()))list=fallback;
-  subjects=[...new Set(list.filter(x=>typeof x==="string"&&x.trim()))];
-  selectedSubjects=[];selectedTopics=[];selectedParentTopics=[];subject="";topic="";test="topic";activeMode="subject";
-  renderSubjectChoices();
-  navScreens.forEach(id=>{if($(id))hide($(id));});
-  $("boardIntro")?.classList.add("hidden");$("subjectStepView")?.classList.remove("hidden");
-  $("subjectStepView")?.scrollIntoView({behavior:"smooth",block:"start"});
- }
- document.addEventListener("click",function(e){
-  const card=e.target.closest("#subjectWiseChoice,#legacySubjectWiseChoice");
-  if(card){e.preventDefault();e.stopImmediatePropagation();showSubjects();return;}
-  const next=e.target.closest("#continueToTopics");
-  if(next){e.preventDefault();e.stopImmediatePropagation();
-   if(!selectedSubjects?.length)return;
-   subject=selectedSubjects.join(", ");selectedTopics=[];selectedParentTopics=[];topic="";
-   $("topicStepTitle").textContent="चुने हुए विषय: "+subject;renderTopicChoices();
-   navScreens.forEach(id=>{if($(id))hide($(id));});$("topicStepView")?.classList.remove("hidden");$("topicStepView")?.scrollIntoView({behavior:"smooth",block:"start"});
-  }
- },true);
-})();
-</script>
 
-<script id="cg-subject-builder-hard-fix">
-(function(){
- const el=id=>document.getElementById(id);
- const fallbackSubjects=[
- "छत्तीसगढ़ का प्राचीन इतिहास","छत्तीसगढ़ का मध्यकालीन इतिहास","छत्तीसगढ़ का आधुनिक इतिहास",
- "छत्तीसगढ़ का भूगोल","छत्तीसगढ़ की जनजातियाँ","छत्तीसगढ़ की कला एवं संस्कृति",
- "छत्तीसगढ़ की अर्थव्यवस्था","छत्तीसगढ़ समसामयिकी","भारत का इतिहास","भारत का भूगोल",
- "भारतीय संविधान एवं राजव्यवस्था","भारतीय अर्थव्यवस्था","सामान्य विज्ञान","गणित",
- "तार्किक क्षमता","हिंदी व्याकरण","English Comprehension","कंप्यूटर एवं सूचना प्रौद्योगिकी",
- "जिला दर्शन"
- ];
- function open(){
-  board=window.__cgSelectedBoard||board||"अन्य CG परीक्षाएँ";
-  window.__cgSelectedBoard=board;
-  let list=[];
-  try{list=typeof getSubjectsForBoard==="function"?getSubjectsForBoard(board):[];}catch(err){console.error(err);}
-  if(!Array.isArray(list)||list.filter(x=>typeof x==="string"&&x.trim()).length===0)list=fallbackSubjects;
-  subjects=[...new Set(list.filter(x=>typeof x==="string"&&x.trim()))];
-  selectedSubjects=[];selectedTopics=[];selectedParentTopics=[];
-  subject="";topic="";test="topic";activeMode="subject";
-  renderSubjectChoices();
-  ["boardModeChoice","examPanel","prelimsPaperStep","fullMockStepView","topicStepView","subtopicStepView","topicTestSettingsView","generatedTestModeView","aiTestView","papersView","testPanel"].forEach(id=>el(id)?.classList.add("hidden"));
-  el("boardIntro")?.classList.add("hidden");
-  el("subjectStepView")?.classList.remove("hidden");
-  el("subjectStepView")?.scrollIntoView({behavior:"smooth",block:"start"});
- }
- const bind=()=>{const b=el("subjectWiseChoice");if(b&&!b.dataset.cgHardBound){b.dataset.cgHardBound="1";b.addEventListener("click",open,true);}};
- bind();document.addEventListener("DOMContentLoaded",bind);
-})();
-</script>
+
+
 
 </body></html>
