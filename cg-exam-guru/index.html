@@ -3323,4 +3323,40 @@ html.native-app .cbt-option.selected{border-color:#9a2824!important;background:#
 })();
 </script>
 
+<script id="cg-district-direct-test">
+(function(){
+ const districtSubject="जिला दर्शन";
+ if(typeof renderTopicChoices!=="function")return;
+ const originalRender=renderTopicChoices;
+ renderTopicChoices=function(){
+  if(!selectedSubjects || !selectedSubjects.includes(districtSubject))return originalRender();
+  const host=$("topicChoiceList");if(!host)return;host.replaceChildren();
+  const heading=document.createElement("h3");
+  heading.textContent="जिला चुनें — टैप करते ही उसी जिले का टेस्ट खुलेगा";
+  host.append(heading);
+  (topics[districtSubject]||[]).filter(x=>x!=="छत्तीसगढ़ के 5 संभाग: मानचित्र एवं जिला समूह").forEach(district=>{
+   const b=document.createElement("button");b.type="button";b.className="tile choice-tile";
+   const title=document.createElement("b");title.textContent=district;
+   const hint=document.createElement("small");hint.textContent="25 प्रश्नों का जिला-विशेष टेस्ट शुरू करें";
+   b.append(title,hint);
+   b.addEventListener("click",()=>{
+    subject=districtSubject;test="topic";selectedSubjects=[districtSubject];
+    const children=(topicSubtopics[districtSubject]&&topicSubtopics[districtSubject][district])||[];
+    selectedTopics=children.map(child=>topicId(districtSubject,district,child));
+    selectedParentTopics=[topicId(districtSubject,district,district)];
+    topic=children.join(", ");
+    if($("topicQuestionCount"))$("topicQuestionCount").value="25";
+    if($("topicLanguage"))$("topicLanguage").value="hi";
+    $("start").disabled=false;$("start").textContent="✨ टेस्ट जनरेट करें";
+    $("subtopicSelectionNotice").textContent=district+" जिला — "+children.length+" अध्ययन आयामों से 25 प्रश्न तैयार हो रहे हैं।";
+    generateAiTest();
+   });
+   host.append(b);
+  });
+  $("topicSelectionNotice").textContent="33 जिलों में से कोई एक चुनें। चयन करते ही टेस्ट जनरेट होगा।";
+  $("continueToSubtopics").style.display="none";
+ };
+})();
+</script>
+
 </body></html>
