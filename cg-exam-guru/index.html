@@ -3359,4 +3359,31 @@ html.native-app .cbt-option.selected{border-color:#9a2824!important;background:#
 })();
 </script>
 
+<script id="cg-subject-topic-navigation-repair">
+(function(){
+ const $=id=>document.getElementById(id);
+ function openSubjectBuilder(){
+  let b=window.__cgSelectedBoard||window.board||"CG व्यापम";
+  if(typeof getSubjectsForBoard!=="function")return;
+  board=b;subjects=getSubjectsForBoard(b)||[];
+  if(!subjects.length)subjects=getSubjectsForBoard("CG व्यापम")||[];
+  activeMode="subject";test="topic";exam="";subject=topic="";
+  selectedSubjects=[];selectedTopics=[];selectedParentTopics=[];
+  renderSubjectChoices();hideExamViews();reveal("subjectStepView");goTo("subjectStepView");
+ }
+ function openTopicBuilder(){
+  if(!selectedSubjects||!selectedSubjects.length)return;
+  subject=selectedSubjects.join(", ");selectedTopics=[];selectedParentTopics=[];topic="";
+  $("topicStepTitle").textContent="चुने हुए विषय: "+subject;
+  renderTopicChoices();hideExamViews();reveal("topicStepView");goTo("topicStepView");
+ }
+ document.addEventListener("click",function(e){
+  const subjectCard=e.target.closest("#subjectWiseChoice,#legacySubjectWiseChoice");
+  if(subjectCard){e.preventDefault();e.stopImmediatePropagation();openSubjectBuilder();return;}
+  const next=e.target.closest("#continueToTopics");
+  if(next){e.preventDefault();e.stopImmediatePropagation();openTopicBuilder();}
+ },true);
+})();
+</script>
+
 </body></html>
