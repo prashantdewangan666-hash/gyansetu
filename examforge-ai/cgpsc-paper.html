@@ -9,9 +9,9 @@
 #pages{padding:14px 8px 90px}
 .sheet{width:min(100%,210mm);height:297mm;margin:0 auto 16px;background:#fff;border:1px solid #d5d0c5;border-radius:5px;padding:5mm;box-shadow:0 5px 22px #00000012;display:none;overflow:hidden}
 .sheet.active{display:block}
-.grid{height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:0}
-.qbox{min-width:0;min-height:0;padding:3.2mm 2.5mm 2.5mm;border-right:1px solid #aaa;border-bottom:1px solid #aaa;overflow:hidden}
-.qbox:nth-child(2n){border-right:0;padding-left:3mm}.qbox:nth-child(n+3){border-bottom:0;padding-top:3mm}
+.grid{height:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,minmax(0,1fr));gap:0}
+.qbox{min-width:0;min-height:0;padding:3mm 2.5mm;border-right:0;border-bottom:1px solid #888;overflow:hidden}
+.qbox:last-child{border-bottom:0}
 .bilingual{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:100%;min-height:0}
 .langpanel{min-width:0;padding:0 2mm;overflow:hidden}
 .langpanel:first-child{border-right:1px dotted #aaa;padding-left:0}
@@ -31,13 +31,13 @@
 .match-col div{margin:2px 0;overflow-wrap:anywhere}
 .match-code{font-size:6.8pt;line-height:1.2;margin:4px 0 0 17px;white-space:pre-wrap}
 .qbox.matching .options{margin-top:4px}
-.nav{position:sticky;bottom:0;z-index:8;display:flex;align-items:center;justify-content:center;gap:16px;padding:10px;background:#fffdf2;border-top:1px solid #d7cda9;box-shadow:0 -4px 14px #00000012}
-.nav button{border:0;border-radius:8px;padding:10px 16px;background:#073b31;color:white;font-weight:700}.nav button:disabled{opacity:.35}
+.nav{position:sticky;bottom:0;z-index:8;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px;background:#fffdf2;border-top:1px solid #d7cda9;box-shadow:0 -4px 14px #00000012;flex-wrap:wrap}
+.nav button{border:0;border-radius:8px;padding:10px 13px;background:#073b31;color:white;font-weight:700}.nav button:disabled{opacity:.35}.nav .close-test{background:#64748b}.nav .submit-test{background:#b42318}
 @media(max-width:560px){
  .toolbar{height:54px;padding:7px 8px}.toolbar b{font-size:12px}.timer{font-size:13px;padding:7px}
  #pages{padding:7px 2px 82px}
  .sheet{width:100%;height:auto;aspect-ratio:210/297;padding:2.2mm;border-radius:3px;margin-bottom:7px}
- .qbox{padding:1.8mm 1.2mm 1.5mm}.qbox:nth-child(2n){padding-left:1.5mm}.qbox:nth-child(n+3){padding-top:2mm}
+ .qbox{padding:1.8mm 1.2mm}
  .langpanel{padding:0 1mm}.langhead{font-size:clamp(5px,1.45vw,6.5px);margin-bottom:2px}
  .qline{grid-template-columns:11px minmax(0,1fr);gap:2px;font-size:clamp(5.6px,1.7vw,7px);line-height:1.2}
  .options{margin:4px 0 0 11px;gap:3px 2px}.opt{gap:2px;font-size:clamp(5px,1.5vw,6.5px);line-height:1.15}
@@ -45,7 +45,7 @@
  .match-cols{gap:2px;margin:3px 0 1px 10px;font-size:clamp(4.7px,1.35vw,5.8px);line-height:1.12}
  .match-col{padding:2px}.match-col b{font-size:clamp(4.5px,1.3vw,5.5px)}
  .match-code{font-size:clamp(4.5px,1.3vw,5.5px);margin:2px 0 0 10px}
- .nav{position:fixed;left:0;right:0;bottom:0;padding:7px 8px calc(7px + env(safe-area-inset-bottom));gap:8px}.nav button{padding:9px 12px;min-width:85px}.nav b{font-size:12px}
+ .nav{position:fixed;left:0;right:0;bottom:0;padding:7px 5px calc(7px + env(safe-area-inset-bottom));gap:5px}.nav button{padding:8px 7px;min-width:0;font-size:11px}.nav b{font-size:11px}
 }
 @media print{
  @page{size:A4;margin:0}
@@ -56,7 +56,7 @@
 </style></head><body>
 <div class="toolbar"><button onclick="location.href='cgpsc.html'">← वापस</button><b>EXAM ASTRA</b><button onclick="window.print()">↓ डाउनलोड / PDF</button><span class="timer" id="timer">⏱ 02:00:00</span></div>
 <div id="paperTitle"></div><div id="pages"></div>
-<div class="nav"><button id="prev">← पिछला</button><b id="counter">पेज 1 / 25</b><button id="next">अगला →</button></div>
+<div class="nav"><button class="close-test" onclick="closeTest()">✕ टेस्ट बंद करें</button><button id="prev">← पिछला</button><b id="counter">पेज 1 / 34</b><button id="next">अगला →</button><button class="submit-test" onclick="submitTest()">✓ टेस्ट सबमिट करें</button></div>
 <script>
 const data=JSON.parse(localStorage.getItem('cgpsc_current_test_v1')||'null');
 const host=document.getElementById('pages');let pageIndex=0,answers={};
@@ -64,7 +64,7 @@ if(!data||!Array.isArray(data.questions)||!data.questions.length){document.getEl
 else{
  document.getElementById('paperTitle').textContent=(data.title||'CGPSC अभ्यास प्रश्नपत्र')+' · '+data.questions.length+' प्रश्न · हिंदी / English';
  const qs=data.questions;
- const perPage=4;
+ const perPage=3;
  for(let start=0;start<qs.length;start+=perPage){
   const batch=qs.slice(start,start+perPage);
   const sheet=document.createElement('section');sheet.className='sheet'+(start===0?' active':'');
@@ -112,6 +112,16 @@ function makeLanguagePanel(q,n,lang,isMatch){
 function choose(n,k,box){
  const q=data.questions[n],correct=Number(q.answer)===k;answers[n]=k;
  [...box.querySelectorAll('.opt')].forEach(b=>{const chosen=b.textContent.trim().startsWith('('+String.fromCharCode(65+k)+')');b.classList.toggle('selected',chosen);b.classList.toggle('correct',chosen&&correct);b.classList.toggle('wrong',chosen&&!correct)});
+}
+function closeTest(){if(confirm('क्या आप टेस्ट बंद करके CGPSC टेस्ट जनरेट पेज पर जाना चाहते हैं?'))location.href='cgpsc.html';}
+function submitTest(){
+ if(!confirm('क्या आप अपने उत्तर सबमिट करके टेस्ट समाप्त करना चाहते हैं?'))return;
+ const total=data&&Array.isArray(data.questions)?data.questions.length:0;
+ let correct=0,attempted=Object.keys(answers).length;
+ Object.keys(answers).forEach(k=>{if(Number(data.questions[Number(k)]?.answer)===Number(answers[k]))correct++});
+ const wrong=attempted-correct,unanswered=total-attempted;
+ alert('टेस्ट सबमिट हो गया!\\nकुल प्रश्न: '+total+'\\nAttempt किए: '+attempted+'\\nसही: '+correct+'\\nगलत: '+wrong+'\\nछोड़े: '+unanswered+'\\nस्कोर: '+correct+' / '+total);
+ location.href='cgpsc.html';
 }
 function showPage(n){
  const pages=[...document.querySelectorAll('.sheet')];if(!pages.length)return;
