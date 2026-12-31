@@ -113,15 +113,16 @@ function choose(n,k,box){
  const q=data.questions[n],correct=Number(q.answer)===k;answers[n]=k;
  [...box.querySelectorAll('.opt')].forEach(b=>{const chosen=b.textContent.trim().startsWith('('+String.fromCharCode(65+k)+')');b.classList.toggle('selected',chosen);b.classList.toggle('correct',chosen&&correct);b.classList.toggle('wrong',chosen&&!correct)});
 }
-function closeTest(){if(confirm('क्या आप टेस्ट बंद करके CGPSC टेस्ट जनरेट पेज पर जाना चाहते हैं?'))location.href='cgpsc.html';}
+function updateHistory(status,score){try{const h=JSON.parse(localStorage.getItem('cgpsc_test_history_v1')||'[]');const id=data?.id;if(Array.isArray(h)&&id){const i=h.findIndex(x=>x.id===id);if(i>=0){h[i].status=status;if(score!=null)h[i].score=score;h[i].lastAttemptAt=Date.now();localStorage.setItem('cgpsc_test_history_v1',JSON.stringify(h));}}}catch(e){console.warn('History update failed',e)}}
+function closeTest(){if(confirm('क्या आप टेस्ट बंद करके CGPSC टेस्ट जनरेट पेज पर जाना चाहते हैं?')){updateHistory('अधूरा',null);location.href='cgpsc.html?v=2'}}
 function submitTest(){
  if(!confirm('क्या आप अपने उत्तर सबमिट करके टेस्ट समाप्त करना चाहते हैं?'))return;
  const total=data&&Array.isArray(data.questions)?data.questions.length:0;
  let correct=0,attempted=Object.keys(answers).length;
  Object.keys(answers).forEach(k=>{if(Number(data.questions[Number(k)]?.answer)===Number(answers[k]))correct++});
  const wrong=attempted-correct,unanswered=total-attempted;
- alert('टेस्ट सबमिट हो गया!\\nकुल प्रश्न: '+total+'\\nAttempt किए: '+attempted+'\\nसही: '+correct+'\\nगलत: '+wrong+'\\nछोड़े: '+unanswered+'\\nस्कोर: '+correct+' / '+total);
- location.href='cgpsc.html';
+ const score=correct+' / '+total;updateHistory('सबमिट किया',score);alert('टेस्ट सबमिट हो गया!\\nकुल प्रश्न: '+total+'\\nAttempt किए: '+attempted+'\\nसही: '+correct+'\\nगलत: '+wrong+'\\nछोड़े: '+unanswered+'\\nस्कोर: '+score);
+ location.href='cgpsc.html?v=2';
 }
 function showPage(n){
  const pages=[...document.querySelectorAll('.sheet')];if(!pages.length)return;
