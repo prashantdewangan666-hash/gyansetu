@@ -102,7 +102,7 @@ async function generate(){
   const pending=[];for(let i=0;i<totalBatches;i++)if(!allQuestions[i])pending.push(i);
   let next=0,failed=null;
   const worker=async()=>{while(next<pending.length&&!failed){const batch=pending[next++];try{await requestBatch(batch)}catch(e){failed=e;break}}};
-  await Promise.all([worker(),worker()]);if(failed)throw failed;
+  await Promise.all([worker(),worker(),worker(),worker()]);if(failed)throw failed;
   lastQuestions=allQuestions.flat().slice(0,count);if(lastQuestions.length!==count)throw new Error('पूरे 100 प्रश्न प्राप्त नहीं हुए।');
   const paperTitle=paper==='paper2'?'पेपर 2 — सामान्य अभिक्षमता एवं तर्कशक्ति':'पेपर 1 — सामान्य अध्ययन';try{localStorage.setItem('cgpsc_current_test_v1',JSON.stringify({title:paperTitle,questions:lastQuestions,createdAt:Date.now()}));location.href='cgpsc-paper.html?v=1';}catch(storeError){$('status').textContent='टेस्ट सेव नहीं हो पाया: '+storeError.message;}
  }catch(e){
