@@ -96,13 +96,24 @@ async function generate(){
  $('status').textContent='सहेजे हुए प्रश्न जाँचे गए: '+completed+'/100। बाकी प्रश्न तैयार हो रहे हैं…';
  async function requestBatch(batch){
   const response=await fetch(SUPABASE_URL+'/functions/v1/cgpsc-paper-ai?request='+encodeURIComponent(testId+'_'+batch+'_'+Date.now()),{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLIC_KEY,'Authorization':'Bearer '+SUPABASE_PUBLIC_KEY,'Cache-Control':'no-cache'},body:JSON.stringify({paper,batch,testId,avoidQuestions,requestId:testId+'_'+batch+'_'+Date.now()}),signal:AbortSignal.timeout(85000)});
-  const data=await response.json().catch(()=>({}));
-  if(!response.ok||!data.success){const message=data.error||('सर्वर त्रुटि (HTTP '+response.status+')');if(response.status===429||/quota|rate.?limit|free.?tier|daily request/i.test(message))throw new Error('GEMINI_QUOTA: '+message);throw new Error(message)}
-  if(!Array.isArray(data.questions)||data.questions.length!==batchSize)throw new Error('बैच '+(batch+1)+' में 10 प्रश्न पूरे नहीं मिले।');
-  const valid=data.questions.every(q=>q&&q.question&&q.question_en&&Array.isArray(q.options)&&q.options.length===4&&Array.isArray(q.options_en)&&q.options_en.length===4&&Number.isInteger(Number(q.answer))&&Number(q.answer)>=0&&Number(q.answer)<4);
-  if(!valid)throw new Error('AI ने प्रश्नों का प्रारूप सही नहीं भेजा।');
-  allQuestions[batch]=data.questions;saved[batch]=data.questions;try{localStorage.setItem(cacheKey,JSON.stringify(saved))}catch(e){console.warn('Local cache unavailable',e)}
-  completed+=batchSize;$('status').textContent='प्रश्न तैयार हो रहे हैं… '+completed+'/100 पूरे ('+Math.round(completed/count*100)+'%)';
+  let collected=Array.isArray(allQuestions[batch])?[...allQuestions[batch]]:[];
+  let rounds=0;
+  while(collected.length<batchSize&&rounds<5){
+   const needed=batchSize-collected.length;rounds++;
+   const response=await fetch(SUPABASE_URL+'/functions/v1/cgpsc-paper-ai?request='+encodeURIComponent(testId+'_'+batch+'_'+rounds+'_'+Date.now()),{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLIC_KEY,'Authorization':'Bearer '+SUPABASE_PUBLIC_KEY,'Cache-Control':'no-cache'},body:JSON.stringify({paper,batch,testId,avoidQuestions:[...avoidQuestions,...collected.map(q=>q.question)],needed,requestId:testId+'_'+batch+'_'+rounds+'_'+Date.now()}),signal:AbortSignal.timeout(85000)});
+   const data=await response.json().catch(()=>({}));
+   if(!response.ok||!data.success){const message=data.error||('सर्वर त्रुटि (HTTP '+response.status+')');if(response.status===429||/quota|rate.?limit|free.?tier|daily request/i.test(message))throw new Error('GEMINI_QUOTA: '+message);throw new Error(message)}
+   if(!Array.isArray(data.questions)||!data.questions.length)throw new Error('बैच '+(batch+1)+' में कोई वैध प्रश्न नहीं मिला।');
+   const valid=data.questions.filter(q=>q&&q.question&&q.question_en&&Array.isArray(q.options)&&q.options.length===4&&Array.isArray(q.options_en)&&q.options_en.length===4&&Number.isInteger(Number(q.answer))&&Number(q.answer)>=0&&Number(q.answer)<4);
+   const seen=new Set(collected.map(q=>String(q.question).trim().toLowerCase()));
+   for(const q of valid){const key=String(q.question).trim().toLowerCase();if(!seen.has(key)&&collected.length<batchSize){collected.push(q);seen.add(key)}}
+   allQuestions[batch]=collected;saved[batch]=collected;try{localStorage.setItem(cacheKey,JSON.stringify(saved))}catch(e){console.warn('Local cache unavailable',e)}
+   const nowCompleted=allQuestions.reduce((n,q)=>n+(q?q.length:0),0);
+   $('status').textContent='प्रश्न तैयार हो रहे हैं… '+nowCompleted+'/100 पूरे ('+Math.round(nowCompleted/count*100)+'%) · बैच '+(batch+1)+' में '+collected.length+'/10';
+  }
+  if(collected.length!==batchSize)throw new Error('बैच '+(batch+1)+' में '+collected.length+'/10 प्रश्न मिले; शेष प्रश्न दोबारा माँगे गए, लेकिन अभी पूरे नहीं हुए।');
+  allQuestions[batch]=collected;saved[batch]=collected;try{localStorage.setItem(cacheKey,JSON.stringify(saved))}catch(e){console.warn('Local cache unavailable',e)}
+  completed+=collected.length;$('status').textContent='प्रश्न तैयार हो रहे हैं… '+completed+'/100 पूरे ('+Math.round(completed/count*100)+'%)';
  }
  try{
   const pending=[];for(let i=0;i<totalBatches;i++)if(!allQuestions[i])pending.push(i);
