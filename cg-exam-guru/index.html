@@ -3388,4 +3388,29 @@ html.native-app .cbt-option.selected{border-color:#9a2824!important;background:#
 })();
 </script>
 
+<script id="cg-subject-builder-hard-fix">
+(function(){
+ const el=id=>document.getElementById(id);
+ function open(){
+  try{
+   board=window.__cgSelectedBoard||board||"अन्य CG परीक्षाएँ";
+   window.__cgSelectedBoard=board;
+   subjects=getSubjectsForBoard(board)||[];
+   selectedSubjects=[];selectedTopics=[];selectedParentTopics=[];
+   subject="";topic="";test="topic";activeMode="subject";
+   renderSubjectChoices();
+  }catch(err){console.error("Subject builder init:",err);}
+  ["boardModeChoice","examPanel","prelimsPaperStep","fullMockStepView","topicStepView","subtopicStepView","topicTestSettingsView","generatedTestModeView","aiTestView","papersView","testPanel"].forEach(id=>el(id)?.classList.add("hidden"));
+  el("boardIntro")?.classList.add("hidden");
+  el("subjectStepView")?.classList.remove("hidden");
+  el("subjectStepView")?.scrollIntoView({behavior:"smooth",block:"start"});
+ }
+ const bind=()=>{
+  const b=el("subjectWiseChoice");
+  if(b&&!b.dataset.cgHardBound){b.dataset.cgHardBound="1";b.addEventListener("click",open,true);b.addEventListener("touchend",e=>{if(e.cancelable)e.preventDefault();open();},{passive:false});}
+ };
+ bind();document.addEventListener("DOMContentLoaded",bind);
+})();
+</script>
+
 </body></html>
