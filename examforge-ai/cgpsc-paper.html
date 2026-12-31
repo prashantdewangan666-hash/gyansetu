@@ -15,6 +15,13 @@
 .qbox:nth-child(n+3){border-bottom:0;padding-top:4mm}
 .qline{display:grid;grid-template-columns:19px minmax(0,1fr);gap:5px;font-size:10pt;line-height:1.38;font-weight:500}
 .num{font-weight:800}
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 2px 24px;font-size:9pt;line-height:1.3}
+.match-col{min-width:0;border:1px solid #d5d5d5;border-radius:4px;padding:4px 5px}
+.match-col b{display:block;text-align:center;border-bottom:1px solid #bbb;padding-bottom:3px;margin-bottom:3px}
+.match-col div{margin:2px 0;overflow-wrap:anywhere}
+.qbox.matching .options{margin-top:6px}
+.qbox.matching .opt{font-size:8.8pt}
+@media(max-width:560px){.match-cols{gap:4px;margin:5px 0 2px 16px;font-size:clamp(6px,1.85vw,7.8px);line-height:1.2}.match-col{padding:3px}.qbox.matching .opt{font-size:clamp(6px,1.85vw,7.8px)}}
 .options{display:grid;grid-template-columns:1fr 1fr;gap:7px 8px;margin:12px 0 0 24px}
 .opt{display:flex;align-items:flex-start;gap:6px;min-width:0;border:0;background:transparent;color:#222;text-align:left;padding:2px 1px;border-radius:5px;font:inherit;font-size:9.5pt;line-height:1.35;cursor:pointer}
 .bubble{width:17px;height:17px;flex:0 0 17px;border:2px solid #777;border-radius:50%;margin-top:1px}
@@ -52,25 +59,40 @@ if(!data||!Array.isArray(data.questions)||!data.questions.length){document.getEl
 else{
  document.getElementById('paperTitle').textContent=data.title+' · '+data.questions.length+' प्रश्न';
  const qs=data.questions;
- for(let start=0;start<qs.length;start+=4){
+ let start=0;
+ const estimate=q=>String(q.question||'').length+(q.column1||[]).join('').length+(q.column2||[]).join('').length+(q.options||[]).join('').length+40;
+ while(start<qs.length){
+  const remaining=qs.length-start;
+  const maxSix=Math.max(...qs.slice(start,start+6).map(estimate));
+  const maxFive=Math.max(...qs.slice(start,start+5).map(estimate));
+  const count=remaining>=6&&maxSix<210?6:remaining>=5&&maxFive<300?5:Math.min(4,remaining);
+  const batch=qs.slice(start,start+count);
   const sheet=document.createElement('section');sheet.className='sheet'+(start===0?' active':'');
-  const grid=document.createElement('div');grid.className='grid';
-  qs.slice(start,start+4).forEach((q,j)=>{
-   const n=start+j,box=document.createElement('article');box.className='qbox';
+  const grid=document.createElement('div');grid.className='grid';grid.style.gridTemplateRows='repeat('+Math.ceil(count/2)+',minmax(0,1fr))';
+  batch.forEach((q,j)=>{
+   const n=start+j,isMatch=String(q.type||'').toLowerCase().includes('match')||(Array.isArray(q.column1)&&q.column1.length>0)||(Array.isArray(q.column2)&&q.column2.length>0);
+   const box=document.createElement('article');box.className='qbox'+(isMatch?' matching':'');
    const qline=document.createElement('div');qline.className='qline';
    const number=document.createElement('span');number.className='num';number.textContent=(n+1)+'.';
-   const question=document.createElement('span');question.textContent=q.question||'';
-   qline.append(number,question);box.appendChild(qline);
+   const question=document.createElement('span');question.textContent=q.question||'';qline.append(number,question);box.appendChild(qline);
+   if(isMatch){
+    const cols=document.createElement('div');cols.className='match-cols';
+    const left=document.createElement('div');left.className='match-col';const lh=document.createElement('b');lh.textContent='स्तंभ–I';left.appendChild(lh);
+    (q.column1||[]).slice(0,4).forEach(v=>{const d=document.createElement('div');d.textContent=v;left.appendChild(d)});
+    const right=document.createElement('div');right.className='match-col';const rh=document.createElement('b');rh.textContent='स्तंभ–II';right.appendChild(rh);
+    (q.column2||[]).slice(0,4).forEach(v=>{const d=document.createElement('div');d.textContent=v;right.appendChild(d)});
+    cols.append(left,right);box.appendChild(cols);
+   }
    const options=document.createElement('div');options.className='options';
    (q.options||[]).slice(0,4).forEach((opt,k)=>{
-    const btn=document.createElement('button');btn.type='button';btn.className='opt';btn.innerHTML='<span class="bubble"></span><span></span>';btn.children[1].textContent='('+String.fromCharCode(65+k)+') '+opt;
+    const btn=document.createElement('button');btn.type='button';btn.className='opt';const bubble=document.createElement('span');bubble.className='bubble';const label=document.createElement('span');label.textContent='('+String.fromCharCode(65+k)+') '+opt;btn.append(bubble,label);
     btn.addEventListener('click',()=>choose(n,k,box));options.appendChild(btn);
    });
    box.appendChild(options);grid.appendChild(box);
   });
-  sheet.appendChild(grid);host.appendChild(sheet);
+  sheet.appendChild(grid);host.appendChild(sheet);start+=count;
  }
- document.getElementById('paperTitle').textContent+=' · एक पेज पर 4 प्रश्न';
+ document.getElementById('paperTitle').textContent+=' · पेज पर प्रश्नों की संख्या कंटेंट के अनुसार';
 }
 function choose(n,k,box){
  const q=data.questions[n],correct=Number(q.answer)===k;answers[n]=k;
