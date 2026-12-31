@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#073b31"><title>CGPSC Practice Paper | Exam Astra</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9e7df;color:#222;font-family:Arial,'Noto Sans Devanagari',sans-serif}
+.toolbar{height:58px;background:#073b31;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:8px 14px;gap:8px;position:sticky;top:0;z-index:5}
+.toolbar button{border:1px solid #d8c58a;background:#fff8df;color:#173e32;border-radius:9px;padding:9px 12px;font-weight:700}
+.timer{background:#fff3d2;color:#4a3410;border:1px solid #d5b96b;border-radius:12px;padding:9px 14px;font-weight:800;font-size:18px}
+#paperTitle{font-size:12px;color:#f9e7b0;text-align:center;padding:6px;background:#073b31}
+#pages{padding:14px 8px 30px}
+.sheet{width:min(100%,210mm);height:297mm;max-height:none;margin:0 auto 16px;background:#fff;border:1px solid #d5d0c5;border-radius:13px;padding:5mm;box-shadow:0 5px 22px #00000012;display:none;overflow:hidden}
+.sheet.active{display:block}
+.grid{height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:0}
+.qbox{min-width:0;min-height:0;padding:4mm 3mm 3mm;border-right:1px dotted #999;border-bottom:1px dotted #999;overflow:hidden;display:flex;flex-direction:column}
+.qbox:nth-child(2n){border-right:0;padding-left:4mm}
+.qbox:nth-child(n+3){border-bottom:0;padding-top:4mm}
+.qline{display:grid;grid-template-columns:19px minmax(0,1fr);gap:5px;font-size:10pt;line-height:1.38;font-weight:500}
+.num{font-weight:800}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:7px 8px;margin:12px 0 0 24px}
+.opt{display:flex;align-items:flex-start;gap:6px;min-width:0;border:0;background:transparent;color:#222;text-align:left;padding:2px 1px;border-radius:5px;font:inherit;font-size:9.5pt;line-height:1.35;cursor:pointer}
+.bubble{width:17px;height:17px;flex:0 0 17px;border:2px solid #777;border-radius:50%;margin-top:1px}
+.opt.selected .bubble{border-color:#174b3c;background:#174b3c;box-shadow:inset 0 0 0 3px #fff}
+.opt.correct{background:#dcfce7;color:#14532d}.opt.correct .bubble{border-color:#15803d;background:#15803d}
+.opt.wrong{background:#fee2e2;color:#991b1b}.opt.wrong .bubble{border-color:#b91c1c;background:#b91c1c}
+.nav{display:flex;align-items:center;justify-content:center;gap:16px;padding:10px;background:#e9e7df}
+.nav button{border:0;border-radius:8px;padding:10px 16px;background:#073b31;color:white;font-weight:700}
+.nav button:disabled{opacity:.35}
+@media(max-width:560px){
+ .toolbar{height:54px;padding:7px 9px}.timer{font-size:16px;padding:8px 10px}
+ #pages{padding:8px 3px 20px}
+ .sheet{width:100%;height:auto;aspect-ratio:210/297;padding:2.5mm;border-radius:10px;margin-bottom:8px}
+ .qbox{padding:2.4mm 1.7mm 1.8mm}
+ .qbox:nth-child(2n){padding-left:2.2mm}.qbox:nth-child(n+3){padding-top:2.6mm}
+ .qline{grid-template-columns:14px minmax(0,1fr);gap:3px;font-size:clamp(7px,2.25vw,9px);line-height:1.25}
+ .options{margin:7px 0 0 16px;gap:5px 3px}
+ .opt{gap:3px;font-size:clamp(6.5px,2.05vw,8.5px);line-height:1.23;padding:1px 0}
+ .bubble{width:13px;height:13px;flex-basis:13px;border-width:1.5px}
+ .nav{padding:7px;gap:10px}.nav button{padding:8px 12px}
+}
+@media print{
+ body{background:#fff}.toolbar,.nav{display:none!important}#paperTitle{display:none}#pages{padding:0}
+ .sheet{display:block!important;width:210mm;height:297mm;margin:0;border:0;border-radius:0;box-shadow:none;page-break-after:always;break-after:page;padding:5mm}
+ .opt{color:#111}.opt.correct,.opt.wrong{background:transparent}
+}
+</style></head><body>
+<div class="toolbar"><button onclick="location.href='cgpsc.html'">← वापस</button><b>EXAM ASTRA</b><button onclick="window.print()">↓ डाउनलोड / PDF</button><span class="timer" id="timer">⏱ 02:00:00</span></div>
+<div id="paperTitle"></div><div id="pages"></div>
+<div class="nav"><button id="prev">← पिछला</button><b id="counter">पेज 1 / 25</b><button id="next">अगला →</button></div>
+<script>
+const data=JSON.parse(localStorage.getItem('cgpsc_current_test_v1')||'null');
+const host=document.getElementById('pages');let pageIndex=0,answers={};
+if(!data||!Array.isArray(data.questions)||!data.questions.length){document.getElementById('paperTitle').textContent='टेस्ट डेटा नहीं मिला। कृपया वापस जाकर टेस्ट जनरेट करें।';}
+else{
+ document.getElementById('paperTitle').textContent=data.title+' · '+data.questions.length+' प्रश्न';
+ const qs=data.questions;
+ for(let start=0;start<qs.length;start+=4){
+  const sheet=document.createElement('section');sheet.className='sheet'+(start===0?' active':'');
+  const grid=document.createElement('div');grid.className='grid';
+  qs.slice(start,start+4).forEach((q,j)=>{
+   const n=start+j,box=document.createElement('article');box.className='qbox';
+   const qline=document.createElement('div');qline.className='qline';
+   const number=document.createElement('span');number.className='num';number.textContent=(n+1)+'.';
+   const question=document.createElement('span');question.textContent=q.question||'';
+   qline.append(number,question);box.appendChild(qline);
+   const options=document.createElement('div');options.className='options';
+   (q.options||[]).slice(0,4).forEach((opt,k)=>{
+    const btn=document.createElement('button');btn.type='button';btn.className='opt';btn.innerHTML='<span class="bubble"></span><span></span>';btn.children[1].textContent='('+String.fromCharCode(65+k)+') '+opt;
+    btn.addEventListener('click',()=>choose(n,k,box));options.appendChild(btn);
+   });
+   box.appendChild(options);grid.appendChild(box);
+  });
+  sheet.appendChild(grid);host.appendChild(sheet);
+ }
+ document.getElementById('paperTitle').textContent+=' · एक पेज पर 4 प्रश्न';
+}
+function choose(n,k,box){
+ const q=data.questions[n],correct=Number(q.answer)===k;answers[n]=k;
+ [...box.querySelectorAll('.opt')].forEach((b,i)=>{b.classList.toggle('selected',i===k);b.classList.toggle('correct',i===k&&correct);b.classList.toggle('wrong',i===k&&!correct)});
+}
+function showPage(n){
+ const pages=[...document.querySelectorAll('.sheet')];if(!pages.length)return;
+ pageIndex=Math.max(0,Math.min(n,pages.length-1));pages.forEach((p,i)=>p.classList.toggle('active',i===pageIndex));
+ document.getElementById('counter').textContent='पेज '+(pageIndex+1)+' / '+pages.length;
+ document.getElementById('prev').disabled=pageIndex===0;document.getElementById('next').disabled=pageIndex===pages.length-1;
+}
+document.getElementById('prev').onclick=()=>showPage(pageIndex-1);document.getElementById('next').onclick=()=>showPage(pageIndex+1);showPage(0);
+let left=7200;setInterval(()=>{if(left>0)left--;let h=String(Math.floor(left/3600)).padStart(2,'0'),m=String(Math.floor(left%3600/60)).padStart(2,'0'),s=String(left%60).padStart(2,'0');document.getElementById('timer').textContent='⏱ '+h+':'+m+':'+s},1000);
+let sx=0,sy=0;host.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});host.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.2)showPage(pageIndex+(dx<0?1:-1))},{passive:true});
+</script></body></html>
