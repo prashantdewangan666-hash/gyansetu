@@ -1948,50 +1948,35 @@ function downloadCompleteTestPaper(){
  const doc='<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeExamHtml(title)+'</title>'+styleNodes+'<style>@page{size:A4 portrait;margin:0}*{box-sizing:border-box}html,body{margin:0!important;padding:0!important;background:#fff!important;color:#20242a!important}.download-a4-page{position:relative!important;width:210mm!important;height:297mm!important;min-height:297mm!important;max-width:none!important;margin:0!important;padding:11mm 12mm 10mm!important;overflow:hidden!important;aspect-ratio:auto!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;display:flex!important;flex-direction:column!important;break-after:page!important;page-break-after:always!important}.download-a4-page:last-child{break-after:auto!important;page-break-after:auto!important}.download-paper-heading{text-align:center;border-bottom:1px solid #b9a77f;padding-bottom:4mm;margin-bottom:5mm;flex:0 0 auto}.download-paper-heading h2{font-size:17pt!important;line-height:1.2;margin:0 0 2mm!important;color:#8d2525!important}.download-paper-title{font-size:12pt;font-weight:800;margin:1mm 0}.download-paper-meta,.download-paper-page{font-size:8.5pt;color:#555;margin-top:1mm}.download-a4-page .printed-paper-questions{display:grid!important;grid-template-columns:1fr 1fr!important;grid-template-rows:1fr 1fr!important;gap:6mm 7mm!important;flex:1 1 auto!important;min-height:0!important;overflow:hidden!important}.download-a4-page .printed-question{min-width:0!important;overflow:hidden!important;break-inside:avoid!important;border-bottom:1px solid #ddd;padding:0 1mm 3mm!important}.download-a4-page .printed-q-line{font-size:10.5pt!important;line-height:1.45!important;overflow-wrap:anywhere!important}.download-a4-page .printed-options{display:grid!important;grid-template-columns:1fr 1fr!important;gap:2mm 3mm!important;margin:2mm 0 0 4mm!important}.download-a4-page .printed-option{display:flex!important;gap:1.5mm!important;align-items:flex-start!important;font-size:9pt!important;line-height:1.35!important;overflow-wrap:anywhere!important}.download-a4-page .printed-option-letter{font-weight:700;flex:0 0 auto}.download-paper-footer{flex:0 0 auto;text-align:center;font-size:7.5pt;color:#777;padding-top:3mm}@media screen{body{background:#e9e9e9!important}.download-a4-page{margin:12px auto!important;box-shadow:0 1px 10px #999!important}}@media print{.download-a4-page{margin:0!important;box-shadow:none!important}}</style></head><body>'+pages.join("")+'<script>window.addEventListener("load",function(){setTimeout(function(){window.print()},500)});<\/script>
 <script id="cg-district-direct-test">
 (function(){
- const subject="जिला दर्शन";
- const originalRender=window.renderTopicChoices;
- window.renderTopicChoices=function(){
-  if(!Array.isArray(window.selectedSubjects) || !window.selectedSubjects.includes(subject)){
-   if(typeof originalRender==="function")return originalRender();
-   return;
-  }
-  const host=document.getElementById("topicChoiceList");
-  if(!host)return;
-  host.replaceChildren();
-  const topics=(window.topics&&window.topics[subject])||[];
+ const districtSubject="जिला दर्शन";
+ const originalRender=renderTopicChoices;
+ renderTopicChoices=function(){
+  if(!selectedSubjects.includes(districtSubject))return originalRender();
+  const host=$("topicChoiceList");if(!host)return;host.replaceChildren();
   const heading=document.createElement("h3");
   heading.textContent="जिला चुनें — टैप करते ही उसी जिले का टेस्ट खुलेगा";
   host.append(heading);
-  topics.filter(x=>x!=="छत्तीसगढ़ के 5 संभाग: मानचित्र एवं जिला समूह").forEach((district,index)=>{
-   const b=document.createElement("button");
-   b.type="button";b.className="tile choice-tile";
+  (topics[districtSubject]||[]).filter(x=>x!=="छत्तीसगढ़ के 5 संभाग: मानचित्र एवं जिला समूह").forEach(district=>{
+   const b=document.createElement("button");b.type="button";b.className="tile choice-tile";
    const title=document.createElement("b");title.textContent=district;
    const hint=document.createElement("small");hint.textContent="25 प्रश्नों का जिला-विशेष टेस्ट शुरू करें";
    b.append(title,hint);
    b.addEventListener("click",()=>{
-    window.subject=subject;window.test="topic";
-    window.selectedSubjects=[subject];
-    const children=(window.topicSubtopics&&window.topicSubtopics[subject]&&window.topicSubtopics[subject][district])||[];
-    window.selectedTopics=children.map(child=>subject+"|||"+district+"|||"+child);
-    window.selectedParentTopics=[subject+"|||"+district+"|||"+district];
-    window.topic=children.join(", ");
-    const count=document.getElementById("topicQuestionCount");
-    const language=document.getElementById("topicLanguage");
-    if(count)count.value="25";
-    if(language)language.value="hi";
-    const start=document.getElementById("start");
-    if(start){start.disabled=false;start.textContent="✨ टेस्ट जनरेट करें";}
-    const notice=document.getElementById("subtopicSelectionNotice");
-    if(notice)notice.textContent=district+" जिला — "+children.length+" अध्ययन आयामों से 25 प्रश्न तैयार हो रहे हैं।";
-    if(typeof window.generateAiTest==="function")window.generateAiTest();
-    else if(start)start.click();
+    subject=districtSubject;test="topic";selectedSubjects=[districtSubject];
+    const children=(topicSubtopics[districtSubject]&&topicSubtopics[districtSubject][district])||[];
+    selectedTopics=children.map(child=>topicId(districtSubject,district,child));
+    selectedParentTopics=[topicId(districtSubject,district,district)];
+    topic=children.join(", ");
+    if($("topicQuestionCount"))$("topicQuestionCount").value="25";
+    if($("topicLanguage"))$("topicLanguage").value="hi";
+    $("start").disabled=false;$("start").textContent="✨ टेस्ट जनरेट करें";
+    $("subtopicSelectionNotice").textContent=district+" जिला — "+children.length+" अध्ययन आयामों से 25 प्रश्न तैयार हो रहे हैं।";
+    generateAiTest();
    });
    host.append(b);
   });
-  const notice=document.getElementById("topicSelectionNotice");
-  if(notice)notice.textContent="33 जिलों में से कोई एक चुनें। चयन करते ही टेस्ट जनरेट होगा।";
-  const next=document.getElementById("continueToSubtopics");
-  if(next)next.style.display="none";
+  $("topicSelectionNotice").textContent="33 जिलों में से कोई एक चुनें। चयन करते ही टेस्ट जनरेट होगा।";
+  $("continueToSubtopics").style.display="none";
  };
 })();
 </script>
