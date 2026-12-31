@@ -9,9 +9,10 @@
 #pages{padding:14px 8px 90px}
 .sheet{width:min(100%,210mm);height:297mm;margin:0 auto 16px;background:#fff;border:1px solid #d5d0c5;border-radius:5px;padding:5mm;box-shadow:0 5px 22px #00000012;display:none;overflow:hidden}
 .sheet.active{display:block}
-.grid{height:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,minmax(0,1fr));gap:0}
-.qbox{min-width:0;min-height:0;padding:3mm 2.5mm;border-right:0;border-bottom:1px solid #888;overflow:hidden}
-.qbox:last-child{border-bottom:0}
+.grid{height:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:0}
+.qbox{min-width:0;min-height:0;padding:3mm 2.5mm;border-right:1px solid #888;border-bottom:1px solid #888;overflow:hidden}
+.qbox:nth-child(2){border-right:0}
+.qbox:last-child{grid-column:1 / -1;border-right:0;border-bottom:0}
 .bilingual{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:100%;min-height:0}
 .langpanel{min-width:0;padding:0 2mm;overflow:hidden}
 .langpanel:first-child{border-right:1px dotted #aaa;padding-left:0}
