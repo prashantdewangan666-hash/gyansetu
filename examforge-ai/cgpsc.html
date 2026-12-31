@@ -104,7 +104,7 @@ async function generate(){
   const worker=async()=>{while(next<pending.length&&!failed){const batch=pending[next++];try{await requestBatch(batch)}catch(e){failed=e;break}}};
   await Promise.all([worker(),worker()]);if(failed)throw failed;
   lastQuestions=allQuestions.flat().slice(0,count);if(lastQuestions.length!==count)throw new Error('पूरे 100 प्रश्न प्राप्त नहीं हुए।');
-  renderPaper(paper==='paper2'?'सामान्य अभिक्षमता':'मिश्रित सामान्य अध्ययन','',lastQuestions);$('output').classList.remove('hidden');$('keySection').classList.add('hidden');$('toggleKey').textContent='उत्तर कुंजी दिखाएँ';$('status').textContent='सफलता! पूरे 100 प्रश्न तैयार हैं।';$('output').scrollIntoView({behavior:'smooth'});
+  const paperTitle=paper==='paper2'?'पेपर 2 — सामान्य अभिक्षमता एवं तर्कशक्ति':'पेपर 1 — सामान्य अध्ययन';try{localStorage.setItem('cgpsc_current_test_v1',JSON.stringify({title:paperTitle,questions:lastQuestions,createdAt:Date.now()}));location.href='cgpsc-paper.html?v=1';}catch(storeError){$('status').textContent='टेस्ट सेव नहीं हो पाया: '+storeError.message;}
  }catch(e){
   const savedCount=allQuestions.reduce((n,q)=>n+(q?q.length:0),0),raw=String(e.message||'अज्ञात त्रुटि'),msg=raw.replace(/^GEMINI_QUOTA:\s*/,'');
   if(raw.startsWith('GEMINI_QUOTA:'))$('status').textContent='Google Gemini की Free Tier दैनिक सीमा पूरी हो गई है। '+savedCount+'/100 प्रश्न सुरक्षित रखे गए हैं। Quota reset होने या paid billing/दूसरे AI provider की व्यवस्था होने के बाद दोबारा Generate दबाएँ—पहले से बने प्रश्न दोबारा नहीं माँगे जाएँगे। विवरण: '+msg;
