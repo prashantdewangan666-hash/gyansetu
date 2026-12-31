@@ -3369,4 +3369,34 @@ html.native-app .cbt-option.selected{border-color:#9a2824!important;background:#
 
 
 
+<script id="cg-subject-topic-final-stable-fix">
+(function(){
+ const names=["छत्तीसगढ़ का प्राचीन इतिहास","छत्तीसगढ़ का मध्यकालीन इतिहास","छत्तीसगढ़ का आधुनिक इतिहास","छत्तीसगढ़ का भूगोल","छत्तीसगढ़ की जनजातियाँ","छत्तीसगढ़ की कला एवं संस्कृति","छत्तीसगढ़ की अर्थव्यवस्था","छत्तीसगढ़ समसामयिकी","छत्तीसगढ़ जिला दर्शन (33 जिले)","छत्तीसगढ़ का प्रशासनिक ढाँचा","छत्तीसगढ़ में पंचायती राज","छत्तीसगढ़ में नगरीय निकाय","भारत का इतिहास","भारत का भूगोल","भारतीय संविधान एवं राजव्यवस्था","भारतीय अर्थव्यवस्था","सामान्य विज्ञान","गणित","तार्किक क्षमता","हिंदी व्याकरण","English Comprehension","कंप्यूटर एवं सूचना प्रौद्योगिकी"];
+ const $=id=>document.getElementById(id);
+ function showSubjects(e){
+  if(e){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();}
+  try{
+   board=window.__cgSelectedBoard||board||"CG व्यापम";window.__cgSelectedBoard=board;
+   subjects=names.slice();selectedSubjects=[];selectedTopics=[];selectedParentTopics=[];
+   subject="";topic="";test="topic";activeMode="subject";
+   const host=$("subjectCards");if(!host)throw new Error("subjectCards container missing");
+   host.replaceChildren();
+   names.forEach(name=>{
+    const b=document.createElement("button");b.type="button";b.className="tile choice-tile";b.style.cssText="display:flex;flex-direction:column;gap:8px;width:100%;text-align:left;min-height:72px;pointer-events:auto;touch-action:manipulation";
+    const title=document.createElement("b");title.textContent=name;const hint=document.createElement("small");hint.textContent="चुनने के लिए टैप करें";b.append(title,hint);
+    b.addEventListener("click",()=>{selectedSubjects=selectedSubjects.includes(name)?selectedSubjects.filter(x=>x!==name):selectedSubjects.concat(name);b.classList.toggle("active",selectedSubjects.includes(name));hint.textContent=selectedSubjects.includes(name)?"✓ चुना गया":"चुनने के लिए टैप करें";$("subjectSelectedCount").textContent=selectedSubjects.length+" विषय चुने गए";$("continueToTopics").disabled=!selectedSubjects.length;});
+    host.append(b);
+   });
+   $("subjectSelectedCount").textContent="0 विषय चुने गए";$("continueToTopics").disabled=true;
+   document.querySelectorAll("#boardWorkspace>.panel").forEach(x=>x.classList.add("hidden"));
+   $("subjectStepView").classList.remove("hidden");
+   $("boardWorkspace").classList.remove("hidden");
+   $("subjectStepView").scrollIntoView({behavior:"smooth",block:"start"});
+  }catch(err){console.error("Subject/topic navigation fix:",err);alert("विषय सूची खोलने में समस्या: "+err.message);}
+ }
+ document.addEventListener("click",function(e){const b=e.target.closest("#subjectWiseChoice");if(b)showSubjects(e);},true);
+ document.addEventListener("touchend",function(e){const b=e.target.closest("#subjectWiseChoice");if(b){showSubjects(e);}},true);
+})();
+</script>
+
 </body></html>
