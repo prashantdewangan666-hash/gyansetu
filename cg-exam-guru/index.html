@@ -667,6 +667,8 @@ button,.primary,.secondary-action,.notify-action-link{touch-action:manipulation}
 #topicTestSettingsView .topic-test-settings-grid select{width:100%;min-height:54px;padding:12px 14px;border:1px solid #d9e3d9;border-radius:13px;background:#fff;color:#24483d;font-size:16px;font-weight:750;box-sizing:border-box}
 #topicTestSettingsView #start{min-height:54px}
 @media(min-width:650px){#topicTestSettingsView .topic-test-settings-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style><style id="cg-district-darshan-premium">
+.district-intro{display:flex;gap:14px;align-items:flex-start;padding:19px;border-radius:19px;background:linear-gradient(130deg,#fff5d8,#ffebad);border:1px solid #e9cb7d;margin:12px 0 14px;box-shadow:0 8px 22px #6f3d1012}.district-intro-icon{display:grid;place-items:center;flex:0 0 52px;height:52px;border-radius:15px;background:#fff;font-size:28px}.district-eyebrow{font-size:10px;letter-spacing:1px;font-weight:900;color:#a65b18}.district-intro h3{font-size:21px;margin:4px 0 6px;color:#76241d}.district-intro p{margin:0 0 8px;color:#57483b;line-height:1.55;font-size:13px}.district-intro b{font-size:12px;color:#8a4a13}.district-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 20px}.district-stats span{padding:11px 5px;text-align:center;border:1px solid #f0dfb9;background:#fffaf0;border-radius:13px;font-size:10px;color:#66533b}.district-stats b{display:block;font-size:21px;color:#a02d22}.district-division{margin:18px 0 22px}.district-division-head{display:flex;align-items:center;gap:11px;margin-bottom:11px;padding-bottom:9px;border-bottom:1px solid #efdfc4}.district-division-number{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#922b22;color:#fff;font-weight:900}.district-division-head h4{margin:0;color:#76241d;font-size:16px}.district-division-head small{color:#887968;font-size:11px}.district-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.district-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-height:103px;padding:12px;border:1px solid #ead9b8;border-radius:15px;background:linear-gradient(145deg,#fff,#fffaf0);color:#382e26;text-align:left;box-shadow:0 3px 10px #573d1010;touch-action:manipulation}.district-card:active{transform:scale(.98);background:#fff0c9}.district-card-pin{font-size:16px}.district-card-name{font-size:13px;font-weight:900;line-height:1.35;padding-right:8px}.district-card-sub{font-size:10px;color:#98734b}.district-card-arrow{position:absolute;right:10px;top:8px;font-size:22px;color:#b77a21}@media(min-width:650px){.district-card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:360px){.district-card-grid{grid-template-columns:1fr}.district-card{min-height:82px}}
 </style></head><body><style>
 #cgSplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#263d68 0%,#111d3b 48%,#080e20 100%);color:#fff;opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
 #cgSplash:before,#cgSplash:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #d8b75b35;border-radius:50%;pointer-events:none}
@@ -3194,37 +3196,47 @@ html.native-app .cbt-option.selected{border-color:#9a2824!important;background:#
 
 <script id="cg-district-direct-test">
 (function(){
- const districtSubject="जिला दर्शन";
+ const subjectName="जिला दर्शन";
  if(typeof renderTopicChoices!=="function")return;
- const originalRender=renderTopicChoices;
+ const original=renderTopicChoices;
+ const divisions=[
+ ["रायपुर संभाग",["रायपुर","बलौदाबाजार-भाटापारा","धमतरी","गरियाबंद","महासमुंद"]],
+ ["बिलासपुर संभाग",["बिलासपुर","जांजगीर-चांपा","कोरबा","मुंगेली","रायगढ़","सक्ती","सारंगढ़-बिलाईगढ़","गौरेला-पेण्ड्रा-मरवाही"]],
+ ["बस्तर संभाग",["बस्तर","बीजापुर","दंतेवाड़ा","कांकेर","कोंडागांव","नारायणपुर","सुकमा"]],
+ ["सरगुजा संभाग",["बलरामपुर-रामानुजगंज","जशपुर","कोरिया","मनेन्द्रगढ़-चिरमिरी-भरतपुर","सूरजपुर","सरगुजा"]],
+ ["दुर्ग संभाग",["बालोद","बेमेतरा","दुर्ग","कबीरधाम","खैरागढ़-छुईखदान-गंडई","मोहला-मानपुर-अंबागढ़ चौकी","राजनांदगांव"]]
+ ];
  renderTopicChoices=function(){
-  if(!selectedSubjects || !selectedSubjects.includes(districtSubject))return originalRender();
-  const host=$("topicChoiceList");if(!host)return;host.replaceChildren();
-  const heading=document.createElement("h3");
-  heading.textContent="जिला चुनें — टैप करते ही उसी जिले का टेस्ट खुलेगा";
-  host.append(heading);
-  (topics[districtSubject]||[]).filter(x=>x!=="छत्तीसगढ़ के 5 संभाग: मानचित्र एवं जिला समूह").forEach(district=>{
-   const b=document.createElement("button");b.type="button";b.className="tile choice-tile";
-   const title=document.createElement("b");title.textContent=district;
-   const hint=document.createElement("small");hint.textContent="25 प्रश्नों का जिला-विशेष टेस्ट शुरू करें";
-   b.append(title,hint);
-   b.addEventListener("click",()=>{
-    subject=districtSubject;test="topic";selectedSubjects=[districtSubject];
-    const children=(topicSubtopics[districtSubject]&&topicSubtopics[districtSubject][district])||[];
-    selectedTopics=children.map(child=>topicId(districtSubject,district,child));
-    selectedParentTopics=[topicId(districtSubject,district,district)];
-    topic=children.join(", ");
-    if($("topicQuestionCount"))$("topicQuestionCount").value="25";
-    if($("topicLanguage"))$("topicLanguage").value="hi";
-    $("start").disabled=false;$("start").textContent="✨ टेस्ट जनरेट करें";
-    $("subtopicSelectionNotice").textContent=district+" जिला — "+children.length+" अध्ययन आयामों से 25 प्रश्न तैयार हो रहे हैं।";
-    generateAiTest();
+  if(!selectedSubjects||!selectedSubjects.includes(subjectName))return original();
+  const host=$("topicChoiceList");host.replaceChildren();
+  const intro=document.createElement("div");intro.className="district-intro";
+  intro.innerHTML='<div class="district-intro-icon">🗺️</div><div><span class="district-eyebrow">CHHATTISGARH DISTRICT GUIDE</span><h3>छत्तीसगढ़ जिला दर्शन</h3><p>जिले का इतिहास, भूगोल, नदियाँ, खनिज, कृषि, उद्योग, जनजातियाँ, संस्कृति, पर्यटन, प्रशासन और स्थानीय पहचान।</p><b>33 जिले · 5 संभाग · अपनी पसंद के प्रश्न</b></div>';host.append(intro);
+  const stats=document.createElement("div");stats.className="district-stats";stats.innerHTML='<span><b>33</b> जिले</span><span><b>5</b> संभाग</span><span><b>13+</b> अध्ययन आयाम</span>';host.append(stats);
+  divisions.forEach((d,i)=>{
+   const section=document.createElement("section");section.className="district-division";
+   const head=document.createElement("div");head.className="district-division-head";head.innerHTML='<span class="district-division-number">0'+(i+1)+'</span><div><h4>'+d[0]+'</h4><small>'+d[1].length+' जिले</small></div>';section.append(head);
+   const grid=document.createElement("div");grid.className="district-card-grid";
+   d[1].forEach(name=>{
+    const b=document.createElement("button");b.type="button";b.className="district-card";
+    b.innerHTML='<span class="district-card-pin">📍</span><span class="district-card-name"></span><span class="district-card-sub">जिला-विशेष अभ्यास</span><span class="district-card-arrow">›</span>';
+    b.querySelector(".district-card-name").textContent=name;
+    b.addEventListener("click",()=>{
+     subject=subjectName;test="topic";selectedSubjects=[subjectName];
+     const children=(topicSubtopics[subjectName]&&topicSubtopics[subjectName][name])||[];
+     selectedTopics=children.map(x=>topicId(subjectName,name,x));selectedParentTopics=[topicId(subjectName,name,name)];topic=children.join(", ");
+     $("topicTestSettingsNotice").textContent=name+" जिला चुना गया। अब अपनी पसंद की प्रश्न संख्या और भाषा चुनें।";
+     $("start").disabled=false;$("start").textContent="✨ "+name+" जिला टेस्ट जनरेट करें";
+     $("backToSubtopicSelection").textContent="← जिला सूची";
+     hideExamViews();reveal("topicTestSettingsView");goTo("topicTestSettingsView");
+    });
+    grid.append(b);
    });
-   host.append(b);
+   section.append(grid);host.append(section);
   });
-  $("topicSelectionNotice").textContent="33 जिलों में से कोई एक चुनें। चयन करते ही टेस्ट जनरेट होगा।";
+  $("topicSelectionNotice").textContent="अपना जिला चुनें। अगली स्क्रीन पर 10, 25, 50, 75 या 100 प्रश्न चुनें।";
   $("continueToSubtopics").style.display="none";
  };
+ $("backToSubtopicSelection").addEventListener("click",()=>{if(subject===subjectName){hideExamViews();reveal("topicStepView");goTo("topicStepView");}});
 })();
 </script>
 
