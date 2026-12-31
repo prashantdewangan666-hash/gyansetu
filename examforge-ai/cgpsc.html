@@ -95,7 +95,7 @@ async function generate(){
  $('generate').disabled=true;$('generate').textContent='प्रश्न तैयार हो रहे हैं…';
  $('status').textContent='सहेजे हुए प्रश्न जाँचे गए: '+completed+'/100। बाकी प्रश्न तैयार हो रहे हैं…';
  async function requestBatch(batch){
-  const response=await fetch(SUPABASE_URL+'/functions/v1/cgpsc-paper-ai',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLIC_KEY,'Authorization':'Bearer '+SUPABASE_PUBLIC_KEY},body:JSON.stringify({paper,batch,testId,avoidQuestions}),signal:AbortSignal.timeout(85000)});
+  const response=await fetch(SUPABASE_URL+'/functions/v1/cgpsc-paper-ai?request='+encodeURIComponent(testId+'_'+batch+'_'+Date.now()),{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLIC_KEY,'Authorization':'Bearer '+SUPABASE_PUBLIC_KEY,'Cache-Control':'no-cache'},body:JSON.stringify({paper,batch,testId,avoidQuestions,requestId:testId+'_'+batch+'_'+Date.now()}),signal:AbortSignal.timeout(85000)});
   const data=await response.json().catch(()=>({}));
   if(!response.ok||!data.success){const message=data.error||('सर्वर त्रुटि (HTTP '+response.status+')');if(response.status===429||/quota|rate.?limit|free.?tier|daily request/i.test(message))throw new Error('GEMINI_QUOTA: '+message);throw new Error(message)}
   if(!Array.isArray(data.questions)||data.questions.length!==batchSize)throw new Error('बैच '+(batch+1)+' में 10 प्रश्न पूरे नहीं मिले।');
