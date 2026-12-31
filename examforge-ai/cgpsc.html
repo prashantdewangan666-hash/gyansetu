@@ -86,6 +86,17 @@ function renderPaper(subject,topic,qs){
  currentPage=0;showPage(0);
  $('answers').innerHTML=qs.map((q,i)=>'<div class="question"><b>'+(i+1)+'. '+esc(q.question)+'</b><div class="answer">सही उत्तर: '+String.fromCharCode(65+Number(q.answer))+'. '+esc(q.options[Number(q.answer)])+'</div><div>'+esc(q.explanation||'')+'</div></div>').join('');
 }
+function showPage(page){
+ const pages=[...document.querySelectorAll('#questions .a4page')];
+ if(!pages.length){currentPage=0;$('pageCounter').textContent='पेज 0 / 0';return}
+ currentPage=Math.max(0,Math.min(Number(page)||0,pages.length-1));
+ pages.forEach((el,i)=>el.classList.toggle('active',i===currentPage));
+ $('pageCounter').textContent='पेज '+(currentPage+1)+' / '+pages.length;
+ $('prevPage').disabled=currentPage===0;
+ $('nextPage').disabled=currentPage===pages.length-1;
+ $('prevPage').style.opacity=currentPage===0?'.45':'1';
+ $('nextPage').style.opacity=currentPage===pages.length-1?'.45':'1';
+}
 function markAnswer(q,a){document.querySelectorAll('.answer-bubble[data-q="'+q+'"]').forEach(el=>el.classList.toggle('selected',Number(el.dataset.a)===a))}
 function startMock(mode){activeMock=mode;$('count').value='100';$('level').value='मिश्रित';$('style').selectedIndex=0;$('customTopic').value=mode==='paper2'?'CGPSC Prelims Paper II: सामान्य अभिक्षमता एवं तर्कशक्ति':'CGPSC Prelims Paper I: भारत सामान्य अध्ययन + छत्तीसगढ़ सामान्य ज्ञान';$('subject').value=mode==='paper2'?'सामान्य विज्ञान एवं तकनीक':'मिश्रित सामान्य अध्ययन';$('mockChoices').querySelectorAll('.mock-card').forEach(c=>c.style.outline='');const card=[...$('mockChoices').querySelectorAll('.mock-card')].find(c=>c.getAttribute('onclick').includes(mode));if(card)card.style.outline='3px solid #172554';$('selectedPaper').textContent=(mode==='paper2'?'Paper 2 — अभिक्षमता एवं तर्कशक्ति':'Paper 1 — सामान्य अध्ययन')+' चुना गया है। अब नीचे बटन दबाकर 100 प्रश्न जनरेट करें।';$('output').classList.add('hidden');$('status').textContent='चुना हुआ पेपर जनरेट करने के लिए बटन दबाएँ।'}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
