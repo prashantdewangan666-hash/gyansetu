@@ -3234,27 +3234,6 @@ html.native-app .cbt-option.selected{border-color:#9a2824!important;background:#
 
 
 
-<script id="cg-subject-topic-navigation-rescue">
-(function(){
- const $=id=>document.getElementById(id);
- const fallback=["छत्तीसगढ़ का प्राचीन इतिहास","छत्तीसगढ़ का मध्यकालीन इतिहास","छत्तीसगढ़ का आधुनिक इतिहास","छत्तीसगढ़ का भूगोल","छत्तीसगढ़ की जनजातियाँ","छत्तीसगढ़ की कला एवं संस्कृति","छत्तीसगढ़ की अर्थव्यवस्था","छत्तीसगढ़ समसामयिकी","छत्तीसगढ़ जिला दर्शन (33 जिले)","छत्तीसगढ़ का प्रशासनिक ढाँचा","छत्तीसगढ़ में पंचायती राज","छत्तीसगढ़ में नगरीय निकाय","भारत का इतिहास","भारत का भूगोल","भारतीय संविधान एवं राजव्यवस्था","भारतीय अर्थव्यवस्था","सामान्य विज्ञान","गणित","तार्किक क्षमता","हिंदी व्याकरण","English Comprehension","कंप्यूटर एवं सूचना प्रौद्योगिकी"];
- let picked=[];
- function show(id){$("boardWorkspace").classList.remove("hidden");document.querySelectorAll("#boardWorkspace>.panel").forEach(p=>p.classList.add("hidden"));$(id).classList.remove("hidden");$(id).scrollIntoView({behavior:"auto",block:"start"});}
- window.__cgOpenSubjects=function(){
-  let names=fallback;try{const a=getSubjectsForBoard(window.__cgSelectedBoard||"CG व्यापम");if(Array.isArray(a)&&a.length)names=[...new Set([...a,...fallback.filter(x=>x==="छत्तीसगढ़ जिला दर्शन (33 जिले)")])]}catch(e){}
-  picked=[];window.__cgPickedSubjects=picked;const host=$("subjectCards");host.innerHTML="";
-  names.forEach(name=>{const b=document.createElement("button");b.type="button";b.className="tile choice-tile";b.style.cssText="display:block;width:100%;min-height:65px;text-align:left;touch-action:manipulation";const t=document.createElement("b");t.textContent=name;const h=document.createElement("small");h.textContent="टैप करके चुनें";b.append(t,h);b.onclick=function(){picked=picked.includes(name)?picked.filter(x=>x!==name):picked.concat(name);window.__cgPickedSubjects=picked;b.classList.toggle("active",picked.includes(name));h.textContent=picked.includes(name)?"✓ चुना गया":"टैप करके चुनें";$("subjectSelectedCount").textContent=picked.length+" विषय चुने गए";$("continueToTopics").disabled=!picked.length;};host.append(b);});
-  $("subjectSelectedCount").textContent="0 विषय चुने गए";$("continueToTopics").disabled=true;show("subjectStepView");
- };
- window.__cgOpenTopics=function(){
-  picked=window.__cgPickedSubjects||[];if(!picked.length)return;const host=$("topicChoiceList");host.innerHTML="";let count=0;
-  picked.forEach(name=>{let entries=[];try{entries=getSubjectTopicMap(name)||[]}catch(e){};const h=document.createElement("h3");h.textContent=name;host.append(h);entries.forEach(item=>{const label=item.parent||item.topic||item.name;if(!label)return;const b=document.createElement("button");b.type="button";b.className="tile choice-tile";b.style.cssText="display:block;width:100%;text-align:left;margin:6px 0";b.textContent=label;b.onclick=()=>{b.classList.toggle("active");b.textContent=(b.classList.contains("active")?"✓ ":"")+label;};host.append(b);count++;});});
-  if(!count){const p=document.createElement("p");p.textContent="इस विषय के टॉपिक उपलब्ध नहीं हैं।";host.append(p);}
-  $("topicStepTitle").textContent="चुने हुए विषय: "+picked.join(", ");$("topicSelectionNotice").textContent="टॉपिक चुनें।";show("topicStepView");
- };
- function bind(){const b=$("subjectWiseChoice");if(b){b.setAttribute("onclick","window.__cgOpenSubjects()");b.style.pointerEvents="auto";}const n=$("continueToTopics");if(n)n.setAttribute("onclick","window.__cgOpenTopics()");}
- bind();if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bind);
-})();
-</script>
+
 
 </body></html>
